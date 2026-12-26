@@ -6,6 +6,8 @@
 
 **Mô phỏng độc lập • dữ liệu giả lập • chưa được VietinBank xác nhận**
 
+[Đối chiếu cả 16 bài](https://gaudenaq.github.io/retail-decision-lab/#results) · [Bốn bài mở rộng](reports/extended/README.md) · [Các bản phát hành](https://github.com/GauDenAQ/retail-decision-lab/releases)
+
 ## Chạy nhanh
 
 Tải kho hoặc clone bằng Git. Mở PowerShell tại gốc kho trên Windows với Python 3.10 x64. Các lệnh dùng trực tiếp Python trong môi trường ảo.
@@ -23,7 +25,7 @@ Trang công khai cho đổi giữa 44 kết quả đã tính và tự giải m�
 
 ## What is being measured?
 
-An independent engineering portfolio for retail banking. Twelve simulations compare feasible decisions on synthetic populations. The repository includes a local Python application, an interactive static preview, holdout results, decision validators and separate reviewer tests. Eight proposed methods beat their strongest comparator on average, two tied and two underperformed. No customer data or live banking integrations are used.
+An independent engineering portfolio for retail banking. The original twelve simulations compare feasible decisions on synthetic populations. Eight proposed methods beat their strongest comparator on average, two tied and two underperformed. Four additional studies cover inventory, facility location, cash-flow alerts and portfolio scheduling. The repository includes a local Python application, an interactive static preview, holdout results, decision validators and separate reviewer tests. No customer data or live banking integrations are used.
 
 ## Từ một cuộc gọi tới phân bổ nhiều kênh
 
@@ -57,6 +59,12 @@ python lab.py demo
 Lần chạy mới sinh thư mục riêng dưới `runs/`. Mở `metrics.json`, `validator.json`, `solve.json` rồi xem phiên bản trong `run_manifest.json`. Lệnh report ghi `runs/latest.csv` theo những lượt chạy cục bộ. [Bảng nghiệm thu](runs/summary.csv) giữ riêng 80 cặp đánh giá. Xem [cách tái tạo](docs/REPRODUCE.md) để kiểm tra thí nghiệm, tệp quyết định và tải 10 triệu.
 
 **11/12 phương án** vượt quy tắc ban đầu về điểm trung bình. Chọn đối chứng có trung bình cao nhất trong từng bài thì còn **8 cao hơn, 2 hòa, 2 thấp hơn**. P08 và P09 thấp hơn. P04 đáp ứng giới hạn lúc lập phương án nhưng vượt vốn trong 6/10 kịch bản ẩn. Không suy diễn kết quả thành doanh thu, mức tiết kiệm hay quyết định tín dụng.
+
+## Bốn bài mở rộng
+
+Mở thẻ **Đối chiếu** để chọn từng bài và đổi quy tắc so sánh. Bốn biểu đồ đầu bổ sung thời gian giải và nguồn lực trên mẫu phát triển riêng. Bốn bài mới có 20 lượt đánh giá, tách khỏi 80 lượt gốc. Dùng `python extended.py list`, `python extended.py verify all --profile smoke` và `python extended.py report`. Chạy lại một trường hợp bằng `python extended.py run P16 --profile standard --seed 43 --set cut_pct=50`.
+
+[P13 · Tồn quỹ](projects/P13/README.md) · [P14 · Điểm phục vụ](projects/P14/README.md) · [P15 · Cảnh báo sớm](projects/P15/README.md) · [P16 · Lịch đầu tư](projects/P16/README.md) · [Bảng kết quả](reports/extended/summary.csv) · [Kiểm định](research/EXTENDED_QA.md)
 
 ## Tài liệu cho từng người đọc
 

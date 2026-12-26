@@ -1,0 +1,14 @@
+============================= test session starts =============================
+platform win32 -- Python 3.10.7, pytest-8.4.2, pluggy-1.7.0 -- .\.venv\Scripts\python.exe
+rootdir: .
+configfile: pytest.ini
+collecting ... collected 6 items
+
+tests/extended/test_p15.py::test_blind_smoke_p15 PASSED                  [ 16%]
+tests/extended/test_p15.py::test_known_late_and_quantile_historical_windows PASSED [ 33%]
+tests/extended/test_p15.py::test_application_rejects_altered_files_p15 PASSED [ 50%]
+tests/extended/test_p15.py::test_fixed_no_alert_beats_quantile_and_reverse PASSED [ 66%]
+tests/extended/test_p15.py::test_delay_boundary_and_no_history PASSED    [ 83%]
+tests/extended/test_p15.py::test_exact_zero_and_protected_accounts PASSED [100%]
+
+============================== 6 passed in 0.59s ==============================

@@ -1,0 +1,17 @@
+============================= test session starts =============================
+platform win32 -- Python 3.10.7, pytest-8.4.2, pluggy-1.7.0 -- .\.venv\Scripts\python.exe
+rootdir: .
+configfile: pytest.ini
+collecting ... collected 9 items
+
+tests/extended/test_p16.py::test_blind_smoke_p16 PASSED                  [ 11%]
+tests/extended/test_p16.py::test_two_prerequisites_and_reversal PASSED   [ 22%]
+tests/extended/test_p16.py::test_each_quarter_capacity_and_delayed_release[0] PASSED [ 33%]
+tests/extended/test_p16.py::test_each_quarter_capacity_and_delayed_release[1] PASSED [ 44%]
+tests/extended/test_p16.py::test_each_quarter_capacity_and_delayed_release[2] PASSED [ 55%]
+tests/extended/test_p16.py::test_feasible_cash_but_ineligible_start_and_double_spending PASSED [ 66%]
+tests/extended/test_p16.py::test_cut_only_changes_budget_from_third_quarter PASSED [ 77%]
+tests/extended/test_p16.py::test_application_rejects_altered_files_p16 PASSED [ 88%]
+tests/extended/test_p16.py::test_release_report_recomputes_interval_and_each_delta PASSED [100%]
+
+============================== 9 passed in 0.57s ==============================

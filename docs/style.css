@@ -90,3 +90,29 @@ summary{cursor:pointer;font-weight:600;color:var(--green)}
 @media(max-width:970px){.hero{grid-template-columns:1.1fr 1fr;padding:30px;gap:16px}nav{gap:18px}.wrap{width:94%}.columns{grid-template-columns:290px minmax(0,1fr)}.pad{padding:19px}.row>span:first-child{width:130px}.kpis{gap:14px}td,th{padding:12px}}
 @media(max-width:790px){.bar{flex-wrap:wrap;gap:0;padding-top:13px}nav{order:3;width:100%;justify-content:space-between;gap:6px}nav a{font-size:14px;padding:16px 0 11px}.hero,.columns,.sub{grid-template-columns:1fr}.hero{padding:24px}.hero svg{max-width:480px;margin:auto}.actions{gap:10px}.section,.line,footer .wrap{align-items:flex-start;flex-direction:column;gap:9px}main{padding-top:17px}.brand{font-size:18px}.repo{padding:5px 10px}.pager a{padding:5px 9px}.kpis .big{font-size:23px}.row{gap:8px;font-size:13px}.row>span:first-child{width:100px}.row b{min-width:72px}td:first-child{min-width:215px}.hero p{font-size:15px}.hero .link{font-size:13px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+.compare h1{font-size:clamp(26px,3vw,40px)}
+.compare .pager{margin-top:14px}
+.compare .pager button{background:white;color:var(--ink);border:1px solid #b8cecb;padding:6px 11px;font-size:14px}
+.compare .pager button[aria-pressed=true]{color:white;background:var(--navy)}
+.compare .pager button:hover{box-shadow:0 0 0 2px #65ae98}
+.compare .lede{font-size:16px;max-width:830px;margin:10px 0}
+.compare .actions a{display:inline-block}
+.compare .chart{width:100%;margin:10px 0}
+.compare .chart svg{width:100%;height:auto;display:block}
+.compare .line{align-items:flex-start}
+.compare .detail{margin-top:20px}
+.compare .key{display:flex;gap:12px;align-items:center;font-size:14px;line-height:1.45;margin-bottom:10px}
+.compare .key b{display:block;border-radius:50%;background:var(--green);color:white;min-width:23px;height:23px;text-align:center;line-height:23px}
+.compare .key span{display:block}
+.compare .key small{display:block}
+.compare .smalltable{min-width:510px}
+.compare table td,.compare table th{font-size:14px;padding:10px 14px}
+.compare .badge{font-size:13px;background:#deeee7;color:#183d35;padding:4px 9px;border-radius:5px;display:inline-block;margin-bottom:8px}
+@media(max-width:950px){.bar{gap:10px}nav{gap:12px}nav a{font-size:13px}}
+@media(max-width:790px){nav{gap:8px;overflow-x:auto}nav a{white-space:nowrap}.bar{gap:0}.compare .sub{gap:12px}.compare .pad{padding:16px}}
+@media(max-width:405px){nav a{font-size:12px}nav{gap:6px}.brand{font-size:16px}.compare .pager{gap:5px}.compare .pager button{padding:5px 8px}}
+.compare .columns>.panel:first-child .big{font-size:24px}
+.kpis>div{min-width:max-content;max-width:100%}
+.kpis>div small{display:block;white-space:normal}
+.compare .columns>.panel:first-child .kpis{column-gap:16px;row-gap:14px}
+@media(max-width:1100px){.compare .columns>.panel:first-child .big{font-size:22px}}

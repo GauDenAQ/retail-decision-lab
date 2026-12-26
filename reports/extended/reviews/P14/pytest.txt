@@ -1,0 +1,17 @@
+============================= test session starts =============================
+platform win32 -- Python 3.10.7, pytest-8.4.2, pluggy-1.7.0 -- .\.venv\Scripts\python.exe
+rootdir: .
+configfile: pytest.ini
+collecting ... collected 9 items
+
+tests/extended/test_p14.py::test_blind_smoke_p14 PASSED                  [ 11%]
+tests/extended/test_p14.py::test_cartesian_oracle_and_seats_monotone PASSED [ 22%]
+tests/extended/test_p14.py::test_opening_two_nearby_sites_wastes_the_second PASSED [ 33%]
+tests/extended/test_p14.py::test_remote_rounding_radius_and_slot_collision PASSED [ 44%]
+tests/extended/test_p14.py::test_shorter_walk_can_serve_fewer_actual_visitors PASSED [ 55%]
+tests/extended/test_p14.py::test_empty_market[0-0] PASSED                [ 66%]
+tests/extended/test_p14.py::test_empty_market[3-0] PASSED                [ 77%]
+tests/extended/test_p14.py::test_empty_market[0-2] PASSED                [ 88%]
+tests/extended/test_p14.py::test_application_rejects_altered_files_p14 PASSED [100%]
+
+============================== 9 passed in 0.48s ==============================

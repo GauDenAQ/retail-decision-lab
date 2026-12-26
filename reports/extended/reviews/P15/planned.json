@@ -1,0 +1,1 @@
+{"policy": "planned", "q": null, "objective": 7.4, "validation": [{"q": null, "score": 7.4, "alerts": 3, "true_hits": 2}], "rows": [{"id": 4, "day": 0}, {"id": 8, "day": 0}, {"id": 11, "day": 0}], "status": "FEASIBLE", "gap": null, "bound": null}

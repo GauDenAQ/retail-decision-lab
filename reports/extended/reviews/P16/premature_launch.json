@@ -1,0 +1,1 @@
+{"rows": [{"id": 1, "start": 0}, {"id": 2, "start": 1}, {"id": 0, "start": 2}], "method": "quarterly_milp", "status": "OPTIMAL", "objective": 181, "gap": 0.0, "bound": 181}

@@ -1,0 +1,18 @@
+============================= test session starts =============================
+platform win32 -- Python 3.10.7, pytest-8.4.2, pluggy-1.7.0 -- .\.venv\Scripts\python.exe
+rootdir: .
+configfile: pytest.ini
+collecting ... collected 10 items
+
+tests/extended/test_p13.py::test_blind_smoke_p13 PASSED                  [ 10%]
+tests/extended/test_p13.py::test_exact_enumeration_at_every_visit_budget PASSED [ 20%]
+tests/extended/test_p13.py::test_demand_reversal_and_terminal_value PASSED [ 30%]
+tests/extended/test_p13.py::test_charge_for_unused_trip_and_stock_conservation PASSED [ 40%]
+tests/extended/test_p13.py::test_appointment_tampering[target-7] PASSED  [ 50%]
+tests/extended/test_p13.py::test_appointment_tampering[target-0] PASSED  [ 60%]
+tests/extended/test_p13.py::test_appointment_tampering[day-3] PASSED     [ 70%]
+tests/extended/test_p13.py::test_appointment_tampering[id--1] PASSED     [ 80%]
+tests/extended/test_p13.py::test_forecast_is_not_its_own_holdout PASSED  [ 90%]
+tests/extended/test_p13.py::test_application_rejects_altered_files_p13 PASSED [100%]
+
+============================= 10 passed in 0.60s ==============================

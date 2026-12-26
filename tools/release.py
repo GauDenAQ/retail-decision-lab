@@ -102,6 +102,14 @@ def summarize_project(pid, group):
     )
     require(seeds == group["seeds"] == [r["seed"] for r in rows], pid)
     model = load(pid)[0]
+    require(
+        group["params"] == {}
+        and group["unit"] == model.UNIT
+        and group["kpi"] == model.KPI
+        and group["title"] == model.TITLE
+        and group["n"] == getattr(model, "SIZES", {}).get("standard", 10000),
+        pid,
+    )
     methods = {"baseline", "solve", *getattr(model, "EXTRA", {})}
     require(set(group["mean"]) == methods and (not core or len(methods) >= 3), pid)
     for r in rows:
@@ -124,8 +132,17 @@ def summarize_project(pid, group):
         for k in methods - {"solve"}
     }
     best = compare[benchmark]
+    require(set(group["paired"]) == set(compare), pid)
     for k, d in compare.items():
-        for key in ("mean", "sd", "worst", "best", "wins", "losses", "ties"):
+        interval = group["paired"][k]["ci95"]
+        require(
+            len(interval) == 2
+            and all(
+                math.isclose(a, b, rel_tol=1e-10, abs_tol=1e-8) for a, b in zip(interval, d["ci95"])
+            ),
+            pid,
+        )
+        for key in ("mean", "sd", "worst", "best", "wins", "losses", "ties", "n"):
             require(math.isclose(d[key], group["paired"][k][key], rel_tol=1e-10, abs_tol=1e-8), pid)
     outcome = (
         "BETTER"

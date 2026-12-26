@@ -47,7 +47,7 @@ function home(){
  <div class="actions"><a class="btn" href="#flow">Xem cách điều phối →</a><a class="link" href="#P01">Thử thay ngân sách ↗</a></div>
  </div>${network(s)}</section>
  ${disclaimer()}
- <div class="line section"><div><h2>${catalog.projects.length} bài toán thực nghiệm</h2><p>Kết quả chấm trên cùng kịch bản cho từng cặp chính sách. Mỗi dòng có đơn vị và kỳ đo riêng.</p></div>
+ <div class="line section"><div><h2>${catalog.projects.length} bài toán chính</h2><p>Mỗi dòng có đơn vị và kỳ đo riêng. <a href="#results">Đối chiếu cả ${Object.keys(catalog.comparison||catalog.projects).length} bài trên nhiều lượt chạy →</a></p></div>
  <a href="${gh}/blob/main/RESEARCH.md" target="_blank" rel="noopener">Căn cứ nghiên cứu ↗</a></div>
  <div class="panel scroll"><table><thead><tr><th>Quyết định</th><th>Quy mô</th><th class="right">Đối chứng</th><th class="right">Đề xuất</th><th class="right">Chênh lệch</th><th class="right">Tổng thời gian</th><th class="right">Vi phạm</th></tr></thead><tbody>
  ${catalog.projects.map(p=>{
@@ -57,7 +57,7 @@ function home(){
     <td class="right ${cls(v.delta)}"><b>${sign(v.delta)}</b></td><td class="right">${fmt(v.wall,3)} s</td><td class="right">${v.violations}</td></tr>`
  }).join('')}</tbody></table></div>
  <p class="notice">Cỡ small, seed 42. Kết quả một lượt chỉ để trình diễn. Chọn tên bài để kiểm tra chi tiết và mở bằng chứng.</p>
- <div class="actions"><a class="btn" href="#practice">Giải thử bằng tay →</a><a href="${gh}#readme">Chạy trên máy cá nhân ↗</a></div>`
+ <div class="actions"><a class="btn" href="#results">Đối chiếu nhiều lượt →</a><a href="#practice">Giải thử bằng tay</a><a href="${gh}#readme">Chạy trên máy cá nhân ↗</a></div>`
 }
 function bars(values){
  const lo=Math.min(0,...values.map(v=>v[1])),hi=Math.max(0,...values.map(v=>v[1]))
@@ -182,6 +182,7 @@ function navigate(){
  const p=catalog.projects.find(p=>p.pid===hash)
  document.querySelectorAll('nav a').forEach(a=>a.classList.toggle("active",a.hash==='#'+(p?'P01':hash)))
  if(p)sandbox(p)
+ else if(hash==='results')results()
  else if(hash==='flow')flow()
  else if(hash==='practice')practice()
  else home()
@@ -198,3 +199,78 @@ async function start(){
  navigate()
 }
 start().catch(e=>{main.textContent='Không tải được kết quả. Hãy mở bằng python lab.py demo. '+e.message})
+
+// Paired comparisons use only exported results. No policy is reselected within a seed.
+function results(pid='P01', reference){
+ const all=catalog.comparison
+ if(!all){main.innerHTML='<p>Chưa có dữ liệu đánh giá. Chạy python tools/explorer.py tại gốc kho.</p>';return}
+ const p=all[pid], ids=Object.keys(all), keys=Object.keys(p.paired)
+ const strongest=keys.reduce((a,b)=>p.mean[b]>p.mean[a]?b:a)
+ const chosen=keys.includes(reference)?reference:strongest
+ const d=p.paired[chosen], ext=Number(pid.slice(1))>12
+ const labels={...methods,baseline:comparisons[pid]?.[0]||({P13:'Lịch định kỳ',P14:'Mật độ',P15:'Ngưỡng cố định',P16:'Xếp theo ROI'})[pid],
+    buffered:'Nạp có dự phòng',planned:'Theo dòng tiền đã biết',unique:'Phủ khách duy nhất',value_first:'Lợi ích ròng trước'}
+ const path=ext?'reports/extended/'+pid+'.json':'reports/evaluation.json'
+ const selectors=list=>list.map(id=>`<button type="button" title="${esc(all[id].title)}" data-pid="${id}" aria-pressed="${id===pid}">${id}</button>`).join('')
+ const diff=p.scores.map(s=>s.solve-s[chosen])
+ main.innerHTML=`<section class="compare">
+  <div class="line"><div><span class="kicker">Báo cáo thực nghiệm</span><h1>Đổi đối chứng, kiểm lại kết luận</h1></div>
+  <a class="btn" href="${gh}/blob/main/FINAL.md" target="_blank" rel="noopener">Báo cáo đầy đủ ↗</a></div>
+  <p class="lede">Từng cặp dùng chung dữ liệu và nguồn lực. Chọn bài và cách so sánh để xem cả những lần phương án đề xuất kém hơn.</p>
+  ${disclaimer()}
+  <div class="pager" role="group" aria-label="Chọn bài">${selectors(ids.slice(0,12))}
+   ${ids.length>12?' <small style="align-self:center">Mở rộng</small>'+selectors(ids.slice(12)):''}</div>
+  <div class="columns">
+   <div class="pad panel">
+    <div class="badge">${pid} · ${fmt(p.n)} đơn vị mỗi lượt</div>
+    <h2>${esc(p.title)}</h2>
+    <label>Chọn đối chứng<select id="reference">${keys.map(k=>`<option value="${k}" ${chosen===k?'selected':''}>${esc(labels[k]||k)}${k===strongest?' • cao nhất':''}</option>`).join('')}</select></label>
+    <p class="fine detail">Mặc định là đối chứng có điểm trung bình cao nhất sau khi xem toàn bộ mẫu. Giữ cùng một quy tắc cho mọi lượt.</p>
+    <div class="kpis">${metric('Trung bình đối chứng',fmt(p.mean[chosen]))}${metric('Trung bình đề xuất',fmt(p.mean.solve))}</div>
+    <p class="fine">${p.kpi} · ${p.unit}. Điểm cao hơn được ưu tiên.</p>
+    <div class="actions"><a href="${gh}/tree/main/projects/${pid}">Đọc mô hình ↗</a><a href="${gh}/blob/main/${path}">Xem tệp gốc ↗</a></div>
+   </div>
+   <div class="pad panel" aria-live="polite">
+    <h3>Chênh lệch từng lượt</h3>
+    <div class="kpis">${metric('Đề xuất trừ đối chứng',sign(d.mean),cls(d.mean))}${metric('Thắng / hòa / thua',d.wins+' / '+d.ties+' / '+d.losses)}${metric('Thấp nhất',sign(d.worst),cls(d.worst))}</div>
+    ${bars(diff.map((v,i)=>['Seed '+p.seeds[i],v,true]))}
+    <p class="detail">Khoảng mô tả 95% cho chênh lệch trung bình từ <strong>${fmt(d.ci95[0])}</strong> đến <strong>${fmt(d.ci95[1])}</strong> ${p.unit}.</p>
+    <p class="fine">Khoảng t ghép cặp từ ${diff.length} lượt chỉ phản ánh biến động của mô phỏng. Mẫu nhỏ và việc chọn đối chứng sau quan sát hạn chế khả năng suy rộng.</p>
+   </div>
+  </div>
+  ${p.study?frontier(p):''}
+  <div class="actions"><a href="${gh}/raw/main/reports/Retail_Decision_Lab.docx">Tải báo cáo Word</a><a href="${gh}/raw/main/reports/Retail_Decision_Lab.pptx">Tải PowerPoint</a>
+    <small>Hai tài liệu trình bày phạm vi 12 bài chính.</small></div>
+ </section>`
+ main.querySelectorAll('[data-pid]').forEach(button=>button.onclick=()=>{
+   results(button.dataset.pid); main.querySelector('[aria-pressed=true]').focus({preventScroll:true})
+ })
+ main.querySelector('#reference').onchange=e=>{results(pid,e.target.value);main.querySelector('#reference').focus({preventScroll:true})}
+}
+
+function frontier(p){
+ const a=p.study, values=a.rows.map(r=>r.value), times=a.rows.map(r=>Math.log10(r.ms))
+ const x=v=>83+380*(Math.log10(v)-Math.min(...times))/(Math.max(...times)-Math.min(...times)||1)
+ const lo=Math.min(...values),hi=Math.max(...values)
+ const y=v=>209-162*(v-lo)/(hi-lo||1)
+ const place=a.rows.map(r=>[x(r.ms),y(r.value)])
+ // Points stay at their measurements. Move the number away from near-coincident points.
+ const notes=place.map(([u,v],i)=>{
+    const near=place.findIndex(([m,n],j)=>j!==i&&Math.hypot(m-u,n-v)<37)
+    const dx=near===-1?0:(u<place[near][0]?-13:13),dy=near<i?-16:17
+    return [u+dx,v+dy]
+ })
+ return `<div class="line section"><div><h2>Đánh đổi giữa thời gian, nguồn lực và kết quả</h2>
+  <p>Thử trong quá trình phát triển, tách khỏi phần đánh giá phía trên. Mỗi cấu hình lấy trung bình ${a.seeds.length} seed ở cỡ ${fmt(a.n)}.</p></div>
+  <a href="${gh}/blob/main/projects/${p.pid}/study.csv">Toàn bộ thí nghiệm ↗</a></div>
+  <div class="sub"><div class="pad panel"><h3>${p.kpi}</h3><p class="fine">${p.unit} · Điểm càng cao càng tốt</p>
+   <div class="chart"><svg viewBox="0 0 516 272" role="img" aria-label="Các điểm thể hiện thời gian giải và điểm trung bình. Bảng số bên dưới.">
+   ${[lo,(lo+hi)/2,hi].map(v=>`<path d="M62 ${y(v)}H488" stroke="#cfdfdd" stroke-dasharray="4 4"/><text x="55" y="${y(v)+5}" text-anchor="end" font-size="14" fill="#506970">${fmt(v,0)}</text>`).join('')}
+   <path d="M62 19V232H488" stroke="#739592" fill="none"/>
+   ${[Math.min(...times),(Math.min(...times)+Math.max(...times))/2,Math.max(...times)].map(t=>`<text x="${x(10**t)}" y="253" text-anchor="middle" font-size="14" fill="#506970">${fmt(10**t,1)} ms</text>`).join('')}
+   ${place.map(([u,v],i)=>`<g><title>${a.rows[i].name}, ${fmt(a.rows[i].ms)} ms, ${fmt(a.rows[i].value)}</title><path d="M${u} ${v} L${notes[i][0]} ${notes[i][1]}" stroke="#558c7f"/><circle cx="${u}" cy="${v}" r="5" fill="#007158" stroke="white"/><text x="${notes[i][0]}" y="${notes[i][1]+5}" fill="#143239" stroke="#fff" paint-order="stroke" stroke-width="4" font-size="16" font-weight="600" text-anchor="middle">${i+1}</text></g>`).join('')}
+   </svg></div><p class="fine">Trục ngang dùng thang logarit theo mili giây. Thời gian đo phần giải, phụ thuộc máy và thứ tự chạy.</p></div>
+   <div class="panel pad"><h3>Cấu hình và nguồn lực</h3><p class="fine">Seed ${a.seeds.join(', ')}</p><div class="detail">
+   ${a.rows.map((r,i)=>`<div class="key"><b>${i+1}</b><span>${r.name} · ${fmt(r.value)} ${p.unit}<small>${fmt(r.ms,3)} ms · ${fmt(r.cost)} ${a.unit}</small></span></div>`).join('')}</div>
+   <p class="fine">${({P01:'Giữ ít đề xuất giảm số biến, nhưng có thể bỏ mất cách đổi kênh tốt.',P02:'Duyệt có lưu và duyệt trực tiếp xét cùng lưới. So thời gian để thấy tác động của việc tái sử dụng phép tính.',P03:'Nới quỹ làm tăng giá trị có thể đạt, đồng thời tăng mức phải dự phòng.',P04:'Nhiều vốn giúp mở rộng lựa chọn. Cần xem riêng tổn thất khi rủi ro thực tế cao hơn dự báo.'})[p.pid]}</p></div></div>`
+}

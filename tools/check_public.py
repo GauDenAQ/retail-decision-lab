@@ -67,6 +67,10 @@ def links():
 
 def site():
     cat = read(ROOT / "docs/catalog.json")
+    from explorer import build
+
+    if cat.get("comparison") != build():
+        raise ValueError("Unexpected comparison or sensitivity data")
     if tuple(p["pid"] for p in cat["projects"]) != IDS:
         raise ValueError("Catalog coverage")
     for i, p in enumerate(cat["projects"]):

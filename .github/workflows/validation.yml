@@ -36,5 +36,7 @@ jobs:
       - run: python tools/check_public.py
       - run: python tools/review_evidence.py
       - run: python tools/release.py
+      - run: python extended.py verify all --profile smoke
+      - run: python tools/extended_release.py
       - run: python reports/source/slides/verify.py
       - run: python lab.py integrated --profile small --seed 42

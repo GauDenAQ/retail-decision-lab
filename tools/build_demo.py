@@ -81,6 +81,10 @@ def main():
         ROOT / "docs/catalog.json", dict(disclaimer=DISCLAIMER, projects=cards, scenarios=scenarios)
     )
     print("Loaded", len(cards))
+    if (ROOT / "reports/evaluation.json").exists():
+        from explorer import main as attach_comparisons
+
+        attach_comparisons()
 
 
 if __name__ == "__main__":

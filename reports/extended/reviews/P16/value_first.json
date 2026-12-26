@@ -1,0 +1,1 @@
+{"rows": [{"id": 0, "start": 1}, {"id": 3, "start": 1}, {"id": 4, "start": 0}, {"id": 5, "start": 3}], "method": "net_first", "status": "FEASIBLE", "objective": 324, "gap": null, "bound": null}
