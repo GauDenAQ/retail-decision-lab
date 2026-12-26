@@ -3,6 +3,7 @@
 The optimization target is the change in 12-month expected contribution
 against an outside market. Comparisons use the same assortment grid.
 """
+
 from __future__ import annotations
 
 from itertools import product
@@ -24,8 +25,14 @@ def generate(world: dict, cfg: dict) -> dict:
 
 def _decision(market: Market, rows: list[dict], tested: int, exact: bool = False) -> dict:
     score = market.forecast(rows)
-    return dict(status="OPTIMAL" if exact else "FEASIBLE", rows=rows, objective=score,
-                bound=score if exact else None, gap=0. if exact else None, examined=tested)
+    return dict(
+        status="OPTIMAL" if exact else "FEASIBLE",
+        rows=rows,
+        objective=score,
+        bound=score if exact else None,
+        gap=0.0 if exact else None,
+        examined=tested,
+    )
 
 
 def baseline(data: dict, cfg: dict) -> dict:
@@ -57,10 +64,12 @@ def coordinate(data: dict, cfg: dict) -> dict:
         previous = chosen.copy()
         for tier, options in enumerate(grid):
             alternatives = options if tier < 2 else [None, *options]
+
             def score(row: dict | None) -> float:
                 trial = chosen.copy()
                 trial[tier] = row
                 return market.forecast([r for r in trial if r is not None])
+
             chosen[tier] = max(alternatives, key=score)
             tested += len(alternatives)
         if previous == chosen:
@@ -96,9 +105,11 @@ def solve(data: dict, cfg: dict) -> dict:
     """
     market = Market(data, cfg)
     grid = catalog(cfg)
+
     def sufficient(row: dict) -> tuple:
         item = market.offer(row)
         return row, item.weight, item.weight * item.profit
+
     options = [[sufficient(row) for row in tier] for tier in grid]
     best, selected, tested = -np.inf, [], 0
     old = float(market.old.sum())
@@ -122,28 +133,36 @@ def solve(data: dict, cfg: dict) -> dict:
 
 def evaluate(data: dict, decision: dict, truth: dict, cfg: dict) -> dict:
     """Conditional expectation under hidden demand and price-sensitivity shocks."""
-    market = Market(data, cfg, demand=np.asarray(truth["demand"]),
-                    sensitivity=np.asarray(truth["sensitivity"]))
+    market = Market(
+        data, cfg, demand=np.asarray(truth["demand"]), sensitivity=np.asarray(truth["sensitivity"])
+    )
     proposals = [market.offer(row) for row in decision["rows"]]
     gains, z = market.individual(proposals)
     prob = np.asarray([item.weight / z for item in proposals])
     outside = market.outside / z
     before = market.outside / market.z0
     new = float(prob.sum())
+
     def expected(name: str) -> float:
         return sum(float(np.sum(p * getattr(item, name))) for p, item in zip(prob, proposals))
+
     # Totals in expected customers, prices and contribution in thousand VND.
-    return dict(kpi=float(gains.sum()), new_customers=new,
-                waived_ratio=expected("waived") / new if new else None,
-                tier_customers=prob.sum(axis=1).tolist(),
-                retained_legacy=float(outside[0].sum()), unbundled=float(outside[1].sum()),
-                inactive=float(outside[2].sum()),
-                displaced_legacy=float((before[0] - outside[0]).sum()),
-                reactivated=float((before[2] - outside[2]).sum()),
-                fees_k=expected("fee"), benefits_k=expected("reward"),
-                stimulated_spend_k=expected("stimulated"),
-                overhead_k=market.n * market.rollout * len(proposals),
-                negative_profiles=int(np.sum(gains < 0)))
+    return dict(
+        kpi=float(gains.sum()),
+        new_customers=new,
+        waived_ratio=expected("waived") / new if new else None,
+        tier_customers=prob.sum(axis=1).tolist(),
+        retained_legacy=float(outside[0].sum()),
+        unbundled=float(outside[1].sum()),
+        inactive=float(outside[2].sum()),
+        displaced_legacy=float((before[0] - outside[0]).sum()),
+        reactivated=float((before[2] - outside[2]).sum()),
+        fees_k=expected("fee"),
+        benefits_k=expected("reward"),
+        stimulated_spend_k=expected("stimulated"),
+        overhead_k=market.n * market.rollout * len(proposals),
+        negative_profiles=int(np.sum(gains < 0)),
+    )
 
 
 def candidates(data: dict, decision: dict, cfg: dict) -> list[dict]:
@@ -163,10 +182,16 @@ def candidates(data: dict, decision: dict, cfg: dict) -> list[dict]:
         if values[j][i] <= 0:
             continue
         item = proposals[j]
-        result.append(dict(id=int(market.id[i]), value=float(values[j][i]),
-                           cost=float(rates[j][i] * item.reward[i] / 12), risk=0.,
-                           label=f"{NAMES[j]} · phí dự kiến {item.fee[i]/12:g} nghìn/tháng",
-                           expires=30))
+        result.append(
+            dict(
+                id=int(market.id[i]),
+                value=float(values[j][i]),
+                cost=float(rates[j][i] * item.reward[i] / 12),
+                risk=0.0,
+                label=f"{NAMES[j]} · phí dự kiến {item.fee[i] / 12:g} nghìn/tháng",
+                expires=30,
+            )
+        )
     return result
 
 
@@ -182,16 +207,26 @@ def explain(data: dict, decision: dict, cfg: dict) -> dict:
     j = int(np.argmax([item.weight[i] for item in plans]))
     item = plans[j]
     options = catalog(cfg)[j]
-    alternative = next(r for r in options if r["fee"] != rows[j]["fee"]
-                       and r["waiver"] == rows[j]["waiver"] and r["benefit"] == rows[j]["benefit"])
+    alternative = next(
+        r
+        for r in options
+        if r["fee"] != rows[j]["fee"]
+        and r["waiver"] == rows[j]["waiver"]
+        and r["benefit"] == rows[j]["benefit"]
+    )
     trial = list(rows)
     trial[j] = alternative
     delta = market.forecast(trial) - market.forecast(rows)
     flag = "đạt" if item.waived[i] else "chưa đạt"
     return dict(
-        selected=(f"Hồ sơ {market.id[i]} có số dư {market.balance[i]:,.1f}, {flag} ngưỡng "
-                  f"{rows[j]['waiver']:,.1f} nghìn. Gói {NAMES[j]} có xác suất chọn "
-                  f"{item.weight[i]/z[i]:.1%}, phí thực thu nếu chọn {item.fee[i]/12:g} nghìn/tháng."),
-        rejected=(f"Giữ mọi điều kiện khác và đổi phí niêm yết {NAMES[j]} từ "
-                  f"{rows[j]['fee']:g} sang {alternative['fee']:g} nghìn/tháng làm lãi dự báo "
-                  f"cả danh mục thay đổi {delta:+,.2f} nghìn trong 12 tháng."))
+        selected=(
+            f"Hồ sơ {market.id[i]} có số dư {market.balance[i]:,.1f}, {flag} ngưỡng "
+            f"{rows[j]['waiver']:,.1f} nghìn. Gói {NAMES[j]} có xác suất chọn "
+            f"{item.weight[i] / z[i]:.1%}, phí thực thu nếu chọn {item.fee[i] / 12:g} nghìn/tháng."
+        ),
+        rejected=(
+            f"Giữ mọi điều kiện khác và đổi phí niêm yết {NAMES[j]} từ "
+            f"{rows[j]['fee']:g} sang {alternative['fee']:g} nghìn/tháng làm lãi dự báo "
+            f"cả danh mục thay đổi {delta:+,.2f} nghìn trong 12 tháng."
+        ),
+    )

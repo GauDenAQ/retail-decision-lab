@@ -1,0 +1,339 @@
+{
+  "project": "P12",
+  "title": "Phân bổ ngân sách thử nghiệm sản phẩm",
+  "unit": "nghìn đồng/90 ngày",
+  "kpi": "Lãi sau chi phí thử và thời gian chờ",
+  "methods": {
+    "baseline": {
+      "kpi": 24544.39271651018,
+      "null_fwer": 0.0486,
+      "null_wilson95": [
+        0.042978532307529155,
+        0.05491454900846843
+      ],
+      "power": 0.3706,
+      "wrong_selection": 0.9984,
+      "wrong_by_segment": [
+        0.8152,
+        0.0894,
+        0.9836
+      ],
+      "effect_k": [
+        0.6017958327333705,
+        2.9264966841602016,
+        0.0020560752402769555
+      ],
+      "early_stop_probability": 0.0,
+      "expected_days": [
+        14.0,
+        9.0,
+        15.0
+      ],
+      "committed_k": 950,
+      "max_spent_k": 950.0,
+      "expected_spent_k": 950.0,
+      "during_trial_k": 494.1665598891277,
+      "oracle_regret_k": 9127.893129950684,
+      "replications": 5000,
+      "within_scenario_se_k": 109.67935871549157,
+      "objective": 9235.217599282372,
+      "status": "FEASIBLE",
+      "gap": null,
+      "bound": null,
+      "runtime_s": 0.0002082999999402091
+    },
+    "neyman": {
+      "kpi": 25038.522341286964,
+      "null_fwer": 0.0474,
+      "null_wilson95": [
+        0.04184958432057469,
+        0.05364533948009102
+      ],
+      "power": 0.36893333333333334,
+      "wrong_selection": 0.9988,
+      "wrong_by_segment": [
+        0.8854,
+        0.0212,
+        0.9866
+      ],
+      "effect_k": [
+        0.6017958327333705,
+        2.9264966841602016,
+        0.0020560752402769555
+      ],
+      "early_stop_probability": 0.0,
+      "expected_days": [
+        8.0,
+        13.0,
+        12.0
+      ],
+      "committed_k": 926,
+      "max_spent_k": 926.0,
+      "expected_spent_k": 926.0,
+      "during_trial_k": 633.6074894699323,
+      "oracle_regret_k": 8633.763505173902,
+      "replications": 5000,
+      "within_scenario_se_k": 53.90070333533603,
+      "objective": 10725.046228803349,
+      "status": "FEASIBLE",
+      "gap": null,
+      "bound": null,
+      "runtime_s": 0.00020040000526933
+    },
+    "interim": {
+      "kpi": 23290.864431236918,
+      "null_fwer": 0.0478,
+      "null_wilson95": [
+        0.042225787297577644,
+        0.05406852234153203
+      ],
+      "power": 0.3340666666666667,
+      "wrong_selection": 0.9984,
+      "wrong_by_segment": [
+        0.8542,
+        0.1602,
+        0.9834
+      ],
+      "effect_k": [
+        0.6017958327333705,
+        2.9264966841602016,
+        0.0020560752402769555
+      ],
+      "early_stop_probability": 0.6248,
+      "expected_days": [
+        15.4128,
+        7.054,
+        11.8968
+      ],
+      "committed_k": 940,
+      "max_spent_k": 940.0,
+      "expected_spent_k": 816.9416,
+      "during_trial_k": 423.2127813080426,
+      "oracle_regret_k": 10381.421415223947,
+      "replications": 5000,
+      "within_scenario_se_k": 144.30901635776692,
+      "objective": 6825.001478541078,
+      "status": "FEASIBLE",
+      "gap": null,
+      "bound": null,
+      "runtime_s": 0.00016119999781949446
+    },
+    "solve": {
+      "kpi": 24842.467384713258,
+      "null_fwer": 0.0478,
+      "null_wilson95": [
+        0.042225787297577644,
+        0.05406852234153203
+      ],
+      "power": 0.3742666666666667,
+      "wrong_selection": 0.9986,
+      "wrong_by_segment": [
+        0.8854,
+        0.0074,
+        0.9844
+      ],
+      "effect_k": [
+        0.6017958327333705,
+        2.9264966841602016,
+        0.0020560752402769555
+      ],
+      "early_stop_probability": 0.0,
+      "expected_days": [
+        8.0,
+        15.0,
+        9.0
+      ],
+      "committed_k": 934,
+      "max_spent_k": 934.0,
+      "expected_spent_k": 934.0,
+      "during_trial_k": 750.6262353315346,
+      "oracle_regret_k": 8829.818461747607,
+      "replications": 5000,
+      "within_scenario_se_k": 33.87746185303158,
+      "objective": 11457.016224414243,
+      "status": "OPTIMAL",
+      "gap": 0.0,
+      "bound": 11457.016224414243,
+      "runtime_s": 0.0004415000003064051
+    }
+  },
+  "delta": 298.0746682030767,
+  "delta_pct": 1.2144308137743085,
+  "violations": 0,
+  "example": {
+    "selected": "Phân khúc 0, 80 cặp, 8 ngày, 1 lượt xem. Mức kiểm mỗi lượt 1.67%.",
+    "rejected": "Đổi riêng phân khúc 0 sang 240 cặp, 1 lượt làm lãi dự báo thay đổi +483.76 nghìn. Tổng cam kết 1158 trên quỹ 950 nghìn."
+  },
+  "disclaimer": "Mô phỏng độc lập • dữ liệu giả lập • chưa được VietinBank xác nhận",
+  "run": "20261226T190327Z_snapshot_63cf1ed1",
+  "wall": 0.0236600999996881,
+  "seed": 42,
+  "n": 1000,
+  "profile": "small",
+  "code_hash": "a1e4b96841e05ea5a0c69bdf77faba3de88faad4492bf2d8119df52a0299bbdf",
+  "data_hash": "2d4f35b0a52ff1b07c13cd01ab009dfd366c59217e49bef41fcef7b455a282b4",
+  "params": {
+    "budget_k": 950,
+    "alpha": 0.05,
+    "max_days": 28,
+    "effect_scale": 1.0,
+    "uncertainty": 0.12,
+    "replications": 5000,
+    "profile": "small",
+    "n": 1000
+  },
+  "manifest": {
+    "project": "P12",
+    "seed": 42,
+    "profile": "small",
+    "run_id": "20261226T190327Z_snapshot_63cf1ed1",
+    "mode": "snapshot",
+    "as_of": "2026-09-30T23:59:00+07:00",
+    "disclaimer": "Mô phỏng độc lập • dữ liệu giả lập • chưa được VietinBank xác nhận",
+    "started": "2026-12-26T19:03:27.995832+00:00",
+    "code_hash": "a1e4b96841e05ea5a0c69bdf77faba3de88faad4492bf2d8119df52a0299bbdf",
+    "command": [
+      "python",
+      "lab.py",
+      "run",
+      "P12",
+      "--profile",
+      "small",
+      "--seed",
+      "42"
+    ],
+    "state": "VERIFIED",
+    "exit_code": 0,
+    "decisions": {
+      "baseline": "10334d14ac13d4e9467aabff0ea7af1ad4d0581334ac3a58c483920faab01be6",
+      "neyman": "7fad1d082a9810a2ecfbecbc905c9906949244facfd2c65a63fa44e5ecce0cd3",
+      "interim": "fe3f83f49b79986598cfcdfa5a5adc3d4771068fbf0edae5796e79cef57cdc01",
+      "solve": "a69ad650a01d42844b391ed6060f7605609d622da4171deeda1a10d56837ab1c"
+    },
+    "timing_s": {
+      "generate": 0.0008489999963785522,
+      "write": 0.0014074999999138527,
+      "baseline": 0.0002082999999402091,
+      "neyman": 0.00020040000526933,
+      "interim": 0.00016119999781949446,
+      "solve": 0.0004415000003064051,
+      "validate": 0.0005868000007467344,
+      "evaluate": 0.017012700001941994
+    },
+    "config_hash": "69215d3542d19f4fea5047ccc33a245d4314d63502bb94258fc4c1f2fc52ae32",
+    "n": 1000,
+    "methods": [
+      "baseline",
+      "neyman",
+      "interim",
+      "solve"
+    ],
+    "data_hash": "2d4f35b0a52ff1b07c13cd01ab009dfd366c59217e49bef41fcef7b455a282b4",
+    "metrics_hash": "67b7b08c993e1d090b1434abc1c1b58df731f2b27e57e6b297c0cfa5fc64c9ea",
+    "test_report_hash": "997c012253d36acbe75b423d40a8571c44db6f2e15103cdd92b8c494f03608e3",
+    "validator_hash": "298ff8007d4066c3691baa69bb712dd9b735ea2751237683a1628ba16f1d3d89",
+    "wall_s": 0.0236600999996881,
+    "cpu_s": 0.03125,
+    "resources": {
+      "process_peak_MiB": 78.01,
+      "python": "3.10.7",
+      "os": "Windows",
+      "numpy": "2.2.6",
+      "scipy": "1.15.3",
+      "threads_requested": 1,
+      "logical_cpu": 12,
+      "ram_MiB": 32600
+    }
+  },
+  "validator": {
+    "violations": 0,
+    "issues": {
+      "baseline": [],
+      "neyman": [],
+      "interim": [],
+      "solve": []
+    }
+  },
+  "decision_sample": {
+    "baseline": [
+      {
+        "segment": 0,
+        "pairs": 140,
+        "days": 14,
+        "looks": 1
+      },
+      {
+        "segment": 1,
+        "pairs": 140,
+        "days": 9,
+        "looks": 1
+      },
+      {
+        "segment": 2,
+        "pairs": 100,
+        "days": 15,
+        "looks": 1
+      }
+    ],
+    "neyman": [
+      {
+        "segment": 0,
+        "pairs": 80,
+        "days": 8,
+        "looks": 1
+      },
+      {
+        "segment": 1,
+        "pairs": 200,
+        "days": 13,
+        "looks": 1
+      },
+      {
+        "segment": 2,
+        "pairs": 80,
+        "days": 12,
+        "looks": 1
+      }
+    ],
+    "interim": [
+      {
+        "segment": 0,
+        "pairs": 160,
+        "days": 16,
+        "looks": 2
+      },
+      {
+        "segment": 1,
+        "pairs": 160,
+        "days": 10,
+        "looks": 2
+      },
+      {
+        "segment": 2,
+        "pairs": 80,
+        "days": 12,
+        "looks": 2
+      }
+    ],
+    "solve": [
+      {
+        "segment": 0,
+        "pairs": 80,
+        "days": 8,
+        "looks": 1
+      },
+      {
+        "segment": 1,
+        "pairs": 240,
+        "days": 15,
+        "looks": 1
+      },
+      {
+        "segment": 2,
+        "pairs": 60,
+        "days": 9,
+        "looks": 1
+      }
+    ]
+  }
+}

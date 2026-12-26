@@ -1,4 +1,5 @@
 """Small instances with independent enumeration, queue and overload mutations."""
+
 import itertools
 import json
 
@@ -6,12 +7,15 @@ import numpy as np
 import pytest
 
 from retail_lab.world import make_world
+
 from . import audit, model
 
 
 def _jobs():
-    return [dict(id=11, region=1, skill="A", minutes=30, value=90),
-            dict(id=19, region=1, skill="B", minutes=30, value=80)]
+    return [
+        dict(id=11, region=1, skill="A", minutes=30, value=90),
+        dict(id=19, region=1, skill="B", minutes=30, value=80),
+    ]
 
 
 def _staff():
@@ -31,18 +35,32 @@ def test_rare_skill():
 def test_matching_by_enumeration():
     r = np.random.default_rng(514)
     for _ in range(10):
-        jobs = [dict(id=i, region=int(r.integers(2)), skill=int(r.integers(2)),
-                     minutes=int(r.integers(1, 6)), value=int(r.integers(-2, 10)),
-                     previous=0, switch=2) for i in range(5)]
+        jobs = [
+            dict(
+                id=i,
+                region=int(r.integers(2)),
+                skill=int(r.integers(2)),
+                minutes=int(r.integers(1, 6)),
+                value=int(r.integers(-2, 10)),
+                previous=0,
+                switch=2,
+            )
+            for i in range(5)
+        ]
         staff = [dict(region=i % 2, minutes=6, skills=[0, 1] if i else [1]) for i in range(3)]
         best = 0
         for assign in itertools.product(range(-1, 3), repeat=5):
             if any(sum(q["minutes"] for q, j in zip(jobs, assign) if j == k) > 6 for k in range(3)):
                 continue
-            if any(q["region"] != staff[j]["region"] or q["skill"] not in staff[j]["skills"]
-                   for q, j in zip(jobs, assign) if j != -1):
+            if any(
+                q["region"] != staff[j]["region"] or q["skill"] not in staff[j]["skills"]
+                for q, j in zip(jobs, assign)
+                if j != -1
+            ):
                 continue
-            best = max(best, sum(q["value"] - 2 * int(j != 0) for q, j in zip(jobs, assign) if j >= 0))
+            best = max(
+                best, sum(q["value"] - 2 * int(j != 0) for q, j in zip(jobs, assign) if j >= 0)
+            )
         d = model.from_jobs(jobs, staff)
         assert model.solve(d, {})["objective"] == best
         approximate = model.solve(d, {"integer_edges": 0})

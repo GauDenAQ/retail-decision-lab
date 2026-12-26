@@ -1,0 +1,229 @@
+{
+  "project": "P01",
+  "title": "Phân bổ sản phẩm và kênh tiếp cận",
+  "unit": "nghìn đồng / kỳ",
+  "kpi": "Giá trị ròng tăng thêm",
+  "methods": {
+    "baseline": {
+      "contacts": 230,
+      "committed_k": 2497.250000000001,
+      "loads": [
+        60,
+        37,
+        133
+      ],
+      "kpi": 1010.2596257366899,
+      "extra_sales": 9.603147173397495,
+      "expected_cost_k": 802.025893633986,
+      "loss_k": 51.763140985827974,
+      "shift_k": 254.18845368497782,
+      "harmful": 0,
+      "objective": 1001.3732597410489,
+      "status": "FEASIBLE",
+      "gap": null,
+      "bound": null,
+      "runtime_s": 0.003129500000795815
+    },
+    "greedy": {
+      "contacts": 185,
+      "committed_k": 2499.7500000000005,
+      "loads": [
+        60,
+        16,
+        109
+      ],
+      "kpi": 1501.8534306952786,
+      "extra_sales": 8.831125238969259,
+      "expected_cost_k": 761.4119489888676,
+      "loss_k": 67.04322751892335,
+      "shift_k": 317.76935552769123,
+      "harmful": 0,
+      "objective": 1435.5318280996923,
+      "status": "FEASIBLE",
+      "gap": null,
+      "bound": null,
+      "runtime_s": 0.002955399999336805
+    },
+    "solve": {
+      "contacts": 287,
+      "committed_k": 2497.5499999999997,
+      "loads": [
+        15,
+        81,
+        191
+      ],
+      "kpi": 1707.2445953611566,
+      "extra_sales": 11.298874902049773,
+      "expected_cost_k": 609.405058967908,
+      "loss_k": 68.94817716247701,
+      "shift_k": 325.54252214394586,
+      "harmful": 2,
+      "objective": 1679.8718741831826,
+      "status": "FEASIBLE",
+      "gap": 0.0006619618797985908,
+      "bound": 1680.9838853268377,
+      "runtime_s": 0.0090730000010808
+    }
+  },
+  "delta": 696.9849696244667,
+  "delta_pct": 68.99067842251137,
+  "violations": 0,
+  "example": {
+    "selected": "Hồ sơ 482, kênh 0, sản phẩm 5, ngày 3. Giá trị ròng dự báo 14.92, dự phòng 14.00 nghìn đồng.",
+    "rejected": "Hồ sơ 4 thiếu đồng ý tiếp thị, đã lọc trước khi chấm điểm."
+  },
+  "disclaimer": "Mô phỏng độc lập • dữ liệu giả lập • chưa được VietinBank xác nhận",
+  "run": "20261226T190326Z_snapshot_abcec59a",
+  "wall": 0.03954389999853447,
+  "seed": 42,
+  "n": 1000,
+  "profile": "small",
+  "code_hash": "ef93174f8c6c83ea9eae6f085f9c38e95a1db49d2331178f1d4445183ccb5957",
+  "data_hash": "fb455d8b8d9c220dd431df6ae25a7fc904e0041f587820351ea84d92197c5c5e",
+  "params": {
+    "sms_pct": 15,
+    "app_pct": 22,
+    "months_days": 30,
+    "products": 6,
+    "channels": 3,
+    "slots": 2,
+    "offer_scale": 1.0,
+    "response_scale": 1.0,
+    "cost_scale": 1.0,
+    "shift_share": 0.12,
+    "milp_edges": 6500,
+    "seconds": 3.0,
+    "dual_steps": 35,
+    "cash_per_client": 2.5,
+    "call_pct": 6,
+    "contact_limit": 2,
+    "top_k": 0,
+    "profile": "small",
+    "n": 1000
+  },
+  "manifest": {
+    "project": "P01",
+    "seed": 42,
+    "profile": "small",
+    "run_id": "20261226T190326Z_snapshot_abcec59a",
+    "mode": "snapshot",
+    "as_of": "2026-09-30T23:59:00+07:00",
+    "disclaimer": "Mô phỏng độc lập • dữ liệu giả lập • chưa được VietinBank xác nhận",
+    "started": "2026-12-26T19:03:26.278954+00:00",
+    "code_hash": "ef93174f8c6c83ea9eae6f085f9c38e95a1db49d2331178f1d4445183ccb5957",
+    "command": [
+      "python",
+      "lab.py",
+      "run",
+      "P01",
+      "--profile",
+      "small",
+      "--seed",
+      "42",
+      "--set",
+      "cash_per_client=2.5",
+      "--set",
+      "call_pct=6"
+    ],
+    "state": "VERIFIED",
+    "exit_code": 0,
+    "decisions": {
+      "baseline": "ea9e307821465786546069fb66b9776c708c73133eb6772e3df0b431609d3f94",
+      "greedy": "a598ede5749dc663b75f5f78736352d4686a638c8dac1573b0437d9cec5d7bdc",
+      "solve": "da358a4aad2697369c2fbe2beddf61f921bd16bea098ff992287cc5381c299e2"
+    },
+    "timing_s": {
+      "generate": 0.0024297999989357777,
+      "write": 0.005764200002886355,
+      "baseline": 0.003129500000795815,
+      "greedy": 0.002955399999336805,
+      "solve": 0.0090730000010808,
+      "validate": 0.008290200006740633,
+      "evaluate": 0.000978900003246963
+    },
+    "config_hash": "dd7175e4849d74cd4dff1c78b8a100dad64ad93f9e75dac51ae0525aee3a51d7",
+    "n": 1000,
+    "methods": [
+      "baseline",
+      "greedy",
+      "solve"
+    ],
+    "data_hash": "fb455d8b8d9c220dd431df6ae25a7fc904e0041f587820351ea84d92197c5c5e",
+    "metrics_hash": "d50e2415d5f8afa506cc8544df6e1feaaaac54506f1263bd2d02e092b30694cb",
+    "test_report_hash": "997c012253d36acbe75b423d40a8571c44db6f2e15103cdd92b8c494f03608e3",
+    "validator_hash": "8aa5c62558f94b50be5cb8fa4a46883586d9c5685c78a4daf4a8d5f5a0be0882",
+    "wall_s": 0.03954389999853447,
+    "cpu_s": 0.046875,
+    "resources": {
+      "process_peak_MiB": 77.6,
+      "python": "3.10.7",
+      "os": "Windows",
+      "numpy": "2.2.6",
+      "scipy": "1.15.3",
+      "threads_requested": 1,
+      "logical_cpu": 12,
+      "ram_MiB": 32600
+    }
+  },
+  "validator": {
+    "violations": 0,
+    "issues": {
+      "baseline": [],
+      "greedy": [],
+      "solve": []
+    }
+  },
+  "decision_sample": {
+    "baseline": [
+      {
+        "id": 475,
+        "channel": 0,
+        "offer": 10296
+      },
+      {
+        "id": 706,
+        "channel": 0,
+        "offer": 10417
+      },
+      {
+        "id": 261,
+        "channel": 2,
+        "offer": 3178
+      }
+    ],
+    "greedy": [
+      {
+        "id": 482,
+        "channel": 0,
+        "offer": 9781
+      },
+      {
+        "id": 191,
+        "channel": 0,
+        "offer": 9634
+      },
+      {
+        "id": 672,
+        "channel": 2,
+        "offer": 12363
+      }
+    ],
+    "solve": [
+      {
+        "id": 482,
+        "channel": 0,
+        "offer": 15823
+      },
+      {
+        "id": 822,
+        "channel": 2,
+        "offer": 18065
+      },
+      {
+        "id": 672,
+        "channel": 2,
+        "offer": 12363
+      }
+    ]
+  }
+}

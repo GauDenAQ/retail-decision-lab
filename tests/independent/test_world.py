@@ -113,6 +113,16 @@ def test_default_channels_and_margin_align_with_offers(tmp_path):
     with (output / "products.csv").open(encoding="utf-8", newline="") as f:
         products = sorted(csv.DictReader(f), key=lambda r: int(r["product"]))
     assert [float(r["margin"]) for r in products] == pytest.approx(list(data["margin"]))
+    from projects.P07 import model as staff
+    actual = staff.generate(w, {})["staff"]
+    with (output / "staff.csv").open(encoding="utf-8", newline="") as f:
+        roster = list(csv.DictReader(f))
+    assert len(roster) == len(actual)
+    for j, person in enumerate(roster):
+        assert int(person["staff_id"]) == j
+        assert int(person["region"]) == actual[j]["region"]
+        assert int(person["minutes"]) == actual[j]["minutes"]
+        assert [int(v) for v in person["skills"].split("|")] == actual[j]["skills"]
 
 
 def test_empty_duplicate_and_missing():

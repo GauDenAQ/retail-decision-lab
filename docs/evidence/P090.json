@@ -1,0 +1,300 @@
+{
+  "project": "P09",
+  "title": "Hàng đợi và bố trí ca thẩm định",
+  "unit": "hồ sơ / ngày",
+  "kpi": "Hồ sơ hoàn tất đúng hạn",
+  "methods": {
+    "baseline": {
+      "kpi": 168,
+      "on_time": 168,
+      "late_completed": 9,
+      "late_pct": 23.636363636363637,
+      "released": 220,
+      "completed": 177,
+      "backlog": 43,
+      "p50_wait_min": 16.0,
+      "p95_wait_min": 85.09999999999997,
+      "long_wait_count": 3,
+      "repeat_required": 30,
+      "repeat_done": 25,
+      "service_min": 5165,
+      "trace_sha256": "c4e0d012234be61ab5e073e6286bf1088652512e91e8142d12f55bb18ffb4ad2",
+      "trace_violations": 0,
+      "objective": 180,
+      "status": "FEASIBLE",
+      "gap": null,
+      "bound": null,
+      "runtime_s": 0.0020056000066688284
+    },
+    "edf": {
+      "kpi": 178,
+      "on_time": 178,
+      "late_completed": 0,
+      "late_pct": 19.09090909090909,
+      "released": 220,
+      "completed": 178,
+      "backlog": 42,
+      "p50_wait_min": 9.0,
+      "p95_wait_min": 85.09999999999997,
+      "long_wait_count": 4,
+      "repeat_required": 30,
+      "repeat_done": 25,
+      "service_min": 5173,
+      "trace_sha256": "f37eb47bcb3784cf5dd056558f89aaf284ee81a9b047aab8ef3a6f77e1ab0961",
+      "trace_violations": 0,
+      "objective": 185,
+      "status": "FEASIBLE",
+      "gap": null,
+      "bound": null,
+      "runtime_s": 0.0022507999965455383
+    },
+    "roster_edf": {
+      "kpi": 203,
+      "on_time": 203,
+      "late_completed": 2,
+      "late_pct": 7.7272727272727275,
+      "released": 220,
+      "completed": 205,
+      "backlog": 15,
+      "p50_wait_min": 13.0,
+      "p95_wait_min": 80.09999999999997,
+      "long_wait_count": 1,
+      "repeat_required": 31,
+      "repeat_done": 31,
+      "service_min": 5966,
+      "trace_sha256": "153bff973a1cfe00df1e8a763201df14df44a02eaf6d3aa8aabdd97b70861d34",
+      "trace_violations": 0,
+      "objective": 207,
+      "status": "FEASIBLE",
+      "gap": null,
+      "bound": null,
+      "runtime_s": 0.0065414999990025535
+    },
+    "solve": {
+      "kpi": 201,
+      "on_time": 201,
+      "late_completed": 3,
+      "late_pct": 8.636363636363637,
+      "released": 220,
+      "completed": 204,
+      "backlog": 16,
+      "p50_wait_min": 8.0,
+      "p95_wait_min": 95.04999999999998,
+      "long_wait_count": 4,
+      "repeat_required": 30,
+      "repeat_done": 27,
+      "service_min": 6048,
+      "trace_sha256": "6a56ba2dd49b78dbee099f64f14601cd416acc466f8fde77857c63af9730a6d3",
+      "trace_violations": 0,
+      "objective": 206,
+      "status": "FEASIBLE",
+      "gap": null,
+      "bound": null,
+      "runtime_s": 0.006585099996300414
+    }
+  },
+  "delta": 33,
+  "delta_pct": 19.642857142857142,
+  "violations": 0,
+  "example": {
+    "selected": "Hồ sơ 202 tới phút 4, hạn 94, kỹ năng 0. Nhân viên 1 xử lý từ phút 4 đến 19.",
+    "rejected": "Hồ sơ 4 ở hàng chờ cuối kỳ dự báo, tới phút 584, cần 20 phút liên tục, kỹ năng 1."
+  },
+  "disclaimer": "Mô phỏng độc lập • dữ liệu giả lập • chưa được VietinBank xác nhận",
+  "run": "20261226T190327Z_snapshot_d084c54a",
+  "wall": 0.0454325999962748,
+  "seed": 42,
+  "n": 220,
+  "profile": "small",
+  "code_hash": "387d12d86a17995580d825518b081bc7a8724f52cf39988ac73a1c5ce3b85424",
+  "data_hash": "999e76d270483a6e92c0196074be759f14deebf2f1f7d0bce5e32c0df4246dcf",
+  "params": {
+    "rework_delay": 12,
+    "seconds": 1.0,
+    "long_wait": 120,
+    "staff_per_100": 9,
+    "rework_pct": 16,
+    "peak_shift": 0,
+    "due_minutes": 120,
+    "profile": "small",
+    "n": 220
+  },
+  "manifest": {
+    "project": "P09",
+    "seed": 42,
+    "profile": "small",
+    "run_id": "20261226T190327Z_snapshot_d084c54a",
+    "mode": "snapshot",
+    "as_of": "2026-09-30T23:59:00+07:00",
+    "disclaimer": "Mô phỏng độc lập • dữ liệu giả lập • chưa được VietinBank xác nhận",
+    "started": "2026-12-26T19:03:27.861303+00:00",
+    "code_hash": "387d12d86a17995580d825518b081bc7a8724f52cf39988ac73a1c5ce3b85424",
+    "command": [
+      "python",
+      "lab.py",
+      "run",
+      "P09",
+      "--profile",
+      "small",
+      "--seed",
+      "42"
+    ],
+    "state": "VERIFIED",
+    "exit_code": 0,
+    "decisions": {
+      "baseline": "80d911cd87db7bcdfcd4dd03d569d8e698095c3b422e777d482ecf42d82d9d20",
+      "edf": "e3011bc97a885273eaf20a373392cdac7ffa1b9eb70e2d74ee4fd725201fa8cd",
+      "roster_edf": "6b838bca34c9a5aea30982d3c1ba6cf74558c25cf5fdaf5d6f7a08e54a5ebfbd",
+      "solve": "8a7a83517840ee4302c95f4ff5f2debbeee9c6feb5231f012f036d598346a7ac"
+    },
+    "timing_s": {
+      "generate": 0.0008248000012827106,
+      "write": 0.002294800004165154,
+      "baseline": 0.0020056000066688284,
+      "edf": 0.0022507999965455383,
+      "roster_edf": 0.0065414999990025535,
+      "solve": 0.006585099996300414,
+      "validate": 0.006900100001075771,
+      "evaluate": 0.015589199996611569
+    },
+    "config_hash": "e4ddf49954139088da8c5b01901301b618c403c53db1177d6dd4e4cb9909759f",
+    "n": 220,
+    "methods": [
+      "baseline",
+      "edf",
+      "roster_edf",
+      "solve"
+    ],
+    "data_hash": "999e76d270483a6e92c0196074be759f14deebf2f1f7d0bce5e32c0df4246dcf",
+    "metrics_hash": "78d5053d5977b44f9e5a38ca352e210b437fc9ab7e63c7892e060a373a3e456d",
+    "test_report_hash": "997c012253d36acbe75b423d40a8571c44db6f2e15103cdd92b8c494f03608e3",
+    "validator_hash": "1f55836701bfd92368168c11ba751caad8f385c11a7726bd51b13e96d1993c3c",
+    "wall_s": 0.0454325999962748,
+    "cpu_s": 0.046875,
+    "resources": {
+      "process_peak_MiB": 77.94,
+      "python": "3.10.7",
+      "os": "Windows",
+      "numpy": "2.2.6",
+      "scipy": "1.15.3",
+      "threads_requested": 1,
+      "logical_cpu": 12,
+      "ram_MiB": 32600
+    }
+  },
+  "validator": {
+    "violations": 0,
+    "issues": {
+      "baseline": [],
+      "edf": [],
+      "roster_edf": [],
+      "solve": []
+    }
+  },
+  "decision_sample": {
+    "baseline": [
+      {
+        "id": 202,
+        "attempt": 0,
+        "staff": 1,
+        "ready": 4,
+        "start": 4,
+        "end": 19
+      },
+      {
+        "id": 206,
+        "attempt": 0,
+        "staff": 1,
+        "ready": 37,
+        "start": 37,
+        "end": 67
+      },
+      {
+        "id": 14,
+        "attempt": 0,
+        "staff": 6,
+        "ready": 45,
+        "start": 45,
+        "end": 80
+      }
+    ],
+    "edf": [
+      {
+        "id": 202,
+        "attempt": 0,
+        "staff": 1,
+        "ready": 4,
+        "start": 4,
+        "end": 19
+      },
+      {
+        "id": 206,
+        "attempt": 0,
+        "staff": 1,
+        "ready": 37,
+        "start": 37,
+        "end": 67
+      },
+      {
+        "id": 14,
+        "attempt": 0,
+        "staff": 6,
+        "ready": 45,
+        "start": 45,
+        "end": 80
+      }
+    ],
+    "roster_edf": [
+      {
+        "id": 202,
+        "attempt": 0,
+        "staff": 1,
+        "ready": 4,
+        "start": 4,
+        "end": 19
+      },
+      {
+        "id": 206,
+        "attempt": 0,
+        "staff": 1,
+        "ready": 37,
+        "start": 37,
+        "end": 67
+      },
+      {
+        "id": 14,
+        "attempt": 0,
+        "staff": 2,
+        "ready": 45,
+        "start": 45,
+        "end": 80
+      }
+    ],
+    "solve": [
+      {
+        "id": 202,
+        "attempt": 0,
+        "staff": 1,
+        "ready": 4,
+        "start": 4,
+        "end": 19
+      },
+      {
+        "id": 206,
+        "attempt": 0,
+        "staff": 1,
+        "ready": 37,
+        "start": 37,
+        "end": 67
+      },
+      {
+        "id": 14,
+        "attempt": 0,
+        "staff": 2,
+        "ready": 45,
+        "start": 45,
+        "end": 80
+      }
+    ]
+  }
+}

@@ -1,0 +1,248 @@
+{
+  "project": "P03",
+  "title": "Tái tục tiền gửi đáo hạn",
+  "unit": "nghìn đồng / toàn kỳ hạn",
+  "kpi": "Giá trị vốn tăng thêm sau chi phí",
+  "methods": {
+    "baseline": {
+      "kpi": 7282.842541070439,
+      "contacted": 178,
+      "extra_product_k": 1536087.2901301228,
+      "internal_k": 322578.33092732576,
+      "extra_bank_k": 1213508.959202797,
+      "reserved_k": 7963.904985150684,
+      "expected_cost_k": 4213.9080915960585,
+      "already_renewing_cost_k": 3447.968675695559,
+      "objective": 4696.418320117926,
+      "status": "FEASIBLE",
+      "gap": null,
+      "bound": null,
+      "runtime_s": 4.549999721348286e-05
+    },
+    "large_balance": {
+      "kpi": 9237.58807849826,
+      "contacted": 73,
+      "extra_product_k": 1768102.4498439692,
+      "internal_k": 371301.5144672335,
+      "extra_bank_k": 1396800.9353767356,
+      "reserved_k": 13491.282470575343,
+      "expected_cost_k": 8728.833437977408,
+      "already_renewing_cost_k": 6732.002937061386,
+      "objective": 4245.567186961559,
+      "status": "FEASIBLE",
+      "gap": null,
+      "bound": null,
+      "runtime_s": 0.00011100000119768083
+    },
+    "marginal": {
+      "kpi": 12988.338453297161,
+      "contacted": 144,
+      "extra_product_k": 2093891.186354825,
+      "internal_k": 439717.1491345133,
+      "extra_bank_k": 1654174.0372203118,
+      "reserved_k": 13419.49545720548,
+      "expected_cost_k": 7306.966445032102,
+      "already_renewing_cost_k": 6018.883986077404,
+      "objective": 7376.980358042978,
+      "status": "FEASIBLE",
+      "gap": null,
+      "bound": null,
+      "runtime_s": 8.540000271750614e-05
+    },
+    "solve": {
+      "kpi": 13511.345954823879,
+      "contacted": 126,
+      "extra_product_k": 1542380.294539605,
+      "internal_k": 323899.86185331707,
+      "extra_bank_k": 1218480.432686288,
+      "reserved_k": 13478.892487150686,
+      "expected_cost_k": 6593.9571464874125,
+      "already_renewing_cost_k": 5163.517672418669,
+      "objective": 8425.323479103354,
+      "status": "OPTIMAL",
+      "gap": 0.0,
+      "bound": 8425.323479103354,
+      "runtime_s": 0.007538199999544304
+    }
+  },
+  "delta": 6228.503413753439,
+  "delta_pct": 85.52297236455105,
+  "violations": 0,
+  "example": {
+    "selected": "Hồ sơ 8 trong nhóm 10, cộng 10 điểm cơ bản cho 6 tháng (182 ngày). Sản phẩm giữ thêm 23514.4, toàn ngân hàng thêm 18576.4, lãi tăng 96.79 nghìn đồng.",
+    "rejected": "Nhóm 0, 3 tháng, +10 điểm cơ bản không chọn vì nhóm đã nhận một phương án khác."
+  },
+  "disclaimer": "Mô phỏng độc lập • dữ liệu giả lập • chưa được VietinBank xác nhận",
+  "run": "20261226T190327Z_snapshot_5943e5ff",
+  "wall": 0.02640159999282332,
+  "seed": 42,
+  "n": 1000,
+  "profile": "small",
+  "code_hash": "3e8419e1a9944036fd48afed0f721b1b553cbae47229ec15b7db67e6a76ebb44",
+  "data_hash": "735657371e80b2442e762776a20fc045a83025f974fb83649fd70fe70a396522",
+  "params": {
+    "basis": 365,
+    "short_months": 3,
+    "middle_months": 6,
+    "long_months": 12,
+    "bonus_step_bp": 10,
+    "curve_bp": 25.0,
+    "shift": 0.21,
+    "seconds": 2.0,
+    "short_cap": 0.42,
+    "middle_cap": 0.6,
+    "long_cap": 0.4,
+    "budget_bp": 5,
+    "spread_bp": 190.0,
+    "market_bp": 50,
+    "sensitivity": 1.0,
+    "profile": "small",
+    "n": 1000
+  },
+  "manifest": {
+    "project": "P03",
+    "seed": 42,
+    "profile": "small",
+    "run_id": "20261226T190327Z_snapshot_5943e5ff",
+    "mode": "snapshot",
+    "as_of": "2026-09-30T23:59:00+07:00",
+    "disclaimer": "Mô phỏng độc lập • dữ liệu giả lập • chưa được VietinBank xác nhận",
+    "started": "2026-12-26T19:03:27.294844+00:00",
+    "code_hash": "3e8419e1a9944036fd48afed0f721b1b553cbae47229ec15b7db67e6a76ebb44",
+    "command": [
+      "python",
+      "lab.py",
+      "run",
+      "P03",
+      "--profile",
+      "small",
+      "--seed",
+      "42",
+      "--set",
+      "budget_bp=5",
+      "--set",
+      "market_bp=50"
+    ],
+    "state": "VERIFIED",
+    "exit_code": 0,
+    "decisions": {
+      "baseline": "4506b0a8d523e02c5a1c765117cabfd0173c0797d04f6122b54768e0aa8a1c45",
+      "large_balance": "e35d6de108b76ed4f08dfd77027e6a3c8b80a9c7f3caf4d6a7557ab353cb734d",
+      "marginal": "6a24b3bed3d8131e4f5cb8687c6271a950f40cc4af54a7420efead5c247030fe",
+      "solve": "a710ac4a05efab6307a55adfb9fea181b1cc426e4a459ad728cc5ace5854ca69"
+    },
+    "timing_s": {
+      "generate": 0.00821689999429509,
+      "write": 0.0018650999991223216,
+      "baseline": 4.549999721348286e-05,
+      "large_balance": 0.00011100000119768083,
+      "marginal": 8.540000271750614e-05,
+      "solve": 0.007538199999544304,
+      "validate": 0.003259999997681007,
+      "evaluate": 0.002611399999295827
+    },
+    "config_hash": "d506fe3bc6de662eda037f285da62a5ccd89f99c1bbb1634274d3c53ee306d90",
+    "n": 1000,
+    "methods": [
+      "baseline",
+      "large_balance",
+      "marginal",
+      "solve"
+    ],
+    "data_hash": "735657371e80b2442e762776a20fc045a83025f974fb83649fd70fe70a396522",
+    "metrics_hash": "dc4bdc87592290ae3a9bf1ddb0f415cd68a81023895c90b189046be675759020",
+    "test_report_hash": "997c012253d36acbe75b423d40a8571c44db6f2e15103cdd92b8c494f03608e3",
+    "validator_hash": "f2814ead908b5f9de05391a7d216a08ad5534e47e7028c297f2b7fd24fed4f67",
+    "wall_s": 0.02640159999282332,
+    "cpu_s": 0.03125,
+    "resources": {
+      "process_peak_MiB": 77.94,
+      "python": "3.10.7",
+      "os": "Windows",
+      "numpy": "2.2.6",
+      "scipy": "1.15.3",
+      "threads_requested": 1,
+      "logical_cpu": 12,
+      "ram_MiB": 32600
+    }
+  },
+  "validator": {
+    "violations": 0,
+    "issues": {
+      "baseline": [],
+      "large_balance": [],
+      "marginal": [],
+      "solve": []
+    }
+  },
+  "decision_sample": {
+    "baseline": [
+      {
+        "group": 0,
+        "months": 6,
+        "bp": 10
+      },
+      {
+        "group": 1,
+        "months": 6,
+        "bp": 10
+      },
+      {
+        "group": 2,
+        "months": 6,
+        "bp": 10
+      }
+    ],
+    "large_balance": [
+      {
+        "group": 0,
+        "months": 3,
+        "bp": 10
+      },
+      {
+        "group": 4,
+        "months": 3,
+        "bp": 10
+      },
+      {
+        "group": 10,
+        "months": 3,
+        "bp": 10
+      }
+    ],
+    "marginal": [
+      {
+        "group": 0,
+        "months": 6,
+        "bp": 10
+      },
+      {
+        "group": 1,
+        "months": 6,
+        "bp": 10
+      },
+      {
+        "group": 2,
+        "months": 6,
+        "bp": 10
+      }
+    ],
+    "solve": [
+      {
+        "group": 0,
+        "months": 12,
+        "bp": 20
+      },
+      {
+        "group": 1,
+        "months": 12,
+        "bp": 10
+      },
+      {
+        "group": 2,
+        "months": 6,
+        "bp": 10
+      }
+    ]
+  }
+}

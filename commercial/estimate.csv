@@ -1,0 +1,10 @@
+﻿project,scenario,product_days,product_vnd_per_day,data_days,data_vnd_per_day,optimization_days,optimization_vnd_per_day,engineering_days,engineering_vnd_per_day,qa_days,qa_vnd_per_day,person_days,labor_vnd,hosting_vnd,licenses_vnd,extra_testing_vnd,warranty_vnd,base_cost_vnd,contingency,reserved_cost_vnd,margin,pretax_vnd,note
+P01,Thấp,3,2200000,5,2600000,5,3100000,3,2500000,3,2100000,19,48900000,1200000,0,800000,1500000,52400000,0.08,56592000,0.20,70740000,Mô phỏng độc lập • dữ liệu giả lập • chưa được VietinBank xác nhận
+P01,Cơ sở,5,2200000,8,2600000,9,3100000,6,2500000,5,2100000,33,85200000,2400000,0,1600000,3000000,92200000,0.12,103264000,0.25,137685334,Mô phỏng độc lập • dữ liệu giả lập • chưa được VietinBank xác nhận
+P01,Cao,7,2200000,14,2600000,13,3100000,9,2500000,8,2100000,51,131400000,5000000,0,3000000,5000000,144400000,0.18,170392000,0.30,243417143,Mô phỏng độc lập • dữ liệu giả lập • chưa được VietinBank xác nhận
+P03,Thấp,3,2200000,6,2600000,6,3100000,4,2500000,4,2100000,23,59200000,1200000,0,800000,1500000,62700000,0.08,67716000,0.20,84645000,Mô phỏng độc lập • dữ liệu giả lập • chưa được VietinBank xác nhận
+P03,Cơ sở,6,2200000,10,2600000,10,3100000,6,2500000,6,2100000,38,97800000,2400000,0,1600000,3000000,104800000,0.12,117376000,0.25,156501334,Mô phỏng độc lập • dữ liệu giả lập • chưa được VietinBank xác nhận
+P03,Cao,9,2200000,15,2600000,15,3100000,10,2500000,9,2100000,58,149200000,5000000,0,3000000,5000000,162200000,0.18,191396000,0.30,273422858,Mô phỏng độc lập • dữ liệu giả lập • chưa được VietinBank xác nhận
+P07,Thấp,2,2200000,3,2600000,4,3100000,3,2500000,3,2100000,15,38400000,1200000,0,800000,1500000,41900000,0.08,45252000,0.20,56565000,Mô phỏng độc lập • dữ liệu giả lập • chưa được VietinBank xác nhận
+P07,Cơ sở,4,2200000,6,2600000,7,3100000,5,2500000,4,2100000,26,67000000,2400000,0,1600000,3000000,74000000,0.12,82880000,0.25,110506667,Mô phỏng độc lập • dữ liệu giả lập • chưa được VietinBank xác nhận
+P07,Cao,6,2200000,10,2600000,11,3100000,8,2500000,7,2100000,42,108000000,5000000,0,3000000,5000000,121000000,0.18,142780000,0.30,203971429,Mô phỏng độc lập • dữ liệu giả lập • chưa được VietinBank xác nhận

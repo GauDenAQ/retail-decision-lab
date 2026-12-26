@@ -1,0 +1,193 @@
+{
+  "project": "P07",
+  "title": "Phân công chuyên viên",
+  "unit": "nghìn đồng / ca",
+  "kpi": "Giá trị phục vụ sau chi phí đổi người",
+  "methods": {
+    "baseline": {
+      "kpi": 15156.182200320854,
+      "served": 277,
+      "queued": 73,
+      "switches": 123,
+      "switch_cost_k": 2214.0,
+      "late_count": 80,
+      "late_pct": 22.857142857142858,
+      "minutes_used": 8310,
+      "peak_load_pct": 100.0,
+      "objective": 18500.108777415615,
+      "status": "FEASIBLE",
+      "gap": null,
+      "bound": null,
+      "runtime_s": 0.0010656000013113953
+    },
+    "greedy": {
+      "kpi": 17232.434340839278,
+      "served": 287,
+      "queued": 63,
+      "switches": 83,
+      "switch_cost_k": 1494.0,
+      "late_count": 71,
+      "late_pct": 20.285714285714285,
+      "minutes_used": 8245,
+      "peak_load_pct": 100.0,
+      "objective": 20973.23778427503,
+      "status": "FEASIBLE",
+      "gap": null,
+      "bound": null,
+      "runtime_s": 0.0012645999959204346
+    },
+    "solve": {
+      "kpi": 17686.71145452369,
+      "served": 290,
+      "queued": 60,
+      "switches": 76,
+      "switch_cost_k": 1368.0,
+      "late_count": 65,
+      "late_pct": 18.571428571428573,
+      "minutes_used": 8390,
+      "peak_load_pct": 100.0,
+      "objective": 21522.19890789728,
+      "status": "FEASIBLE",
+      "gap": 0.023037414408873212,
+      "bound": 22018.01472312871,
+      "runtime_s": 0.012219700001878664
+    }
+  },
+  "delta": 2530.5292542028365,
+  "delta_pct": 16.696350180781447,
+  "violations": 0,
+  "example": {
+    "selected": "Hồ sơ 1 giao cho người 7, cùng vùng 3, có kỹ năng 0, mất 40 phút. Giá trị sau phí đổi người 54.39 nghìn đồng.",
+    "rejected": "Hồ sơ 0 chờ, cần 40 phút. Người đúng vùng và kỹ năng còn tối đa 20 phút trong phương án này."
+  },
+  "disclaimer": "Mô phỏng độc lập • dữ liệu giả lập • chưa được VietinBank xác nhận",
+  "run": "20261226T190327Z_snapshot_58545f08",
+  "wall": 0.030371700006071478,
+  "seed": 42,
+  "n": 350,
+  "profile": "small",
+  "code_hash": "d4f0c7ce16ee4cb1062967aa01dc8e4edd303cc2b21a50b98df8a99f7a75a271",
+  "data_hash": "b205bbc9e25cf17387867ab15863ae1594d40313a373878c7d14eb8f1b47a0fc",
+  "params": {
+    "seconds": 2.0,
+    "integer_edges": 140,
+    "specialist_share": 0.62,
+    "shift_minutes": 360,
+    "switch_cost": 18.0,
+    "jobs_per_staff": 15,
+    "profile": "small",
+    "n": 350
+  },
+  "manifest": {
+    "project": "P07",
+    "seed": 42,
+    "profile": "small",
+    "run_id": "20261226T190327Z_snapshot_58545f08",
+    "mode": "snapshot",
+    "as_of": "2026-09-30T23:59:00+07:00",
+    "disclaimer": "Mô phỏng độc lập • dữ liệu giả lập • chưa được VietinBank xác nhận",
+    "started": "2026-12-26T19:03:27.798831+00:00",
+    "code_hash": "d4f0c7ce16ee4cb1062967aa01dc8e4edd303cc2b21a50b98df8a99f7a75a271",
+    "command": [
+      "python",
+      "lab.py",
+      "run",
+      "P07",
+      "--profile",
+      "small",
+      "--seed",
+      "42"
+    ],
+    "state": "VERIFIED",
+    "exit_code": 0,
+    "decisions": {
+      "baseline": "3557e37067e1a22cf0a1647853227c9ec712d6f231f5758c8db96dce1bf3c4eb",
+      "greedy": "cc848780014ff8394d70bd2ff970469a8dd95542d27b8e5778945818c3f0867e",
+      "solve": "45a34985d27782e96ca05a487fab0a55af6e739874497808ef3a04df38252fac"
+    },
+    "timing_s": {
+      "generate": 0.007217499995022081,
+      "write": 0.0017987999963224865,
+      "baseline": 0.0010656000013113953,
+      "greedy": 0.0012645999959204346,
+      "solve": 0.012219700001878664,
+      "validate": 0.001946600001247134,
+      "evaluate": 0.0017766000019037165
+    },
+    "config_hash": "f82126a37099c3d25d3c11fb474151e2488a76a0fb5dabcb75de0e5128306a1e",
+    "n": 350,
+    "methods": [
+      "baseline",
+      "greedy",
+      "solve"
+    ],
+    "data_hash": "b205bbc9e25cf17387867ab15863ae1594d40313a373878c7d14eb8f1b47a0fc",
+    "metrics_hash": "73d92d37f254045a2e9f45ab32284bff06326bdac5d3a932801780ae58506be9",
+    "test_report_hash": "997c012253d36acbe75b423d40a8571c44db6f2e15103cdd92b8c494f03608e3",
+    "validator_hash": "8aa5c62558f94b50be5cb8fa4a46883586d9c5685c78a4daf4a8d5f5a0be0882",
+    "wall_s": 0.030371700006071478,
+    "cpu_s": 0.03125,
+    "resources": {
+      "process_peak_MiB": 77.94,
+      "python": "3.10.7",
+      "os": "Windows",
+      "numpy": "2.2.6",
+      "scipy": "1.15.3",
+      "threads_requested": 1,
+      "logical_cpu": 12,
+      "ram_MiB": 32600
+    }
+  },
+  "validator": {
+    "violations": 0,
+    "issues": {
+      "baseline": [],
+      "greedy": [],
+      "solve": []
+    }
+  },
+  "decision_sample": {
+    "baseline": [
+      {
+        "id": 0,
+        "staff": 1
+      },
+      {
+        "id": 1,
+        "staff": 3
+      },
+      {
+        "id": 2,
+        "staff": 2
+      }
+    ],
+    "greedy": [
+      {
+        "id": 1,
+        "staff": 7
+      },
+      {
+        "id": 3,
+        "staff": 7
+      },
+      {
+        "id": 4,
+        "staff": 0
+      }
+    ],
+    "solve": [
+      {
+        "id": 1,
+        "staff": 7
+      },
+      {
+        "id": 3,
+        "staff": 7
+      },
+      {
+        "id": 4,
+        "staff": 16
+      }
+    ]
+  }
+}

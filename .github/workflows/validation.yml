@@ -31,4 +31,6 @@ jobs:
       - run: python lab.py doctor
       - run: python -m pytest -q
       - run: python lab.py verify P01 --profile small
+      - run: python lab.py verify all --profile smoke
+      - run: node --check docs/app.js
       - run: python lab.py integrated --profile small --seed 42

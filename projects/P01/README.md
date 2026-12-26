@@ -77,3 +77,25 @@ Lỗi đã sửa gồm ngày quá kỳ, chỉ mục kênh 8 bit khi cộng số 
 ## Thực tế triển khai
 
 Cần nhật ký quyền liên hệ theo kênh và thời điểm, lịch sử gửi kể cả từ chối, chi phí đã đối soát, doanh thu nền, nhóm đối chứng ngẫu nhiên và theo dõi khiếu nại. Chạy ở chế độ quan sát trước, so phễu chuyển đổi và chi phí tăng thêm qua đủ kỳ. Nếu dữ liệu quyền liên hệ thiếu, không đưa khách vào danh sách. Khi nguồn giá hay công suất sai, dừng chiến dịch, kiểm tra bằng người và chỉ phục hồi chính sách cũ sau khi kiểm lại giới hạn. Không có thao tác gửi thật trong mô phỏng.
+
+
+## Mở rộng theo khối với danh mục 50 bậc
+
+[Chương trình xử lý theo khối](stream.py) có [kiểm thử](test_stream.py) riêng. Chạy từ thư mục gốc. Thử cỡ nhỏ trước để đo tài nguyên và không chạy nhiều lượt tải lớn cùng lúc.
+
+```powershell
+$env:PYTHONPATH = "src"
+$env:OPENBLAS_NUM_THREADS = "1"
+$env:OMP_NUM_THREADS = "1"
+.\.venv\Scripts\python.exe -m projects.P01.stream --n 1000 --block 1000 --exact
+.\.venv\Scripts\python.exe -m projects.P01.stream --n 1000 --block 250 --exact
+.\.venv\Scripts\python.exe -m projects.P01.stream --n 50000 --block 10000 --products 50 --seed 42
+```
+
+Đây là danh mục thưa gồm 50 bậc giá của sáu họ sản phẩm. Hai họ đầu có chín bậc, bốn họ còn lại có tám. Mỗi người chỉ đủ điều kiện một bậc trên mỗi họ hợp lệ. Gọi x là chi tiêu tháng tính bằng nghìn đồng, riêng họ 2 dùng x = chi tiêu − 4.000 vì ngưỡng đủ điều kiện đã là 4.000. Chỉ số bậc từ 0 bằng phần nguyên của số bậc nhân x/(x+6.200). Bậc cao có biên lợi nhuận và ưu đãi cao hơn. Không có 50 lựa chọn độc lập cho từng người. Tối đa 36 hàng mỗi khách sau khi xét hai mốc và ba kênh.
+
+Cứ 1.000 hồ sơ dùng một luồng giả lập riêng, gắn với seed gốc và chỉ số cụm. Kích thước khối giải không làm đổi quần thể. Mã toàn cục bằng vị trí đầu khối cộng mã cục bộ. Với k khách đầu tiên, giới hạn lũy kế là 6%, 15%, 22% số hồ sơ theo kênh, làm tròn xuống, cộng 2.500k đồng quỹ. Lấy giới hạn lũy kế trừ số đã dùng để ra quyền chi khối mới. Không mượn trước, không bỏ số dư. Từng chính sách có sổ riêng trên cùng dữ liệu. Báo cận toàn cục bằng cùng một bộ giá đối ngẫu của khối đầu áp cho tất cả đề xuất, kể cả khi khối sau hết quỹ. Nếu giá bằng 0, cận có thể rất lỏng.
+
+Cùng 1.000 khách, seed 42, 17.712 đề xuất đủ điều kiện và 9.933 biến dương. MILP toàn bộ đạt 1.763,20 nghìn đồng dự báo. Bốn khối MILP 250 khách đạt 1.756,44, giảm 0,38% dù từng khối tối ưu. Chấm ẩn tương ứng 1.703,19 và 1.677,85. Với 50.000 khách, 5 khối 10.000, lượt thí điểm dùng 169 MiB RAM đỉnh và 1,80 giây trên máy phát triển. Đo lại trên máy đích trước khi tăng tải.
+
+Mỗi lần chạy ghi một thư mục mới `runs/solver_stream_.../P01`, gồm chỉ số, cấu hình, trạng thái, bảng tổng hợp theo khối và dấu vân tay đầu vào, quyết định. Kiểm định từng khối trên dữ liệu đã tuần tự hóa rồi đọc lại, sau đó chỉ giữ bằng chứng gọn và cách tái tạo. Dùng `--replay runs/solver_stream_... --index 0` để tạo lại một khối và kiểm sổ tổng. Dùng `--resume runs/solver_stream_...` cho lượt gián đoạn có sổ và checkpoint khớp nhau. Không nối vào kết quả đã hoàn tất hay khác phiên bản mã.

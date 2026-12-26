@@ -125,6 +125,8 @@ def test_round_limit_and_ledger_when_staff_are_unavailable(tmp_path):
         reconcile(data, plan)
         assert plan["net"] <= 11.  # At most one placeable customer.
     assert len(outcome["joint"]["attempts"]) <= 3
+    assert outcome["preferred"] in ("repaired", "joint")
+    assert outcome[outcome["preferred"]]["net"] == 11.
     widened = coordinate({**data, "rounds": 4})
     assert widened["joint"]["net"] == 11.
 

@@ -1,0 +1,219 @@
+{
+  "project": "P11",
+  "title": "Dịch vụ thanh toán cho hộ kinh doanh",
+  "unit": "nghìn đồng/90 ngày",
+  "kpi": "Lãi từ thanh toán và số dư tăng thêm",
+  "methods": {
+    "baseline": {
+      "kpi": 1706.6005501161576,
+      "households": 500,
+      "committed_k": 5010,
+      "selected": 334,
+      "active": 173,
+      "new_active": 51,
+      "new_active_day90": 11,
+      "active_day90": 133,
+      "cost_per_active_k": 28.959537572254334,
+      "cost_per_new_active_k": 98.23529411764706,
+      "retained_fraction": 0.21568627450980393,
+      "avg_daily_gross_k": 307059.5394287584,
+      "avg_daily_net_k": 139001.32510280737,
+      "avg_daily_internal_k": 168058.214325951,
+      "objective": 3791.4624798702894,
+      "status": "FEASIBLE",
+      "gap": null,
+      "bound": null,
+      "runtime_s": 0.0010750000001280569
+    },
+    "greedy": {
+      "kpi": 7205.304616921528,
+      "households": 500,
+      "committed_k": 7500,
+      "selected": 190,
+      "active": 113,
+      "new_active": 51,
+      "new_active_day90": 19,
+      "active_day90": 81,
+      "cost_per_active_k": 66.3716814159292,
+      "cost_per_new_active_k": 147.05882352941177,
+      "retained_fraction": 0.37254901960784315,
+      "avg_daily_gross_k": 661096.1833391134,
+      "avg_daily_net_k": 305864.1995430419,
+      "avg_daily_internal_k": 355231.9837960715,
+      "objective": 11581.277741037935,
+      "status": "FEASIBLE",
+      "gap": null,
+      "bound": null,
+      "runtime_s": 0.0007404999996651895
+    },
+    "solve": {
+      "kpi": 10607.0906075685,
+      "households": 500,
+      "committed_k": 7500,
+      "selected": 136,
+      "active": 89,
+      "new_active": 43,
+      "new_active_day90": 20,
+      "active_day90": 66,
+      "cost_per_active_k": 84.26966292134831,
+      "cost_per_new_active_k": 174.41860465116278,
+      "retained_fraction": 0.46511627906976744,
+      "avg_daily_gross_k": 828978.2393125019,
+      "avg_daily_net_k": 391156.72162920516,
+      "avg_daily_internal_k": 437821.5176832967,
+      "objective": 14457.474938031599,
+      "status": "OPTIMAL",
+      "gap": 0.0,
+      "bound": 14457.474938031599,
+      "runtime_s": 0.005349799997929949
+    }
+  },
+  "delta": 8900.490057452342,
+  "delta_pct": 521.5332935903801,
+  "violations": 0,
+  "example": {
+    "selected": "Hộ 4, gói 2, 30 ngày. Cam kết 60 nghìn, lãi dự báo 99.53 nghìn.",
+    "rejected": "Hộ 0 không được cấp gói, lãi tốt nhất -0.93 nghìn, quỹ còn 0 nghìn sau phân bổ."
+  },
+  "disclaimer": "Mô phỏng độc lập • dữ liệu giả lập • chưa được VietinBank xác nhận",
+  "run": "20261226T190327Z_snapshot_7c62d31f",
+  "wall": 0.021514500003831927,
+  "seed": 42,
+  "n": 1000,
+  "profile": "small",
+  "code_hash": "7245763f6900eda37c88fd96b3e76cb74a127b04949f7c35ffa5a51f869b41b5",
+  "data_hash": "344d2ee7066e91d0ee4add7f1205eb21cc966ab2298a3f2fda271bbf16b23615",
+  "params": {
+    "dp_cells": 40000000,
+    "budget_per_household": 15.0,
+    "unit_k": 15,
+    "internal_scale": 1.0,
+    "persistence": 1.0,
+    "season": 1.0,
+    "take_rate": 15.0,
+    "funding_rate": 4.0,
+    "profile": "small",
+    "n": 1000
+  },
+  "manifest": {
+    "project": "P11",
+    "seed": 42,
+    "profile": "small",
+    "run_id": "20261226T190327Z_snapshot_7c62d31f",
+    "mode": "snapshot",
+    "as_of": "2026-09-30T23:59:00+07:00",
+    "disclaimer": "Mô phỏng độc lập • dữ liệu giả lập • chưa được VietinBank xác nhận",
+    "started": "2026-12-26T19:03:27.969835+00:00",
+    "code_hash": "7245763f6900eda37c88fd96b3e76cb74a127b04949f7c35ffa5a51f869b41b5",
+    "command": [
+      "python",
+      "lab.py",
+      "run",
+      "P11",
+      "--profile",
+      "small",
+      "--seed",
+      "42"
+    ],
+    "state": "VERIFIED",
+    "exit_code": 0,
+    "decisions": {
+      "baseline": "10ad78d69c0bd2e49b66fe894238590ee1a5ce480a428f57a077b7508e6491e2",
+      "greedy": "9096ae02281624b7217591db8dcc63cfca32d7c39cfdf709ff9f9b0887a5d709",
+      "solve": "b560b9c9a75e323a13c15b70d49c0cebd8be5d90ee1eba297b73715bbc88ac49"
+    },
+    "timing_s": {
+      "generate": 0.00090230000205338,
+      "write": 0.0016095999962999485,
+      "baseline": 0.0010750000001280569,
+      "greedy": 0.0007404999996651895,
+      "solve": 0.005349799997929949,
+      "validate": 0.007051599997794256,
+      "evaluate": 0.0015177000022958964
+    },
+    "config_hash": "f1ff80b64b3dfd50800b5c3105deb2c8ac6a9037440e46280424244eca3ceb3b",
+    "n": 1000,
+    "methods": [
+      "baseline",
+      "greedy",
+      "solve"
+    ],
+    "data_hash": "344d2ee7066e91d0ee4add7f1205eb21cc966ab2298a3f2fda271bbf16b23615",
+    "metrics_hash": "d78d341a733ad7f69e157cc9e41797852b912e89988ab0db2578e0fcfebe4962",
+    "test_report_hash": "997c012253d36acbe75b423d40a8571c44db6f2e15103cdd92b8c494f03608e3",
+    "validator_hash": "8aa5c62558f94b50be5cb8fa4a46883586d9c5685c78a4daf4a8d5f5a0be0882",
+    "wall_s": 0.021514500003831927,
+    "cpu_s": 0.015625,
+    "resources": {
+      "process_peak_MiB": 77.94,
+      "python": "3.10.7",
+      "os": "Windows",
+      "numpy": "2.2.6",
+      "scipy": "1.15.3",
+      "threads_requested": 1,
+      "logical_cpu": 12,
+      "ram_MiB": 32600
+    }
+  },
+  "validator": {
+    "violations": 0,
+    "issues": {
+      "baseline": [],
+      "greedy": [],
+      "solve": []
+    }
+  },
+  "decision_sample": {
+    "baseline": [
+      {
+        "household": 0,
+        "package": 1,
+        "days": 15
+      },
+      {
+        "household": 4,
+        "package": 1,
+        "days": 15
+      },
+      {
+        "household": 5,
+        "package": 1,
+        "days": 15
+      }
+    ],
+    "greedy": [
+      {
+        "household": 4,
+        "package": 2,
+        "days": 15
+      },
+      {
+        "household": 12,
+        "package": 1,
+        "days": 45
+      },
+      {
+        "household": 13,
+        "package": 2,
+        "days": 15
+      }
+    ],
+    "solve": [
+      {
+        "household": 4,
+        "package": 2,
+        "days": 30
+      },
+      {
+        "household": 12,
+        "package": 1,
+        "days": 45
+      },
+      {
+        "household": 13,
+        "package": 2,
+        "days": 45
+      }
+    ]
+  }
+}

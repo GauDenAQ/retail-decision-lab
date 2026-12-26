@@ -1,0 +1,190 @@
+{
+  "project": "P08",
+  "title": "Phân bổ vốn theo rủi ro đuôi",
+  "unit": "triệu đồng quy đổi / năm",
+  "kpi": "Lợi nhuận đã trừ điểm phạt CVaR",
+  "methods": {
+    "baseline": {
+      "kpi": 203.8367564156439,
+      "profit": 427.93498028070394,
+      "cvar": 497.99605303346675,
+      "fee": 0.0,
+      "turnover": 0.0,
+      "exceedance": 0.0,
+      "objective": 210.0211775420994,
+      "status": "FEASIBLE",
+      "gap": null,
+      "bound": null,
+      "runtime_s": 0.00023130000045057386
+    },
+    "mean_only": {
+      "kpi": 197.5543020051607,
+      "profit": 464.7604518277085,
+      "cvar": 593.7914440501062,
+      "fee": 10.386666666666668,
+      "turnover": 0.2733333333333334,
+      "exceedance": 0.0,
+      "objective": 195.61918160093092,
+      "status": "FEASIBLE",
+      "gap": null,
+      "bound": null,
+      "runtime_s": 0.006887900002766401
+    },
+    "solve": {
+      "kpi": 193.76214794882435,
+      "profit": 419.79311008440004,
+      "cvar": 502.291026967946,
+      "fee": 9.808470222214284,
+      "turnover": 0.2581176374266917,
+      "exceedance": 0.0,
+      "objective": 218.88910663205647,
+      "status": "OPTIMAL",
+      "gap": 0,
+      "bound": 218.88910663205647,
+      "runtime_s": 0.009118699999817181
+    }
+  },
+  "delta": -10.07460846681954,
+  "delta_pct": -4.942488609010432,
+  "violations": 0,
+  "example": {
+    "selected": "Dòng 1, kỳ dài, vùng 0, tỷ trọng 10.00% so với 4.17% trước điều chuyển.",
+    "rejected": "Tỷ trọng thấp nhất. Dòng 2, kỳ ngắn, vùng 3, tỷ trọng 0.00% so với 4.17% trước điều chuyển."
+  },
+  "disclaimer": "Mô phỏng độc lập • dữ liệu giả lập • chưa được VietinBank xác nhận",
+  "run": "20261226T190327Z_snapshot_9c1cf74e",
+  "wall": 0.02700829999957932,
+  "seed": 42,
+  "n": 220,
+  "profile": "small",
+  "code_hash": "89cfeaf06ab390b54d04304d41bbdcd42a186e0a4300d71ac98d0bf3e18e4e4e",
+  "data_hash": "d3a9114a42144726d5f29725ac1075bdf39e464254e1019358a17c135cc0fa86",
+  "params": {
+    "fund": 10000.0,
+    "train_corr": 0.38,
+    "loss_limit": 0.115,
+    "cell_max": 0.1,
+    "product_max": 0.47,
+    "region_max": 0.37,
+    "min_short": 0.42,
+    "seconds": 10.0,
+    "penalty": 0.45,
+    "correlation": 0.6,
+    "fee": 0.38,
+    "alpha": 0.95,
+    "profile": "small",
+    "n": 220
+  },
+  "manifest": {
+    "project": "P08",
+    "seed": 42,
+    "profile": "small",
+    "run_id": "20261226T190327Z_snapshot_9c1cf74e",
+    "mode": "snapshot",
+    "as_of": "2026-09-30T23:59:00+07:00",
+    "disclaimer": "Mô phỏng độc lập • dữ liệu giả lập • chưa được VietinBank xác nhận",
+    "started": "2026-12-26T19:03:27.831794+00:00",
+    "code_hash": "89cfeaf06ab390b54d04304d41bbdcd42a186e0a4300d71ac98d0bf3e18e4e4e",
+    "command": [
+      "python",
+      "lab.py",
+      "run",
+      "P08",
+      "--profile",
+      "small",
+      "--seed",
+      "42"
+    ],
+    "state": "VERIFIED",
+    "exit_code": 0,
+    "decisions": {
+      "baseline": "bd3eb24ed67d232a9ee8ed7297d6d85e49f6ab7979e70415cad045125f7d7fac",
+      "mean_only": "447054370cac2f5c62617b3c482fb3fcd0387c932262f7ef5cc4485ad32fedb0",
+      "solve": "2879cdb1dda5697aafec60592e240170ba0f0d2ad889fc3073bd8d5c58cc2276"
+    },
+    "timing_s": {
+      "generate": 0.0007219999970402569,
+      "write": 0.0017670000015641563,
+      "baseline": 0.00023130000045057386,
+      "mean_only": 0.006887900002766401,
+      "solve": 0.009118699999817181,
+      "validate": 0.002093600000080187,
+      "evaluate": 0.0032103999983519316
+    },
+    "config_hash": "c84b56621a564bf1b4d365263249b5a8c33ee86d1c25ed22cd258233fcd9b44c",
+    "n": 220,
+    "methods": [
+      "baseline",
+      "mean_only",
+      "solve"
+    ],
+    "data_hash": "d3a9114a42144726d5f29725ac1075bdf39e464254e1019358a17c135cc0fa86",
+    "metrics_hash": "5384fee29bec64b81a0c26d498ba7952ee33857149ed88929611a4449431ae75",
+    "test_report_hash": "997c012253d36acbe75b423d40a8571c44db6f2e15103cdd92b8c494f03608e3",
+    "validator_hash": "52c311bf2c9da6b5779b6ba7f0ce7cc0dfc27b98b3be4bce975babc0cff71e2f",
+    "wall_s": 0.02700829999957932,
+    "cpu_s": 0.015625,
+    "resources": {
+      "process_peak_MiB": 77.94,
+      "python": "3.10.7",
+      "os": "Windows",
+      "numpy": "2.2.6",
+      "scipy": "1.15.3",
+      "threads_requested": 1,
+      "logical_cpu": 12,
+      "ram_MiB": 32600
+    }
+  },
+  "validator": {
+    "violations": 0,
+    "issues": {
+      "baseline": [],
+      "mean_only": [],
+      "solve": []
+    }
+  },
+  "decision_sample": {
+    "baseline": [
+      {
+        "asset": 0,
+        "weight": 0.041666666666666664
+      },
+      {
+        "asset": 1,
+        "weight": 0.041666666666666664
+      },
+      {
+        "asset": 2,
+        "weight": 0.041666666666666664
+      }
+    ],
+    "mean_only": [
+      {
+        "asset": 0,
+        "weight": 0.0
+      },
+      {
+        "asset": 1,
+        "weight": 0.0
+      },
+      {
+        "asset": 2,
+        "weight": 0.0
+      }
+    ],
+    "solve": [
+      {
+        "asset": 0,
+        "weight": 0.031703213541291575
+      },
+      {
+        "asset": 1,
+        "weight": 0.041666666666666664
+      },
+      {
+        "asset": 2,
+        "weight": 0.041666666666666664
+      }
+    ]
+  }
+}

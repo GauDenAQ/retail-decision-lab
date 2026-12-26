@@ -6,6 +6,7 @@ import numpy as np
 import pytest
 
 from retail_lab.world import make_world
+
 from . import audit, model
 
 
@@ -13,22 +14,27 @@ def _small():
     w, truth = make_world(3, 119)
     w["recent"][:] = 0
     w["consent"][:] = True
-    w["digital"][:] = .7
+    w["digital"][:] = 0.7
     d = model.generate(w, {})
     d["budget"] = 8
-    for i, (q, minutes, lift) in enumerate(zip(d["cases"], [5, 4, 4], [.36, .26, .26])):
-        q.update(stage=3, prefix=[0, 1, 2], age=50 - i, p=[.8, .9, .75, .3],
-                 actions=[dict(channel="call", wait=0, minutes=minutes, cost=5., after=.3 + lift)])
+    for i, (q, minutes, lift) in enumerate(zip(d["cases"], [5, 4, 4], [0.36, 0.26, 0.26])):
+        q.update(
+            stage=3,
+            prefix=[0, 1, 2],
+            age=50 - i,
+            p=[0.8, 0.9, 0.75, 0.3],
+            actions=[dict(channel="call", wait=0, minutes=minutes, cost=5.0, after=0.3 + lift)],
+        )
     return d, truth
 
 
 def test_greedy_wastes_residual_minutes():
     d, _ = _small()
-    assert model.baseline(d, {})["objective"] == pytest.approx(.36)
-    assert model.per_minute(d, {})["objective"] == pytest.approx(.36)
-    assert model.solve(d, {})["objective"] == pytest.approx(.52)
+    assert model.baseline(d, {})["objective"] == pytest.approx(0.36)
+    assert model.per_minute(d, {})["objective"] == pytest.approx(0.36)
+    assert model.solve(d, {})["objective"] == pytest.approx(0.52)
     clipped = model.solve(d, {"max_dp_cells": 1})
-    assert clipped["status"] == "FEASIBLE" and clipped["bound"] >= .52
+    assert clipped["status"] == "FEASIBLE" and clipped["bound"] >= 0.52
     assert not audit.check(d, clipped, {})
 
 
@@ -39,7 +45,7 @@ def test_exhaustive_probability_tree_and_monotonicity():
     d = model.generate(w, {})
     policies = []
     for choices in itertools.product(*[[None, *q["actions"]] for q in d["cases"]]):
-        minutes, gain = 0, 0.
+        minutes, gain = 0, 0.0
         for q, a in zip(d["cases"], choices):
             if a is not None:
                 k = q["stage"]
@@ -48,7 +54,7 @@ def test_exhaustive_probability_tree_and_monotonicity():
                 gain += math.prod(after) - math.prod(before)
                 minutes += a["minutes"]
         policies.append((minutes, gain))
-    prev = 0.
+    prev = 0.0
     for budget in range(30):
         d["budget"] = budget
         answer = model.solve(d, {})
@@ -64,7 +70,9 @@ def test_persisted_invalid_step_and_expired(tmp_path):
     answer["rows"][0]["stage"] = 1
     path = tmp_path / "action.json"
     path.write_text(json.dumps(answer), encoding="utf8")
-    assert "mandatory step skipped" in audit.check(d, json.loads(path.read_text(encoding="utf8")), {})
+    assert "mandatory step skipped" in audit.check(
+        d, json.loads(path.read_text(encoding="utf8")), {}
+    )
     answer = model.solve(d, {})
     d["expiry"] = 48
     assert "outside support window" in audit.check(d, answer, {})

@@ -1,4 +1,5 @@
 """Independent reconstruction of complete journey probabilities."""
+
 import math
 
 
@@ -9,13 +10,19 @@ def check(data: dict, decision: dict, cfg: dict) -> list[str]:
         if len(cases) != len(data["cases"]):
             errors.append("duplicate case")
         budget = data["budget"]
-        if type(budget) is not int or budget < 0 or ("minutes_per_100" in cfg and
-                budget != math.floor(len(cases) * cfg["minutes_per_100"] / 100)):
+        if (
+            type(budget) is not int
+            or budget < 0
+            or (
+                "minutes_per_100" in cfg
+                and budget != math.floor(len(cases) * cfg["minutes_per_100"] / 100)
+            )
+        ):
             errors.append("incorrect time envelope")
         if "expiry_hours" in cfg and data["expiry"] != cfg["expiry_hours"]:
             errors.append("expiry mismatch")
         seen = set()
-        used, score = 0, 0.
+        used, score = 0, 0.0
         if not isinstance(decision["rows"], list):
             return ["invalid rows"]
         for row in decision["rows"]:
@@ -33,7 +40,7 @@ def check(data: dict, decision: dict, cfg: dict) -> list[str]:
             channel, wait = row["channel"], row["wait"]
             if type(wait) is not int or wait not in (0, 24) or q["age"] + wait > data["expiry"]:
                 errors.append("outside support window")
-            if channel not in ("chat", "call") or (channel == "chat" and q["digital"] < .25):
+            if channel not in ("chat", "call") or (channel == "chat" and q["digital"] < 0.25):
                 errors.append("ineligible channel")
             match = [a for a in q["actions"] if (a["channel"], a["wait"]) == (channel, wait)]
             if len(match) != 1:

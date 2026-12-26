@@ -94,3 +94,42 @@ def test_heldout_serialization_audit(project, tmp_path):
     note = plain(model.explain(replay, again, cfg))
     assert all(isinstance(note[key], str) and note[key].strip() for key in ("selected", "rejected"))
     persisted(tmp_path, "reason.json", note)
+
+
+@pytest.mark.parametrize("project", PROJECTS)
+def test_control_extremes_together(project, tmp_path):
+    """All controls at both extremes, and two alternating combinations."""
+    from retail_lab.world import make_world
+    from retail_lab.engine import config as application_config
+
+    model = import_module(f"projects.{project}.model")
+    audit = import_module(f"projects.{project}.audit")
+    policies = {"solve": model.solve, "baseline": model.baseline, **getattr(model, "EXTRA", {})}
+    evidence = []
+    for scenario in range(4):
+        settings = {}
+        for i, (key, spec) in enumerate(model.CONTROLS.items()):
+            upper = scenario if scenario < 2 else ((i + scenario) % 2)
+            settings[key] = spec[2 + upper]
+        if project == "P10":
+            # Keep the extra historical trial bounded during independent smoke checks.
+            settings["history_size"] = min(settings["history_size"], 960)
+        cfg = application_config(model, "smoke", settings)
+        assert cfg["n"] <= 1000
+        observed, hidden = make_world(cfg["n"], 57205)
+        simulation = model.generate(observed, cfg)
+        frozen = plain(simulation)
+        evidence.append(dict(settings=settings, seed=57205, methods={}))
+        for label, policy in policies.items():
+            decision = policy(simulation, cfg)
+            report = plain(decision)
+            status = report["status"]
+            assert status in {"FEASIBLE", "OPTIMAL", "TIME_LIMIT_FEASIBLE"}
+            assert math.isfinite(report["objective"])
+            assert audit.check(frozen, report, cfg) == []
+            scored = model.evaluate(simulation, decision, copy.deepcopy(hidden), cfg)
+            assert math.isfinite(scored["kpi"])
+            evidence[-1]["methods"][label] = dict(
+                status=status, objective=report["objective"], kpi=scored["kpi"])
+        assert plain(simulation) == frozen
+    persisted(tmp_path, f"{project}_control_extremes.json", evidence)

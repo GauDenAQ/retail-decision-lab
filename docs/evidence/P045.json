@@ -1,0 +1,222 @@
+{
+  "project": "P04",
+  "title": "Mô phỏng chính sách hạn mức",
+  "unit": "nghìn đồng / 12 tháng",
+  "kpi": "Thu ròng tăng thêm sau tổn thất",
+  "methods": {
+    "baseline": {
+      "kpi": -2888.566870772099,
+      "reviews": 20,
+      "increases": 70,
+      "realized_capital": 50678.48092972365,
+      "realized_loss": 12036.504952114334,
+      "excess_loss": 7036.504952114334,
+      "excess_capital": 0.0,
+      "rate_by_segment": {
+        "1": 0.13991769547325103,
+        "0": 0.1,
+        "2": 0.18803418803418803
+      },
+      "objective": 9604.272425283967,
+      "status": "FEASIBLE",
+      "gap": null,
+      "bound": null,
+      "runtime_s": 0.0021128000007593073
+    },
+    "density": {
+      "kpi": 1369.3433914350926,
+      "reviews": 20,
+      "increases": 91,
+      "realized_capital": 51233.39462333628,
+      "realized_loss": 10592.506660761446,
+      "excess_loss": 5592.506660761446,
+      "excess_capital": 0.0,
+      "rate_by_segment": {
+        "1": 0.18930041152263374,
+        "0": 0.10714285714285714,
+        "2": 0.2564102564102564
+      },
+      "objective": 12331.02239525503,
+      "status": "FEASIBLE",
+      "gap": null,
+      "bound": null,
+      "runtime_s": 0.001762899999448564
+    },
+    "solve": {
+      "kpi": 1435.1505059329604,
+      "reviews": 20,
+      "increases": 88,
+      "realized_capital": 51188.20230838968,
+      "realized_loss": 10501.730346108865,
+      "excess_loss": 5501.730346108865,
+      "excess_capital": 0.0,
+      "rate_by_segment": {
+        "1": 0.18518518518518517,
+        "0": 0.1,
+        "2": 0.24786324786324787
+      },
+      "objective": 12356.726875150878,
+      "status": "FEASIBLE",
+      "gap": 0.00011708891262809427,
+      "bound": 12358.173710864332,
+      "runtime_s": 0.01204429999779677
+    }
+  },
+  "delta": 4323.717376705059,
+  "delta_pct": null,
+  "violations": 0,
+  "example": {
+    "selected": "Hồ sơ 9 · bậc thấp · vốn 578.7, EL 37.7, ròng 132.5 nghìn đồng",
+    "rejected": "Hồ sơ 2 · bậc thấp · vốn 266.0, EL 52.6, ròng -41.5 nghìn đồng · không sinh lợi."
+  },
+  "disclaimer": "Mô phỏng độc lập • dữ liệu giả lập • chưa được VietinBank xác nhận",
+  "run": "20261226T190327Z_snapshot_1e207262",
+  "wall": 0.03209680000145454,
+  "seed": 42,
+  "n": 1000,
+  "profile": "small",
+  "code_hash": "ce76bd26bae93980c3859445ae9c13070e321bb407f29f71a51020114c8ab9cd",
+  "data_hash": "b81038778df030f95f603a363aa490d9d997693e5c0b54b43cf29f0825e5cf30",
+  "params": {
+    "max_pd": 0.066,
+    "min_surplus": 2200.0,
+    "review_pct": 2.0,
+    "max_ratio": 2.6,
+    "low": 0.2,
+    "high": 0.55,
+    "capital_rate": 0.12,
+    "margin": 0.083,
+    "cost_equity": 0.1,
+    "processing": 9.0,
+    "review_cost": 12.0,
+    "lgd": 0.46,
+    "conversion": 0.31,
+    "seconds": 4.0,
+    "exact_limit": 350,
+    "pd_bias": 1.0,
+    "funding_shock": 0.0,
+    "capital_each": 55,
+    "loss_each": 5.0,
+    "pd_shock": 4.0,
+    "util_shock": 1.0,
+    "region_share": 31.0,
+    "profile": "small",
+    "n": 1000
+  },
+  "manifest": {
+    "project": "P04",
+    "seed": 42,
+    "profile": "small",
+    "run_id": "20261226T190327Z_snapshot_1e207262",
+    "mode": "snapshot",
+    "as_of": "2026-09-30T23:59:00+07:00",
+    "disclaimer": "Mô phỏng độc lập • dữ liệu giả lập • chưa được VietinBank xác nhận",
+    "started": "2026-12-26T19:03:27.600744+00:00",
+    "code_hash": "ce76bd26bae93980c3859445ae9c13070e321bb407f29f71a51020114c8ab9cd",
+    "command": [
+      "python",
+      "lab.py",
+      "run",
+      "P04",
+      "--profile",
+      "small",
+      "--seed",
+      "42",
+      "--set",
+      "capital_each=55",
+      "--set",
+      "pd_shock=4.0"
+    ],
+    "state": "VERIFIED",
+    "exit_code": 0,
+    "decisions": {
+      "baseline": "855604e41bab5b4c7765e1c4c9806b0e770a09766832d177e142e7d4d769c414",
+      "density": "a579d6fdf04d4a97aecf884fc2a76faaf839b851a2edf599910fa031a3979074",
+      "solve": "6750aa2740708e17d59c2ebdd38ddef104a5b3f436da8725a033d2227a6093ec"
+    },
+    "timing_s": {
+      "generate": 0.0031450999958906323,
+      "write": 0.003397200009203516,
+      "baseline": 0.0021128000007593073,
+      "density": 0.001762899999448564,
+      "solve": 0.01204429999779677,
+      "validate": 0.0044830999977421016,
+      "evaluate": 0.0011554000011528842
+    },
+    "config_hash": "22c0e52976967c3dceae90f245a34170e3a3d3697d198e88e44efe154ae0c306",
+    "n": 1000,
+    "methods": [
+      "baseline",
+      "density",
+      "solve"
+    ],
+    "data_hash": "b81038778df030f95f603a363aa490d9d997693e5c0b54b43cf29f0825e5cf30",
+    "metrics_hash": "8dac9f7706b12daf87900d2b259d7976084d15fce3a5aca048e6cb65e41c41ef",
+    "test_report_hash": "997c012253d36acbe75b423d40a8571c44db6f2e15103cdd92b8c494f03608e3",
+    "validator_hash": "06eb1e83fb0a7c63417011da4d70d790270ab1ac32176c16f8fdd9da59cb1403",
+    "wall_s": 0.03209680000145454,
+    "cpu_s": 0.03125,
+    "resources": {
+      "process_peak_MiB": 77.94,
+      "python": "3.10.7",
+      "os": "Windows",
+      "numpy": "2.2.6",
+      "scipy": "1.15.3",
+      "threads_requested": 1,
+      "logical_cpu": 12,
+      "ram_MiB": 32600
+    }
+  },
+  "validator": {
+    "violations": 0,
+    "issues": {
+      "baseline": [],
+      "density": [],
+      "solve": []
+    }
+  },
+  "decision_sample": {
+    "baseline": [
+      {
+        "id": 11,
+        "offer": 11
+      },
+      {
+        "id": 33,
+        "offer": 36
+      },
+      {
+        "id": 47,
+        "offer": 52
+      }
+    ],
+    "density": [
+      {
+        "id": 9,
+        "offer": 5
+      },
+      {
+        "id": 11,
+        "offer": 11
+      },
+      {
+        "id": 12,
+        "offer": 13
+      }
+    ],
+    "solve": [
+      {
+        "id": 9,
+        "offer": 5
+      },
+      {
+        "id": 11,
+        "offer": 11
+      },
+      {
+        "id": 12,
+        "offer": 13
+      }
+    ]
+  }
+}

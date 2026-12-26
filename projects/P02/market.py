@@ -3,11 +3,12 @@
 The ex ante model uses only known attributes. Scenario multipliers may be
 supplied by the evaluator after decisions have been persisted and checked.
 """
+
 from __future__ import annotations
 
+import math
 from dataclasses import dataclass
 from itertools import product
-import math
 
 import numpy as np
 
@@ -21,10 +22,10 @@ CONTROLS = {
 }
 
 # Month 1 corresponds to October. The weights average to one over 12 months.
-SEASON = (1., 1., 1.12, 1.24, 1.13, .94, .88, .91, .96, .9, .94, .98)
+SEASON = (1.0, 1.0, 1.12, 1.24, 1.13, 0.94, 0.88, 0.91, 0.96, 0.9, 0.94, 0.98)
 PRICES = ((15, 25, 39), (49, 65, 79), (95, 119, 149))
 WAIVERS = ((15_000, 30_000), (45_000, 70_000), (85_000, 120_000))
-COSTS = (10., 25., 48.)
+COSTS = (10.0, 25.0, 48.0)
 NAMES = ("Giao dịch", "Tiện ích", "Toàn diện")
 FEATURES = ("id", "segment", "income", "balance", "spend", "activity", "digital")
 
@@ -67,8 +68,15 @@ def features(table: dict, cfg: dict) -> dict:
 def catalog(cfg: dict) -> list[list[dict]]:
     p = settings(cfg)
     return [
-        [dict(tier=k + 1, fee=fee * p["fee_scale"], waiver=threshold * p["waiver_scale"],
-              benefit=b) for fee, threshold, b in product(PRICES[k], WAIVERS[k], (1, 2))]
+        [
+            dict(
+                tier=k + 1,
+                fee=fee * p["fee_scale"],
+                waiver=threshold * p["waiver_scale"],
+                benefit=b,
+            )
+            for fee, threshold, b in product(PRICES[k], WAIVERS[k], (1, 2))
+        ]
         for k in range(p["max_tiers"])
     ]
 
@@ -87,7 +95,7 @@ class Offer:
 class Market:
     """Choice weights and conditional cash flows. No solver or optimization logic."""
 
-    def __init__(self, table: dict, cfg: dict, *, demand=1., sensitivity=1.):
+    def __init__(self, table: dict, cfg: dict, *, demand=1.0, sensitivity=1.0):
         x = features(table, cfg)
         self.p = settings(cfg)
         self.id = x["id"]
@@ -97,36 +105,43 @@ class Market:
         self.digital = x["digital"]
         self.segment = x["segment"]
         self.demand = demand
-        self.price_penalty = (.063 - .017 * self.segment - .004 * self.digital)
+        self.price_penalty = 0.063 - 0.017 * self.segment - 0.004 * self.digital
         self.price_penalty *= self.p["elasticity"] * sensitivity
         # Existing plan, unbundled transactions and exit. No reward in these states.
-        self.outside = np.array([np.exp(.20 + self.active - .20 * self.digital),
-                                 np.exp(.05 + .50 * self.digital), np.ones(self.n)])
+        self.outside = np.array(
+            [
+                np.exp(0.20 + self.active - 0.20 * self.digital),
+                np.exp(0.05 + 0.50 * self.digital),
+                np.ones(self.n),
+            ]
+        )
         self.z0 = self.outside.sum(axis=0)
-        base = .0015 * x["spend"]
-        self.g0 = 12 * (self.outside[0] * (base + 5.) + self.outside[1] * (.8 * base + 1.))
+        base = 0.0015 * x["spend"]
+        self.g0 = 12 * (self.outside[0] * (base + 5.0) + self.outside[1] * (0.8 * base + 1.0))
         self.old = self.g0 / self.z0
         self.annual_base = 12 * base
         self.rollout = 12 * self.p["overhead"]
         # Average actual use is capped at once per month. Do not cap the mean
         # instead, as that would suppress seasonal saturation.
-        propensity = self.p["usage"] * demand * (.08 + .42 * self.active + .28 * self.digital)
+        propensity = self.p["usage"] * demand * (0.08 + 0.42 * self.active + 0.28 * self.digital)
         month_use = np.clip(np.multiply.outer(np.asarray(SEASON), propensity), 0, 1)
         self.redemptions = month_use.sum(axis=0)
         self.eligible_spend = (month_use * np.array(SEASON)[:, None]).sum(axis=0) * x["spend"]
-        self.affinity = .48 * self.digital + .30 * self.active + .30 * np.log1p(x["income"] / 16000.)
+        self.affinity = (
+            0.48 * self.digital + 0.30 * self.active + 0.30 * np.log1p(x["income"] / 16000.0)
+        )
 
     def offer(self, row: dict) -> Offer:
         k = row["tier"] - 1
         extra = row["benefit"] - 1
         waived = self.balance >= row["waiver"]
         paid = row["fee"] * (~waived)
-        cost = self.redemptions * COSTS[k] * (1 + .50 * extra)
+        cost = self.redemptions * COSTS[k] * (1 + 0.50 * extra)
         # Extra usage is rewarded through its contribution margin, not gross spend.
-        incremental = self.eligible_spend * (.05 + .025 * k + .025 * extra)
-        profit = self.annual_base + .009 * incremental + 12 * (paid - 2. - k) - cost
-        appeal = (.36 + .29 * k + .34 * extra) * self.redemptions / 6
-        fit = -.68 * np.abs(self.segment - k)
+        incremental = self.eligible_spend * (0.05 + 0.025 * k + 0.025 * extra)
+        profit = self.annual_base + 0.009 * incremental + 12 * (paid - 2.0 - k) - cost
+        appeal = (0.36 + 0.29 * k + 0.34 * extra) * self.redemptions / 6
+        fit = -0.68 * np.abs(self.segment - k)
         utility = self.affinity + fit + appeal + np.log(self.demand) - paid * self.price_penalty
         return Offer(row, np.exp(utility), profit, waived, cost, incremental, 12 * paid)
 

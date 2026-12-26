@@ -1,0 +1,185 @@
+{
+  "project": "P06",
+  "title": "Thiết kế chương trình hoàn tiền thẻ",
+  "unit": "nghìn đồng / kỳ",
+  "kpi": "Lợi nhuận tăng thêm sau hoàn tiền",
+  "methods": {
+    "baseline": {
+      "kpi": -11949.247,
+      "actual_cost_k": 26679.317,
+      "forecast_cost_k": 28525.427,
+      "commitment_k": 35000.0,
+      "all_cap_slack_k": 0.0,
+      "overspend_if_only_expected_k": 0.0,
+      "over_budget": false,
+      "base_k": 2218303.521,
+      "stimulated_k": 818360.132,
+      "timing_shift_k": 0.0,
+      "at_cap": 178,
+      "paid": 1000,
+      "objective": -15096.986,
+      "status": "FEASIBLE",
+      "gap": null,
+      "bound": null,
+      "runtime_s": 0.00012970000534551218
+    },
+    "best_flat": {
+      "kpi": 7936.612,
+      "actual_cost_k": 7700.569,
+      "forecast_cost_k": 8888.606,
+      "commitment_k": 35000.0,
+      "all_cap_slack_k": 0.0,
+      "overspend_if_only_expected_k": 0.0,
+      "over_budget": false,
+      "base_k": 2218303.521,
+      "stimulated_k": 868759.636,
+      "timing_shift_k": 0.0,
+      "at_cap": 2,
+      "paid": 1000,
+      "objective": 7265.632,
+      "status": "OPTIMAL",
+      "gap": 0.0,
+      "bound": 7265.632,
+      "runtime_s": 0.0032820000051287934
+    },
+    "solve": {
+      "kpi": 7936.612,
+      "actual_cost_k": 7700.569,
+      "forecast_cost_k": 8888.606,
+      "commitment_k": 35000.0,
+      "all_cap_slack_k": 0.0,
+      "overspend_if_only_expected_k": 0.0,
+      "over_budget": false,
+      "base_k": 2218303.521,
+      "stimulated_k": 868759.636,
+      "timing_shift_k": 0.0,
+      "at_cap": 2,
+      "paid": 1000,
+      "objective": 7265.632,
+      "status": "OPTIMAL",
+      "gap": 0.0,
+      "bound": 7265.632,
+      "runtime_s": 0.00872969999909401
+    }
+  },
+  "delta": 19885.859,
+  "delta_pct": null,
+  "violations": 0,
+  "example": {
+    "selected": "Ngưỡng 0 đồng, hoàn 0.25%, trần 35,000 đồng. Nghĩa vụ tối đa 35,000,000 đồng.",
+    "rejected": "Trần 60,000 đồng đòi 60,000,000 đồng, vượt quỹ 35,000,000."
+  },
+  "disclaimer": "Mô phỏng độc lập • dữ liệu giả lập • chưa được VietinBank xác nhận",
+  "run": "20261226T190327Z_snapshot_f3620e22",
+  "wall": 0.02379579999978887,
+  "seed": 42,
+  "n": 1000,
+  "profile": "small",
+  "code_hash": "cc4ccd19f567aec7a1a014abf4228160bd411c1071cfb6f91be2661a1b90de65",
+  "data_hash": "f983f45ef7e6ec7b71e04f02c6ef72b783f6569d09e226d6209c9a6846b2e384",
+  "params": {
+    "pull_permille": 90,
+    "threshold_step_k": 1000,
+    "rate_step_bp": 25,
+    "cap_step_k": 5,
+    "flat_bp": 100,
+    "flat_cap_k": 35,
+    "fund_per_card": 35,
+    "margin_bp": 180,
+    "conversion_scale": 1.0,
+    "refund_bp": 250,
+    "profile": "small",
+    "n": 1000
+  },
+  "manifest": {
+    "project": "P06",
+    "seed": 42,
+    "profile": "small",
+    "run_id": "20261226T190327Z_snapshot_f3620e22",
+    "mode": "snapshot",
+    "as_of": "2026-09-30T23:59:00+07:00",
+    "disclaimer": "Mô phỏng độc lập • dữ liệu giả lập • chưa được VietinBank xác nhận",
+    "started": "2026-12-26T19:03:27.772789+00:00",
+    "code_hash": "cc4ccd19f567aec7a1a014abf4228160bd411c1071cfb6f91be2661a1b90de65",
+    "command": [
+      "python",
+      "lab.py",
+      "run",
+      "P06",
+      "--profile",
+      "small",
+      "--seed",
+      "42"
+    ],
+    "state": "VERIFIED",
+    "exit_code": 0,
+    "decisions": {
+      "baseline": "64f5a0b4b8677cf07892b95982b37f54785d2e921a2acbe42c273a0983452a59",
+      "best_flat": "73b9f1298eaadc75befb41e62e57217d3b8f615f9b9ccf2fabec6a37f414904a",
+      "solve": "c24a775e972bf77d44707eb60010475725d42b4279684ee49576f674086e8898"
+    },
+    "timing_s": {
+      "generate": 0.0007916000031400472,
+      "write": 0.001272899993637111,
+      "baseline": 0.00012970000534551218,
+      "best_flat": 0.0032820000051287934,
+      "solve": 0.00872969999909401,
+      "validate": 0.005912100001296494,
+      "evaluate": 0.0008556999964639544
+    },
+    "config_hash": "a0afa0013ac7de24671a388cc191b57a41ee52779772aa2b510bc176409109b9",
+    "n": 1000,
+    "methods": [
+      "baseline",
+      "best_flat",
+      "solve"
+    ],
+    "data_hash": "f983f45ef7e6ec7b71e04f02c6ef72b783f6569d09e226d6209c9a6846b2e384",
+    "metrics_hash": "05f8912c605b180066f39695e9ee33bbf65db3ab13802161dfad1082ea618134",
+    "test_report_hash": "997c012253d36acbe75b423d40a8571c44db6f2e15103cdd92b8c494f03608e3",
+    "validator_hash": "8f13e1242d9fb60364d7180fae3f3116caf6f20161ae9025f1f8aad348ec1e13",
+    "wall_s": 0.02379579999978887,
+    "cpu_s": 0.015625,
+    "resources": {
+      "process_peak_MiB": 77.94,
+      "python": "3.10.7",
+      "os": "Windows",
+      "numpy": "2.2.6",
+      "scipy": "1.15.3",
+      "threads_requested": 1,
+      "logical_cpu": 12,
+      "ram_MiB": 32600
+    }
+  },
+  "validator": {
+    "violations": 0,
+    "issues": {
+      "baseline": [],
+      "best_flat": [],
+      "solve": []
+    }
+  },
+  "decision_sample": {
+    "baseline": [
+      {
+        "threshold": 0,
+        "rate_bp": 100,
+        "cap": 35000
+      }
+    ],
+    "best_flat": [
+      {
+        "threshold": 0,
+        "rate_bp": 25,
+        "cap": 35000
+      }
+    ],
+    "solve": [
+      {
+        "threshold": 0,
+        "rate_bp": 25,
+        "cap": 35000
+      }
+    ]
+  }
+}

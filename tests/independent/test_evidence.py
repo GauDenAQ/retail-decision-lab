@@ -33,6 +33,7 @@ def test_original_run(stored):
 @pytest.mark.parametrize("modification", [
     "config", "input", "solve", "metrics", "stale_code", "interrupted", "missing_report",
     "missing_metrics", "missing_validator", "missing_extra",
+    "seed", "n", "profile", "command", "missing_log",
 ])
 def test_audit_rejects_incomplete_or_changed_evidence(stored, tmp_path, modification):
     folder = shutil.copytree(stored, tmp_path / "P01")
@@ -56,9 +57,17 @@ def test_audit_rejects_incomplete_or_changed_evidence(stored, tmp_path, modifica
     elif modification == "interrupted":
         change("run_manifest", "state", "RUNNING")
         change("run_manifest", "exit_code", None)
+    elif modification in {"seed", "n", "profile", "command"}:
+        changes = dict(seed=23008, n=809, profile="small", command=["python", "lab.py", "list"])
+        change("run_manifest", modification, changes[modification])
+    elif modification == "missing_log":
+        (folder / "command.log").rename(folder / "withheld.log")
     else:
         excluded = {"missing_report": "test_report", "missing_metrics": "metrics",
                     "missing_validator": "validator", "missing_extra": "greedy"}
         (folder / (excluded[modification] + ".json")).rename(folder / "withheld.json")
     result = cli_audit(folder)
+    from retail_lab.engine import code_hash
+    assert json.loads((stored / "run_manifest.json").read_text(encoding="utf-8"))["code_hash"] == code_hash("P01"), (
+        "Source changed during audit. Re-run once the code is stable.")
     assert result.returncode != 0, result.stdout + result.stderr

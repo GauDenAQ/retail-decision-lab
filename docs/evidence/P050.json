@@ -1,0 +1,210 @@
+{
+  "project": "P05",
+  "title": "Hoàn tất hành trình số",
+  "unit": "lượt / 7 ngày",
+  "kpi": "Số lượt hoàn tất tăng thêm kỳ vọng",
+  "methods": {
+    "baseline": {
+      "kpi": 19.15172456795212,
+      "natural": 113.25275388031342,
+      "expected_completed": 132.40447844826554,
+      "harmful": 0,
+      "minutes": 900,
+      "cost_k": 1322.9000000000005,
+      "supported": 113,
+      "drop_before_pct": 77.34944922393731,
+      "drop_after_pct": 73.5191043103469,
+      "objective": 17.429135097772622,
+      "status": "FEASIBLE",
+      "gap": null,
+      "bound": null,
+      "runtime_s": 0.0005120000059832819
+    },
+    "per_minute": {
+      "kpi": 35.658683447042776,
+      "natural": 113.25275388031342,
+      "expected_completed": 148.9114373273562,
+      "harmful": 0,
+      "minutes": 900,
+      "cost_k": 1190.6999999999987,
+      "supported": 215,
+      "drop_before_pct": 77.34944922393731,
+      "drop_after_pct": 70.21771253452874,
+      "objective": 30.708531501243083,
+      "status": "FEASIBLE",
+      "gap": null,
+      "bound": null,
+      "runtime_s": 0.0016359000001102686
+    },
+    "solve": {
+      "kpi": 35.84351250329531,
+      "natural": 113.25275388031342,
+      "expected_completed": 149.09626638360874,
+      "harmful": 0,
+      "minutes": 900,
+      "cost_k": 1204.5999999999985,
+      "supported": 210,
+      "drop_before_pct": 77.34944922393731,
+      "drop_after_pct": 70.18074672327825,
+      "objective": 30.788449698637717,
+      "status": "OPTIMAL",
+      "gap": 0.0,
+      "bound": 30.788449698637717,
+      "runtime_s": 0.004985899999155663
+    }
+  },
+  "delta": 16.69178793534319,
+  "delta_pct": 87.1555346157948,
+  "violations": 0,
+  "example": {
+    "selected": "Hồ sơ 9, bước Xác nhận, kênh chat, đợi 0 giờ. Dùng 4 phút, tăng 0.156 lượt kỳ vọng.",
+    "rejected": "Hồ sơ 0 không có lựa chọn hợp lệ. Đồng ý 0, đã liên hệ 0 lần, chờ 6 giờ."
+  },
+  "disclaimer": "Mô phỏng độc lập • dữ liệu giả lập • chưa được VietinBank xác nhận",
+  "run": "20261226T190327Z_snapshot_d97c66fd",
+  "wall": 0.02501739999570418,
+  "seed": 42,
+  "n": 500,
+  "profile": "small",
+  "code_hash": "72d6b333f3bb9c0af7cf787e7b12c47b9dd203c0f9429e6d2389367c6bc2dbd2",
+  "data_hash": "1a7874a667c440c7993b72d1aed9dcbe561fa1db28bd5cad08b3dbecfa8792be",
+  "params": {
+    "minute_cost": 1.2,
+    "max_dp_cells": 35000000,
+    "minutes_per_100": 180,
+    "help_scale": 1.0,
+    "expiry_hours": 72,
+    "profile": "small",
+    "n": 500
+  },
+  "manifest": {
+    "project": "P05",
+    "seed": 42,
+    "profile": "small",
+    "run_id": "20261226T190327Z_snapshot_d97c66fd",
+    "mode": "snapshot",
+    "as_of": "2026-09-30T23:59:00+07:00",
+    "disclaimer": "Mô phỏng độc lập • dữ liệu giả lập • chưa được VietinBank xác nhận",
+    "started": "2026-12-26T19:03:27.746280+00:00",
+    "code_hash": "72d6b333f3bb9c0af7cf787e7b12c47b9dd203c0f9429e6d2389367c6bc2dbd2",
+    "command": [
+      "python",
+      "lab.py",
+      "run",
+      "P05",
+      "--profile",
+      "small",
+      "--seed",
+      "42"
+    ],
+    "state": "VERIFIED",
+    "exit_code": 0,
+    "decisions": {
+      "baseline": "dd514a0e2fa50fe380b785f01eb436f2f01410edd33732464b147a78efdb95e1",
+      "per_minute": "c26967c96c369093eb74affe057991910420fffedca74b53a345e7b0ffa755e0",
+      "solve": "a7146fe11955e8023f5b5633597045ce2e74023d746470512db045632f72eb5f"
+    },
+    "timing_s": {
+      "generate": 0.006680300000880379,
+      "write": 0.0022514000011142343,
+      "baseline": 0.0005120000059832819,
+      "per_minute": 0.0016359000001102686,
+      "solve": 0.004985899999155663,
+      "validate": 0.0036481999995885417,
+      "evaluate": 0.0017802000002120622
+    },
+    "config_hash": "c58264ae0f897346b29e0725813c647d9ce003e5fe0263622ba5be8d17817a62",
+    "n": 500,
+    "methods": [
+      "baseline",
+      "per_minute",
+      "solve"
+    ],
+    "data_hash": "1a7874a667c440c7993b72d1aed9dcbe561fa1db28bd5cad08b3dbecfa8792be",
+    "metrics_hash": "9f6e1971cce171e0afea93ae7d40d1486b7f207d6749c1abad92acdb0a0dde18",
+    "test_report_hash": "997c012253d36acbe75b423d40a8571c44db6f2e15103cdd92b8c494f03608e3",
+    "validator_hash": "4bf3b6efe5c64db48cdcc1882957d03982f29bd1527d085f3579c6196b114d8e",
+    "wall_s": 0.02501739999570418,
+    "cpu_s": 0.03125,
+    "resources": {
+      "process_peak_MiB": 77.94,
+      "python": "3.10.7",
+      "os": "Windows",
+      "numpy": "2.2.6",
+      "scipy": "1.15.3",
+      "threads_requested": 1,
+      "logical_cpu": 12,
+      "ram_MiB": 32600
+    }
+  },
+  "validator": {
+    "violations": 0,
+    "issues": {
+      "baseline": [],
+      "per_minute": [],
+      "solve": []
+    }
+  },
+  "decision_sample": {
+    "baseline": [
+      {
+        "id": 141,
+        "stage": 0,
+        "channel": "call",
+        "wait": 0
+      },
+      {
+        "id": 150,
+        "stage": 3,
+        "channel": "call",
+        "wait": 0
+      },
+      {
+        "id": 190,
+        "stage": 2,
+        "channel": "call",
+        "wait": 0
+      }
+    ],
+    "per_minute": [
+      {
+        "id": 439,
+        "stage": 3,
+        "channel": "chat",
+        "wait": 0
+      },
+      {
+        "id": 158,
+        "stage": 3,
+        "channel": "chat",
+        "wait": 0
+      },
+      {
+        "id": 481,
+        "stage": 3,
+        "channel": "chat",
+        "wait": 0
+      }
+    ],
+    "solve": [
+      {
+        "id": 9,
+        "stage": 2,
+        "channel": "chat",
+        "wait": 0
+      },
+      {
+        "id": 10,
+        "stage": 2,
+        "channel": "chat",
+        "wait": 24
+      },
+      {
+        "id": 11,
+        "stage": 3,
+        "channel": "call",
+        "wait": 0
+      }
+    ]
+  }
+}

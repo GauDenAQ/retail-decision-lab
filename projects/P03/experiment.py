@@ -1,14 +1,16 @@
 """Development only. Compare policies under the SAME actual cash-flow convention."""
-from copy import deepcopy
+
 import csv
-from datetime import datetime, timezone
 import math
-from pathlib import Path
 import time
+from copy import deepcopy
+from datetime import datetime, timezone
+from pathlib import Path
 
 from retail_lab import DISCLAIMER
 from retail_lab.engine import code_hash, config, digest, dump, execute, read, write
 from retail_lab.world import make_world
+
 from . import audit, model
 from .funding import selected_clients
 
@@ -18,9 +20,13 @@ def run():
     base.mkdir(parents=True)
     rows = []
     scenarios = {
-        "default": {}, "tight": {"budget_bp": 2.5}, "wide": {"budget_bp": 10.},
-        "inversion": {"curve_bp": -80.}, "market_up": {"market_bp": 120.},
-        "low_spread": {"spread_bp": 65.}, "less_sensitive": {"sensitivity": .55},
+        "default": {},
+        "tight": {"budget_bp": 2.5},
+        "wide": {"budget_bp": 10.0},
+        "inversion": {"curve_bp": -80.0},
+        "market_up": {"market_bp": 120.0},
+        "low_spread": {"spread_bp": 65.0},
+        "less_sensitive": {"sensitivity": 0.55},
     }
     for seed in (17, 42, 59):
         for name, overrides in scenarios.items():
@@ -29,17 +35,27 @@ def run():
             a = s["methods"]["solve"]
             if name == "default":
                 reference = s["methods"]["baseline"]["kpi"]
-            rows.append(dict(seed=seed, scenario=name, status=a["status"], forecast=a["objective"],
-                             kpi=a["kpi"], time_s=a["runtime_s"], reserved_k=a["reserved_k"],
-                             baseline=s["methods"]["baseline"]["kpi"], violations=s["violations"]))
+            rows.append(
+                dict(
+                    seed=seed,
+                    scenario=name,
+                    status=a["status"],
+                    forecast=a["objective"],
+                    kpi=a["kpi"],
+                    time_s=a["runtime_s"],
+                    reserved_k=a["reserved_k"],
+                    baseline=s["methods"]["baseline"]["kpi"],
+                    violations=s["violations"],
+                )
+            )
         cfg = config(model, "small")
         w, truth = make_world(cfg["n"], seed)
         actual = model.generate(w, cfg)
         for name in ("ignore_shift", "ignore_natural_cost", "flat_curve"):
             if name == "ignore_shift":
-                assumption = model.generate(w, dict(cfg, shift=0.))
+                assumption = model.generate(w, dict(cfg, shift=0.0))
             elif name == "flat_curve":
-                assumption = model.generate(w, dict(cfg, curve_bp=0.))
+                assumption = model.generate(w, dict(cfg, curve_bp=0.0))
             else:
                 assumption = deepcopy(actual)
                 for q in assumption["choices"]:
@@ -50,8 +66,13 @@ def run():
             decision = model.solve(assumption, cfg)
             elapsed = time.perf_counter() - start
             f = [x for _, _, x in selected_clients(actual, decision)]
-            checkable = dict(decision, objective=math.fsum(x["value"] for x in f),
-                             status="FEASIBLE", bound=None, gap=None)
+            checkable = dict(
+                decision,
+                objective=math.fsum(x["value"] for x in f),
+                status="FEASIBLE",
+                bound=None,
+                gap=None,
+            )
             folder = base / f"{seed}_{name}" / "P03"
             folder.mkdir(parents=True)
             write(folder / "config.json", cfg)
@@ -65,13 +86,33 @@ def run():
             a = model.evaluate(actual, checkable, truth, cfg)
             write(folder / "metrics.json", a)
             write(folder / "validator.json", {"issues": errors, "violations": len(errors)})
-            write(folder / "run_manifest.json", dict(disclaimer=DISCLAIMER, project="P03",
-                  profile="small", seed=seed, code_hash=code_hash("P03"), data_hash=digest(dump(actual)),
-                  mode=name, command="python -m projects.P03.experiment", exit_code=0))
-            rows.append(dict(seed=seed, scenario=name, status=checkable["status"],
-                             forecast=checkable["objective"], kpi=a["kpi"], time_s=elapsed,
-                             reserved_k=a["reserved_k"],
-                             baseline=reference, violations=len(errors)))
+            write(
+                folder / "run_manifest.json",
+                dict(
+                    disclaimer=DISCLAIMER,
+                    project="P03",
+                    profile="small",
+                    seed=seed,
+                    code_hash=code_hash("P03"),
+                    data_hash=digest(dump(actual)),
+                    mode=name,
+                    command="python -m projects.P03.experiment",
+                    exit_code=0,
+                ),
+            )
+            rows.append(
+                dict(
+                    seed=seed,
+                    scenario=name,
+                    status=checkable["status"],
+                    forecast=checkable["objective"],
+                    kpi=a["kpi"],
+                    time_s=elapsed,
+                    reserved_k=a["reserved_k"],
+                    baseline=reference,
+                    violations=len(errors),
+                )
+            )
     with (base / "study.csv").open("w", encoding="utf-8-sig", newline="") as stream:
         writer = csv.DictWriter(stream, fieldnames=rows[0])
         writer.writeheader()
@@ -79,8 +120,11 @@ def run():
     print(DISCLAIMER)
     print(base)
     for row in rows:
-        print(row["seed"], row["scenario"], *(round(row[k], 3) for k in
-                                             ("forecast", "kpi", "baseline", "reserved_k")))
+        print(
+            row["seed"],
+            row["scenario"],
+            *(round(row[k], 3) for k in ("forecast", "kpi", "baseline", "reserved_k")),
+        )
 
 
 if __name__ == "__main__":

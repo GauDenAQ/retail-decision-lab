@@ -1,0 +1,263 @@
+{
+  "project": "P02",
+  "title": "Thiết kế gói dịch vụ và phí",
+  "unit": "nghìn đồng/12 tháng",
+  "kpi": "Lãi đóng góp tăng thêm",
+  "methods": {
+    "baseline": {
+      "kpi": -23154.41509298863,
+      "new_customers": 156.0483953930077,
+      "waived_ratio": 0.9043106692814449,
+      "tier_customers": [
+        105.57133591262408,
+        50.477059480383616
+      ],
+      "retained_legacy": 368.42981982371856,
+      "unbundled": 277.84296459695355,
+      "inactive": 197.67882018632025,
+      "displaced_legacy": 68.41447936344821,
+      "reactivated": 36.19793015583404,
+      "fees_k": 5946.3360862417085,
+      "benefits_k": 12092.58714724692,
+      "stimulated_spend_k": 494395.54958124825,
+      "overhead_k": 20400.0,
+      "negative_profiles": 947,
+      "objective": -24420.671063568298,
+      "status": "FEASIBLE",
+      "gap": null,
+      "bound": null,
+      "runtime_s": 0.00031999999919207767
+    },
+    "separate": {
+      "kpi": -12460.452882386457,
+      "new_customers": 125.26883641422593,
+      "waived_ratio": 0.5446253390879139,
+      "tier_customers": [
+        93.15127354808402,
+        32.11756286614191
+      ],
+      "retained_legacy": 381.9982666072109,
+      "unbundled": 287.9156721913622,
+      "inactive": 204.81722478720093,
+      "displaced_legacy": 54.84603257995586,
+      "reactivated": 29.059525554953364,
+      "fees_k": 14669.378276861997,
+      "benefits_k": 9104.725049597575,
+      "stimulated_spend_k": 371573.75126790244,
+      "overhead_k": 20400.0,
+      "negative_profiles": 867,
+      "objective": -10556.737022026544,
+      "status": "FEASIBLE",
+      "gap": null,
+      "bound": null,
+      "runtime_s": 0.0013986999983899295
+    },
+    "coordinate": {
+      "kpi": -12460.452882386457,
+      "new_customers": 125.26883641422593,
+      "waived_ratio": 0.5446253390879139,
+      "tier_customers": [
+        93.15127354808402,
+        32.11756286614191
+      ],
+      "retained_legacy": 381.9982666072109,
+      "unbundled": 287.9156721913622,
+      "inactive": 204.81722478720093,
+      "displaced_legacy": 54.84603257995586,
+      "reactivated": 29.059525554953364,
+      "fees_k": 14669.378276861997,
+      "benefits_k": 9104.725049597575,
+      "stimulated_spend_k": 371573.75126790244,
+      "overhead_k": 20400.0,
+      "negative_profiles": 867,
+      "objective": -10556.737022026544,
+      "status": "FEASIBLE",
+      "gap": null,
+      "bound": null,
+      "runtime_s": 0.005431099998531863
+    },
+    "solve": {
+      "kpi": -12460.452882386457,
+      "new_customers": 125.26883641422593,
+      "waived_ratio": 0.5446253390879139,
+      "tier_customers": [
+        93.15127354808402,
+        32.11756286614191
+      ],
+      "retained_legacy": 381.9982666072109,
+      "unbundled": 287.9156721913622,
+      "inactive": 204.81722478720093,
+      "displaced_legacy": 54.84603257995586,
+      "reactivated": 29.059525554953364,
+      "fees_k": 14669.378276861997,
+      "benefits_k": 9104.725049597575,
+      "stimulated_spend_k": 371573.75126790244,
+      "overhead_k": 20400.0,
+      "negative_profiles": 867,
+      "objective": -10556.737022026544,
+      "status": "OPTIMAL",
+      "gap": 0.0,
+      "bound": -10556.737022026544,
+      "runtime_s": 0.007797799997206312
+    }
+  },
+  "delta": 10693.962210602174,
+  "delta_pct": null,
+  "violations": 0,
+  "example": {
+    "selected": "Hồ sơ 395 có số dư 56,013.7, đạt ngưỡng 30,000.0 nghìn. Gói Giao dịch có xác suất chọn 19.9%, phí thực thu nếu chọn 0 nghìn/tháng.",
+    "rejected": "Giữ mọi điều kiện khác và đổi phí niêm yết Giao dịch từ 15 sang 25 nghìn/tháng làm lãi dự báo cả danh mục thay đổi -904.82 nghìn trong 12 tháng."
+  },
+  "disclaimer": "Mô phỏng độc lập • dữ liệu giả lập • chưa được VietinBank xác nhận",
+  "run": "20261226T190327Z_snapshot_52f20136",
+  "wall": 0.06488759999774629,
+  "seed": 42,
+  "n": 1000,
+  "profile": "small",
+  "code_hash": "8fc43eed4f27f21e12ce675d04510bd162df78fe91773487cbf736c64efdcd22",
+  "data_hash": "fb2d641867011e220a2c7a5e4e5675f6ba884ccc994bda75325a88ace8bb17bd",
+  "params": {
+    "elasticity": 1.8,
+    "waiver_scale": 1.0,
+    "usage": 1.0,
+    "fee_scale": 1.0,
+    "max_tiers": 3,
+    "overhead": 0.85,
+    "profile": "small",
+    "n": 1000
+  },
+  "manifest": {
+    "project": "P02",
+    "seed": 42,
+    "profile": "small",
+    "run_id": "20261226T190327Z_snapshot_52f20136",
+    "mode": "snapshot",
+    "as_of": "2026-09-30T23:59:00+07:00",
+    "disclaimer": "Mô phỏng độc lập • dữ liệu giả lập • chưa được VietinBank xác nhận",
+    "started": "2026-12-26T19:03:27.046278+00:00",
+    "code_hash": "8fc43eed4f27f21e12ce675d04510bd162df78fe91773487cbf736c64efdcd22",
+    "command": [
+      "python",
+      "lab.py",
+      "run",
+      "P02",
+      "--profile",
+      "small",
+      "--seed",
+      "42",
+      "--set",
+      "elasticity=1.8",
+      "--set",
+      "waiver_scale=1.0"
+    ],
+    "state": "VERIFIED",
+    "exit_code": 0,
+    "decisions": {
+      "baseline": "3f99f2fd2549bdd4a632e5c084d8f6b790a05949392a3a2e6a16cf5548b488f0",
+      "separate": "e8fc61c735eb4e4bca2a1b58fe11b44fdafc1c45dfd8de026595ec03549acab4",
+      "coordinate": "e098b0d37a35f3f631e9cdccc9b6d88e72ee77ad587021783fcd1c9c71a0c2db",
+      "solve": "ac24234ca85f571ff41aa740fbcb17d9f3d9400a045f77329d0dcb1b4bc1bb8d"
+    },
+    "timing_s": {
+      "generate": 0.0007299000062630512,
+      "write": 0.0020850999862886965,
+      "baseline": 0.00031999999919207767,
+      "separate": 0.0013986999983899295,
+      "coordinate": 0.005431099998531863,
+      "solve": 0.007797799997206312,
+      "validate": 0.04137389999959851,
+      "evaluate": 0.0022438000014517456
+    },
+    "config_hash": "11432547eb3b9d18f09bff91de8152f6663bfb6000d8fe570f131193e45a3362",
+    "n": 1000,
+    "methods": [
+      "baseline",
+      "separate",
+      "coordinate",
+      "solve"
+    ],
+    "data_hash": "fb2d641867011e220a2c7a5e4e5675f6ba884ccc994bda75325a88ace8bb17bd",
+    "metrics_hash": "d3a888f3503a0a056cb154fc6f1fa562c804fd66ab9c1ae0d562966c6bc028bc",
+    "test_report_hash": "997c012253d36acbe75b423d40a8571c44db6f2e15103cdd92b8c494f03608e3",
+    "validator_hash": "58f48322d3c9a489a53963d637843ecb51b85bcc35e6b8d343e91f37aad14a19",
+    "wall_s": 0.06488759999774629,
+    "cpu_s": 0.078125,
+    "resources": {
+      "process_peak_MiB": 77.94,
+      "python": "3.10.7",
+      "os": "Windows",
+      "numpy": "2.2.6",
+      "scipy": "1.15.3",
+      "threads_requested": 1,
+      "logical_cpu": 12,
+      "ram_MiB": 32600
+    }
+  },
+  "validator": {
+    "violations": 0,
+    "issues": {
+      "baseline": [],
+      "separate": [],
+      "coordinate": [],
+      "solve": []
+    }
+  },
+  "decision_sample": {
+    "baseline": [
+      {
+        "tier": 1,
+        "fee": 25.0,
+        "waiver": 15000.0,
+        "benefit": 1
+      },
+      {
+        "tier": 2,
+        "fee": 65.0,
+        "waiver": 45000.0,
+        "benefit": 1
+      }
+    ],
+    "separate": [
+      {
+        "tier": 1,
+        "fee": 15.0,
+        "waiver": 30000.0,
+        "benefit": 1
+      },
+      {
+        "tier": 2,
+        "fee": 49.0,
+        "waiver": 70000.0,
+        "benefit": 1
+      }
+    ],
+    "coordinate": [
+      {
+        "tier": 1,
+        "fee": 15.0,
+        "waiver": 30000.0,
+        "benefit": 1
+      },
+      {
+        "tier": 2,
+        "fee": 49.0,
+        "waiver": 70000.0,
+        "benefit": 1
+      }
+    ],
+    "solve": [
+      {
+        "tier": 1,
+        "fee": 15.0,
+        "waiver": 30000.0,
+        "benefit": 1
+      },
+      {
+        "tier": 2,
+        "fee": 49.0,
+        "waiver": 70000.0,
+        "benefit": 1
+      }
+    ]
+  }
+}

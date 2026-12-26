@@ -1,0 +1,284 @@
+{
+  "project": "P02",
+  "title": "Thiết kế gói dịch vụ và phí",
+  "unit": "nghìn đồng/12 tháng",
+  "kpi": "Lãi đóng góp tăng thêm",
+  "methods": {
+    "baseline": {
+      "kpi": -8620.744131674479,
+      "new_customers": 189.4412489387561,
+      "waived_ratio": 0.7338883543932325,
+      "tier_customers": [
+        124.5850177473516,
+        64.8562311914045
+      ],
+      "retained_legacy": 353.86578000903546,
+      "unbundled": 266.77058147905615,
+      "inactive": 189.92238957315226,
+      "displaced_legacy": 82.97851917813125,
+      "reactivated": 43.95436076900204,
+      "fees_k": 23492.445303341425,
+      "benefits_k": 15016.038474888488,
+      "stimulated_spend_k": 573328.9015652568,
+      "overhead_k": 20400.0,
+      "negative_profiles": 658,
+      "objective": -4573.34679872997,
+      "status": "FEASIBLE",
+      "gap": null,
+      "bound": null,
+      "runtime_s": 0.0003085999996983446
+    },
+    "separate": {
+      "kpi": 7757.178171670263,
+      "new_customers": 214.70711890737118,
+      "waived_ratio": 0.4025194857351979,
+      "tier_customers": [
+        113.57517132261805,
+        70.02625350760393,
+        31.105694077149195
+      ],
+      "retained_legacy": 342.6272384672033,
+      "unbundled": 258.44712562726806,
+      "inactive": 184.2185169981575,
+      "displaced_legacy": 94.21706071996343,
+      "reactivated": 49.65823334399681,
+      "fees_k": 66167.87050227736,
+      "benefits_k": 35023.25525739079,
+      "stimulated_spend_k": 1065124.8887408378,
+      "overhead_k": 30600.0,
+      "negative_profiles": 472,
+      "objective": 20841.536300977306,
+      "status": "FEASIBLE",
+      "gap": null,
+      "bound": null,
+      "runtime_s": 0.001537099997221958
+    },
+    "coordinate": {
+      "kpi": 7529.748678572708,
+      "new_customers": 182.2182037113736,
+      "waived_ratio": 0.47097224784096436,
+      "tier_customers": [
+        83.84103812323792,
+        73.34769963315611,
+        25.029465954979564
+      ],
+      "retained_legacy": 356.8350739444161,
+      "unbundled": 269.20386451605054,
+      "inactive": 191.7428578281598,
+      "displaced_legacy": 80.00922524275069,
+      "reactivated": 42.13389251399453,
+      "fees_k": 59488.51897471182,
+      "benefits_k": 27786.63439443482,
+      "stimulated_spend_k": 902820.8156942704,
+      "overhead_k": 30600.0,
+      "negative_profiles": 506,
+      "objective": 21026.52735552093,
+      "status": "FEASIBLE",
+      "gap": null,
+      "bound": null,
+      "runtime_s": 0.008886199997505173
+    },
+    "solve": {
+      "kpi": 7529.748678572708,
+      "new_customers": 182.2182037113736,
+      "waived_ratio": 0.47097224784096436,
+      "tier_customers": [
+        83.84103812323792,
+        73.34769963315611,
+        25.029465954979564
+      ],
+      "retained_legacy": 356.8350739444161,
+      "unbundled": 269.20386451605054,
+      "inactive": 191.7428578281598,
+      "displaced_legacy": 80.00922524275069,
+      "reactivated": 42.13389251399453,
+      "fees_k": 59488.51897471182,
+      "benefits_k": 27786.63439443482,
+      "stimulated_spend_k": 902820.8156942704,
+      "overhead_k": 30600.0,
+      "negative_profiles": 506,
+      "objective": 21026.52735552093,
+      "status": "OPTIMAL",
+      "gap": 0.0,
+      "bound": 21026.52735552093,
+      "runtime_s": 0.007827100002032239
+    }
+  },
+  "delta": 16150.492810247186,
+  "delta_pct": null,
+  "violations": 0,
+  "example": {
+    "selected": "Hồ sơ 395 có số dư 56,013.7, đạt ngưỡng 30,000.0 nghìn. Gói Giao dịch có xác suất chọn 21.0%, phí thực thu nếu chọn 0 nghìn/tháng.",
+    "rejected": "Giữ mọi điều kiện khác và đổi phí niêm yết Giao dịch từ 39 sang 15 nghìn/tháng làm lãi dự báo cả danh mục thay đổi -7,488.73 nghìn trong 12 tháng."
+  },
+  "disclaimer": "Mô phỏng độc lập • dữ liệu giả lập • chưa được VietinBank xác nhận",
+  "run": "20261226T190326Z_snapshot_b79cbe12",
+  "wall": 0.0792721999969217,
+  "seed": 42,
+  "n": 1000,
+  "profile": "small",
+  "code_hash": "8fc43eed4f27f21e12ce675d04510bd162df78fe91773487cbf736c64efdcd22",
+  "data_hash": "fb2d641867011e220a2c7a5e4e5675f6ba884ccc994bda75325a88ace8bb17bd",
+  "params": {
+    "elasticity": 1.0,
+    "waiver_scale": 1.0,
+    "usage": 1.0,
+    "fee_scale": 1.0,
+    "max_tiers": 3,
+    "overhead": 0.85,
+    "profile": "small",
+    "n": 1000
+  },
+  "manifest": {
+    "project": "P02",
+    "seed": 42,
+    "profile": "small",
+    "run_id": "20261226T190326Z_snapshot_b79cbe12",
+    "mode": "snapshot",
+    "as_of": "2026-09-30T23:59:00+07:00",
+    "disclaimer": "Mô phỏng độc lập • dữ liệu giả lập • chưa được VietinBank xác nhận",
+    "started": "2026-12-26T19:03:26.812829+00:00",
+    "code_hash": "8fc43eed4f27f21e12ce675d04510bd162df78fe91773487cbf736c64efdcd22",
+    "command": [
+      "python",
+      "lab.py",
+      "run",
+      "P02",
+      "--profile",
+      "small",
+      "--seed",
+      "42",
+      "--set",
+      "elasticity=1.0",
+      "--set",
+      "waiver_scale=1.0"
+    ],
+    "state": "VERIFIED",
+    "exit_code": 0,
+    "decisions": {
+      "baseline": "1f7b63fb384ae1f5eedb0a3d7e2d2f3613320d15159a506aadbca1ee70d6f4f4",
+      "separate": "6b0cb615eba98ecc5b4a57a6a7bfb2855178fc84594e1236052926fba0a6023b",
+      "coordinate": "5da50c2efb57333ded9d815c5313fe3ca478db1c51ce5f2c238fb97d9a74dfc6",
+      "solve": "e83aaaacd85c6f22e6d7c08a2568fab94e133d3223235a518dc3a14280d9fc80"
+    },
+    "timing_s": {
+      "generate": 0.0007140999950934201,
+      "write": 0.002174000008380972,
+      "baseline": 0.0003085999996983446,
+      "separate": 0.001537099997221958,
+      "coordinate": 0.008886199997505173,
+      "solve": 0.007827100002032239,
+      "validate": 0.05219119999674149,
+      "evaluate": 0.002334800003154669
+    },
+    "config_hash": "c79653b0e135c55820648924963cca09280b18875f96a83fe5a4094383c771a8",
+    "n": 1000,
+    "methods": [
+      "baseline",
+      "separate",
+      "coordinate",
+      "solve"
+    ],
+    "data_hash": "fb2d641867011e220a2c7a5e4e5675f6ba884ccc994bda75325a88ace8bb17bd",
+    "metrics_hash": "8135eb60a6a16d20ed8a0855672c5edd039c167da44f49e70eae57b125e1f9fd",
+    "test_report_hash": "997c012253d36acbe75b423d40a8571c44db6f2e15103cdd92b8c494f03608e3",
+    "validator_hash": "58f48322d3c9a489a53963d637843ecb51b85bcc35e6b8d343e91f37aad14a19",
+    "wall_s": 0.0792721999969217,
+    "cpu_s": 0.09375,
+    "resources": {
+      "process_peak_MiB": 77.94,
+      "python": "3.10.7",
+      "os": "Windows",
+      "numpy": "2.2.6",
+      "scipy": "1.15.3",
+      "threads_requested": 1,
+      "logical_cpu": 12,
+      "ram_MiB": 32600
+    }
+  },
+  "validator": {
+    "violations": 0,
+    "issues": {
+      "baseline": [],
+      "separate": [],
+      "coordinate": [],
+      "solve": []
+    }
+  },
+  "decision_sample": {
+    "baseline": [
+      {
+        "tier": 1,
+        "fee": 25.0,
+        "waiver": 15000.0,
+        "benefit": 1
+      },
+      {
+        "tier": 2,
+        "fee": 65.0,
+        "waiver": 45000.0,
+        "benefit": 1
+      }
+    ],
+    "separate": [
+      {
+        "tier": 1,
+        "fee": 25.0,
+        "waiver": 30000.0,
+        "benefit": 2
+      },
+      {
+        "tier": 2,
+        "fee": 49.0,
+        "waiver": 70000.0,
+        "benefit": 2
+      },
+      {
+        "tier": 3,
+        "fee": 95.0,
+        "waiver": 120000.0,
+        "benefit": 2
+      }
+    ],
+    "coordinate": [
+      {
+        "tier": 1,
+        "fee": 39.0,
+        "waiver": 30000.0,
+        "benefit": 2
+      },
+      {
+        "tier": 2,
+        "fee": 49.0,
+        "waiver": 70000.0,
+        "benefit": 2
+      },
+      {
+        "tier": 3,
+        "fee": 95.0,
+        "waiver": 120000.0,
+        "benefit": 1
+      }
+    ],
+    "solve": [
+      {
+        "tier": 1,
+        "fee": 39.0,
+        "waiver": 30000.0,
+        "benefit": 2
+      },
+      {
+        "tier": 2,
+        "fee": 49.0,
+        "waiver": 70000.0,
+        "benefit": 2
+      },
+      {
+        "tier": 3,
+        "fee": 95.0,
+        "waiver": 120000.0,
+        "benefit": 1
+      }
+    ]
+  }
+}

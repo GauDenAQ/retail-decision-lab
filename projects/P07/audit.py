@@ -1,4 +1,5 @@
 """Replay saved staff actions independently of model.py."""
+
 import math
 from collections import Counter
 
@@ -38,8 +39,11 @@ def check(data: dict, decision: dict, cfg: dict) -> list[str]:
         for used, person in zip(minutes, people):
             if used > person["minutes"]:
                 errors.append("staff overload")
-            if (data["source"] == "simulation" and "shift_minutes" in cfg
-                    and person["minutes"] != cfg["shift_minutes"]):
+            if (
+                data["source"] == "simulation"
+                and "shift_minutes" in cfg
+                and person["minutes"] != cfg["shift_minutes"]
+            ):
                 errors.append("capacity mismatch")
         if not math.isclose(math.fsum(net), decision["objective"], rel_tol=1e-10, abs_tol=1e-8):
             errors.append("objective mismatch")

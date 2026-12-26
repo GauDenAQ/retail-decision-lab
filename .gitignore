@@ -21,3 +21,6 @@ node_modules/
 *.zip
 *.bundle
 research/internal.md
+tools/checkpoint.py
+tools/local_*.py
+.ruff_cache/

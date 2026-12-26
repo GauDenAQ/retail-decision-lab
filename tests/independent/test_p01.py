@@ -228,3 +228,152 @@ def test_simulation_cash_booking_eligibility_and_hidden_response(tmp_path):
     assert model.solve(data, {})["rows"] == answer["rows"]
     no_consent = model.generate({**world, "consent": np.zeros(n, bool)}, {})
     assert not model.solve(no_consent, {})["rows"]
+
+
+def test_stream_population_partition_and_eligibility():
+    import numpy as np
+    from projects.P01.stream import build_block
+
+    def rows(d):
+        offers = {}
+        for j, i in enumerate(d["id"]):
+            p = int(d["product"][j])
+            assert 0 <= p < 50 and d["consent"][i] and d["recent"][i] < d["contact_limit"]
+            family = p % 6
+            count = 9 if family < 2 else 8
+            spend = d["spend"][i] - (4000. if family == 2 else 0.)
+            assert spend >= 0.
+            assert p // 6 == int(count * spend / (spend + 6200.))
+            unit = d["fees"][d["channel"][j]] + d["gift"][p]
+            assert d["cost"][j] * 1000 == pytest.approx(round(1000 * unit))
+            key = (i + d["offset"], p, d["channel"][j], d["day"][j])
+            assert key not in offers
+            offers[key] = tuple(d[k][j] for k in ("base", "response", "value", "cost"))
+        return offers
+
+    # Cross a fixed cohort boundary using block cuts that miss that boundary.
+    data, latent = build_block(963, 89, 18123)
+    parts = [build_block(lo, n, 18123) for lo, n in ((963, 23), (986, 54), (1040, 12))]
+    merged = {k: v for d, _ in parts for k, v in rows(d).items()}
+    assert rows(data) == merged
+    assert len(merged) > 0
+    for key in ("consent", "recent", "risk", "spend"):
+        np.testing.assert_array_equal(data[key], np.concatenate([d[key] for d, _ in parts]))
+    for key, values in latent.items():
+        np.testing.assert_array_equal(values, np.concatenate([y[key] for _, y in parts]))
+
+
+def stream_optimum(data, prefix=None):
+    """Independent DP by customer. Key is three counts and whole VND committed."""
+    n = data["n"]
+    by_person = [dict() for _ in range(n)]
+    for i, ch, cost, value in zip(*(data[k] for k in ("id", "channel", "cost", "value"))):
+        offer = int(ch), round(float(cost) * 1000)
+        by_person[i][offer] = max(by_person[i].get(offer, 0.), float(value))
+    states = {(0, 0, 0, 0): 0.}
+    for i, menu in enumerate(by_person):
+        limit = min(n, ((i // prefix) + 1) * prefix) if prefix else n
+        capacity = [limit * pct // 100 for pct in (6, 15, 22)]
+        previous = states.copy()
+        for (ch, cost), net in menu.items():
+            if net <= 0.:
+                continue
+            for key, subtotal in previous.items():
+                if key[ch] >= capacity[ch] or key[3] + cost > 2500 * limit:
+                    continue
+                target = list(key)
+                target[ch] += 1
+                target[-1] += cost
+                k = tuple(target)
+                states[k] = max(states.get(k, 0.), subtotal + net)
+    return max(states.values())
+
+
+@pytest.mark.parametrize("seed", [3392, 3394])
+def test_stream_global_dp_prefix_loss_bound_and_replay(tmp_path, seed):
+    import json
+    from projects.P01 import stream
+    from .checks import persisted
+
+    n = 17
+    data, _ = stream.build_block(0, n, seed)
+    full_optimum = stream_optimum(data)
+    prefix_optimum = stream_optimum(data, 5)
+    assert prefix_optimum <= full_optimum + 1e-9
+    if seed == 3392:
+        assert prefix_optimum < full_optimum
+    else:
+        assert prefix_optimum == pytest.approx(full_optimum)
+    evidence = dict(seed=seed, population=n, block=5,
+                    oracle=full_optimum, oracle_with_prefix=prefix_optimum)
+    for block, exact in ((17, True), (5, True), (5, False)):
+        root = tmp_path / f"{block}_{int(exact)}"
+        summary = stream.execute(n, block, seed, 50, root, exact=exact)
+        assert summary["violations"] == 0 and summary["global_limits"] == [1, 2, 3, 42500]
+        records = [json.loads(line) for line in (root / "P01" / "blocks.jsonl").read_text(
+            encoding="utf-8").splitlines()]
+        assert len(records) == summary["blocks"] == (n + block - 1) // block
+        prices = records[0]["prices"]
+        assert len(prices) == 4 and min(prices) >= 0
+        assert all(prices == item["prices"] for item in records)
+        if block == n and exact:
+            assert summary["status"] == "OPTIMAL"
+            assert summary["methods"]["solve"]["objective"] == pytest.approx(full_optimum)
+        else:
+            assert summary["status"] == "FEASIBLE"
+            best = [0.] * n
+            for i, c, cost, value in zip(*(data[k] for k in ("id", "channel", "cost", "value"))):
+                best[i] = max(best[i], float(value) - prices[c] - prices[3] * cost)
+            upper = fsum(best) + fsum(x*y for x, y in zip(prices, [1, 2, 3, 42.5]))
+            assert summary["bound"] == pytest.approx(upper)
+            assert summary["bound"] >= full_optimum - 1e-8
+        for name, totals in summary["methods"].items():
+            ceiling = full_optimum if block == n else prefix_optimum
+            assert totals["objective"] <= ceiling + 1e-6
+            used = [0] * 4
+            completed = 0
+            for item in records:
+                assert item["start"] == completed
+                completed += item["size"]
+                ledger = item["methods"][name]
+                caps = [completed * pct // 100 for pct in (6, 15, 22)] + [2500 * completed]
+                assert ledger["offered"] == [x-y for x, y in zip(caps, used)]
+                for k in range(4):
+                    charge = ledger["charged"][k]
+                    assert type(charge) == int and charge >= 0
+                    used[k] += charge
+                    assert used[k] <= caps[k]
+                assert 1000 * ledger["expected_cost"] <= ledger["charged"][3] + 1e-6
+            assert used == totals["used"] and completed == n
+        assert stream.replay(root, len(records) - 1) == summary
+        evidence[root.name] = summary
+    persisted(tmp_path, f"stream_{seed}.json", evidence)
+
+
+@pytest.mark.parametrize("kind", ["config", "validator", "manifest_exit", "ledger", "metrics"])
+def test_stream_inconsistent_records(tmp_path, kind):
+    import json
+    from projects.P01 import stream
+
+    stream.execute(17, 5, 3392, 50, tmp_path, exact=False)
+    folder = tmp_path / "P01"
+    if kind == "ledger":
+        records = folder / "blocks.jsonl"
+        lines = records.read_text(encoding="utf-8").splitlines()
+        first = json.loads(lines[0])
+        first["methods"]["solve"]["charged"][3] += 1
+        lines[0] = json.dumps(first)
+        records.write_text("\n".join(lines) + "\n", encoding="utf-8")
+    else:
+        file, key, value = {
+            "manifest_exit": ("run_manifest", "exit_code", 1),
+            "config": ("config", "seed", 3393),
+            "validator": ("validator", "violations", 2),
+            "metrics": ("metrics", "status", "OPTIMAL"),
+        }[kind]
+        path = folder / (file + ".json")
+        contents = json.loads(path.read_text(encoding="utf-8"))
+        contents[key] = value
+        path.write_text(json.dumps(contents), encoding="utf-8")
+    with pytest.raises(ValueError):
+        stream.replay(tmp_path, 3)

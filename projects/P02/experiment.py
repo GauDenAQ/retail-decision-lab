@@ -1,4 +1,5 @@
 """Development-only cached enumeration, ablations and sensitivity study."""
+
 from __future__ import annotations
 
 import csv
@@ -8,10 +9,12 @@ from statistics import median
 from time import perf_counter
 
 from threadpoolctl import threadpool_limits
+
 from retail_lab import DISCLAIMER
-from retail_lab.engine import code_hash, digest, read, write, resources, dump
+from retail_lab.engine import code_hash, digest, dump, read, resources, write
 from retail_lab.world import make_world
-from . import model, audit
+
+from . import audit, model
 
 
 def main() -> None:
@@ -26,21 +29,33 @@ def main() -> None:
         "coordinate": (model.coordinate, {}, {}),
         "uncached": (model.uncached, {}, {}),
         "joint": (model.solve, {}, {}),
-        "no_fee_sensitivity": (model.solve, {"elasticity": 0.}, {}),
-        "ignore_benefits": (model.solve, {"usage": 0.}, {}),
-        "ignore_rollout": (model.solve, {"overhead": 0.}, {}),
+        "no_fee_sensitivity": (model.solve, {"elasticity": 0.0}, {}),
+        "ignore_benefits": (model.solve, {"usage": 0.0}, {}),
+        "ignore_rollout": (model.solve, {"overhead": 0.0}, {}),
         "two_tiers": (model.solve, {"max_tiers": 2}, {}),
     }
-    for name, param in [("high_usage", {"usage": 1.7}), ("broad_waiver", {"waiver_scale": .5}),
-                        ("high_elasticity", {"elasticity": 1.8}),
-                        ("higher_prices", {"fee_scale": 1.25})]:
+    for name, param in [
+        ("high_usage", {"usage": 1.7}),
+        ("broad_waiver", {"waiver_scale": 0.5}),
+        ("high_elasticity", {"elasticity": 1.8}),
+        ("higher_prices", {"fee_scale": 1.25}),
+    ]:
         comparisons[name] = (model.solve, param, param)
         comparisons[name + "_fixed"] = (model.baseline, param, param)
     seeds = [8, 17, 42]
-    manifest = dict(disclaimer=DISCLAIMER, seeds=seeds, n=250, run_id=run_id,
-                    code_hash=code_hash("P02"), startup="warm, median of 3 in same process",
-                    command="python -m projects.P02.experiment", state="RUNNING",
-                    inputs={}, versions={}, exit_code=None)
+    manifest = dict(
+        disclaimer=DISCLAIMER,
+        seeds=seeds,
+        n=250,
+        run_id=run_id,
+        code_hash=code_hash("P02"),
+        startup="warm, median of 3 in same process",
+        command="python -m projects.P02.experiment",
+        state="RUNNING",
+        inputs={},
+        versions={},
+        exit_code=None,
+    )
     write(folder / "run_manifest.json", manifest)
     stats, checks = [], []
     for seed in seeds:
@@ -69,13 +84,22 @@ def main() -> None:
         for name, (d, elapsed, cfg) in plans.items():
             test = model.evaluate(data, d, truth, cfg)
             ref = audit.recompute(disk, d["rows"], cfg, truth)
-            if abs(test["kpi"] - ref) > 1.e-6:
+            if abs(test["kpi"] - ref) > 1.0e-6:
                 raise ArithmeticError("Out-of-sample ledger mismatch")
-            stats.append(dict(seed=seed, variant=name, tiers=len(d["rows"]),
-                              estimated=d["objective"], actual=test["kpi"],
-                              uptake=test["new_customers"], waived=test["waived_ratio"],
-                              solve_ms=1000 * elapsed, examined=d["examined"],
-                              disclaimer=DISCLAIMER))
+            stats.append(
+                dict(
+                    seed=seed,
+                    variant=name,
+                    tiers=len(d["rows"]),
+                    estimated=d["objective"],
+                    actual=test["kpi"],
+                    uptake=test["new_customers"],
+                    waived=test["waived_ratio"],
+                    solve_ms=1000 * elapsed,
+                    examined=d["examined"],
+                    disclaimer=DISCLAIMER,
+                )
+            )
     manifest.update(exit_code=0, state="VERIFIED", resources=resources())
     for key, obj in [("validator", checks), ("metrics", stats), ("run_manifest", manifest)]:
         write(folder / f"{key}.json", obj)
