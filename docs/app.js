@@ -240,7 +240,7 @@ function results(pid='P01', reference){
   </div>
   ${p.study?frontier(p):''}
   <div class="actions"><a href="${gh}/raw/main/reports/Retail_Decision_Lab.docx">Tải báo cáo Word</a><a href="${gh}/raw/main/reports/Retail_Decision_Lab.pptx">Tải PowerPoint</a>
-    <small>Hai tài liệu trình bày phạm vi 12 bài chính.</small></div>
+    <small>12 bài chính và phụ lục 4 nghiên cứu mở rộng.</small></div>
  </section>`
  main.querySelectorAll('[data-pid]').forEach(button=>button.onclick=()=>{
    results(button.dataset.pid); main.querySelector('[aria-pressed=true]').focus({preventScroll:true})

@@ -8,13 +8,13 @@ Dùng [hướng dẫn cài đặt](../README.md) tại thư mục gốc. Khuyế
 
 ```sh
 python -m pip check
-python -m pytest -q
+python -m pytest -q tests projects research
 python tools/review_evidence.py
 python tools/release.py
 python reports/source/slides/verify.py
 ```
 
-Lệnh review_evidence so 13 biên bản với vân tay mã và các tệp kiểm thử độc lập. Giữ nguyên byte tệp bằng chứng khi tải về. release.py tái tính các so sánh và xuất lại [FINAL.md](../FINAL.md), [summary.csv](../runs/summary.csv) từ bằng chứng khóa. Việc chạy mã kiểm thử cũ không tạo ra một đợt đánh giá bên ngoài mới.
+Lệnh review_evidence so 13 biên bản với vân tay mã và các tệp kiểm thử độc lập. Giữ nguyên byte tệp bằng chứng khi tải về. release.py kiểm thêm bốn biên bản mở rộng, tái tính so sánh và xuất lại [FINAL.md](../FINAL.md), [summary.csv](../runs/summary.csv) từ bằng chứng khóa. Việc chạy mã kiểm thử cũ không tạo ra một đợt đánh giá bên ngoài mới. Xem [lệnh riêng cho bốn bài mở rộng](../reports/extended/README.md).
 
 ## Chạy mới từ đầu
 
@@ -24,6 +24,7 @@ python tools/evaluate.py
 python tools/reconcile.py
 python tests/test_counterchecks.py
 python tools/load_study.py
+python tools/time_limit.py
 python tests/independent/review.py all
 python tests/independent/review.py --check-latest all
 python tools/build_demo.py
@@ -33,6 +34,12 @@ python tools/build_demo.py
 - [Cấu hình](../configs/evaluation.json) tách seed phát triển 42–51 và đánh giá 3127, 9001, 62, 207, 954, 7401, 102, 811, 9037, 661. Bốn bài chính dùng cả mười, tám bài sau lấy năm đầu. Nếu đổi thuật toán sau khi xem kết quả, cần chọn trước một tập xác nhận mới và công bố thay đổi.
 - acceptance.py chạy 15 lệnh gồm kiểm tra giao diện dòng lệnh, bài học, xuất 14 bảng và 5 lượt liên thông. evaluate.py lưu đầu vào, lựa chọn và báo cáo theo đường dẫn runs / mã lượt / seed / Pxx. Mỗi lệnh in mã lượt. `python lab.py audit ĐƯỜNG_DẪN_THƯ_MỤC_PXX` đọc lại bằng chứng. reconcile.py tính độc lập từng dòng của P01, P03 và P07. test_counterchecks.py dùng bộ công thức riêng cho bốn bài chính và một ca vốn bất lợi.
 - Sau khi thay phiên bản, người đánh giá phải xem xét lại toàn bộ kết quả trước khi xuất biên bản bằng `python tools/review_evidence.py --export`. Phải tái tạo cả bộ đo tải theo khối trước khi gộp thành báo cáo mới. Tên lượt, thời gian, RAM và nghiệm hòa có thể khác. So sánh điểm, cấu hình, vi phạm và trạng thái dừng. Không lấy một lần chạy để ước lượng độ trễ đuôi.
+
+## Đối chiếu hai lần chạy
+
+Giữ nguyên kho thứ nhất. Trong bản sao thứ hai đã cài cùng phụ thuộc, chạy `python tools/evaluate.py` và `python extended.py evaluate`. Từ kho thứ nhất, chạy `python tools/reproduce_check.py "../ban-sao-thu-hai" --output runs/comparison.json`, thay đường dẫn bằng thư mục thật. Công cụ từ chối bản sao có cùng mã lượt. Công cụ so vân tay phiên bản, tham số, seed, dữ liệu, từng tệp quyết định, điểm theo phương pháp và trạng thái dừng của bộ giải đề xuất. Mã thoát khác 0 nếu có sai khác, kể cả hai nghiệm khác nhau cho cùng điểm.
+
+Trong [lần chạy kiểm chứng](../reports/reproduction.json) trên cùng máy Windows, hai môi trường Python 3.10.7 dùng cùng bản khóa. Cả 100 kịch bản và 335 tệp quyết định khớp. Khác biệt thời gian và RAM không được tính vào kiểm tra này. Kết quả này chưa kiểm tra khả năng tái lập từng byte giữa các hệ điều hành.
 
 ## Kiểm tra 10 triệu khách theo khối
 

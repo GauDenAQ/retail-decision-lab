@@ -8,6 +8,8 @@
 
 [Đối chiếu cả 16 bài](https://gaudenaq.github.io/retail-decision-lab/#results) · [Bốn bài mở rộng](reports/extended/README.md) · [Các bản phát hành](https://github.com/GauDenAQ/retail-decision-lab/releases)
 
+**16 bài toán, 100 lượt so sánh ghép cặp.** So với đối chứng có điểm trung bình cao nhất trong từng bài, 11 phương án có trung bình cao hơn, 2 bằng nhau và 3 thấp hơn (P08, P09, P13). [Lần chạy lại trong môi trường sạch](reports/reproduction.json) cho cùng dữ liệu, 335 tệp quyết định trùng khớp và cùng điểm số.
+
 ## Chạy nhanh
 
 Tải kho hoặc clone bằng Git. Mở PowerShell tại gốc kho trên Windows với Python 3.10 x64. Các lệnh dùng trực tiếp Python trong môi trường ảo.
@@ -21,7 +23,7 @@ py -3.10 -m venv .venv
 
 Trên Linux, chạy `python3.10 -m venv .venv`, `source .venv/bin/activate`, `python -m pip install -r requirements.lock` rồi `python lab.py demo`. Mở [127.0.0.1](http://127.0.0.1:8765/) nếu trình duyệt chưa tự bật. Dừng bằng Ctrl+C. Trên Windows thay `python` dưới đây bằng `.\.venv\Scripts\python.exe` nếu chưa kích hoạt môi trường.
 
-Trang công khai cho đổi giữa 44 kết quả đã tính và tự giải một ví dụ trong trình duyệt. Bản cục bộ chạy bộ giải mới khi bấm tính lại. Chọn P01, đổi ngân sách và tỷ lệ được gọi, xem lý do chọn một khách và mở bằng chứng JSON. Không nhập dữ liệu thật.
+Trên Windows, sau khi cài đặt, có thể nhấp đúp [Open_Lab.cmd](Open_Lab.cmd) để mở ứng dụng trên một cổng còn trống. Trang công khai cho đổi giữa 44 kết quả đã tính và tự giải một ví dụ trong trình duyệt. Bản cục bộ chạy bộ giải mới khi bấm tính lại. Chọn P01, đổi ngân sách và tỷ lệ được gọi, xem lý do chọn một khách và mở bằng chứng JSON. Không nhập dữ liệu thật.
 
 ## What is being measured?
 
@@ -56,7 +58,7 @@ python lab.py exercise P01 --new
 python lab.py demo
 ```
 
-Lần chạy mới sinh thư mục riêng dưới `runs/`. Mở `metrics.json`, `validator.json`, `solve.json` rồi xem phiên bản trong `run_manifest.json`. Lệnh report ghi `runs/latest.csv` theo những lượt chạy cục bộ. [Bảng nghiệm thu](runs/summary.csv) giữ riêng 80 cặp đánh giá. Xem [cách tái tạo](docs/REPRODUCE.md) để kiểm tra thí nghiệm, tệp quyết định và tải 10 triệu.
+Lần chạy mới sinh thư mục riêng dưới `runs/`. Mở `metrics.json`, `validator.json`, `solve.json` rồi xem phiên bản trong `run_manifest.json`. Lệnh report ghi `runs/latest.csv` theo những lượt chạy cục bộ của 12 bài chính. [Bảng nghiệm thu](runs/summary.csv) gồm 16 bài với 100 lượt đánh giá. Xem [cách tái tạo](docs/REPRODUCE.md) để kiểm tra thí nghiệm, tệp quyết định và tải 10 triệu.
 
 **11/12 phương án** vượt quy tắc ban đầu về điểm trung bình. Chọn đối chứng có trung bình cao nhất trong từng bài thì còn **8 cao hơn, 2 hòa, 2 thấp hơn**. P08 và P09 thấp hơn. P04 đáp ứng giới hạn lúc lập phương án nhưng vượt vốn trong 6/10 kịch bản ẩn. Không suy diễn kết quả thành doanh thu, mức tiết kiệm hay quyết định tín dụng.
 
@@ -65,6 +67,15 @@ Lần chạy mới sinh thư mục riêng dưới `runs/`. Mở `metrics.json`, 
 Mở thẻ **Đối chiếu** để chọn từng bài và đổi quy tắc so sánh. Bốn biểu đồ đầu bổ sung thời gian giải và nguồn lực trên mẫu phát triển riêng. Bốn bài mới có 20 lượt đánh giá, tách khỏi 80 lượt gốc. Dùng `python extended.py list`, `python extended.py verify all --profile smoke` và `python extended.py report`. Chạy lại một trường hợp bằng `python extended.py run P16 --profile standard --seed 43 --set cut_pct=50`.
 
 [P13 · Tồn quỹ](projects/P13/README.md) · [P14 · Điểm phục vụ](projects/P14/README.md) · [P15 · Cảnh báo sớm](projects/P15/README.md) · [P16 · Lịch đầu tư](projects/P16/README.md) · [Bảng kết quả](reports/extended/summary.csv) · [Kiểm định](research/EXTENDED_QA.md)
+
+## Vì sao phương án đề xuất có thể thua?
+
+Sau khi khóa điểm, nhóm dùng 20 seed mới cho mỗi câu hỏi dưới đây. Các thí nghiệm này tách khỏi 100 lượt công bố ban đầu.
+
+- [P04](research/p04_buffer/README.md) · Dành bao nhiêu vốn dự phòng khi mức sử dụng thay đổi?
+- [P08](research/p08_followup/README.md) · Tăng số kịch bản huấn luyện có giúp kiểm soát tổn thất ở phần đuôi phân phối?
+- [P09](research/p09_followup/README.md) · Kết quả phụ thuộc vào lịch ca hay thứ tự nhận hồ sơ?
+- [P13](research/p13_followup/README.md) · Khi nào thêm hai bó dự trữ làm tăng chi phí?
 
 ## Tài liệu cho từng người đọc
 

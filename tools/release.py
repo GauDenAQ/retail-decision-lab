@@ -1,7 +1,11 @@
 """Build the release report from portable evidence after technical review."""
 
 from pathlib import Path
-import csv, math, os, statistics, sys
+import csv
+import math
+import os
+import statistics
+import sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import lab  # noqa: F401
@@ -194,12 +198,18 @@ def summarize_project(pid, group):
     )
 
 
-def document(rows, projects, loads, acceptance, checks):
+def document(rows, projects, loads, acceptance, checks, extra):
     wins = sum(r["delta"] > 1e-8 for r in rows)
     losses = sum(r["delta"] < -1e-8 for r in rows)
     lines = [
         "# Báo cáo nghiệm thu · Retail Decision Lab",
         f"**{DISCLAIMER}**",
+        f"**{len(rows) + len(extra)} bài đạt kiểm thử kỹ thuật trong hai đợt, gồm 12 bài chính và 4 bài mở rộng.** "
+        f"Trên {sum(r['pairs'] for r in rows + extra)} lượt đánh giá ghép cặp, "
+        f"{sum(r['delta'] > 1e-8 for r in rows + extra)} phương án có điểm trung bình cao hơn đối chứng mạnh nhất của từng bài, "
+        f"{sum(abs(r['delta']) <= 1e-8 for r in rows + extra)} hòa và {sum(r['delta'] < -1e-8 for r in rows + extra)} thấp hơn. "
+        "[Bảng đối chiếu tương tác](https://gaudenaq.github.io/retail-decision-lab/#results) · [Phụ lục P13–P16](reports/extended/README.md)",
+        "## Đợt đầu · 12 bài chính",
         f"**{len(rows)}/12 bài đạt kỹ thuật và khớp kiểm định độc lập trong nhóm agent.** "
         f"{sum(r['pairs'] for r in rows)} cặp trên thế giới mô phỏng mới, "
         f"{sum(r['violations'] for r in rows)} vi phạm ràng buộc lúc ra quyết định. "
@@ -276,7 +286,29 @@ def document(rows, projects, loads, acceptance, checks):
             num(t["n"], 0) + " / " + num(t["wall_s"], 3) for t in loads["runs"] if t["project"] == p
         ]
         lines[-1] += f"\n| {p} | " + " | ".join(cells) + f" | [CSV](projects/{p}/study.csv) |"
+    study = read(REPORTS / "time_limit.json")
+    short, long = study["runs"]
+    require(
+        short["manifest"]["data_hash"] == long["manifest"]["data_hash"]
+        and short["manifest"]["code_hash"] == long["manifest"]["code_hash"] == code_hash("P04")
+        and long["config"] == {**short["config"], "seconds": 30},
+        "Stress comparison",
+    )
     lines += [
+        "### P04 khi tăng thời hạn giải",
+        "Phép thử bổ sung trên cùng dữ liệu 100.000 hồ sơ, seed 42. Hai lần dùng cùng đầu vào và quyết định đối chứng. Thời hạn chỉ đặt cho bộ giải, toàn công đoạn còn có chi phí dựng mô hình và sửa nghiệm.",
+        "| Hạn đặt | Giây giải | Tổng giây | Trạng thái | KPI chấm, nghìn đồng | Cận dự báo |\n|---|---:|---:|---|---:|---:|",
+    ]
+    for trial in study["runs"]:
+        m = trial["metrics"]["methods"]["solve"]
+        bound = num(m["bound"]) if m["bound"] is not None else "Chưa có"
+        lines[-1] += (
+            f"\n| {trial['config']['seconds']} s | {num(m['runtime_s'], 3)} | {num(trial['manifest']['wall_s'], 3)} | {m['status']} | {num(m['kpi'])} | {bound} |"
+        )
+    delta = long["metrics"]["methods"]["solve"]["kpi"] - short["metrics"]["methods"]["solve"]["kpi"]
+    require(math.isclose(delta, study["delta_k"], abs_tol=1e-7), "Stress delta")
+    lines += [
+        f"Chênh lệch khi tăng hạn là {num(delta)} nghìn đồng trong kịch bản này. Thời điểm dừng có thể thay đổi theo máy. [Hai bản ghi](reports/time_limit.json) · [Cách tái tạo](tools/time_limit.py).",
         "### P01 với 50 mã của 6 nhóm sản phẩm",
         "Một khách có tối đa một bậc của mỗi nhóm trước khi xét kênh và ngày. Từng chính sách có sổ hạn mức cộng dồn riêng. Cận trên dùng chung giá tài nguyên trên toàn bộ dân số, khoảng cách tính trên mục tiêu dự báo. Giá trị chấm dùng tham số ẩn. Tải triệu dùng tiến trình riêng và 10.000 khách mỗi khối. Các khối được kiểm khi chạy, sau đó tái tạo có chọn mẫu từ sổ. Không có chứng nhận tối ưu nguyên toàn cục ở tải triệu.",
         "| Sổ | Khách | Khối | Cạnh hợp lệ | Biến dương | Dự báo | Điểm chấm | Gap % | Giây | MiB đỉnh |\n|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|",
@@ -312,6 +344,29 @@ def document(rows, projects, loads, acceptance, checks):
         "Lỗi đã sửa gồm cấu hình luồng HiGHS, dữ liệu quan sát không hợp lệ và hồ sơ chạy có thể bị thay đổi mà chưa bị phát hiện. [Nhật ký lỗi và kiểm thử hồi quy](research/QA.md). Dấu vân tay tệp hỗ trợ phát hiện sai khác khi tái tạo. Chúng không chứng thực tác giả.",
         "Ba bài nên trình diễn là P01, P03, P07. Thử ngoại tuyến trước bằng lịch sử quyền liên hệ, kỳ hạn, dòng tiền và lịch nhân lực đã đối soát. Cần kiểm tra dịch chuyển nội bộ, chi phí thực, chất lượng theo phân khúc và quy trình dừng trước khi đánh giá hiệu quả thực. [Phạm vi thử nghiệm và ước tính](commercial/README.md).",
     ]
+    lines += [
+        "## Đợt hai · Bốn bài mở rộng",
+        "Mỗi bài dùng 5 seed đầu trong cùng danh sách khóa. Bối cảnh và tham số mức D. "
+        "Cả bốn đạt PASS và INDEPENDENT_PASS trong phạm vi kiểm tra của các agent. "
+        "[Chi tiết phương pháp và khoảng bất định](reports/extended/README.md) · [Kiểm tra độc lập](research/EXTENDED_QA.md)",
+        "| Bài | n | Đối chứng mạnh | Đề xuất | Δ | Đơn vị | Giây | Vi phạm | Kết quả |\n|---|---:|---:|---:|---:|---|---:|---:|---|",
+    ]
+    for r in extra:
+        lines[-1] += (
+            f"\n| [{r['project']}]({r['evidence']}) {r['problem']} | {r['n']} | {r['comparator']} {num(r['comparator_mean'])} | {num(r['solve'])} | {num(r['delta'])} | {r['unit']} | {num(r['wall_mean_s'], 3)} | {r['violations']} | {r['outcome']} |"
+        )
+    lines += [
+        "P13 có điểm bằng số đối của chi phí. Giải theo dự báo tốt hơn lịch định kỳ nhưng kém phương án có dự phòng cả năm lượt. P14 có hai lượt hòa và một lượt kém hơn ưu tiên mật độ. P15 cần theo dõi đồng thời bỏ sót và báo nhầm. P16 ghi nhận cả chi phí cơ hội khi chậm khởi động."
+    ]
+    lines += [
+        "## Kiểm tra sau đợt đánh giá",
+        "[Đối chiếu từ bản sao sạch](reports/reproduction.json) · [Quy trình tái lập](docs/REPRODUCE.md).",
+        "Bốn phép thử dưới đây dùng 20 seed mới cho mỗi bài sau khi nhóm đã xem kết quả gốc. Chúng giúp tìm điều kiện làm thay đổi lựa chọn và được báo riêng, không cộng vào 100 lượt đánh giá ban đầu.",
+        "- [P04 · Đánh đổi giữa vốn dự phòng và giá trị ròng](research/p04_buffer/README.md) · [Tính lại từ hồ sơ](research/p04_audit/README.md)\n"
+        "- [P08 · Kích thước mẫu và rủi ro đuôi](research/p08_followup/README.md)\n"
+        "- [P09 · Tách tác động của lịch và quy tắc xếp hàng](research/p09_followup/README.md)\n"
+        "- [P13 · Chi phí dự trữ theo mức cầu](research/p13_followup/README.md)",
+    ]
     return "\n\n".join(lines) + "\n"
 
 
@@ -319,7 +374,19 @@ def main():
     os.chdir(ROOT)
     groups, loads, acceptance, checks = verify_common()
     rows = [summarize_project(p, groups[p]) for p in IDS]
-    report = document(rows, groups, loads, acceptance, checks)
+    from extended_release import main as supplementary
+
+    extra = supplementary(False)
+    for row in extra:
+        d = read(ROOT / row["evidence"])["paired"]
+        row.update(
+            assumptions="D",
+            pairs=d["baseline"]["n"],
+            delta_baseline=d["baseline"]["mean"],
+            best=d[row["comparator"]]["best"],
+        )
+    report = document(rows, groups, loads, acceptance, checks, extra)
+    rows.extend(extra)
     dest = RUNS / "summary.csv"
     dest.parent.mkdir(exist_ok=True)
     with dest.with_suffix(".tmp").open("w", encoding="utf-8-sig", newline="") as f:

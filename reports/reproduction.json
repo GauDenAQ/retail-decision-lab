@@ -1,0 +1,137 @@
+{
+  "disclaimer": "Mô phỏng độc lập • dữ liệu giả lập • chưa được VietinBank xác nhận",
+  "projects": [
+    {
+      "project": "P01",
+      "code_hash": "ef93174f8c6c83ea9eae6f085f9c38e95a1db49d2331178f1d4445183ccb5957",
+      "scenarios": 10,
+      "decisions": 30,
+      "original": "20261226T190136Z_holdout_P01_79c1bdaf",
+      "repeated": "20261226T194024Z_holdout_P01_e04c11db"
+    },
+    {
+      "project": "P02",
+      "code_hash": "8fc43eed4f27f21e12ce675d04510bd162df78fe91773487cbf736c64efdcd22",
+      "scenarios": 10,
+      "decisions": 40,
+      "original": "20261226T190141Z_holdout_P02_8d01f389",
+      "repeated": "20261226T194029Z_holdout_P02_9a926394"
+    },
+    {
+      "project": "P03",
+      "code_hash": "3e8419e1a9944036fd48afed0f721b1b553cbae47229ec15b7db67e6a76ebb44",
+      "scenarios": 10,
+      "decisions": 40,
+      "original": "20261226T190155Z_holdout_P03_173e2d90",
+      "repeated": "20261226T194040Z_holdout_P03_816419a0"
+    },
+    {
+      "project": "P04",
+      "code_hash": "ce76bd26bae93980c3859445ae9c13070e321bb407f29f71a51020114c8ab9cd",
+      "scenarios": 10,
+      "decisions": 30,
+      "original": "20261226T190157Z_holdout_P04_76cf72d8",
+      "repeated": "20261226T194042Z_holdout_P04_edbbc9cc"
+    },
+    {
+      "project": "P05",
+      "code_hash": "72d6b333f3bb9c0af7cf787e7b12c47b9dd203c0f9429e6d2389367c6bc2dbd2",
+      "scenarios": 5,
+      "decisions": 15,
+      "original": "20261226T190201Z_holdout_P05_9029c08e",
+      "repeated": "20261226T194045Z_holdout_P05_7f27e4c4"
+    },
+    {
+      "project": "P06",
+      "code_hash": "cc4ccd19f567aec7a1a014abf4228160bd411c1071cfb6f91be2661a1b90de65",
+      "scenarios": 5,
+      "decisions": 15,
+      "original": "20261226T190202Z_holdout_P06_44da4465",
+      "repeated": "20261226T194046Z_holdout_P06_88eed3db"
+    },
+    {
+      "project": "P07",
+      "code_hash": "d4f0c7ce16ee4cb1062967aa01dc8e4edd303cc2b21a50b98df8a99f7a75a271",
+      "scenarios": 5,
+      "decisions": 15,
+      "original": "20261226T190202Z_holdout_P07_a253d7d6",
+      "repeated": "20261226T194046Z_holdout_P07_3dfc0a43"
+    },
+    {
+      "project": "P08",
+      "code_hash": "89cfeaf06ab390b54d04304d41bbdcd42a186e0a4300d71ac98d0bf3e18e4e4e",
+      "scenarios": 5,
+      "decisions": 15,
+      "original": "20261226T190204Z_holdout_P08_09cff17a",
+      "repeated": "20261226T194048Z_holdout_P08_448c3573"
+    },
+    {
+      "project": "P09",
+      "code_hash": "387d12d86a17995580d825518b081bc7a8724f52cf39988ac73a1c5ce3b85424",
+      "scenarios": 5,
+      "decisions": 20,
+      "original": "20261226T190204Z_holdout_P09_4b98f3d1",
+      "repeated": "20261226T194048Z_holdout_P09_dfe8997e"
+    },
+    {
+      "project": "P10",
+      "code_hash": "5d34761c882a797314e3537781d2712364cab056a0da13e16f0bda5b269d180d",
+      "scenarios": 5,
+      "decisions": 20,
+      "original": "20261226T190205Z_holdout_P10_0c6660d2",
+      "repeated": "20261226T194049Z_holdout_P10_468753b5"
+    },
+    {
+      "project": "P11",
+      "code_hash": "7245763f6900eda37c88fd96b3e76cb74a127b04949f7c35ffa5a51f869b41b5",
+      "scenarios": 5,
+      "decisions": 15,
+      "original": "20261226T190209Z_holdout_P11_931ac502",
+      "repeated": "20261226T194053Z_holdout_P11_51542336"
+    },
+    {
+      "project": "P12",
+      "code_hash": "a1e4b96841e05ea5a0c69bdf77faba3de88faad4492bf2d8119df52a0299bbdf",
+      "scenarios": 5,
+      "decisions": 20,
+      "original": "20261226T190210Z_holdout_P12_45c13325",
+      "repeated": "20261226T194054Z_holdout_P12_cfe959cb"
+    },
+    {
+      "project": "P13",
+      "code_hash": "8d88cdf16fcd20a6c6f9ec5f9aea90cd9058849c14fd8c6f1a40483daa224c23",
+      "scenarios": 5,
+      "decisions": 15,
+      "original": "20261226T192836Z_holdout_P13_b73b1024",
+      "repeated": "20261226T194055Z_holdout_P13_71092907"
+    },
+    {
+      "project": "P14",
+      "code_hash": "6d2857585c8852d48ea07f7e86115dd403d79b1f1b3c79f0c723eab0e38c7c13",
+      "scenarios": 5,
+      "decisions": 15,
+      "original": "20261226T192837Z_holdout_P14_eb857018",
+      "repeated": "20261226T194056Z_holdout_P14_de977d31"
+    },
+    {
+      "project": "P15",
+      "code_hash": "6021c25c2b09804d3f49f957e8e2bdef12cff7edc612d32fb3c374c20e1be00a",
+      "scenarios": 5,
+      "decisions": 15,
+      "original": "20261226T192837Z_holdout_P15_d1dfc635",
+      "repeated": "20261226T194057Z_holdout_P15_de818ea9"
+    },
+    {
+      "project": "P16",
+      "code_hash": "eed07676c0c79035e9a0e55ad931f9b4555654113178eb09a21c336dbef8d992",
+      "scenarios": 5,
+      "decisions": 15,
+      "original": "20261226T192839Z_holdout_P16_f1e635d4",
+      "repeated": "20261226T194059Z_holdout_P16_02cea9b7"
+    }
+  ],
+  "scenarios": 100,
+  "decisions": 335,
+  "max_absolute_difference": 0,
+  "differences": []
+}

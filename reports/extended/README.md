@@ -2,7 +2,7 @@
 
 **Mô phỏng độc lập • dữ liệu giả lập • chưa được VietinBank xác nhận**
 
-Bốn bài bổ sung đạt kỹ thuật, 34 phép kiểm độc lập trong nhóm agent, 20 lượt đánh giá, 0 vi phạm khi lập phương án. Các bài mức D dùng giả định tự xây. Kết quả bổ sung tách khỏi [12 bài ban đầu](../../FINAL.md), báo cáo Word và slide.
+Bốn bài bổ sung đạt kỹ thuật, 34 phép kiểm độc lập trong nhóm agent, 20 lượt đánh giá, 0 vi phạm khi lập phương án. Các bài mức D dùng giả định tự xây. [Báo cáo chung](../../FINAL.md) phân biệt hai đợt thử nghiệm. [Word](../Retail_Decision_Lab.docx) và [PowerPoint](../Retail_Decision_Lab.pptx) có phụ lục về bốn bài này.
 
 Năm seed 3127, 9001, 62, 207, 954 cho mỗi bài. Mỗi hàng có đơn vị riêng. Cột Δ lấy điểm đề xuất trừ điểm đối chứng có trung bình cao nhất. Việc chọn đối chứng sau khi xem kết quả chỉ nhằm mô tả. Không cộng điểm giữa các bài.
 
@@ -13,7 +13,7 @@ Năm seed 3127, 9001, 62, 207, 954 cho mỗi bài. Mỗi hàng có đơn vị ri
 | [P15](../../projects/P15/README.md) Chọn phân vị theo thời gian | 600 | -5,52 | planned 133,16 | 155,12 | 21,96 | 4 / 0 / 1 | điểm cảnh báo / 7 ngày |
 | [P16](../../projects/P16/README.md) Quy hoạch nguyên theo quý và quan hệ phụ thuộc | 36 | 1.457,64 | baseline 1.457,64 | 1.552,55 | 94,91 | 5 / 0 / 0 | triệu đồng / 6 quý |
 
-**P13.** Điểm là số đối của chi phí, nên số ít âm hơn tốt hơn. Bình quân chi vận chuyển 15.100,00 nghìn, thiếu 1.114,40 bó, tồn bình quân 7.027.285,71 nghìn. Nạp dự phòng giảm tổng chi trung bình 1.822,80 nghìn so với tối ưu trên dự báo. Không dùng bất kỳ vị trí hay lịch thật nào.
+**P13.** Điểm là số đối của chi phí, nên số ít âm hơn tốt hơn. Bình quân mỗi kỳ chi vận chuyển 15.100,00 nghìn đồng và thiếu 1.114,40 bó. Tổng tồn cuối ngày của 180 máy, lấy trung bình trong 14 ngày, là 7.027.285,71 nghìn đồng. Nạp dự phòng giảm tổng chi trung bình 1.822,80 nghìn đồng so với tối ưu trên dự báo. Không dùng bất kỳ vị trí hay lịch thật nào.
 
 **P14.** Bình quân 41,20 khách có nhu cầu chưa được phục vụ và 0,60 khách vùng xa chưa được phục vụ. Quãng đường trung bình của người được phục vụ 1,52 km. Hạn mức giữ chỗ không đảm bảo khách sẽ tới.
 

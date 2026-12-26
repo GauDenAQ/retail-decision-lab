@@ -1,0 +1,554 @@
+{
+  "disclaimer": "Mô phỏng độc lập • dữ liệu giả lập • chưa được VietinBank xác nhận",
+  "source_hash": "387d12d86a17995580d825518b081bc7a8724f52cf39988ac73a1c5ce3b85424",
+  "scripts": {
+    "__init__.py": "b05f903c3f654cdcc16add08c3c4cfe7ea99299c61a07916d200f8e7b6cc2639",
+    "run.py": "8537575fcd964030667fca25cd4cef78809ae20fc3c03822807437e3d3e3e6d8",
+    "test_followup.py": "be02977264ed04cbba04b9cb11ba14237bf5d2944b94143d42e232b542451b5e",
+    "trace.py": "ac64269b2c1d5f5e86a2591ce75722bc1907578744adb5b6a49fc8f1aedf201e"
+  },
+  "seeds": [
+    2201,
+    2202,
+    2203,
+    2204,
+    2205,
+    2206,
+    2207,
+    2208,
+    2209,
+    2210,
+    2211,
+    2212,
+    2213,
+    2214,
+    2215,
+    2216,
+    2217,
+    2218,
+    2219,
+    2220
+  ],
+  "base_config": {
+    "rework_delay": 12,
+    "seconds": 1.0,
+    "long_wait": 120,
+    "staff_per_100": 9,
+    "rework_pct": 16,
+    "peak_shift": 0,
+    "due_minutes": 120,
+    "profile": "standard",
+    "n": 750
+  },
+  "peak_shift": {
+    "normal": 0,
+    "early": -2
+  },
+  "traces_checked": 240,
+  "comparisons": {
+    "normal": {
+      "metrics": {
+        "fixed_fifo": {
+          "early": 34.0,
+          "late": 34.0,
+          "on_time": 515.85,
+          "late_completed": 64.5,
+          "backlog": 169.65,
+          "p95_wait_min": 113.5675,
+          "long_wait_count": 26.8
+        },
+        "fixed_edf": {
+          "early": 34.0,
+          "late": 34.0,
+          "on_time": 545.75,
+          "late_completed": 34.95,
+          "backlog": 169.3,
+          "p95_wait_min": 136.725,
+          "long_wait_count": 58.95
+        },
+        "fixed_slack": {
+          "early": 34.0,
+          "late": 34.0,
+          "on_time": 519.3,
+          "late_completed": 52.2,
+          "backlog": 178.5,
+          "p95_wait_min": 138.445,
+          "long_wait_count": 63.3
+        },
+        "roster_fifo": {
+          "early": 17.0,
+          "late": 51.0,
+          "on_time": 665.95,
+          "late_completed": 33.25,
+          "backlog": 50.8,
+          "p95_wait_min": 51.37,
+          "long_wait_count": 0.0
+        },
+        "roster_edf": {
+          "early": 17.0,
+          "late": 51.0,
+          "on_time": 692.7,
+          "late_completed": 4.95,
+          "backlog": 52.35,
+          "p95_wait_min": 72.2625,
+          "long_wait_count": 0.6
+        },
+        "roster_slack": {
+          "early": 17.0,
+          "late": 51.0,
+          "on_time": 671.05,
+          "late_completed": 7.1,
+          "backlog": 71.85,
+          "p95_wait_min": 94.845,
+          "long_wait_count": 13.85
+        }
+      },
+      "contrasts": {
+        "schedule_fifo": {
+          "n": 20,
+          "mean": 150.1,
+          "sd": 11.702002,
+          "worst": 121,
+          "best": 168,
+          "ci95": [
+            144.623295,
+            155.576705
+          ],
+          "wins": 20,
+          "ties": 0,
+          "losses": 0
+        },
+        "schedule_edf": {
+          "n": 20,
+          "mean": 146.95,
+          "sd": 18.363221,
+          "worst": 103,
+          "best": 182,
+          "ci95": [
+            138.355748,
+            155.544252
+          ],
+          "wins": 20,
+          "ties": 0,
+          "losses": 0
+        },
+        "schedule_slack": {
+          "n": 20,
+          "mean": 151.75,
+          "sd": 12.924375,
+          "worst": 130,
+          "best": 177,
+          "ci95": [
+            145.701206,
+            157.798794
+          ],
+          "wins": 20,
+          "ties": 0,
+          "losses": 0
+        },
+        "edf_fixed": {
+          "n": 20,
+          "mean": 29.9,
+          "sd": 9.988941,
+          "worst": 17,
+          "best": 50,
+          "ci95": [
+            25.225032,
+            34.574968
+          ],
+          "wins": 20,
+          "ties": 0,
+          "losses": 0
+        },
+        "edf_roster": {
+          "n": 20,
+          "mean": 26.75,
+          "sd": 9.866877,
+          "worst": 9,
+          "best": 44,
+          "ci95": [
+            22.132159,
+            31.367841
+          ],
+          "wins": 20,
+          "ties": 0,
+          "losses": 0
+        },
+        "slack_vs_edf_fixed": {
+          "n": 20,
+          "mean": -26.45,
+          "sd": 6.541165,
+          "worst": -39,
+          "best": -15,
+          "ci95": [
+            -29.51136,
+            -23.38864
+          ],
+          "wins": 0,
+          "ties": 0,
+          "losses": 20
+        },
+        "slack_vs_edf_roster": {
+          "n": 20,
+          "mean": -21.65,
+          "sd": 7.278483,
+          "worst": -32,
+          "best": -11,
+          "ci95": [
+            -25.056435,
+            -18.243565
+          ],
+          "wins": 0,
+          "ties": 0,
+          "losses": 20
+        },
+        "roster_edf_vs_start": {
+          "n": 20,
+          "mean": 176.85,
+          "sd": 17.93343,
+          "worst": 130,
+          "best": 201,
+          "ci95": [
+            168.456897,
+            185.243103
+          ],
+          "wins": 20,
+          "ties": 0,
+          "losses": 0
+        },
+        "roster_slack_vs_start": {
+          "n": 20,
+          "mean": 155.2,
+          "sd": 15.219793,
+          "worst": 118,
+          "best": 178,
+          "ci95": [
+            148.076918,
+            162.323082
+          ],
+          "wins": 20,
+          "ties": 0,
+          "losses": 0
+        },
+        "interaction_edf": {
+          "n": 20,
+          "mean": -3.15,
+          "sd": 13.417487,
+          "worst": -31,
+          "best": 25,
+          "ci95": [
+            -9.429577,
+            3.129577
+          ],
+          "wins": 6,
+          "ties": 1,
+          "losses": 13
+        },
+        "interaction_slack_edf": {
+          "n": 20,
+          "mean": 4.8,
+          "sd": 12.424932,
+          "worst": -17,
+          "best": 27,
+          "ci95": [
+            -1.015047,
+            10.615047
+          ],
+          "wins": 12,
+          "ties": 1,
+          "losses": 7
+        },
+        "roster_share_edf": {
+          "n": 20,
+          "mean": 148.525,
+          "sd": 13.858756,
+          "worst": 117.0,
+          "best": 169.5,
+          "ci95": [
+            142.038902,
+            155.011098
+          ],
+          "wins": 20,
+          "ties": 0,
+          "losses": 0
+        },
+        "dispatch_share_edf": {
+          "n": 20,
+          "mean": 28.325,
+          "sd": 7.318461,
+          "worst": 13.0,
+          "best": 38.5,
+          "ci95": [
+            24.899855,
+            31.750145
+          ],
+          "wins": 20,
+          "ties": 0,
+          "losses": 0
+        }
+      },
+      "case_totals": {
+        "edf_only": 778,
+        "edf_only_short": 659,
+        "edf_only_long": 7,
+        "edf_only_medium": 112,
+        "slack_only": 345,
+        "slack_only_short": 0,
+        "slack_only_long": 202,
+        "slack_only_medium": 143
+      }
+    },
+    "early": {
+      "metrics": {
+        "fixed_fifo": {
+          "early": 34.0,
+          "late": 34.0,
+          "on_time": 667.9,
+          "late_completed": 81.8,
+          "backlog": 0.3,
+          "p95_wait_min": 73.0475,
+          "long_wait_count": 1.05
+        },
+        "fixed_edf": {
+          "early": 34.0,
+          "late": 34.0,
+          "on_time": 734.1,
+          "late_completed": 15.65,
+          "backlog": 0.25,
+          "p95_wait_min": 109.0125,
+          "long_wait_count": 21.65
+        },
+        "fixed_slack": {
+          "early": 34.0,
+          "late": 34.0,
+          "on_time": 731.45,
+          "late_completed": 18.5,
+          "backlog": 0.05,
+          "p95_wait_min": 115.0125,
+          "long_wait_count": 31.35
+        },
+        "roster_fifo": {
+          "early": 17.0,
+          "late": 51.0,
+          "on_time": 391.55,
+          "late_completed": 357.9,
+          "backlog": 0.55,
+          "p95_wait_min": 156.4625,
+          "long_wait_count": 151.75
+        },
+        "roster_edf": {
+          "early": 17.0,
+          "late": 51.0,
+          "on_time": 454.15,
+          "late_completed": 295.35,
+          "backlog": 0.5,
+          "p95_wait_min": 156.5625,
+          "long_wait_count": 172.55
+        },
+        "roster_slack": {
+          "early": 17.0,
+          "late": 51.0,
+          "on_time": 416.9,
+          "late_completed": 332.85,
+          "backlog": 0.25,
+          "p95_wait_min": 165.275,
+          "long_wait_count": 185.5
+        }
+      },
+      "contrasts": {
+        "schedule_fifo": {
+          "n": 20,
+          "mean": -276.35,
+          "sd": 25.156929,
+          "worst": -323,
+          "best": -229,
+          "ci95": [
+            -288.123805,
+            -264.576195
+          ],
+          "wins": 0,
+          "ties": 0,
+          "losses": 20
+        },
+        "schedule_edf": {
+          "n": 20,
+          "mean": -279.95,
+          "sd": 60.269985,
+          "worst": -387,
+          "best": -182,
+          "ci95": [
+            -308.157221,
+            -251.742779
+          ],
+          "wins": 0,
+          "ties": 0,
+          "losses": 20
+        },
+        "schedule_slack": {
+          "n": 20,
+          "mean": -314.55,
+          "sd": 76.824116,
+          "worst": -455,
+          "best": -187,
+          "ci95": [
+            -350.504793,
+            -278.595207
+          ],
+          "wins": 0,
+          "ties": 0,
+          "losses": 20
+        },
+        "edf_fixed": {
+          "n": 20,
+          "mean": 66.2,
+          "sd": 11.817026,
+          "worst": 48,
+          "best": 91,
+          "ci95": [
+            60.669462,
+            71.730538
+          ],
+          "wins": 20,
+          "ties": 0,
+          "losses": 0
+        },
+        "edf_roster": {
+          "n": 20,
+          "mean": 62.6,
+          "sd": 32.534031,
+          "worst": -3,
+          "best": 118,
+          "ci95": [
+            47.373605,
+            77.826395
+          ],
+          "wins": 19,
+          "ties": 0,
+          "losses": 1
+        },
+        "slack_vs_edf_fixed": {
+          "n": 20,
+          "mean": -2.65,
+          "sd": 5.353553,
+          "worst": -19,
+          "best": 5,
+          "ci95": [
+            -5.15554,
+            -0.14446
+          ],
+          "wins": 7,
+          "ties": 0,
+          "losses": 13
+        },
+        "slack_vs_edf_roster": {
+          "n": 20,
+          "mean": -37.25,
+          "sd": 24.910102,
+          "worst": -79,
+          "best": -4,
+          "ci95": [
+            -48.908286,
+            -25.591714
+          ],
+          "wins": 0,
+          "ties": 0,
+          "losses": 20
+        },
+        "roster_edf_vs_start": {
+          "n": 20,
+          "mean": -213.75,
+          "sd": 52.825308,
+          "worst": -314,
+          "best": -134,
+          "ci95": [
+            -238.473005,
+            -189.026995
+          ],
+          "wins": 0,
+          "ties": 0,
+          "losses": 20
+        },
+        "roster_slack_vs_start": {
+          "n": 20,
+          "mean": -251.0,
+          "sd": 72.694024,
+          "worst": -393,
+          "best": -144,
+          "ci95": [
+            -285.02185,
+            -216.97815
+          ],
+          "wins": 0,
+          "ties": 0,
+          "losses": 20
+        },
+        "interaction_edf": {
+          "n": 20,
+          "mean": -3.6,
+          "sd": 40.918919,
+          "worst": -89,
+          "best": 56,
+          "ci95": [
+            -22.750643,
+            15.550643
+          ],
+          "wins": 8,
+          "ties": 1,
+          "losses": 11
+        },
+        "interaction_slack_edf": {
+          "n": 20,
+          "mean": -34.6,
+          "sd": 22.878167,
+          "worst": -72,
+          "best": -2,
+          "ci95": [
+            -45.307312,
+            -23.892688
+          ],
+          "wins": 0,
+          "ties": 0,
+          "losses": 20
+        },
+        "roster_share_edf": {
+          "n": 20,
+          "mean": -278.15,
+          "sd": 41.401468,
+          "worst": -353.0,
+          "best": -205.5,
+          "ci95": [
+            -297.526484,
+            -258.773516
+          ],
+          "wins": 0,
+          "ties": 0,
+          "losses": 20
+        },
+        "dispatch_share_edf": {
+          "n": 20,
+          "mean": 64.4,
+          "sd": 13.433658,
+          "worst": 39.0,
+          "best": 90.0,
+          "ci95": [
+            58.112855,
+            70.687145
+          ],
+          "wins": 20,
+          "ties": 0,
+          "losses": 0
+        }
+      },
+      "case_totals": {
+        "edf_only": 1414,
+        "edf_only_short": 1029,
+        "edf_only_long": 34,
+        "edf_only_medium": 351,
+        "slack_only": 669,
+        "slack_only_short": 0,
+        "slack_only_long": 612,
+        "slack_only_medium": 57
+      }
+    }
+  }
+}

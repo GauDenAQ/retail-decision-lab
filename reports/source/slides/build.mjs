@@ -3,6 +3,7 @@ import { Presentation, PresentationFile, SpreadsheetFile } from '@oai/artifact-t
 import sharp from 'sharp';
 import JSZip from 'jszip';
 import { readFile, writeFile, mkdir } from 'node:fs/promises';
+import { execFileSync } from 'node:child_process';
 import { pathToFileURL } from 'node:url';
 import { join, resolve } from 'node:path';
 import assert from 'node:assert/strict';
@@ -37,6 +38,37 @@ const money = (n,digits=0) => {
 const signed = (n, digits=0) => (n>0?'+':'') + money(n,digits);
 const github='https://github.com/GauDenAQ/retail-decision-lab';
 const demo='https://gaudenaq.github.io/retail-decision-lab/';
+const results=demo+'#results';
+// The extension has a separate run manifest and a separate comparison table.
+const appendix=JSON.parse(execFileSync(RUNTIME_PYTHON,['-c',
+  'import csv,json; print(json.dumps(list(csv.DictReader(open("reports/extended/summary.csv",encoding="utf-8-sig")))))'],
+  {encoding:'utf8'}));
+const projectIds=['P13','P14','P15','P16'];
+assert.deepEqual(appendix.map(x=>x.project),projectIds);
+const ext=Object.fromEntries(await Promise.all(projectIds.map(async pid=>
+  [pid,await json('reports/extended/'+pid+'.json')])));
+function avg(pid,method,key='kpi') {
+  const runs=ext[pid].runs;
+  const output=runs.reduce((acc,r)=>acc+r.methods[method][key],0)/runs.length;
+  assert.ok(Number.isFinite(output));
+  return output;
+}
+let moreRuns=0;
+for(const row of appendix) {
+  const pid=row.project, report=ext[pid], comparator=row.comparator;
+  assert.equal(row.notice,disclosure);
+  assert.equal(report.state,'VERIFIED');
+  assert.equal(report.code_hash,row.version);
+  assert.deepEqual(report.runs.map(r=>r.meta.seed),row.seeds.split(' ').map(Number));
+  assert.equal(report.runs.length,5);
+  assert.ok(report.runs.every(r=>r.violations===0 && r.meta.n===+row.n));
+  const diff=report.paired[comparator];
+  const metrics={baseline:avg(pid,'baseline'),solve:avg(pid,'solve'),comparator_mean:avg(pid,comparator),
+    delta:diff.mean,lower:diff.ci95[0],upper:diff.ci95[1],wins:diff.wins,ties:diff.ties,losses:diff.losses};
+  for(const [key,v] of Object.entries(metrics)) assert.ok(Math.abs(+row[key]-v)<1e-7);
+  moreRuns+=report.runs.length;
+}
+assert.equal(moreRuns,20);
 const palette = { navy:'#102F37', ink:'#143239', green:'#007158', muted:'#506970',
   grid:'#D6E1DE', mint:'#B0F2CD', amber:'#FFBF61', light:'#F1F6F4', white:'#FFFFFF',
   pale:'#DFEFE8', brown:'#984216', chartAmber:'#C2671F', brand:'#132F3A' };
@@ -111,7 +143,7 @@ function table(s,values,widths,options={}) {
     }
   }
   t.borders.assign({style:'solid',fill:grid,width:1});
-  tableOwners.push(slideNo());
+  if(!tableOwners.includes(slideNo())) tableOwners.push(slideNo());
 }
 function bars(s,categories,series,max,step,source,position=pos(56,190,702,384)) {
   const text=(pt,color=ink,bold=false)=>({typeface:font,fontSize:pt+'pt',fill:color,bold});
@@ -469,6 +501,89 @@ function closing(s,txt,y=548) {
   }
 }
 
+// 15. Extension scope and paired comparisons. Intervals are descriptive.
+{
+  const p14=ext.P14.paired.baseline;
+  const descriptors=[
+    ['P13  Tiếp quỹ','Dự trữ thêm 2 bó','Triệu đồng / kỳ',1000],
+    ['P14  Điểm phục vụ','Ưu tiên nơi đông khách','Khách / ngày',1],
+    ['P15  Cảnh báo','Lịch thu chi','Điểm / 7 ngày',1],
+    ['P16  Đầu tư số','Xếp theo ROI','Triệu đồng / 6 quý',1],
+  ];
+  const s=page('Phụ lục về bốn bài toán mở rộng',
+    '12 bài gốc có '+pairedRuns+' lượt đánh giá ngoài mẫu. Bốn bài mở rộng có thêm '+moreRuns+' lượt, mỗi bài 5 lượt',
+    'Nguồn từ summary.csv và bốn tệp JSON trong reports/extended. Khoảng tin cậy 95% dựa trên chênh lệch từng cặp.',
+    ['Chênh lệch bằng điểm đề xuất trừ điểm của đối chứng có trung bình cao nhất trong từng bài. Chọn đối chứng sau khi xem số liệu chỉ nhằm mô tả.',
+     'Mỗi bài có năm lượt chạy trên cùng dãy hạt giống. Cộng số lượt theo bài được 100 lượt cho cả hai nhóm. Các chỉ tiêu có đơn vị khác nhau nên không cộng điểm.',
+     'P13 dùng số đối của tổng chi phí. Giá trị âm ở bảng nghĩa là cách đề xuất tốn nhiều hơn. Đơn vị đã đổi từ nghìn sang triệu đồng.',
+     'P14 có trung bình '+money(avg('P14','solve'),1)+' khách được phục vụ, so với '+money(avg('P14','baseline'),1)+' nếu ưu tiên nơi đông khách. Mỗi mẫu có 180 người, trong đó bình quân '+money(avg('P14','solve','unserved'),1)+' khách có nhu cầu chưa được phục vụ.',
+     'Khoảng tin cậy theo phân phối t phản ánh biến thiên giữa các lượt mô phỏng. Năm lượt là mẫu nhỏ và đối chứng đã được chọn sau khi xem kết quả.'],
+    ['reports/extended/summary.csv, các trường comparator, delta, lower và upper.',
+     'reports/extended/P14.json, runs.methods.solve.unserved và paired.baseline.',
+     'Bảng đối chiếu theo từng bài tại '+results]);
+  table(s,[['Bài toán','Đối chứng','Đơn vị','Chênh lệch¹','Khoảng 95%'],
+      ...appendix.map((r,i)=>{
+        const [problem,benchmark,unit,factor]=descriptors[i];
+        return [problem,benchmark,unit,signed(+r.delta/factor,2),
+          money(+r.lower/factor,2)+' đến '+money(+r.upper/factor,2)];
+      })],[232,274,214,176,261],{top:158,header:50,row:55,numeric:[3,4],negative:[1],bodyPt:15.5,headerPt:15,boldFirst:true});
+  label(s,'Comparison definition','¹ Điểm đề xuất trừ điểm đối chứng có trung bình cao nhất. Số dương có lợi cho đề xuất.',pos(62,440,1155,38),14,muted,false,{italic:true});
+  label(s,'Interpretation','P14 phục vụ thêm trung bình '+money(p14.mean,1)+' khách mỗi ngày. Kết quả còn bất định vì khoảng 95% chứa cả số âm lẫn số dương. Cách chọn điểm mới thắng '+p14.wins+' lượt, hòa '+p14.ties+' và thua '+p14.losses+'.',pos(61,487,1153,70),17);
+  const txt='Xem kết quả của cả 16 bài';
+  const range=label(s,'Results',txt,pos(61,569,665,43),16.5,green,true).text.get(txt);
+  range.link={uri:results,isExternal:true};
+  range.color=green;
+}
+
+// 16. Convert the negative cost score back to cost for business readers.
+{
+  const p=ext.P13.paired;
+  const s=page('Thêm hai bó dự trữ giúp giảm chi phí tiếp quỹ',
+    'P13 so sánh ba lịch trong 14 ngày trên 180 máy giả lập. Chi phí càng thấp càng tốt',
+    'Nguồn từ reports/extended/P13.json, trung bình 5 lượt. Chi phí gồm vận chuyển, giữ vốn và phần quy đổi do thiếu quỹ.',
+    ['Lịch định kỳ nạp đầy theo chu kỳ. Quy hoạch động chọn ngày và mức nạp theo dự báo. Lịch dự trữ giữ nguyên ngày, tăng mức nạp thêm hai bó trong giới hạn sức chứa.',
+     'Lịch đã khóa trước khi biết nhu cầu. Chi phí bình quân thời điểm chấm được đổi về số dương, khác dấu với điểm trong dữ liệu.',
+     'Giữ thêm dự trữ đưa tỷ lệ đáp ứng từ '+money(100*avg('P13','solve','fill_rate'),2)+'% lên '+money(100*avg('P13','buffered','fill_rate'),2)+'%. Chi phí giữ vốn tăng nhưng phần phạt do thiếu tiền giảm nhiều hơn.',
+     'Không sử dụng dữ liệu từ máy thật. Hiệu quả phụ thuộc chi phí quy đổi do thiếu tiền và cường độ rút trong kịch bản.'],
+    ['reports/extended/P13.json, paired.baseline, paired.buffered và trung bình âm của runs.methods.*.kpi.',
+     'projects/P13/README.md, sức chứa, quỹ lượt và quy ước một bó tiền.']);
+  label(s,'Panel heading','Tổng chi phí trung bình, nghìn đồng',pos(61,176,720,44),18,navy,true);
+  bars(s,['Định kỳ','Theo dự báo','Thêm 2 bó'],
+    [{name:'Chi phí kỳ 14 ngày, nghìn đồng',values:['baseline','solve','buffered'].map(k=>Math.round(-avg('P13',k))),fill:green}],
+    67500,22500,'reports/extended/P13.json, số đối của trung bình kpi trong 5 lượt với baseline, solve và buffered. Nghìn đồng mỗi kỳ, làm tròn.',pos(58,228,681,352));
+  assert.equal(p.baseline.wins,5);
+  assert.equal(p.buffered.losses,5);
+  aside(s,176,'So với nạp định kỳ',
+    'Lịch tối ưu theo dự báo tiết kiệm trung bình '+money(p.baseline.mean/1000,2)+' triệu đồng mỗi kỳ và có chi phí thấp hơn cả 5 lượt.',
+    {x:782,w:430,h:152});
+  aside(s,372,'So với dự trữ thêm 2 bó',
+    'Lịch theo dự báo thua cả 5 lượt, tốn hơn '+money(-p.buffered.mean/1000,2)+' triệu đồng mỗi kỳ. Dự trữ giúp giảm số bó thiếu từ '+money(avg('P13','solve','shortage_bundles'),1)+' xuống '+money(avg('P13','buffered','shortage_bundles'),1)+'.',
+    {x:782,w:430,h:183,color:brown});
+}
+
+// 17. Separate the two experiments and their units.
+{
+  const alert=(key,name)=>[name,...['planned','solve'].map(m=>money(avg('P15',m,key),1))];
+  const invest=(key,name)=>[name,...['baseline','solve'].map(m=>money(avg('P16',m,key),2))];
+  const s=page('Báo nhầm và khởi động muộn ảnh hưởng thế nào?',
+    'P15 theo dõi 600 tài khoản trong 7 ngày. P16 đo lợi ích của 36 sáng kiến trong 6 quý',
+    'Nguồn từ reports/extended/P15.json và P16.json, trung bình từng chỉ tiêu qua 5 lượt. ROI là tỷ suất lợi ích ròng trên chi phí.',
+    ['P15 chọn phân vị của số dư thấp nhất trong tuần để cảnh báo sớm. So với chỉ dùng lịch thu chi, cách này phát hiện thêm '+money(avg('P15','solve','true_alerts')-avg('P15','planned','true_alerts'),1)+' trường hợp nhưng báo nhầm thêm '+money(avg('P15','solve','false_alerts')-avg('P15','planned','false_alerts'),1)+' trường hợp mỗi lượt.',
+     'Cảnh báo đúng giúp tránh mất 5 điểm, báo nhầm mất 2 điểm và mỗi cảnh báo tốn thêm 0,2 điểm. Cảnh báo đúng báo trước trung bình '+money(avg('P15','solve','lead_days'),2)+' ngày. Không có lệnh gửi tin hoặc chuyển tiền.',
+     'P16 xếp lịch dựa trên ngân sách, ngày công và tiến độ các dự án tiền nhiệm. Phương án này khởi động trung bình '+money(avg('P16','solve','launched'),1)+' sáng kiến. Mức tăng ròng có khoảng tin cậy 95% chứa mức 0, dù cả năm lượt đều cao hơn cách xếp theo ROI.',
+     'Lợi ích chậm nhận là phần lợi ích chưa nhận được trong những quý trước khi khởi động, so với giả định tất cả dự án được chọn đều có thể bắt đầu ngay. Giả định đó có thể không khả thi.'],
+    ['reports/extended/P15.json, true_alerts, false_alerts, missed, missed_ineligible và lead_days.',
+     'reports/extended/P16.json, benefit, spend, kpi, delay_loss. Công thức trong projects/P16/model.py, hàm evaluate.']);
+  label(s,'Panel heading','P15 và chất lượng cảnh báo',pos(61,169,558,41),19,navy,true);
+  label(s,'Panel heading','P16 và lợi ích đầu tư số',pos(661,169,558,41),19,navy,true);
+  table(s,[['Tài khoản','Theo lịch','Phân vị'],alert('true_alerts','Báo đúng'),alert('false_alerts','Báo nhầm'),alert('missed','Bỏ sót')],
+    [216,171,171],{top:224,header:53,row:56,bodyPt:16,numeric:[1,2]});
+  table(s,[['Triệu đồng','Xếp theo ROI','Lập lịch'],invest('benefit','Lợi ích'),invest('spend','Chi phí'),invest('kpi','Giá trị ròng')],
+    [191,196,171],{left:661,top:224,header:53,row:56,bodyPt:16,numeric:[1,2],highlight:[3]});
+  label(s,'Missed alerts','Dùng phân vị giúp phát hiện thêm '+money(avg('P15','solve','true_alerts')-avg('P15','planned','true_alerts'))+' ca nhưng tăng '+money(avg('P15','solve','false_alerts')-avg('P15','planned','false_alerts'),1)+' ca báo nhầm. Trong '+money(avg('P15','solve','missed'),1)+' ca bỏ sót, '+money(avg('P15','solve','missed_ineligible'),1)+' ca không đủ điều kiện nhận cảnh báo.',pos(61,481,554,134),16.5);
+  label(s,'Delay accounting','Khởi động muộn làm giảm lợi ích '+money(avg('P16','solve','delay_loss'),2)+' triệu đồng so với giả định bắt đầu ngay. Bảng đã tính số quý chờ nên không trừ khoản này lần nữa.',pos(661,481,558,134),16.5);
+}
+
 // Stage and validate a fresh package. Never replace an existing published deck.
 const revision=process.argv[2];
 assert.match(revision || '', /^[a-z0-9_-]{1,24}$/);
@@ -477,9 +592,9 @@ await mkdir(staging,{recursive:true});
 const candidatePath=join(staging,'candidate.pptx');
 await mkdir(join(staging,'output'),{recursive:true});
 const finalPath=join(staging,'output','Retail_Decision_Lab.pptx');
-assert.equal(slideNo(),14);
-assert.deepEqual(chartOwners,[2,5,8,10]);
-assert.deepEqual(tableOwners,[3,4,6,7,9,11,12,13]);
+assert.equal(slideNo(),17);
+assert.deepEqual(chartOwners,[2,5,8,10,16]);
+assert.deepEqual(tableOwners,[3,4,6,7,9,11,12,13,15,17]);
 // The presentation exporter already embeds an XLSX for each chart. Use the spreadsheet
 // API to format those same workbooks and cite the source below every plotted range.
 // No presentation, relationship, chart or worksheet XML is manually authored.
@@ -514,7 +629,7 @@ for (const [i,entry] of workbooks.entries()) {
 }
 await writeFile(candidatePath,await pack.generateAsync({type:'nodebuffer',compression:'DEFLATE'}));
 const {receiptPath}=await finalizePresentation({
-  maxTotalSlideCount:14,requiredNativeTableOwnerSlides:tableOwners,
+  maxTotalSlideCount:17,requiredNativeTableOwnerSlides:tableOwners,
   requiredNativeChartOwnerSlides:chartOwners,
   workspaceDir:root,candidatePath,finalPath,pythonExecutable:RUNTIME_PYTHON,
   integrityValidatorPath:join(lib,'inspect_presentation_package_integrity.py'),

@@ -2,6 +2,10 @@
 
 **Mô phỏng độc lập • dữ liệu giả lập • chưa được VietinBank xác nhận**
 
+**16 bài đạt kiểm thử kỹ thuật trong hai đợt, gồm 12 bài chính và 4 bài mở rộng.** Trên 100 lượt đánh giá ghép cặp, 11 phương án có điểm trung bình cao hơn đối chứng mạnh nhất của từng bài, 2 hòa và 3 thấp hơn. [Bảng đối chiếu tương tác](https://gaudenaq.github.io/retail-decision-lab/#results) · [Phụ lục P13–P16](reports/extended/README.md)
+
+## Đợt đầu · 12 bài chính
+
 **12/12 bài đạt kỹ thuật và khớp kiểm định độc lập trong nhóm agent.** 80 cặp trên thế giới mô phỏng mới, 0 vi phạm ràng buộc lúc ra quyết định. Kết luận giới hạn ở các phiên bản và tình huống đã thử. Chưa có kiểm toán bên ngoài, dữ liệu ngân hàng hay nghiệm thu khách hàng.
 
 **11 bài** có điểm trung bình cao hơn quy tắc ban đầu. Khi chọn đối chứng có trung bình cao nhất trong từng bài, còn **8 cao hơn, 2 hòa và 2 thấp hơn**. P02 và P06 cho thấy có thể giữ quy tắc đơn giản. P08 và P09 nên giữ phương án cạnh tranh khi thử tiếp. Với P04, thỏa trần trên ước tính chưa bảo vệ được vốn sau biến động.
@@ -97,6 +101,17 @@ Windows 11, i5-12400F, 6 nhân 12 luồng, RAM 31,84 GiB, Python 3.10.7. Yêu c�
 | P03 | 1.000 / 0,031 | 10.000 / 0,134 | 45.000 / 0,554 | [CSV](projects/P03/study.csv) |
 | P04 | 1.000 / 0,030 | 10.000 / 0,299 | 100.000 / 6,800 | [CSV](projects/P04/study.csv) |
 
+### P04 khi tăng thời hạn giải
+
+Phép thử bổ sung trên cùng dữ liệu 100.000 hồ sơ, seed 42. Hai lần dùng cùng đầu vào và quyết định đối chứng. Thời hạn chỉ đặt cho bộ giải, toàn công đoạn còn có chi phí dựng mô hình và sửa nghiệm.
+
+| Hạn đặt | Giây giải | Tổng giây | Trạng thái | KPI chấm, nghìn đồng | Cận dự báo |
+|---|---:|---:|---|---:|---:|
+| 4.0 s | 5,152 | 6,800 | TIME_LIMIT_FEASIBLE | 996.363,86 | Chưa có |
+| 30 s | 6,861 | 8,869 | FEASIBLE | 1.003.059,87 | 1.231.937,69 |
+
+Chênh lệch khi tăng hạn là 6.696,01 nghìn đồng trong kịch bản này. Thời điểm dừng có thể thay đổi theo máy. [Hai bản ghi](reports/time_limit.json) · [Cách tái tạo](tools/time_limit.py).
+
 ### P01 với 50 mã của 6 nhóm sản phẩm
 
 Một khách có tối đa một bậc của mỗi nhóm trước khi xét kênh và ngày. Từng chính sách có sổ hạn mức cộng dồn riêng. Cận trên dùng chung giá tài nguyên trên toàn bộ dân số, khoảng cách tính trên mục tiêu dự báo. Giá trị chấm dùng tham số ẩn. Tải triệu dùng tiến trình riêng và 10.000 khách mỗi khối. Các khối được kiểm khi chạy, sau đó tái tạo có chọn mẫu từ sổ. Không có chứng nhận tối ưu nguyên toàn cục ở tải triệu.
@@ -123,3 +138,27 @@ Trên cùng 1.000 khách, chia bốn khối và giải từng khối chính xác
 Lỗi đã sửa gồm cấu hình luồng HiGHS, dữ liệu quan sát không hợp lệ và hồ sơ chạy có thể bị thay đổi mà chưa bị phát hiện. [Nhật ký lỗi và kiểm thử hồi quy](research/QA.md). Dấu vân tay tệp hỗ trợ phát hiện sai khác khi tái tạo. Chúng không chứng thực tác giả.
 
 Ba bài nên trình diễn là P01, P03, P07. Thử ngoại tuyến trước bằng lịch sử quyền liên hệ, kỳ hạn, dòng tiền và lịch nhân lực đã đối soát. Cần kiểm tra dịch chuyển nội bộ, chi phí thực, chất lượng theo phân khúc và quy trình dừng trước khi đánh giá hiệu quả thực. [Phạm vi thử nghiệm và ước tính](commercial/README.md).
+
+## Đợt hai · Bốn bài mở rộng
+
+Mỗi bài dùng 5 seed đầu trong cùng danh sách khóa. Bối cảnh và tham số mức D. Cả bốn đạt PASS và INDEPENDENT_PASS trong phạm vi kiểm tra của các agent. [Chi tiết phương pháp và khoảng bất định](reports/extended/README.md) · [Kiểm tra độc lập](research/EXTENDED_QA.md)
+
+| Bài | n | Đối chứng mạnh | Đề xuất | Δ | Đơn vị | Giây | Vi phạm | Kết quả |
+|---|---:|---:|---:|---:|---|---:|---:|---|
+| [P13](reports/extended/P13.json) Tồn quỹ và tiếp quỹ trên mạng ATM hư cấu | 180 | buffered -49.062,40 | -50.885,20 | -1.822,80 | nghìn đồng / kỳ | 0,135 | 0 | WORSE |
+| [P14](reports/extended/P14.json) Quy hoạch điểm phục vụ trên bản đồ giả lập | 180 | baseline 93,40 | 94,20 | 0,80 | khách / ngày | 0,028 | 0 | MIXED |
+| [P15](reports/extended/P15.json) Cảnh báo sớm thiếu hụt số dư tuần tới | 600 | planned 133,16 | 155,12 | 21,96 | điểm cảnh báo / 7 ngày | 0,360 | 0 | MIXED |
+| [P16](reports/extended/P16.json) Lập lịch đầu tư sáng kiến số | 36 | baseline 1.457,64 | 1.552,55 | 94,91 | triệu đồng / 6 quý | 0,181 | 0 | BETTER |
+
+P13 có điểm bằng số đối của chi phí. Giải theo dự báo tốt hơn lịch định kỳ nhưng kém phương án có dự phòng cả năm lượt. P14 có hai lượt hòa và một lượt kém hơn ưu tiên mật độ. P15 cần theo dõi đồng thời bỏ sót và báo nhầm. P16 ghi nhận cả chi phí cơ hội khi chậm khởi động.
+
+## Kiểm tra sau đợt đánh giá
+
+[Đối chiếu từ bản sao sạch](reports/reproduction.json) · [Quy trình tái lập](docs/REPRODUCE.md).
+
+Bốn phép thử dưới đây dùng 20 seed mới cho mỗi bài sau khi nhóm đã xem kết quả gốc. Chúng giúp tìm điều kiện làm thay đổi lựa chọn và được báo riêng, không cộng vào 100 lượt đánh giá ban đầu.
+
+- [P04 · Đánh đổi giữa vốn dự phòng và giá trị ròng](research/p04_buffer/README.md) · [Tính lại từ hồ sơ](research/p04_audit/README.md)
+- [P08 · Kích thước mẫu và rủi ro đuôi](research/p08_followup/README.md)
+- [P09 · Tách tác động của lịch và quy tắc xếp hàng](research/p09_followup/README.md)
+- [P13 · Chi phí dự trữ theo mức cầu](research/p13_followup/README.md)

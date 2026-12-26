@@ -319,7 +319,7 @@ def intro(doc, ev, sources):
         " của VietinBank (trang 90 và 109) mô tả gợi ý sản phẩm và nhận diện nguy cơ rời bỏ. "
         "Thông tin về ", ("dịch vụ tư vấn", sources["VIP"]),
         " đề cập việc đồng hành lâu dài với khách. Các nguồn này chưa xác nhận thuật toán, "
-        "chi phí hoặc kết quả của dự án. Cả 12 bài toán đều dùng dữ liệu do chương trình sinh.",
+        "chi phí hoặc kết quả của dự án. Cả 16 bài đều dùng dữ liệu giả lập. Bốn bài mới nằm ở phụ lục.",
     )
 
 
@@ -627,8 +627,8 @@ def delivery(doc, ev):
     )
     paragraph(
         doc,
-        f"Với {num(stress['n'],0)} hồ sơ, P04 hết thời gian giải, trả về phương án khả thi "
-        "và thiếu cận để đo khoảng cách tới tối ưu. Mô phỏng này không dùng để duyệt hạn mức.",
+        f"Ở lượt mặc định với {num(stress['n'],0)} hồ sơ, P04 hết thời gian, trả về phương án khả thi "
+        "nhưng thiếu cận để đo khoảng cách tới tối ưu. Không dùng kết quả để duyệt hạn mức.",
     )
     doc.add_heading("Kiểm tra lại một ca", level=2)
     paragraph(
@@ -647,6 +647,151 @@ def delivery(doc, ev):
         "So sánh tệp metrics.json với lượt cùng hạt trong reports/evaluation.json. "
         "Dùng validator.json để kiểm tra vi phạm. ",
         ("Bản minh họa trên web", SITE), " dùng ví dụ phát triển, tách khỏi lượt kiểm tra này.",
+    )
+
+
+EXTENDED = {
+    "P13": ("Điểm ATM, nghìn đồng", "buffered"),
+    "P14": ("Khách mỗi ngày", "baseline"),
+    "P15": ("Điểm mỗi tuần", "planned"),
+    "P16": ("Triệu đồng, 6 quý", "baseline"),
+}
+
+
+def load_extended():
+    with (ROOT / "reports/extended/summary.csv").open(encoding="utf-8-sig") as file:
+        rows = list(csv.DictReader(file))
+    records = {r["project"]: r for r in rows}
+    if len(rows) != len(EXTENDED) or set(records) != set(EXTENDED):
+        raise ValueError("Missing or duplicate extension")
+    data = {}
+    for pid, (_, peer) in EXTENDED.items():
+        item = records[pid]
+        path = f"reports/extended/{pid}.json"
+        source = read(path)
+        runs = source["runs"]
+        seeds = [int(v) for v in item["seeds"].split()]
+        if (
+            item["notice"] != DISCLAIMER or source["disclaimer"] != DISCLAIMER
+            or item["evidence"] != path or source["project"] != pid
+            or item["version"] != source["code_hash"] or item["run"] != source["evidence"]
+            or source["state"] != "VERIFIED" or item["violations"] != "0"
+            or item["comparator"] != peer or source["profile"] != "standard"
+            or source["seeds"] != seeds or len(set(seeds)) != 5 or len(runs) != 5
+            or [r["meta"]["seed"] for r in runs] != seeds
+        ):
+            raise ValueError(f"Verify {pid} evidence and comparison group")
+        if any(
+            r["meta"]["code_hash"] != item["version"] or r["meta"]["exit_code"] != 0
+            or r["meta"]["state"] != "VERIFIED" or r["meta"]["mode"] != "holdout"
+            or r["meta"]["n"] != int(item["n"]) or r["violations"] or r["unit"] != item["unit"]
+            or r["project"] != pid or r["disclaimer"] != DISCLAIMER
+            for r in runs
+        ):
+            raise ValueError(f"Failed or inconsistent run for {pid}")
+        scores = {
+            method: fmean(r["methods"][method]["kpi"] for r in runs)
+            for method in runs[0]["methods"]
+        }
+        pair = source["paired"][peer]
+        lo, hi = pair["ci95"]
+        checks = {
+            "baseline": scores["baseline"], "solve": scores["solve"],
+            "comparator_mean": scores[peer], "delta": scores["solve"] - scores[peer],
+            "lower": lo, "upper": hi, "wins": pair["wins"],
+            "ties": pair["ties"], "losses": pair["losses"],
+        }
+        if any(
+            not math.isclose(float(item[key]), val, abs_tol=1e-7)
+            for key, val in checks.items()
+        ):
+            raise ValueError(f"Mismatch between CSV and JSON for {pid}")
+        if (max(scores[k] for k in scores if k != "solve") != scores[peer]
+                or not math.isclose(pair["mean"], checks["delta"], abs_tol=1e-7)
+                or sum(pair[k] for k in ("wins", "ties", "losses")) != len(runs)):
+            raise ValueError(f"Check paired differences in {pid}")
+        data[pid] = dict(n=int(item["n"]), pair=pair, peer=peer, runs=runs, **checks)
+    if data["P13"]["losses"] != 5 or data["P16"]["wins"] != 5:
+        raise ValueError("Revisit P13 and P16 comparisons")
+    for k in ("P14", "P16"):
+        if not data[k]["lower"] < 0 < data[k]["upper"]:
+            raise ValueError(f"Revisit interval for {k}")
+    return data
+
+
+def appendix(doc, ev, extended):
+    heading = doc.add_heading("Phụ lục về bốn bài toán mở rộng", level=1)
+    heading.paragraph_format.page_break_before = True
+    first = sum(len(p["runs"]) for p in ev.values())
+    added = sum(len(p["runs"]) for p in extended.values())
+    paragraph(
+        doc,
+        f"Ngoài {first} lượt kiểm tra của 12 bài đầu, bốn bài mới có thêm {added} lượt, "
+        f"nâng tổng số lên {first + added}. Mỗi bài mới dùng năm bộ dữ liệu giả lập. "
+        "Bảng so sánh trung bình với đối chứng có điểm cao nhất của từng bài. "
+        "Chênh lệch dương có lợi cho phương án đề xuất.",
+        keep=True,
+    )
+    rows = []
+    for pid, (label, _) in EXTENDED.items():
+        p = extended[pid]
+        rows.append([
+            f"{pid}  {label}", num(p["comparator_mean"]), num(p["solve"]),
+            num(p["delta"], signed=True), f"{p['wins']} / {p['ties']} / {p['losses']}",
+        ])
+    table(
+        doc, ["Bài và đơn vị", "Đối chứng", "Đề xuất", "Chênh", "Hơn / hòa / kém"],
+        rows, [2.13, 1.04, 0.99, 0.95, 1.39], {1, 2, 3, 4}, "Đánh giá bốn bài mở rộng", size=11,
+    )
+
+    def avg(pid, metric, method="solve"):
+        return fmean(row["methods"][method][metric] for row in extended[pid]["runs"])
+
+    doc.add_heading("P13. Dự trữ thêm giúp giảm chi phí tiếp quỹ", level=2)
+    p = extended["P13"]
+    saving = avg("P13", "holding_k", "buffered") - avg("P13", "holding_k")
+    penalty = sum(
+        avg("P13", k) - avg("P13", k, "buffered") for k in ("shortage_cost_k", "terminal_cost_k")
+    )
+    paragraph(
+        doc,
+        "Điểm bằng chi phí nhân với −1. "
+        f"Với {p['n']} máy giả lập trong 14 ngày, lịch tối ưu theo dự báo thua cả năm lượt "
+        "khi so với lịch giữ nguyên ngày tiếp quỹ và tăng dự trữ. Chi phí giữ tiền giảm "
+        f"{num(saving, 1)} nghìn đồng nhưng phần phạt thiếu quỹ tăng {num(penalty, 1)} nghìn. "
+        f"Tổng chi phí cao hơn {num(-p['delta'], 1)} nghìn đồng mỗi lượt.",
+    )
+    doc.add_heading("P14. Chưa rõ số khách phục vụ có tăng hay không", level=2)
+    p = extended["P14"]
+    paragraph(
+        doc,
+        f"So với chọn điểm theo mật độ, phương án phủ tối đa phục vụ thêm trung bình "
+        f"{num(p['delta'], 1)} khách mỗi ngày. Khoảng tin cậy 95% của chênh lệch từ "
+        f"{num(p['lower'])} đến {num(p['upper'])} khách vẫn chứa 0. "
+        f"Còn trung bình {num(avg('P14', 'unserved'), 1)} khách có nhu cầu chưa được phục vụ.",
+    )
+    doc.add_heading("P15. Ít bỏ sót hơn nhưng báo nhầm nhiều hơn", level=2)
+    p = extended["P15"]
+    paragraph(
+        doc,
+        f"Trên {p['n']} tài khoản mỗi lượt, thay dự báo theo lịch thu chi bằng phân vị "
+        f"rủi ro làm số ca bỏ sót trung bình giảm từ {num(avg('P15', 'missed', 'planned'), 1)} "
+        f"xuống {num(avg('P15', 'missed'), 1)}. Số báo nhầm tăng từ "
+        f"{num(avg('P15', 'false_alerts', 'planned'), 1)} lên "
+        f"{num(avg('P15', 'false_alerts'), 1)} mỗi tuần. "
+        "Cần kiểm lại mức phiền nhiễu chấp nhận được trước khi chọn ngưỡng.",
+    )
+    doc.add_heading("P16. Lợi ích ròng tăng dù một số sáng kiến phải chờ", level=2)
+    p = extended["P16"]
+    paragraph(
+        doc,
+        f"Lập lịch theo nguồn lực và quan hệ phụ thuộc tốt hơn xếp theo tỷ suất lợi ích ròng trên chi phí "
+        f"ở cả năm lượt. Khoảng tin cậy 95% cho chênh lệch vẫn rộng, từ {num(p['lower'])} "
+        f"đến {num(p['upper'])} triệu đồng. Lợi ích mất do khởi động muộn là "
+        f"{num(avg('P16', 'delay_loss'))} triệu so với "
+        f"{num(avg('P16', 'delay_loss', 'baseline'))} triệu ở đối chứng. "
+        "Để tính phần mất này, mỗi danh mục được so với giả định mọi sáng kiến đã chọn cùng bắt đầu từ quý đầu. "
+        "Lợi ích ròng đã phản ánh thời gian chờ nên không trừ lần nữa.",
     )
 
 
@@ -685,7 +830,7 @@ def save(doc, target, ev, sources):
         if pid not in row.cells[0].text or num(ev[pid]["mean"]["solve"]) != row.cells[3].text:
             raise ValueError(f"Check the displayed score for {pid}")
     target.write_bytes(archive.getvalue())
-    print(f"{target.name}: {len(reopened.tables)} tables, {len(links)} links, {len(ev)} projects")
+    print(f"{target.name}: {len(reopened.tables)} tables, {len(links)} links, {len(ev) + len(EXTENDED)} projects")
 
 
 def main():
@@ -696,6 +841,7 @@ def main():
     linked(doc, scenarios)
     risks(doc, ev, sources)
     delivery(doc, ev)
+    appendix(doc, ev, load_extended())
     save(doc, ROOT / "reports/Retail_Decision_Lab.docx", ev, sources)
 
 
