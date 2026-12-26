@@ -115,7 +115,10 @@ def export_tables(folder:Path,n:int,seed:int)->None:
           ((r['id'],r['event_at'],r['event_at'],r['spend']) for r in rows))
     table("interactions","id event_at assigned",((r['id'],r['event_at'],r['arm']) for r in rows))
     table("campaigns","event_at propensity horizon_days",((e,.5,30) for e in sorted(set(r['event_at'] for r in rows))))
-    table("staff","staff_id region skill minutes",((j,j%4,j//4%3,240) for j in range(max(12,n//25))))
+    from projects.P07 import model as assignment
+    roster=assignment.generate(w,{})["staff"]
+    table("staff","staff_id region skills minutes",((j,a["region"],"|".join(map(str,a["skills"])),a["minutes"])
+                                                    for j,a in enumerate(roster)))
     from projects.P01 import model
     catalog=model.generate(w,{})
     table("channels","channel capacity unit_cost",zip(range(3),catalog["capacities"],catalog["fees"]))
