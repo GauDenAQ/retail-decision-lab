@@ -1,0 +1,1 @@
+{"budget_k": 950, "alpha": 0.05, "max_days": 28, "effect_scale": 1.0, "uncertainty": 0.12, "replications": 5000, "profile": "smoke", "n": 80}

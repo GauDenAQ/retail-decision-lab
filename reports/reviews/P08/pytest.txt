@@ -1,0 +1,15 @@
+============================= test session starts =============================
+platform win32 -- Python 3.10.7, pytest-8.4.2, pluggy-1.7.0 -- .\.venv\Scripts\python.exe
+rootdir: .
+configfile: pytest.ini
+collecting ... collected 7 items
+
+tests/independent/test_p08.py::test_analytic_two_assets[0.3-0.0-0.5] PASSED [ 14%]
+tests/independent/test_p08.py::test_analytic_two_assets[0.1-0.0-0.0] PASSED [ 28%]
+tests/independent/test_p08.py::test_analytic_two_assets[0.1-4.0-0.5] PASSED [ 42%]
+tests/independent/test_p08.py::test_scenario_cap_infeasibility_and_fractional_tail PASSED [ 57%]
+tests/independent/test_p08.py::test_full_allocation_manual_score_and_tampering PASSED [ 71%]
+tests/independent/test_contract.py::test_heldout_serialization_audit[P08] PASSED [ 85%]
+tests/independent/test_contract.py::test_control_extremes_together[P08] PASSED [100%]
+
+============================== 7 passed in 0.42s ==============================

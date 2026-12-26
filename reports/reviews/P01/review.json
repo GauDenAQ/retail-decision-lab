@@ -1,0 +1,74 @@
+{
+  "notice": "Mô phỏng độc lập • dữ liệu giả lập • chưa được VietinBank xác nhận",
+  "project": "P01",
+  "started_utc": "2026-12-26T18:59:15.379685+00:00",
+  "command": "python tests/independent/review.py P01",
+  "pytest_args": [
+    "-m",
+    "pytest",
+    "-p",
+    "no:cacheprovider",
+    "-vv",
+    "--tb=short",
+    "--basetemp=runs/reviewer_P01_20261226T185915379685Z/pytest",
+    "tests\\independent/test_p01.py",
+    "tests\\independent/test_contract.py"
+  ],
+  "python": "3.10.7",
+  "versions": {
+    "pytest": "8.4.2",
+    "numpy": "2.2.6",
+    "scipy": "1.15.3"
+  },
+  "sources_sha256_lf": {
+    "solver": {
+      "projects/P01/__init__.py": "8a2ecf03fcc673b485ebd05208fef0d6079cd88444374d5f030639d29c972d23",
+      "projects/P01/audit.py": "ae94a5c6af9da8b76935e54cfec1a170a1f2f486247afd05c379785473dd58df",
+      "projects/P01/experiment.py": "d582693a399cb1d78f8809a2dd5007d96d9e0ea0dc092146ab03b32a636ce273",
+      "projects/P01/market.py": "b4978d27d8067f6702e3ac745d0eabff46b6ae785b9d987ac72ea209f999779a",
+      "projects/P01/model.py": "1d38236ff3d4a888fc25dd24a1bcede6824f6db5aa03d2769138b652d59d9a17",
+      "projects/P01/simulation.py": "fb39c18695a0eac159ed20060d1300cc240ae9d075506ecf9a15359803ab3193",
+      "projects/P01/stream.py": "656fd6d3afea235488e76e069d0031a975bb9be380ebcea3a799e3079907852a"
+    },
+    "core": {
+      "src/retail_lab/world.py": "0a0edb12fb67788eeabc11394a95f2939a239c1fe9623cdaf662732b1679ff4e"
+    },
+    "reviewer": {
+      "pytest.ini": "61a475194a5bf77b7f52bbedc3db5b7ed8848d90ca535ff024e7d4eba57317d2",
+      "tests/independent/__init__.py": "627b80837f2b40a14b0cd535367a9da6d828bd26aa64b58801800e56023eadd0",
+      "tests/independent/checks.py": "a9658c57f434d87fe37c9a14444dc6f5974f5f42fb4e6bf32190452b4dfa466d",
+      "tests/independent/p01_challenge.py": "64bc92cbf4f78c72821cd3383a1f4babe3ed8fed0332eaba4b665f1013b69144",
+      "tests/independent/review.py": "480105edba73612bd475d7404af22b520f18dcf011dd4b9e77de817fd2e86679",
+      "tests/independent/test_contract.py": "2d45054f8490d3d13b55935055203287065855cfaa0fda8c56eaab5a4d1448cd",
+      "tests/independent/test_p01.py": "0bddea4114dbbedb962b9cce6ec53fe18fa9b8d859f16bf53614e459c9ef34c6"
+    }
+  },
+  "code_hash": "ef93174f8c6c83ea9eae6f085f9c38e95a1db49d2331178f1d4445183ccb5957",
+  "stable_sources": true,
+  "elapsed_s": 1.7180000000007567,
+  "pytest_exit": 0,
+  "review_exit": 0,
+  "skipped_or_xfail": false,
+  "passed": 21,
+  "artifacts_sha256": {
+    "baseline.json": "3f02d328f24540ab018965ca9c1ed4c5c35406b7e6391f61da175866a0d194ea",
+    "cashbook.json": "b65ac5dd20c9e6e0a28775b1a87b3738f08de67722f8e5e338a9b931e321ef47",
+    "config.json": "1dfb5ace13a21335a26cd668d5ac1f9c006ffc3255c0f710f76d1125b42ee895",
+    "detected.json": "bd5cbf7f95f4a4796863e8d5d50aeacca1496fcf81444a34357a475444245b00",
+    "forged_objective.json": "62dc28a5103d24e6a593efa3f69b7dbda55e2d5c3ef58b122c32af5dcbf89109",
+    "gold_forged.json": "6cbded6a8f8d6e029b7150fec3baa398f1419bb346a76a6f242d4256519a0fad",
+    "gold_greedy.json": "591dad00c75c5948dfcf48b23db1bc359125de374649cdc35b057e239d91f906",
+    "gold_input.json": "aa9a5194017189056a0189769d0eafb0c5b21247b64d6104da4c2c3bd42c3de8",
+    "gold_optimal.json": "6e2b282ad27a5671bc3f1a530606fd14928d516366a5f8a4088013e0cc685e4d",
+    "greedy.json": "c1121e2acf43fb65bf6806008b34059771e7af06b6bc599e4f3d832bb4d89f29",
+    "input.json": "f67b5958c5dbbf85da23d7be5c49e1a78f66bb09998eb888230e53f390f02d7c",
+    "metrics.json": "e45aad8291a1cd96ac2b51727622a05c4c7f95d996edc9717c6d3bdd7fd80264",
+    "P01_control_extremes.json": "0a99327c45ce71fd832dd8dbc5a3d05a54adafffd6e7cf65140f7f9d9973a101",
+    "pytest.txt": "119c4276673477c94ff417fdd2f712136402d14162cd40ef54ab259364bd024e",
+    "reason.json": "411e4332bb50f1758c3468997e1c5a6dfa7324ba4c0157d68493daffb76af1b9",
+    "solve.json": "bac2437f788fac1b25086a59030d8a7fbb39235e67f1f0c2633e27da97f89e69",
+    "stream_3392.json": "2109972707ddd1a1cadb21d36d7da7fc206f247a33b860d3f75138b775bd60f8",
+    "stream_3394.json": "4da9657918b96a504bd6f6e829c1b85d3982c678146b5515f4d1657e112a0519"
+  },
+  "log_sha256": "119c4276673477c94ff417fdd2f712136402d14162cd40ef54ab259364bd024e"
+}

@@ -17,6 +17,7 @@ AGENTS.md
 node_modules/
 .local/
 *.log
+!reports/scale/*/P01/command.log
 *.env
 *.zip
 *.bundle

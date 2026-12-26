@@ -1,0 +1,1 @@
+{"rows": [{"group": 0, "months": 3, "bp": 10}, {"group": 1, "months": 3, "bp": 10}, {"group": 4, "months": 3, "bp": 10}, {"group": 5, "months": 6, "bp": 10}, {"group": 7, "months": 12, "bp": 10}, {"group": 9, "months": 3, "bp": 10}], "objective": 312.6889368074754, "status": "FEASIBLE", "method": "large_balance", "bound": null, "gap": null}

@@ -1,0 +1,1 @@
+{"pull_permille": 90, "threshold_step_k": 1000, "rate_step_bp": 25, "cap_step_k": 5, "flat_bp": 100, "flat_cap_k": 35, "fund_per_card": 35, "margin_bp": 180, "conversion_scale": 1.0, "refund_bp": 250, "profile": "smoke", "n": 80}

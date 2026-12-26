@@ -1,0 +1,14 @@
+============================= test session starts =============================
+platform win32 -- Python 3.10.7, pytest-8.4.2, pluggy-1.7.0 -- .\.venv\Scripts\python.exe
+rootdir: .
+configfile: pytest.ini
+collecting ... collected 6 items
+
+tests/independent/test_p04.py::test_manual_portfolio PASSED              [ 16%]
+tests/independent/test_p04.py::test_exact_witness_and_generated_portfolios PASSED [ 33%]
+tests/independent/test_p04.py::test_credit_eligibility_loss_charged_once_and_counterfactuals PASSED [ 50%]
+tests/independent/test_p04.py::test_adapter_never_releases_credit_increases PASSED [ 66%]
+tests/independent/test_contract.py::test_heldout_serialization_audit[P04] PASSED [ 83%]
+tests/independent/test_contract.py::test_control_extremes_together[P04] PASSED [100%]
+
+============================== 6 passed in 0.60s ==============================

@@ -1,0 +1,1 @@
+{"rows": [{"id": 3, "arm": 1, "day": 3}, {"id": 2, "arm": 1, "day": 1}], "objective": 31.71103447418329, "status": "OPTIMAL", "gap": 0.0, "bound": 31.71103447418329, "spent": 10}

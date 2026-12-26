@@ -1,0 +1,1 @@
+{"rows": [{"threshold": 0, "rate_bp": 25, "cap": 35000}], "objective": 586.856, "method": "flat_grid", "status": "OPTIMAL", "bound": 586.856, "gap": 0.0, "ledger": {"net_vnd": 586856, "returned_vnd": 713619, "reserved_vnd": 2800000, "base_vnd": 213212563, "stimulated_vnd": 72250771, "pulled_vnd": 0, "at_cap": 0, "paid": 80}, "checked": 48}

@@ -1,0 +1,19 @@
+============================= test session starts =============================
+platform win32 -- Python 3.10.7, pytest-8.4.2, pluggy-1.7.0 -- .\.venv\Scripts\python.exe
+rootdir: .
+configfile: pytest.ini
+collecting ... collected 11 items
+
+tests/independent/test_p09.py::test_invalid_schedule_cannot_move_backwards[-10-0] PASSED [  9%]
+tests/independent/test_p09.py::test_invalid_schedule_cannot_move_backwards[10--1] PASSED [ 18%]
+tests/independent/test_p09.py::test_invalid_schedule_cannot_move_backwards[10-2] PASSED [ 27%]
+tests/independent/test_p09.py::test_wait_rework_conservation_and_shift_end PASSED [ 36%]
+tests/independent/test_p09.py::test_dispatch_cannot_see_future_jobs_or_repairs PASSED [ 45%]
+tests/independent/test_p09.py::test_shift_lp_against_all_early_late_rosters PASSED [ 54%]
+tests/independent/test_p09.py::test_arrival_distribution_does_not_inform_roster PASSED [ 63%]
+tests/independent/test_p09.py::test_revealed_rework_can_change_the_score_but_not_committed_shifts PASSED [ 72%]
+tests/independent/test_p09.py::test_audit_rejects_mislabeled_dispatch_policy PASSED [ 81%]
+tests/independent/test_contract.py::test_heldout_serialization_audit[P09] PASSED [ 90%]
+tests/independent/test_contract.py::test_control_extremes_together[P09] PASSED [100%]
+
+============================= 11 passed in 0.40s ==============================

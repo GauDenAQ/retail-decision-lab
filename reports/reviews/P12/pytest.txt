@@ -1,0 +1,20 @@
+============================= test session starts =============================
+platform win32 -- Python 3.10.7, pytest-8.4.2, pluggy-1.7.0 -- .\.venv\Scripts\python.exe
+rootdir: .
+configfile: pytest.ini
+collecting ... collected 12 items
+
+tests/independent/test_p12.py::test_null_tail_and_bonferroni PASSED      [  8%]
+tests/independent/test_p12.py::test_portfolio_grid_and_guardrails[patch0] PASSED [ 16%]
+tests/independent/test_p12.py::test_portfolio_grid_and_guardrails[patch1] PASSED [ 25%]
+tests/independent/test_p12.py::test_portfolio_grid_and_guardrails[patch2] PASSED [ 33%]
+tests/independent/test_p12.py::test_portfolio_grid_and_guardrails[patch3] PASSED [ 41%]
+tests/independent/test_p12.py::test_portfolio_grid_and_guardrails[patch4] PASSED [ 50%]
+tests/independent/test_p12.py::test_portfolio_grid_and_guardrails[patch5] PASSED [ 58%]
+tests/independent/test_p12.py::test_portfolio_grid_and_guardrails[patch6] PASSED [ 66%]
+tests/independent/test_p12.py::test_portfolio_grid_and_guardrails[patch7] PASSED [ 75%]
+tests/independent/test_p12.py::test_second_block_and_later_outcomes_after_stopping PASSED [ 83%]
+tests/independent/test_contract.py::test_heldout_serialization_audit[P12] PASSED [ 91%]
+tests/independent/test_contract.py::test_control_extremes_together[P12] PASSED [100%]
+
+============================= 12 passed in 0.59s ==============================

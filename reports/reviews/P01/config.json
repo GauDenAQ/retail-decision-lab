@@ -1,0 +1,1 @@
+{"sms_pct": 15, "app_pct": 22, "months_days": 30, "products": 6, "channels": 3, "slots": 2, "offer_scale": 1.0, "response_scale": 1.0, "cost_scale": 1.0, "shift_share": 0.12, "milp_edges": 6500, "seconds": 3.0, "dual_steps": 35, "cash_per_client": 2.5, "call_pct": 6, "contact_limit": 2, "top_k": 0, "profile": "smoke", "n": 80}

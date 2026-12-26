@@ -1,0 +1,1 @@
+{"rows": [{"segment": 0, "pairs": 80, "days": 8, "looks": 1}, {"segment": 1, "pairs": 240, "days": 15, "looks": 1}, {"segment": 2, "pairs": 60, "days": 9, "looks": 1}], "committed": 934, "objective": 14054.635043255104, "status": "OPTIMAL", "bound": 11711.362536045921, "gap": 0.0, "expanded": 593}

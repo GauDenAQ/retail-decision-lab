@@ -1,0 +1,66 @@
+{
+  "notice": "Mô phỏng độc lập • dữ liệu giả lập • chưa được VietinBank xác nhận",
+  "project": "P04",
+  "started_utc": "2026-12-26T18:59:18.535148+00:00",
+  "command": "python tests/independent/review.py P04",
+  "pytest_args": [
+    "-m",
+    "pytest",
+    "-p",
+    "no:cacheprovider",
+    "-vv",
+    "--tb=short",
+    "--basetemp=runs/reviewer_P04_20261226T185918535148Z/pytest",
+    "tests\\independent/test_p04.py",
+    "tests\\independent/test_contract.py"
+  ],
+  "python": "3.10.7",
+  "versions": {
+    "pytest": "8.4.2",
+    "numpy": "2.2.6",
+    "scipy": "1.15.3"
+  },
+  "sources_sha256_lf": {
+    "solver": {
+      "projects/P04/__init__.py": "44800f67b5a95f00df86c5c2214d39332c31e186a801fd89125a7348cde72822",
+      "projects/P04/audit.py": "1725d3699a8288055a9950375e3461b42413c23c0f3204ab846680f020725cc8",
+      "projects/P04/experiment.py": "ec354161a6096cd3efde5485f1ab781d0c6913a992fef227a27f6f67481f833d",
+      "projects/P04/model.py": "d2386b10cac0e3c744f2e4a800a78c767fee9cc8148fd30ed326d2238f298ff6"
+    },
+    "core": {
+      "src/retail_lab/world.py": "0a0edb12fb67788eeabc11394a95f2939a239c1fe9623cdaf662732b1679ff4e"
+    },
+    "reviewer": {
+      "pytest.ini": "61a475194a5bf77b7f52bbedc3db5b7ed8848d90ca535ff024e7d4eba57317d2",
+      "tests/independent/__init__.py": "627b80837f2b40a14b0cd535367a9da6d828bd26aa64b58801800e56023eadd0",
+      "tests/independent/checks.py": "a9658c57f434d87fe37c9a14444dc6f5974f5f42fb4e6bf32190452b4dfa466d",
+      "tests/independent/p01_challenge.py": "64bc92cbf4f78c72821cd3383a1f4babe3ed8fed0332eaba4b665f1013b69144",
+      "tests/independent/review.py": "480105edba73612bd475d7404af22b520f18dcf011dd4b9e77de817fd2e86679",
+      "tests/independent/test_contract.py": "2d45054f8490d3d13b55935055203287065855cfaa0fda8c56eaab5a4d1448cd",
+      "tests/independent/test_p04.py": "04e17410d7f153bfb1c20d1b7cc381b0ba319d0b992d3c66a78c29569e42536a"
+    }
+  },
+  "code_hash": "ce76bd26bae93980c3859445ae9c13070e321bb407f29f71a51020114c8ab9cd",
+  "stable_sources": true,
+  "elapsed_s": 0.875,
+  "pytest_exit": 0,
+  "review_exit": 0,
+  "skipped_or_xfail": false,
+  "passed": 6,
+  "artifacts_sha256": {
+    "baseline.json": "803e85fa65d7c0403c20257ec87efde753b63608581d7232cbae3a50318ca75a",
+    "config.json": "a8baa126007b92e8800e758028b6b82f04ddae251e64135efd106afa3349f79b",
+    "density.json": "72d205c20a9d4fd4ff29b9d9e8aa81b61429673d647f94792e815682db4deb55",
+    "detected.json": "fc995b68355ff5a7c87831a3402ba04640e16d6cc5152d1a5e34e3467b709cea",
+    "forged_objective.json": "f570200c3ffa37fbefdd733989095daf1a5d22be5d6f8f771f8f22d00518128d",
+    "funding_cross_check.json": "159c5f6ac4cae9662ee2709ab54fed95e8137545f90792e2e5a46a6865460b02",
+    "input.json": "0b6076d9a2ac4b71f41ee95f44b3f22e33bf96dfb6ff9d38ef7d536a2d4eb510",
+    "loss_twice.json": "7d2acbd9fdabfef7ec2674e2216b409f9c45824cd4a56edc852ed89cf8466649",
+    "metrics.json": "a157ffee60f72b99235b731f8659abbdaa174e3b896197b05ea96631e88135f5",
+    "P04_control_extremes.json": "bd9674ad111a4f948574fb0c92326562b81e664708e3528976c71728e7b71ee2",
+    "pytest.txt": "d2f6b5c0d5347fb39a1162d602bb25c3c1450b49f60d1ddda6515db93df4310a",
+    "reason.json": "c8abf9c6f097d2ec166cc9d8274eb71d293b7285ad197557ff92362d8cdcf9bd",
+    "solve.json": "4c3f9e25fe9e8e6b1f151d69d3f2a0c75d4b04e21896609e3cd8d49aac007773"
+  },
+  "log_sha256": "d2f6b5c0d5347fb39a1162d602bb25c3c1450b49f60d1ddda6515db93df4310a"
+}

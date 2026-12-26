@@ -1,0 +1,1 @@
+{"rows": [{"household": 0, "package": 1, "days": 45}, {"household": 3, "package": 1, "days": 45}, {"household": 0, "package": 1, "days": 45}], "status": "OPTIMAL", "method": "dynamic", "spent": 90, "objective": 693.5724774055166, "bound": 693.5724774055166, "gap": 0.0}

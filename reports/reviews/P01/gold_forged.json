@@ -1,0 +1,1 @@
+{"status": "OPTIMAL", "method": "highs", "objective": 320.0, "bound": 225.0, "gap": 0.0, "rows": [{"id": 0, "channel": 1, "offer": 1}, {"id": 1, "channel": 0, "offer": 2}, {"id": 2, "channel": 1, "offer": 5}, {"id": 0, "channel": 1, "offer": 1}], "highs_status": 0, "eligible_positive": 6, "variables": 6}

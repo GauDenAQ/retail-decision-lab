@@ -1,0 +1,13 @@
+============================= test session starts =============================
+platform win32 -- Python 3.10.7, pytest-8.4.2, pluggy-1.7.0 -- .\.venv\Scripts\python.exe
+rootdir: .
+configfile: pytest.ini
+collecting ... collected 5 items
+
+tests/independent/test_integrated.py::test_integrated_saved_ledger_and_forgeries PASSED [ 20%]
+tests/independent/test_integrated.py::test_no_capacity_no_double_benefit[settings0] PASSED [ 40%]
+tests/independent/test_integrated.py::test_no_capacity_no_double_benefit[settings1] PASSED [ 60%]
+tests/independent/test_integrated.py::test_round_limit_and_ledger_when_staff_are_unavailable PASSED [ 80%]
+tests/independent/test_integrated.py::test_settlement_expectation_reconciles_with_reserved_cash PASSED [100%]
+
+============================== 5 passed in 0.75s ==============================

@@ -1,0 +1,1 @@
+{"rows": [{"id": 92, "staff": 1}], "queue": [90, 93, 94, 95], "method": "milp", "status": "OPTIMAL", "objective": 42.0, "bound": 140.0, "gap": 0.0, "edges": 4, "highs_status": 0}

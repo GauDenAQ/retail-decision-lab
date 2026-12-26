@@ -1,0 +1,1 @@
+{"rows": [{"id": 3, "offer": 0}, {"id": 4, "offer": 2}, {"id": 5, "offer": 5}, {"id": 6, "offer": 8}, {"id": 7, "offer": 11}], "objective": 643.4853823598845, "status": "OPTIMAL", "method": "tier", "bound": 676.2594073030193, "gap": 0.0, "relaxation": false, "highs_status": 0, "limit_s": 4.0}

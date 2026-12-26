@@ -1,0 +1,1 @@
+{"cases": [{"id": 0, "stage": 1, "prefix": [0], "age": 48, "p": [0.7, 0.2, 0.5, 0.4], "digital": 0.25, "consent": true, "recent": 2, "actions": [{"channel": "chat", "wait": 24, "minutes": 5, "cost": 6.3, "after": 0.6}]}], "budget": 5, "expiry": 72}

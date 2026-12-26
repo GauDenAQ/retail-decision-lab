@@ -1,0 +1,13 @@
+============================= test session starts =============================
+platform win32 -- Python 3.10.7, pytest-8.4.2, pluggy-1.7.0 -- .\.venv\Scripts\python.exe
+rootdir: .
+configfile: pytest.ini
+collecting ... collected 5 items
+
+tests/independent/test_p10.py::test_future_and_delayed_outcomes_do_not_move_coefficients PASSED [ 20%]
+tests/independent/test_p10.py::test_brier_and_ece_match_hand_calculation PASSED [ 40%]
+tests/independent/test_p10.py::test_policy_enum_and_no_effect_penalty PASSED [ 60%]
+tests/independent/test_contract.py::test_heldout_serialization_audit[P10] PASSED [ 80%]
+tests/independent/test_contract.py::test_control_extremes_together[P10] PASSED [100%]
+
+============================== 5 passed in 0.31s ==============================

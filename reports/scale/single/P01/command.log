@@ -1,0 +1,2 @@
+python -m projects.P01.stream --n 1000 --block 1000 --seed 42 --products 50 --exact
+exit=0

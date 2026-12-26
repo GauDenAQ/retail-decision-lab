@@ -1,0 +1,29 @@
+============================= test session starts =============================
+platform win32 -- Python 3.10.7, pytest-8.4.2, pluggy-1.7.0 -- .\.venv\Scripts\python.exe
+rootdir: .
+configfile: pytest.ini
+collecting ... collected 21 items
+
+tests/independent/test_p01.py::test_gold_without_solver PASSED           [  4%]
+tests/independent/test_p01.py::test_unseen_cycle_and_budget PASSED       [  9%]
+tests/independent/test_p01.py::test_p01_submitted_code_vs_enumeration PASSED [ 14%]
+tests/independent/test_p01.py::test_random_knapsack_bound_and_monotonicity[5309] PASSED [ 19%]
+tests/independent/test_p01.py::test_random_knapsack_bound_and_monotonicity[7357] PASSED [ 23%]
+tests/independent/test_p01.py::test_reordering_exclusions_and_no_contact PASSED [ 28%]
+tests/independent/test_p01.py::test_timing_out_pruning_loss_neither_can_claim_optimality PASSED [ 33%]
+tests/independent/test_p01.py::test_adapter_rejects_outside_period[30] PASSED [ 38%]
+tests/independent/test_p01.py::test_adapter_rejects_outside_period[999] PASSED [ 42%]
+tests/independent/test_p01.py::test_milp_tolerance_is_not_a_budget_increase PASSED [ 47%]
+tests/independent/test_p01.py::test_simulation_cash_booking_eligibility_and_hidden_response PASSED [ 52%]
+tests/independent/test_p01.py::test_stream_population_partition_and_eligibility PASSED [ 57%]
+tests/independent/test_p01.py::test_stream_global_dp_prefix_loss_bound_and_replay[3392] PASSED [ 61%]
+tests/independent/test_p01.py::test_stream_global_dp_prefix_loss_bound_and_replay[3394] PASSED [ 66%]
+tests/independent/test_p01.py::test_stream_inconsistent_records[config] PASSED [ 71%]
+tests/independent/test_p01.py::test_stream_inconsistent_records[validator] PASSED [ 76%]
+tests/independent/test_p01.py::test_stream_inconsistent_records[manifest_exit] PASSED [ 80%]
+tests/independent/test_p01.py::test_stream_inconsistent_records[ledger] PASSED [ 85%]
+tests/independent/test_p01.py::test_stream_inconsistent_records[metrics] PASSED [ 90%]
+tests/independent/test_contract.py::test_heldout_serialization_audit[P01] PASSED [ 95%]
+tests/independent/test_contract.py::test_control_extremes_together[P01] PASSED [100%]
+
+============================= 21 passed in 1.49s ==============================

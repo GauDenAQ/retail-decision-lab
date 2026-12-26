@@ -1,0 +1,1 @@
+{"status": "OPTIMAL", "rows": [{"tier": 1, "fee": 999, "waiver": 15000.0, "benefit": 2}, {"tier": 2, "fee": 49.0, "waiver": 70000.0, "benefit": 1}], "objective": 52.463692582635424, "bound": 52.463692582635424, "gap": 0.0, "examined": 1872}

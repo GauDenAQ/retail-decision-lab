@@ -1,0 +1,25 @@
+============================= test session starts =============================
+platform win32 -- Python 3.10.7, pytest-8.4.2, pluggy-1.7.0 -- .\.venv\Scripts\python.exe
+rootdir: .
+configfile: pytest.ini
+collecting ... collected 17 items
+
+tests/independent/test_p03.py::test_calendar_clipping[2023-01-31-1-2023-02-28] PASSED [  5%]
+tests/independent/test_p03.py::test_calendar_clipping[2024-01-31-1-2024-02-29] PASSED [ 11%]
+tests/independent/test_p03.py::test_calendar_clipping[2024-02-29-12-2025-02-28] PASSED [ 17%]
+tests/independent/test_p03.py::test_calendar_clipping[2023-11-30-3-2024-02-29] PASSED [ 23%]
+tests/independent/test_p03.py::test_calendar_clipping[2026-12-31-2-2027-02-28] PASSED [ 29%]
+tests/independent/test_p03.py::test_calendar_clipping[2024-01-31-2-2024-03-31] PASSED [ 35%]
+tests/independent/test_p03.py::test_transfer_limited_by_account_balance_and_preexisting_renewals[360] PASSED [ 41%]
+tests/independent/test_p03.py::test_transfer_limited_by_account_balance_and_preexisting_renewals[365] PASSED [ 47%]
+tests/independent/test_p03.py::test_independent_deposit_sweep[update0] PASSED [ 52%]
+tests/independent/test_p03.py::test_independent_deposit_sweep[update1] PASSED [ 58%]
+tests/independent/test_p03.py::test_independent_deposit_sweep[update2] PASSED [ 64%]
+tests/independent/test_p03.py::test_independent_deposit_sweep[update3] PASSED [ 70%]
+tests/independent/test_p03.py::test_independent_deposit_sweep[update4] PASSED [ 76%]
+tests/independent/test_p03.py::test_independent_deposit_sweep[update5] PASSED [ 82%]
+tests/independent/test_p03.py::test_deposit_hard_limits_and_independent_hidden_cashbook PASSED [ 88%]
+tests/independent/test_contract.py::test_heldout_serialization_audit[P03] PASSED [ 94%]
+tests/independent/test_contract.py::test_control_extremes_together[P03] PASSED [100%]
+
+============================= 17 passed in 0.38s ==============================

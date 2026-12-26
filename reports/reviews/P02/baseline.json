@@ -1,0 +1,1 @@
+{"status": "FEASIBLE", "rows": [{"tier": 1, "fee": 25.0, "waiver": 15000.0, "benefit": 1}, {"tier": 2, "fee": 65.0, "waiver": 45000.0, "benefit": 1}], "objective": -275.87000496399804, "bound": null, "gap": null, "examined": 1}

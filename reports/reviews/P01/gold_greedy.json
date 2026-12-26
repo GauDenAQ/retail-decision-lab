@@ -1,0 +1,1 @@
+{"status": "FEASIBLE", "method": "rank_value", "objective": 150.0, "bound": null, "gap": null, "rows": [{"id": 0, "channel": 0, "offer": 0}, {"id": 2, "channel": 1, "offer": 5}, {"id": 1, "channel": 1, "offer": 3}]}

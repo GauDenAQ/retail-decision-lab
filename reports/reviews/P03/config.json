@@ -1,0 +1,1 @@
+{"basis": 365, "short_months": 3, "middle_months": 6, "long_months": 12, "bonus_step_bp": 10, "curve_bp": 25.0, "shift": 0.21, "seconds": 2.0, "short_cap": 0.42, "middle_cap": 0.6, "long_cap": 0.4, "budget_bp": 5.0, "spread_bp": 190.0, "market_bp": 0.0, "sensitivity": 1.0, "profile": "smoke", "n": 80}

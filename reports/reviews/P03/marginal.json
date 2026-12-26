@@ -1,0 +1,1 @@
+{"rows": [{"group": 0, "months": 6, "bp": 10}, {"group": 1, "months": 6, "bp": 10}, {"group": 4, "months": 6, "bp": 10}, {"group": 5, "months": 6, "bp": 10}, {"group": 7, "months": 3, "bp": 10}, {"group": 9, "months": 6, "bp": 10}], "objective": 271.9950247229059, "status": "FEASIBLE", "method": "marginal", "bound": null, "gap": null}

@@ -1,0 +1,12 @@
+============================= test session starts =============================
+platform win32 -- Python 3.10.7, pytest-8.4.2, pluggy-1.7.0 -- .\.venv\Scripts\python.exe
+rootdir: .
+configfile: pytest.ini
+collecting ... collected 4 items
+
+tests/independent/test_p05.py::test_durable_completion_and_bound_against_enumeration PASSED [ 25%]
+tests/independent/test_p05.py::test_missing_gate_expiry_minute_and_fee PASSED [ 50%]
+tests/independent/test_contract.py::test_heldout_serialization_audit[P05] PASSED [ 75%]
+tests/independent/test_contract.py::test_control_extremes_together[P05] PASSED [100%]
+
+============================== 4 passed in 0.16s ==============================

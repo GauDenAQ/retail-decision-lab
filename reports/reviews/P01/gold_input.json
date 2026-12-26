@@ -1,0 +1,1 @@
+{"id": [0, 0, 1, 1, 2, 2], "channel": [0, 1, 0, 1, 0, 1], "product": [0, 0, 0, 0, 0, 0], "day": [0, 0, 0, 0, 0, 0], "value": [100.0, 95.0, 90.0, 10.0, 65.0, 40.0], "cost": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0], "response": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0], "eligible": [true, true, true, true, true, true], "capacities": [1, 2], "budget": 0.0, "source": "adapter", "period": 30}

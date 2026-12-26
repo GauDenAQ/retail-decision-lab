@@ -1,0 +1,1 @@
+{"fund": 10000.0, "train_corr": 0.38, "loss_limit": 0.115, "cell_max": 0.1, "product_max": 0.47, "region_max": 0.37, "min_short": 0.42, "seconds": 10.0, "penalty": 0.45, "correlation": 0.6, "fee": 0.38, "alpha": 0.95, "profile": "smoke", "n": 50}

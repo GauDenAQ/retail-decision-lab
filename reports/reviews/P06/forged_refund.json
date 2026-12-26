@@ -1,0 +1,1 @@
+{"rows": [{"threshold": 0, "rate_bp": 100, "cap": 35000}], "objective": -385.0, "method": "flat", "status": "FEASIBLE", "bound": null, "gap": null, "ledger": {"net_vnd": -385000, "returned_vnd": 384999, "reserved_vnd": 385000, "base_vnd": 3959069906, "stimulated_vnd": 0, "pulled_vnd": 0, "at_cap": 11, "paid": 11}, "checked": null}

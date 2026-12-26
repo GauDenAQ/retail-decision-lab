@@ -1,0 +1,1 @@
+{"rows": [{"group": 0, "months": 12, "bp": 20}, {"group": 1, "months": 12, "bp": 20}, {"group": 4, "months": 12, "bp": 10}, {"group": 5, "months": 12, "bp": 10}, {"group": 9, "months": 6, "bp": 10}], "objective": 454.7347110159231, "status": "OPTIMAL", "method": "highs", "bound": 378.1122591799359, "gap": 0.0, "variables": 50, "highs_status": 0}
