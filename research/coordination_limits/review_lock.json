@@ -1,0 +1,11 @@
+{
+  "version": "RDL-64",
+  "disclaimer": "Mô phỏng độc lập • dữ liệu giả lập • chưa được VietinBank xác nhận",
+  "sensitivity.json": "089414bbff6f9fffea3cc57ff2a50ec20c32b870c2d61e3d726fba8de4b00f4b",
+  "development/report.json": "bc449e364dd740df2e90eeb2ac0f72f29dc8c41e16cd4fbc697bcef2963c7220",
+  "audit.py": "81261ab8f50fb177514f1f64fabaf987e420683b7b9fff22d71ef51921f33988",
+  "verify.py": "5cfd8840b472afd52506b0da13c303e725ab0cabf747599516a9b189c8d6573f",
+  "cutoffs.py": "f00fc54f3f1a24420a2ef5985a47e775f311fe30b8506cb35297362102d05587",
+  "oracle.py": "144219c57a17f4502f2fd8b0e6f44786bddd35273ea47115715a8864b48da5d0",
+  "SENSITIVITY.md": "739857e5536367257f8639a1f68d482c63067107e76f7f424e719e9be30b4ff4"
+}

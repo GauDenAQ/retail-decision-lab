@@ -1,0 +1,26 @@
+{
+  "notice": "Mô phỏng độc lập • dữ liệu giả lập • chưa được VietinBank xác nhận",
+  "phase": "evaluation",
+  "n_seeds": 100,
+  "region": "Synthetic only",
+  "threads_numeric": 1,
+  "platform": "Windows",
+  "python": "3.10.7",
+  "numpy": "2.2.6",
+  "scipy": "1.15.3",
+  "wall_s": 18.6195088000095,
+  "cpu_s": 18.21875,
+  "peak_wset_mib": 101.69921875,
+  "stage_wall_s": {
+    "data_s": 0.634674300061306,
+    "planning_s": 2.018871400010539,
+    "evaluation_s": 5.846978400062653,
+    "audit_s": 9.07085850002477
+  },
+  "mean_stage_wall_s": {
+    "data_s": 0.00634674300061306,
+    "planning_s": 0.02018871400010539,
+    "evaluation_s": 0.05846978400062653,
+    "audit_s": 0.0907085850002477
+  }
+}

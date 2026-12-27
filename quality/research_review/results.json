@@ -1,0 +1,325 @@
+{
+  "limits": {
+    "base": {
+      "candidate": {
+        "avg_abs_gap": 0.021046942098223553,
+        "avg_forecast": 1608.6188316622515,
+        "avg_score": 1564.0757558556695,
+        "max_abs_gap": 0.060047481431638516,
+        "max_s": 0.9550774000090314,
+        "median_first_second": [
+          0.4312783499917714,
+          0.4322108499982278
+        ],
+        "median_s": 0.4312783499917714,
+        "p95_s": 0.908801819999644,
+        "statuses": {
+          "node_limit": 20,
+          "solved": 40
+        },
+        "violations": 0
+      },
+      "max_reserve": 1649.9999131871734,
+      "original": {
+        "avg_abs_gap": 0.025439364780974454,
+        "avg_forecast": 1608.6190695187915,
+        "avg_score": 1564.1174699564287,
+        "max_abs_gap": 0.15873697481561067,
+        "max_s": 2.308385999989696,
+        "median_first_second": [
+          0.2765465500051505,
+          0.27162844999838853
+        ],
+        "median_s": 0.27241700000013225,
+        "p95_s": 0.9348150450008689,
+        "statuses": {
+          "solved": 60
+        },
+        "violations": 0
+      },
+      "same_offers": 28,
+      "same_schedule": 0,
+      "vs_original": {
+        "ceiling": {
+          "losses": 1,
+          "maximum": 0.0,
+          "mean": -0.004630279222881958,
+          "median": 0.0,
+          "minimum": -0.13890837668645872,
+          "ties": 29,
+          "wins": 0
+        },
+        "forecast": {
+          "losses": 2,
+          "maximum": 0.0,
+          "mean": -0.00023785654013105766,
+          "median": 0.0,
+          "minimum": -0.006201188740078578,
+          "ties": 28,
+          "wins": 0
+        },
+        "score": {
+          "losses": 1,
+          "maximum": 1.6133248233177255,
+          "mean": -0.04171410075923632,
+          "median": 0.0,
+          "minimum": -2.864747846094815,
+          "ties": 28,
+          "wins": 1
+        }
+      },
+      "vs_reference": {
+        "forecast": {
+          "losses": 0,
+          "maximum": 25.435454952936652,
+          "mean": 1.8451492486277554,
+          "median": 0.4468970284806346,
+          "minimum": 0.017756934822955373,
+          "ties": 0,
+          "wins": 30
+        },
+        "score": {
+          "losses": 10,
+          "maximum": 26.70442714998353,
+          "mean": 0.9938360515602653,
+          "median": 1.1792063454906838,
+          "minimum": -29.018733393334287,
+          "ties": 0,
+          "wins": 20
+        }
+      }
+    },
+    "exception": {
+      "candidate": {
+        "avg_abs_gap": 0.031502365910228036,
+        "avg_forecast": 1701.0858168479217,
+        "avg_score": 1457.9996741446355,
+        "max_abs_gap": 0.031502365910228036,
+        "max_s": 0.2661253999976907,
+        "median_first_second": [
+          0.25337565000518225,
+          0.2661253999976907
+        ],
+        "median_s": 0.2624571000051219,
+        "p95_s": 0.26575856999843384,
+        "statuses": {
+          "solved": 3
+        },
+        "violations": 0
+      },
+      "max_reserve": 1649.9925659176247,
+      "offers_gained": 9,
+      "offers_lost": 9,
+      "original": {
+        "avg_abs_gap": 1.4395965886465092,
+        "avg_forecast": 1701.0858168479217,
+        "avg_score": 1457.9996741446355,
+        "max_abs_gap": 1.4395965886465092,
+        "max_s": 3.9434440000040922,
+        "median_first_second": [
+          3.891164899992873,
+          3.9210139000060735
+        ],
+        "median_s": 3.898583800008055,
+        "p95_s": 3.9389579800044885,
+        "statuses": {
+          "solved": 3
+        },
+        "violations": 0
+      },
+      "same_offers": 1,
+      "same_schedule": 0,
+      "vs_original": {
+        "ceiling": {
+          "losses": 1,
+          "maximum": -1.4080942227362812,
+          "mean": -1.4080942227362812,
+          "median": -1.4080942227362812,
+          "minimum": -1.4080942227362812,
+          "ties": 0,
+          "wins": 0
+        },
+        "forecast": {
+          "losses": 0,
+          "maximum": 0.0,
+          "mean": 0.0,
+          "median": 0.0,
+          "minimum": 0.0,
+          "ties": 1,
+          "wins": 0
+        },
+        "score": {
+          "losses": 0,
+          "maximum": 0.0,
+          "mean": 0.0,
+          "median": 0.0,
+          "minimum": 0.0,
+          "ties": 1,
+          "wins": 0
+        }
+      },
+      "vs_reference": {
+        "forecast": {
+          "losses": 0,
+          "maximum": 34.8814919597537,
+          "mean": 34.8814919597537,
+          "median": 34.8814919597537,
+          "minimum": 34.8814919597537,
+          "ties": 0,
+          "wins": 1
+        },
+        "score": {
+          "losses": 0,
+          "maximum": 58.04524913490104,
+          "mean": 58.04524913490104,
+          "median": 58.04524913490104,
+          "minimum": 58.04524913490104,
+          "ties": 0,
+          "wins": 1
+        }
+      },
+      "workers_changed": 13
+    },
+    "sensitivity": {
+      "candidate": {
+        "elapsed_exceeds_parameter": 0,
+        "longest_ratio": 0.23321750000177416,
+        "stopped": 17,
+        "total": 28
+      },
+      "offers_at_4s": 2,
+      "original": {
+        "elapsed_exceeds_parameter": 14,
+        "longest_ratio": 2.20977200003108,
+        "stopped": 13,
+        "total": 28
+      }
+    },
+    "shift": {
+      "candidate": {
+        "avg_abs_gap": 0.03969044929331176,
+        "avg_forecast": 1597.8737724422294,
+        "avg_score": 1548.2793084782825,
+        "max_abs_gap": 0.31042640813780054,
+        "max_s": 1.3840703000023495,
+        "median_first_second": [
+          0.4569159500024398,
+          0.45974804999423213
+        ],
+        "median_s": 0.4576266999938525,
+        "p95_s": 0.9644494500018481,
+        "statuses": {
+          "node_limit": 6,
+          "solved": 54
+        },
+        "violations": 0
+      },
+      "max_reserve": 1649.999837317934,
+      "original": {
+        "avg_abs_gap": 0.047314896048305854,
+        "avg_forecast": 1597.8737724422294,
+        "avg_score": 1548.2793084782825,
+        "max_abs_gap": 0.31042640813780054,
+        "max_s": 2.036623399995733,
+        "median_first_second": [
+          0.29205029999866383,
+          0.30618364999827463
+        ],
+        "median_s": 0.3012918999957037,
+        "p95_s": 0.960121110000182,
+        "statuses": {
+          "solved": 60
+        },
+        "violations": 0
+      },
+      "same_offers": 30,
+      "same_schedule": 30,
+      "vs_original": {
+        "ceiling": {
+          "losses": 4,
+          "maximum": 0.0,
+          "mean": -0.007624446754994097,
+          "median": 0.0,
+          "minimum": -0.16287764172466268,
+          "ties": 26,
+          "wins": 0
+        },
+        "forecast": {
+          "losses": 0,
+          "maximum": 0.0,
+          "mean": 0.0,
+          "median": 0.0,
+          "minimum": 0.0,
+          "ties": 30,
+          "wins": 0
+        },
+        "score": {
+          "losses": 0,
+          "maximum": 0.0,
+          "mean": 0.0,
+          "median": 0.0,
+          "minimum": 0.0,
+          "ties": 30,
+          "wins": 0
+        }
+      },
+      "vs_reference": {
+        "forecast": {
+          "losses": 0,
+          "maximum": 29.2024020388385,
+          "mean": 7.820163988668666,
+          "median": 5.421303768326084,
+          "minimum": 0.030675615238351384,
+          "ties": 0,
+          "wins": 30
+        },
+        "score": {
+          "losses": 14,
+          "maximum": 27.039685177189995,
+          "mean": 2.5924748540287057,
+          "median": 0.6984142893617218,
+          "minimum": -12.928424454712513,
+          "ties": 0,
+          "wins": 16
+        }
+      }
+    },
+    "stored_decisions": 9
+  },
+  "menu": {
+    "appendix": {
+      "exposures": 96,
+      "tickets": 145
+    },
+    "count": 5220,
+    "max_error": 5.195033736526966e-09,
+    "min_shift_weight": 0.2415523399109424,
+    "oof": {
+      "base": -4095.6274136680922,
+      "equal": 2323.8478724681963,
+      "reversal": -8776.736683887928,
+      "shift": 19843.90771496061
+    },
+    "sensitivity": {
+      "default": 2451.3405571801613,
+      "delay0": 5731.66622259332,
+      "delay2": -250.17411437995727,
+      "free": 6851.666222593322,
+      "hold0": 2701.340557180162,
+      "hold1000": 1701.3405571801595,
+      "known15": 0.0,
+      "known50": 0.0,
+      "swap": -27538.56867735617,
+      "unit15": 1011.3405571801588,
+      "unknown15": -5538.582413652799,
+      "unknown50": -6058.895142052764
+    },
+    "split": {
+      "base": -3948.153302993521,
+      "equal": 2451.3405571801613,
+      "reversal": -8954.889591310244,
+      "shift": 20257.064565844248
+    }
+  },
+  "notice": "Mô phỏng độc lập • dữ liệu giả lập • chưa được VietinBank xác nhận"
+}

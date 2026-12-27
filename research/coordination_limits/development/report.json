@@ -1,0 +1,310 @@
+{
+  "disclaimer": "Mô phỏng độc lập • dữ liệu giả lập • chưa được VietinBank xác nhận",
+  "unit": "nghìn đồng / 30 ngày",
+  "stable": true,
+  "wall_s": 140.4426231999969,
+  "cpu_s": 138.609375,
+  "peak_mib": 113.88671875,
+  "archive": {
+    "absolute_gap": 1.4655441822835655,
+    "calls": 17,
+    "ceiling": 1702.5254134365682,
+    "conflicts": 0,
+    "contacts": 337,
+    "expected_cost": 1122.2369646011698,
+    "forecast": 1701.0598692542846,
+    "minutes": 320,
+    "peak_load": 0.9333333333333333,
+    "reserve": 1649.9949410019499,
+    "score": 1445.1100023157012,
+    "spend": 1139.6484748311384,
+    "unfilled_capacity": 2080,
+    "violations": 0
+  },
+  "base": {
+    "pairs": 30,
+    "calls": 60,
+    "original": {
+      "median_s": 0.27241700000013225,
+      "p95_s": 0.9348150450008685,
+      "max_s": 2.308385999989696,
+      "statuses": {
+        "solved": 60
+      },
+      "max_abs_gap": 0.15873697481561067,
+      "avg_abs_gap": 0.025439364780974454,
+      "avg_forecast": 1608.6190695187915,
+      "avg_score": 1564.1174699564287,
+      "violations": 0,
+      "stable": {
+        "decision_hash": 30,
+        "offers_hash": 30,
+        "forecast": 30,
+        "score": 30,
+        "status": 30
+      }
+    },
+    "candidate": {
+      "median_s": 0.4312783499917714,
+      "p95_s": 0.908801819999644,
+      "max_s": 0.9550774000090314,
+      "statuses": {
+        "node_limit": 20,
+        "solved": 40
+      },
+      "max_abs_gap": 0.060047481431638516,
+      "avg_abs_gap": 0.021046942098223553,
+      "avg_forecast": 1608.6188316622515,
+      "avg_score": 1564.0757558556695,
+      "violations": 0,
+      "stable": {
+        "decision_hash": 30,
+        "offers_hash": 30,
+        "forecast": 30,
+        "score": 30,
+        "status": 30
+      }
+    },
+    "candidate_minus_original": {
+      "forecast": {
+        "mean": -0.00023785654013105766,
+        "median": 0.0,
+        "minimum": -0.006201188740078578,
+        "maximum": 0.0,
+        "wins": 0,
+        "ties": 28,
+        "losses": 2
+      },
+      "score": {
+        "mean": -0.04171410075923632,
+        "median": 0.0,
+        "minimum": -2.864747846094815,
+        "maximum": 1.6133248233177255,
+        "wins": 1,
+        "ties": 28,
+        "losses": 1
+      },
+      "ceiling": {
+        "mean": -0.004630279222881958,
+        "median": 0.0,
+        "minimum": -0.13890837668645872,
+        "maximum": 0.0,
+        "wins": 0,
+        "ties": 29,
+        "losses": 1
+      }
+    },
+    "candidate_minus_reference": {
+      "forecast": {
+        "mean": 1.8451492486277554,
+        "median": 0.4468970284806346,
+        "minimum": 0.017756934822955373,
+        "maximum": 25.435454952936652,
+        "wins": 30,
+        "ties": 0,
+        "losses": 0
+      },
+      "score": {
+        "mean": 0.9938360515602653,
+        "median": 1.1792063454906838,
+        "minimum": -29.018733393334287,
+        "maximum": 26.70442714998353,
+        "wins": 20,
+        "ties": 0,
+        "losses": 10
+      }
+    }
+  },
+  "shift": {
+    "pairs": 30,
+    "calls": 60,
+    "original": {
+      "median_s": 0.3012918999957037,
+      "p95_s": 0.9601211100001819,
+      "max_s": 2.036623399995733,
+      "statuses": {
+        "solved": 60
+      },
+      "max_abs_gap": 0.31042640813780054,
+      "avg_abs_gap": 0.047314896048305854,
+      "avg_forecast": 1597.8737724422294,
+      "avg_score": 1548.2793084782825,
+      "violations": 0,
+      "stable": {
+        "decision_hash": 30,
+        "offers_hash": 30,
+        "forecast": 30,
+        "score": 30,
+        "status": 30
+      }
+    },
+    "candidate": {
+      "median_s": 0.4576266999938525,
+      "p95_s": 0.9644494500018481,
+      "max_s": 1.3840703000023495,
+      "statuses": {
+        "node_limit": 6,
+        "solved": 54
+      },
+      "max_abs_gap": 0.31042640813780054,
+      "avg_abs_gap": 0.03969044929331176,
+      "avg_forecast": 1597.8737724422294,
+      "avg_score": 1548.2793084782825,
+      "violations": 0,
+      "stable": {
+        "decision_hash": 30,
+        "offers_hash": 30,
+        "forecast": 30,
+        "score": 30,
+        "status": 30
+      }
+    },
+    "candidate_minus_original": {
+      "forecast": {
+        "mean": 0.0,
+        "median": 0.0,
+        "minimum": 0.0,
+        "maximum": 0.0,
+        "wins": 0,
+        "ties": 30,
+        "losses": 0
+      },
+      "score": {
+        "mean": 0.0,
+        "median": 0.0,
+        "minimum": 0.0,
+        "maximum": 0.0,
+        "wins": 0,
+        "ties": 30,
+        "losses": 0
+      },
+      "ceiling": {
+        "mean": -0.007624446754994097,
+        "median": 0.0,
+        "minimum": -0.16287764172466268,
+        "maximum": 0.0,
+        "wins": 0,
+        "ties": 26,
+        "losses": 4
+      }
+    },
+    "candidate_minus_reference": {
+      "forecast": {
+        "mean": 7.820163988668666,
+        "median": 5.421303768326084,
+        "minimum": 0.030675615238351384,
+        "maximum": 29.2024020388385,
+        "wins": 30,
+        "ties": 0,
+        "losses": 0
+      },
+      "score": {
+        "mean": 2.5924748540287057,
+        "median": 0.6984142893617218,
+        "minimum": -12.928424454712513,
+        "maximum": 27.039685177189995,
+        "wins": 16,
+        "ties": 0,
+        "losses": 14
+      }
+    }
+  },
+  "exception": {
+    "pairs": 1,
+    "calls": 3,
+    "original": {
+      "median_s": 3.898583800008055,
+      "p95_s": 3.9389579800044885,
+      "max_s": 3.9434440000040922,
+      "statuses": {
+        "solved": 3
+      },
+      "max_abs_gap": 1.4395965886465092,
+      "avg_abs_gap": 1.4395965886465092,
+      "avg_forecast": 1701.0858168479217,
+      "avg_score": 1457.9996741446355,
+      "violations": 0,
+      "stable": {
+        "decision_hash": 1,
+        "offers_hash": 1,
+        "forecast": 1,
+        "score": 1,
+        "status": 1
+      }
+    },
+    "candidate": {
+      "median_s": 0.2624571000051219,
+      "p95_s": 0.26575856999843384,
+      "max_s": 0.2661253999976907,
+      "statuses": {
+        "solved": 3
+      },
+      "max_abs_gap": 0.031502365910228036,
+      "avg_abs_gap": 0.031502365910228036,
+      "avg_forecast": 1701.0858168479217,
+      "avg_score": 1457.9996741446355,
+      "violations": 0,
+      "stable": {
+        "decision_hash": 1,
+        "offers_hash": 1,
+        "forecast": 1,
+        "score": 1,
+        "status": 1
+      }
+    },
+    "candidate_minus_original": {
+      "forecast": {
+        "mean": 0.0,
+        "median": 0.0,
+        "minimum": 0.0,
+        "maximum": 0.0,
+        "wins": 0,
+        "ties": 1,
+        "losses": 0
+      },
+      "score": {
+        "mean": 0.0,
+        "median": 0.0,
+        "minimum": 0.0,
+        "maximum": 0.0,
+        "wins": 0,
+        "ties": 1,
+        "losses": 0
+      },
+      "ceiling": {
+        "mean": -1.4080942227362812,
+        "median": -1.4080942227362812,
+        "minimum": -1.4080942227362812,
+        "maximum": -1.4080942227362812,
+        "wins": 0,
+        "ties": 0,
+        "losses": 1
+      }
+    },
+    "candidate_minus_reference": {
+      "forecast": {
+        "mean": 34.8814919597537,
+        "median": 34.8814919597537,
+        "minimum": 34.8814919597537,
+        "maximum": 34.8814919597537,
+        "wins": 1,
+        "ties": 0,
+        "losses": 0
+      },
+      "score": {
+        "mean": 58.04524913490104,
+        "median": 58.04524913490104,
+        "minimum": 58.04524913490104,
+        "maximum": 58.04524913490104,
+        "wins": 1,
+        "ties": 0,
+        "losses": 0
+      }
+    }
+  },
+  "hashes": {
+    "exception.json.gz": "0df0ca7b4758a95e7b6a0919217bd5dfc4a8e38f2a48149493b152810411c815",
+    "pairs.jsonl": "1b97eeb4745bcb0ce8ac01a83babbe6376026ffaadc20678b0e1ca31e162879f",
+    "setup.json": "a1d3d1b4a37fed45dd49b4ccb2d77eefe9cf3e39b4ac677dc7d74b904ca15c80"
+  }
+}
