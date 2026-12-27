@@ -69,9 +69,17 @@ def identity(study):
 
 def load_plan(path):
     raw = Path(path).read_bytes().replace(b"\r\n", b"\n")
-    if digest(raw) != (ROOT / "studies/plan.sha256").read_text(encoding="utf8").split()[0]:
+    if digest(raw) != (ROOT / "studies/plan-v2.sha256").read_text(encoding="utf8").split()[0]:
         raise ValueError("Seed commitment mismatch")
     plan = json.loads(raw)
+    first = (ROOT / "evidence/round1/confirmation-plan.json").read_bytes().replace(b"\r\n", b"\n")
+    if digest(first) != (ROOT / "studies/plan.sha256").read_text(encoding="utf8").split()[0]:
+        raise ValueError("Original seed commitment mismatch")
+    previous = json.loads(first)
+    if any(previous[k] != plan[k] for k in STUDIES if k != "coordination"):
+        raise ValueError("Unrelated study was resampled")
+    if set(plan["coordination"]) & {s for seeds in previous.values() for s in seeds}:
+        raise ValueError("Replacement samples overlap the initial commitment")
     if set(plan) != set(STUDIES) or any(len(s) != 100 for s in plan.values()):
         raise ValueError("Incomplete confirmation plan")
     seeds = [v for values in plan.values() for v in values]

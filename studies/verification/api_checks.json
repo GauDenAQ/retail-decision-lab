@@ -340,7 +340,7 @@
       }
     },
     "coordination": {
-      "source_hash": "311d61afc38bab40e7f9f88ffe007bc1ebfe741258068eb795c7db73f70a30e2",
+      "source_hash": "7dd78151156776be93e0e08e8af562734a542cfac93eabe694f5cab6a73c2e21",
       "seed": 3609,
       "unit": "nghìn đồng / 30 ngày",
       "n": 1000,
@@ -402,5 +402,5 @@
       }
     }
   },
-  "content_hash": "5deb4f7c1312cfa8ea4b04c7c0603f9806f6563eb3a8082d98ae82ee3629f188"
+  "content_hash": "42c55492ababbcffdbdb2cf7afec6b3114b8d2963ade22bfa04900b4f66ba923"
 }

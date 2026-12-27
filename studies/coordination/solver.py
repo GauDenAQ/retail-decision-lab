@@ -225,6 +225,7 @@ def solve(d, backup=None, seconds=2.0, prescreen=True, radius=0.025):
                     "threads": 1,
                     "time_limit": seconds,
                     "mip_rel_gap": 0.0,
+                    "mip_abs_gap": 0.0,
                     "primal_feasibility_tolerance": 1e-9,
                     "mip_feasibility_tolerance": 1e-9,
                 },

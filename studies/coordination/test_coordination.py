@@ -239,3 +239,16 @@ def test_consistent_aggregate_but_changed_reference(record):
     bad["methods"]["baseline"] = {key: 0 for key in bad["methods"]["baseline"]}
     bad["methods"]["baseline"]["unfilled_capacity"] = 240
     assert "comparator identity" in audit(bad)
+
+
+def test_absolute_gap_regression_round_one_pair_87():
+    # A zero relative gap alone allowed an absolute gap above the audit tolerance.
+    record = run(1905665684, "shift")
+    assert audit(record) == []
+    proof = record["certificate"]
+    if proof["reason"] == "solved":
+        assert abs(proof["reported_bound"] - record["methods"]["candidate"]["forecast"]) <= 1e-7
+        proof["reported_bound"] += 7.013213689788245e-7
+        assert "invalid termination" in audit(record)
+    else:
+        assert proof["reason"] == "limit"
