@@ -1,0 +1,2609 @@
+{
+  "adjacent_pairs_per_method": 49152,
+  "decreases": {
+    "R": {
+      "by_R": {
+        "seeds": 0,
+        "steps": 0
+      },
+      "by_T": {
+        "seeds": 32,
+        "steps": 4395
+      },
+      "contacts": {
+        "seeds": 32,
+        "steps": 3627
+      },
+      "forecast": {
+        "seeds": 0,
+        "steps": 0
+      },
+      "future": {
+        "seeds": 32,
+        "steps": 9510
+      },
+      "future_draw": {
+        "seeds": 32,
+        "steps": 34080
+      },
+      "null": {
+        "seeds": 32,
+        "steps": 38422
+      },
+      "null_draw": {
+        "seeds": 32,
+        "steps": 38422
+      },
+      "shock": {
+        "seeds": 32,
+        "steps": 29874
+      },
+      "shock_draw": {
+        "seeds": 32,
+        "steps": 37034
+      },
+      "spent": {
+        "seeds": 0,
+        "steps": 0
+      }
+    },
+    "T": {
+      "by_R": {
+        "seeds": 32,
+        "steps": 2454
+      },
+      "by_T": {
+        "seeds": 0,
+        "steps": 0
+      },
+      "contacts": {
+        "seeds": 32,
+        "steps": 3432
+      },
+      "forecast": {
+        "seeds": 0,
+        "steps": 0
+      },
+      "future": {
+        "seeds": 32,
+        "steps": 8094
+      },
+      "future_draw": {
+        "seeds": 32,
+        "steps": 32471
+      },
+      "null": {
+        "seeds": 32,
+        "steps": 36727
+      },
+      "null_draw": {
+        "seeds": 32,
+        "steps": 36727
+      },
+      "shock": {
+        "seeds": 32,
+        "steps": 28349
+      },
+      "shock_draw": {
+        "seeds": 32,
+        "steps": 35435
+      },
+      "spent": {
+        "seeds": 0,
+        "steps": 0
+      }
+    },
+    "none": {
+      "by_R": {
+        "seeds": 0,
+        "steps": 0
+      },
+      "by_T": {
+        "seeds": 0,
+        "steps": 0
+      },
+      "contacts": {
+        "seeds": 0,
+        "steps": 0
+      },
+      "forecast": {
+        "seeds": 0,
+        "steps": 0
+      },
+      "future": {
+        "seeds": 0,
+        "steps": 0
+      },
+      "future_draw": {
+        "seeds": 0,
+        "steps": 0
+      },
+      "null": {
+        "seeds": 0,
+        "steps": 0
+      },
+      "null_draw": {
+        "seeds": 0,
+        "steps": 0
+      },
+      "shock": {
+        "seeds": 0,
+        "steps": 0
+      },
+      "shock_draw": {
+        "seeds": 0,
+        "steps": 0
+      },
+      "spent": {
+        "seeds": 0,
+        "steps": 0
+      }
+    },
+    "ratio": {
+      "by_R": {
+        "seeds": 32,
+        "steps": 2061
+      },
+      "by_T": {
+        "seeds": 0,
+        "steps": 0
+      },
+      "contacts": {
+        "seeds": 32,
+        "steps": 2981
+      },
+      "forecast": {
+        "seeds": 0,
+        "steps": 0
+      },
+      "future": {
+        "seeds": 32,
+        "steps": 7686
+      },
+      "future_draw": {
+        "seeds": 32,
+        "steps": 31599
+      },
+      "null": {
+        "seeds": 32,
+        "steps": 35832
+      },
+      "null_draw": {
+        "seeds": 32,
+        "steps": 35832
+      },
+      "shock": {
+        "seeds": 32,
+        "steps": 27913
+      },
+      "shock_draw": {
+        "seeds": 32,
+        "steps": 34554
+      },
+      "spent": {
+        "seeds": 0,
+        "steps": 0
+      }
+    },
+    "risk": {
+      "by_R": {
+        "seeds": 32,
+        "steps": 14251
+      },
+      "by_T": {
+        "seeds": 32,
+        "steps": 15386
+      },
+      "contacts": {
+        "seeds": 0,
+        "steps": 0
+      },
+      "forecast": {
+        "seeds": 32,
+        "steps": 15386
+      },
+      "future": {
+        "seeds": 32,
+        "steps": 18176
+      },
+      "future_draw": {
+        "seeds": 32,
+        "steps": 38930
+      },
+      "null": {
+        "seeds": 32,
+        "steps": 42504
+      },
+      "null_draw": {
+        "seeds": 32,
+        "steps": 42504
+      },
+      "shock": {
+        "seeds": 32,
+        "steps": 37313
+      },
+      "shock_draw": {
+        "seeds": 32,
+        "steps": 41946
+      },
+      "spent": {
+        "seeds": 0,
+        "steps": 0
+      }
+    }
+  },
+  "decreases_in_sample_means": {
+    "R": {
+      "by_R": 0,
+      "by_T": 187,
+      "contacts": 24,
+      "forecast": 0,
+      "future": 328,
+      "future_draw": 506,
+      "null": 1525,
+      "null_draw": 1525,
+      "shock": 1408,
+      "shock_draw": 1294,
+      "spent": 0
+    },
+    "T": {
+      "by_R": 55,
+      "by_T": 0,
+      "contacts": 23,
+      "forecast": 0,
+      "future": 258,
+      "future_draw": 448,
+      "null": 1441,
+      "null_draw": 1441,
+      "shock": 1334,
+      "shock_draw": 1227,
+      "spent": 0
+    },
+    "none": {
+      "by_R": 0,
+      "by_T": 0,
+      "contacts": 0,
+      "forecast": 0,
+      "future": 0,
+      "future_draw": 0,
+      "null": 0,
+      "null_draw": 0,
+      "shock": 0,
+      "shock_draw": 0,
+      "spent": 0
+    },
+    "ratio": {
+      "by_R": 50,
+      "by_T": 0,
+      "contacts": 21,
+      "forecast": 0,
+      "future": 265,
+      "future_draw": 424,
+      "null": 1409,
+      "null_draw": 1409,
+      "shock": 1309,
+      "shock_draw": 1220,
+      "spent": 0
+    },
+    "risk": {
+      "by_R": 350,
+      "by_T": 377,
+      "contacts": 0,
+      "forecast": 377,
+      "future": 468,
+      "future_draw": 563,
+      "null": 1390,
+      "null_draw": 1390,
+      "shock": 1328,
+      "shock_draw": 1310,
+      "spent": 0
+    }
+  },
+  "development": [
+    {
+      "eligible": 1336,
+      "plans_sha256": {
+        "R": "1d47426273b9a8f68e26fcfd376400043bfbfd1219613644ea1e444c8871fbf4",
+        "T": "c7d084a706c33db2982567c0d7012c0d69656812132ec603fc695ee471b3921e",
+        "none": "20aa198a846780caae6bd16b204831d03b168ac3ce00b67526cefc0d7bfcfd95",
+        "ratio": "c5e686e2fa0d62e62b00d461d8e17a4fae45bb19f16eb8c3a39b1703affafb7a",
+        "risk": "502ceff19e39dd74c3a4598dfaf7c5fb0175c84ec3f769a7b1c2837546657224"
+      },
+      "seed": 8801
+    },
+    {
+      "eligible": 1348,
+      "plans_sha256": {
+        "R": "121006414e4bab2c16d2f5e6268b8bf914052305363075a74cee51367ae63844",
+        "T": "ecf72c2b6edfc7a00683ddbe4603999f81ed95dfbadd31c17f5b29588543a5e1",
+        "none": "9844ad4f4f77937b87ab935d06a28a5a16a0e86780094eb2a85b961cf4ae161a",
+        "ratio": "0d86a5fb28ed69825f1ae5f9995be82a9f2d4ae1449b0f3c9f9879273d78f545",
+        "risk": "bc5c07f3ebba4de3719fc81bd95c190d5bba7f4f38a9951539cf29bde077c094"
+      },
+      "seed": 8802
+    },
+    {
+      "eligible": 1343,
+      "plans_sha256": {
+        "R": "7c1cee01677c333033c31366813df8acc7a23de8a866ce8c8319d3577a5f5da3",
+        "T": "d0b9773458833bbd8189b7556ce4963580271394b2f5ef51da24cfc34e379c41",
+        "none": "e727964d29aea58959ba43639dbec58487c76b6171009b48abff17f9d25b1d61",
+        "ratio": "05262f2ab2a42346ca71c0c504d109450817541edf42e4a0d7a49dad5c8c39ec",
+        "risk": "7ec36f9641a414d6d52df3d6026219f45f064e23f104871344ed8435633dcf8c"
+      },
+      "seed": 8803
+    },
+    {
+      "eligible": 1254,
+      "plans_sha256": {
+        "R": "9a8a06877b02d24ae40174e8b3dac3bd76b5aed1c18ab093e33c9cc33c431a0e",
+        "T": "16f443d550393a7e143a416dbd95a09cccb4e5fbf71c58e670ed23cde45feff6",
+        "none": "28a9eed10243be326acd5c6345c7cd1902519f083ce77c603061f0aa97e1c7d7",
+        "ratio": "2aa4a6d7bf9dc8dc6d569e792e4ebc1559372da8253bcf14cdef0bcb092f526e",
+        "risk": "f7230c50e44fb403bb298e1b05992aab98a0772caf5a9f5dd8f9946179e1c67f"
+      },
+      "seed": 8804
+    },
+    {
+      "eligible": 1282,
+      "plans_sha256": {
+        "R": "822c9dff4f211ad7cf5cd4069eea4438fdf621294bceb0dc8ea9b5d86703358f",
+        "T": "f8d5a0f4cedda085f75058bc86924663161d692f29077039996cfb1b2fda5166",
+        "none": "7499afdf1f96a6151fc0d4edd2b17ecbf59fef8b42c852039ebf4e7d8fb870ca",
+        "ratio": "a7ab839eac6eb11c206f886926173df5e45eb5518706b75d3f515d53b016755b",
+        "risk": "3f29c9d5b5c848d3240331dedff7f2aa9f6b13c5288225b6e4104bd083484f56"
+      },
+      "seed": 8805
+    },
+    {
+      "eligible": 1300,
+      "plans_sha256": {
+        "R": "bc92f8f1f3840b99b24f71a7f13502ee53d900a5b468fb5433f10b77bc8a8177",
+        "T": "e4ed80bb94d0a4c178139c7de71bf875fbb13a032bd0e844a0e75cdd7ff6c5ad",
+        "none": "bdde9a0226d3697e4f98bd4cf5f0d125cdaa5678eeab7778461f5f620fc8de27",
+        "ratio": "67667f5ef2669454c41798218ced9204a250bec6a9131448f63afdea176eb5db",
+        "risk": "aa7f727bd75ce136eb34fbbe2c50ce1eb194344860c1a5b60104e1df62bf1a54"
+      },
+      "seed": 8806
+    },
+    {
+      "eligible": 1327,
+      "plans_sha256": {
+        "R": "ab031509312d8b5be13f936edae587e29997a728d5a8c904c2addf6c63a01d2e",
+        "T": "0c6ef842f2bd48ec39cd2f366a3a6abed6df007e342324cf4513c594a470d9ea",
+        "none": "28add2229653ea8039b7162e3b82571e2f127da032708a68e3b853c725aaec29",
+        "ratio": "7aa8b2881e5c83e3be9acf02bb12488657ece70f3776f8403efe19ae04f63a34",
+        "risk": "f1225360cb247648d2e76d960790f3c95ad0e6d7d5a8826b37cf1c5938529a03"
+      },
+      "seed": 8807
+    },
+    {
+      "eligible": 1347,
+      "plans_sha256": {
+        "R": "343330f1e2d40dbacf73bead7193883daee04fcbcc7c20dd5a483ef2a8e36478",
+        "T": "18e70e741ceaeee6a4f3558f0ff030ebcb8eb7179bc6c6b33087b93130595d65",
+        "none": "f6d67c0ce5db83fb34d7919b3401b8c31b18e0f44835ba3c3eb978f4135cdaf4",
+        "ratio": "d88636b04b8aba7f4f62abc2adab12af2d00f07ee27ecffcda4b378fc63a8065",
+        "risk": "ea1bffe8650c6690aa41220bb09a9ce27c28cbaa9b7fd1a12bddeef6753fad82"
+      },
+      "seed": 8808
+    },
+    {
+      "eligible": 1329,
+      "plans_sha256": {
+        "R": "549624f4945caa63a3a6e00ce16cd8032745a67a1b805b66eb91229bd9c382df",
+        "T": "3def9ad8c1e3bf86d78d04e5e42bcb442e9ba3a9945c3ae721d5e444de8e4fdd",
+        "none": "d5cd4b7183afac20da84e8609d47c3d13e7d33aed24b4b1cbdee78fd7caab0b0",
+        "ratio": "7fa30a555f96832990f404fc9d80ffacfdb965f7e9b4830d95a227c9a8cfab93",
+        "risk": "03a7ef839ee86612de24abcf48d66710946759047ecf0371a59a18d8a9ccae72"
+      },
+      "seed": 8809
+    },
+    {
+      "eligible": 1304,
+      "plans_sha256": {
+        "R": "1ae3b37964f2138e7de2244715d0d51e26d5fe8371fb858cfe18563ab082a91e",
+        "T": "9950a6c13319270b458e83e6203cdc50c6cb2f4c375c0eec2acfb9d33e059b59",
+        "none": "3f57b729f36fd226ba05cb59538ed4d99cf607df0ca02efbe9e21d09d0bcaea3",
+        "ratio": "a23ceddf495b6805f5bb3d4efb865ddcd3e2f03c70a73cef3d947b03467cf9f5",
+        "risk": "da76a8f6c9bc1b611a22fed7947e94011b7379ffcad9a0258ef551ef02d957e0"
+      },
+      "seed": 8810
+    },
+    {
+      "eligible": 1372,
+      "plans_sha256": {
+        "R": "a9d5e19e4aff7f0ec0279ebb71ebda925476463509c6103ac2b4bc617176185d",
+        "T": "7d10f053758efb1c2d940363a8f4bc5e91763904668c9d38d93b5df646fd8f1f",
+        "none": "b71abcb2c410521320c7a5f4708a3ef869229312cab459d71be58383576e37d3",
+        "ratio": "a0da5539abf3a356a5076d3725debe3c9c661c4f3eb69a6ab4b9a6d2193df532",
+        "risk": "f47270f051e9337631c7e1c9d7462da6b14f306c4234266988c6e0c828598830"
+      },
+      "seed": 8811
+    },
+    {
+      "eligible": 1316,
+      "plans_sha256": {
+        "R": "592b0dc4d683a769114606dafaa2a4fb0d25922c2a14bdbb980b3f2b3b093fb3",
+        "T": "8b5bd5b962c91d830ea67cbb9a4f6839be3870f1d96c9b2dbe0291a7bcbb8b9f",
+        "none": "56109df827135849893898f293a238f862d29ddd16e40bbeb67fcbf8fcc3169b",
+        "ratio": "4b347ec7867f686a8d5077765a41233a66872a29fec9b5b10c48f498cee35af4",
+        "risk": "f476eb38d6845ff5025d8453439f9c7e8b617931c2c5479bf25f81d1cb03891a"
+      },
+      "seed": 8812
+    },
+    {
+      "eligible": 1334,
+      "plans_sha256": {
+        "R": "ad94abbd68989670c0854ca941fc19c5241363a08d006e75f159d0973a9665cf",
+        "T": "651d405a68a719e2b3158dd820a1603195eed93dc5080a56a6b7e2c1c77f352e",
+        "none": "5e291214f365d68e13d386d932b63a75c82a9b1c7c54f1d2ab1f96a99dce0451",
+        "ratio": "5acbebb5f3ff80a5b919753b3fbafe991aaa74b544e53f011ca3692ee9eb3343",
+        "risk": "93586bfe2616a8011b9e569ebf9e3afcabe69dbeffc213a2d2e76678f5bd0fda"
+      },
+      "seed": 8813
+    },
+    {
+      "eligible": 1371,
+      "plans_sha256": {
+        "R": "f855a684060a3437a8f4364377e923d222ead61ef83f1e495858bfbdd76023fb",
+        "T": "137ed70b78a90a432c1c862432db338bba21450884fab9f4e846bfdfa5c814b7",
+        "none": "151b306413a4ffef9b92d8f1897237ff1e4797047a35be6318cb553cc2b44e0a",
+        "ratio": "84e297e90554bb3cbab0d6b5eaaa9fda008e484ca093925a0c09f61de464291d",
+        "risk": "8e28380c1363011aa47ad15eaa5f77f94eb9df169adc0eb5701eb81963f5706d"
+      },
+      "seed": 8814
+    },
+    {
+      "eligible": 1287,
+      "plans_sha256": {
+        "R": "3a11336dba1b733ba263ea031952c5d80bbd2bdb42773d97571b56b8cb3026bb",
+        "T": "311c35a2a0ea1e010c691651ab9157a703d9e7c8656e9b19ac83fc6293791f9f",
+        "none": "20404dfc70bfdd6690bd471d97d65b386bbcb286d501ca93c27c815e3663a7f6",
+        "ratio": "dc359ec8c02be0034eaa8420e4461295982354fd490a966945600dbe3406fb50",
+        "risk": "affe5bafaffa1b00f732184a87574e7ef6368dc1a24485f286660726dd2deaaf"
+      },
+      "seed": 8815
+    },
+    {
+      "eligible": 1336,
+      "plans_sha256": {
+        "R": "ebe1c70b953202b3ed9190833142215d494104cabd8405541ef6ec006576fa91",
+        "T": "69c620c0150844c30f19caca5b66b4509777f7dcdba61afada9337ad1dcea836",
+        "none": "20aa198a846780caae6bd16b204831d03b168ac3ce00b67526cefc0d7bfcfd95",
+        "ratio": "5989fe82b16137daa014b9f8003330ca0edccdcc2672d0ee468919ca4ca390c6",
+        "risk": "dc4d52013af0154e9dd8882c1ad675cbd70718bf665bc8634b529f835ae95027"
+      },
+      "seed": 8816
+    },
+    {
+      "eligible": 1390,
+      "plans_sha256": {
+        "R": "eaa241d929fd2e19596ff30df1103faaa3c8c467c0636d004a29a814c2bed817",
+        "T": "524c478ade27c24a86c93ac2aa4487a3d0e96e6da5d75816f029eacc515c57b0",
+        "none": "1cc6db3a0140a34fe4eb1e123d626d6f957f9bb0582da76729d8a71038cb4133",
+        "ratio": "840b09a5ef991741c65e9e7948542bb12c4570906b3dcd6834d29cf283a16f49",
+        "risk": "2046d5f2bc04ae4aea5596b4af79a6decd9780776c779fe035b1f42603a74483"
+      },
+      "seed": 8817
+    },
+    {
+      "eligible": 1355,
+      "plans_sha256": {
+        "R": "ab8c692e72bc6958b528ea46afb77a813fbdc7b77d931188524e472d3bc14978",
+        "T": "efab4cd52f3c3a7798fa82f1c9f86e6ae1186da3080447866dbc6262d94d5593",
+        "none": "986e9e2ed715122bdd0518395732f5a920eac4050695da3bc92c9d1505ac8c3c",
+        "ratio": "beb2991ff8f1f39c2a5c655248fb46093095b70ed1f75073ee637d66cdcf9980",
+        "risk": "c272263cfcca16235bc3c62ddc0a75e9f9d84dbc046ef3d003b4b7a91ef64ce3"
+      },
+      "seed": 8818
+    },
+    {
+      "eligible": 1330,
+      "plans_sha256": {
+        "R": "8d0426ba31b0ee79d0a28de35975662bc1135b3f4f2570dec429fd92ce654b56",
+        "T": "399af7f21c3d545e1f7aa93371e5c4fe8d954aca324b609c1a09a5bf71748466",
+        "none": "1db8cf3a5182484fbde6d579dea08b604755cbe0c615c6562e4fe095817fdf5f",
+        "ratio": "31bfb74fdd48926d0a6722a03ff1991d32c383e45f4307f80bf639c4bacc76f7",
+        "risk": "8591421828181c75a4069dd3683840a4dab4ca5460cd30ce5f4444389fa3515c"
+      },
+      "seed": 8819
+    },
+    {
+      "eligible": 1320,
+      "plans_sha256": {
+        "R": "62f2e4016a4526a8c840d6455e7a7b7b77e7abb2054d45b35c8fde89fac0ea4a",
+        "T": "d85be4806be86edbf3f9e83b7077506db6af581c19e4b832f230386162a5c63f",
+        "none": "21eb644b3ab24916d05fe81e20c62c86e653e2e3a3297fa6af03f06bfd967b87",
+        "ratio": "269dc5f3545cd4a18a033b283adf2c6dadf8f2d92894a90a9a9a7099dcca185d",
+        "risk": "3335de55eab8efaf799ce4011c1cd59922c72ee75130f29ea7374a9d0927fdc5"
+      },
+      "seed": 8820
+    },
+    {
+      "eligible": 1350,
+      "plans_sha256": {
+        "R": "80b2835701875da08f8e60cd81593ee9f29e55e6ccadd9abcb9e7594a97171eb",
+        "T": "6eede9afbd1f0de167e7c4231f5dfa79022df255857b2965dfffa1f8d656d941",
+        "none": "6a8d23b3b774fd2db4555ef08d9a73ffc6f16f0c5ec2df5c9b78c31e9677f783",
+        "ratio": "8bfdecc12d11518c83c38030fa008b64587b94a4b29a86387d777339c11509ce",
+        "risk": "f7c63afeed4a7b7fe60b574c76ce63e2ca890d85090eaf4e7a8e7ad336da2395"
+      },
+      "seed": 8821
+    },
+    {
+      "eligible": 1359,
+      "plans_sha256": {
+        "R": "92aaa6d1c2da0188fdcc178d1e006b50a9a4846a9c979c8d8638a9e90d84caea",
+        "T": "057c1056663f3ce9fc7cf8496c978e04f4d0c6cdffb905b3cea7908745e88077",
+        "none": "038d8dc9990f93cb956d3c672f6ff07724b2c55a9cc040e5010c96cee47d54f6",
+        "ratio": "d0959cb9bb2f344f1adbb5e8abe75e2646b1907edb4b900dd42b566bc503423f",
+        "risk": "732506e363d6f27d09b4702c9d83ee451d9c8b2b83fd8ff46add0c7b69677a22"
+      },
+      "seed": 8822
+    },
+    {
+      "eligible": 1360,
+      "plans_sha256": {
+        "R": "ff82b68750418f2f1c1a48b78316f81a04b0d96df5a01d284d90f79a5fd2a2fe",
+        "T": "6beb217d6d50222310ea0ec0033d3ec61430adf6024d8253164c915d99225024",
+        "none": "d5b61a8ef28f1a6210909e2b0032c32e35f585e613a41902dc6b343b90ee5f99",
+        "ratio": "c933a468d2c6dda8b5fcee6655447b81863392e64d8eae671de3894e6acb6ec9",
+        "risk": "d51646810d337c8ec7cb0e4fd169261a17b228145b8a02ad81bef2cadee66794"
+      },
+      "seed": 8823
+    },
+    {
+      "eligible": 1333,
+      "plans_sha256": {
+        "R": "a35d04c47cde70a6eec5a19f6308d0d8f689cee94b27d7c0818ee3d74ca513f3",
+        "T": "0fc95d32fec0ab408229f89af40b40dee2f4626d16c8b43503857d8c79670412",
+        "none": "96b4714478b5db35a7642f318267919f7abca0529c20c638a65bb3dbde520c37",
+        "ratio": "b4495be8f67ed0ee2c11c3e09ab6a6d2f93a74013f14c86a6207482b6bee7695",
+        "risk": "82ee558ba7eb695230e48abe3ee16b745fab2061f333bf76b8e55062b8573e19"
+      },
+      "seed": 8824
+    },
+    {
+      "eligible": 1349,
+      "plans_sha256": {
+        "R": "620ce95516b575b576549b7079c190b3d750b23352f16d84050b1f607214dcae",
+        "T": "667cfdb4f2733150b619ba18031f804435c21d53e8cb81319e77c6579b985a4d",
+        "none": "af23238483efb018b3378d770db3f0e15ee5009909bc625102d1237eaffd1440",
+        "ratio": "79c819a39019c7234b3902d8a73e6b19afa45c43bb2a5158170e2ea06ab6095a",
+        "risk": "80273f7e8bb6bb6e76ec6fb7048f8e19c0b002e4ad5b3282fa8b1c8963e3b787"
+      },
+      "seed": 8825
+    },
+    {
+      "eligible": 1323,
+      "plans_sha256": {
+        "R": "bb04914e146ebe0d3ca50ba657a3b8b847abcb13c7db31dde876508a0490acdd",
+        "T": "120e3f1af1c41c08b41a3957a99ae11de95d091e64e745a3a7ced67db4ae0e54",
+        "none": "0c24af51dd5fc6b09d9052cda923630ef4f3a9151e29d6fa90e64d9b97eb379a",
+        "ratio": "f8d2428c5d631e62c5c009a9c481f4030670148fe71e7c911c0a73c7d6a7b9ce",
+        "risk": "10dd18c3b436773f81e409c4f181a0c25eddfc52d64358053e01a2182a05a300"
+      },
+      "seed": 8826
+    },
+    {
+      "eligible": 1272,
+      "plans_sha256": {
+        "R": "e3d7b52216cd9659e6c22d939ed2bf4cdbd9168315dd1b5df980a28ac35c1f8d",
+        "T": "5131757d22940cd71fe2aa919edfb5c4b48c2a8245dc549757e03d67524aef2f",
+        "none": "0b13ccddab8659b0df436516fef811263f85a01fc5b5ed8520e114eadba299d9",
+        "ratio": "2f3a316aaddc2d4a466a6197d0bf2e551d1ccc9b50f49a182ca8aa0b81660ca2",
+        "risk": "7d170acc46579aa7bbfdae42421d26214f71f30b78a44bdf75f87c59c7bdae0a"
+      },
+      "seed": 8827
+    },
+    {
+      "eligible": 1315,
+      "plans_sha256": {
+        "R": "a09010dc3d26238a4e7468d7cc5e1e3d229c9cd646ef99257f7b630307d2068d",
+        "T": "b1e8683c3edd478c21a3439a67ded6bd503b3dcff4d71c3f609549f56fd66c3a",
+        "none": "8cb64efdea15b257d1954c9ade8c27378630e82328e4c19b910ffcf1253efa86",
+        "ratio": "b19dd70ba63f00fcffd3c9fdd4ded725eadc66fbf6d24369ca75e9fbcc483c11",
+        "risk": "00d51b06cdd1b06e262ef0e29bbfb7d59bdebffdc02aad5ce65b5f548e452f4d"
+      },
+      "seed": 8828
+    },
+    {
+      "eligible": 1354,
+      "plans_sha256": {
+        "R": "f6c3fd543050b3c53e1c0fba743d92670a74ba5472aaf42d01d7bf6b0ebe4d68",
+        "T": "17fc0d1e656e77540f2cc20e7016dc480d17b3db0097803252e80f5432d4e2e0",
+        "none": "5cb336d9dc380261b427ff5816c452a5762abfd59c22c228c65b3771540366b6",
+        "ratio": "4f7140e67ce34de5b8379c423d3305f19491285fa5090d64fe20c4a2b59d204f",
+        "risk": "cefd166e5489421d15e8bb7eb32356e6a944594d54cab77a9db91f3a116787ce"
+      },
+      "seed": 8829
+    },
+    {
+      "eligible": 1323,
+      "plans_sha256": {
+        "R": "4ecf116dfcc981201073de28885a95b31b7cf32523e859c8a8e2624024885f97",
+        "T": "bfdc60aa7e8b3890f4d568fe405de97d81c32cae33c87d08aef6ef3c4294e268",
+        "none": "0c24af51dd5fc6b09d9052cda923630ef4f3a9151e29d6fa90e64d9b97eb379a",
+        "ratio": "ef3c1907c97bd0d0be7a145db238347e8df5035dfc0beb9aa20fbfecf6bf07b3",
+        "risk": "46248abcba5e09aa164d392f39f37606c5de9c70bb387a883c4c56f5dcb6ad6a"
+      },
+      "seed": 8830
+    },
+    {
+      "eligible": 1277,
+      "plans_sha256": {
+        "R": "f64f74ca02457561cee9308ef05d11529a8803b49ea272ed68cc1ac0a63e3fa1",
+        "T": "e392537820691ac8c0a38faab539403fc6edc2aa40437bc1b87b8104186d3fe7",
+        "none": "708ca6ac05b236f7acf65a9fea6cb571065b492a09217f5c6feb06c6bee2bb7e",
+        "ratio": "fa957521b68be240441f312f34b91682e6fec4559fbf4c62a40432526df5068a",
+        "risk": "157ccfc681cd131ebf1d75a33ecda4148542058e567744c5c7b9674ff655ee5f"
+      },
+      "seed": 8831
+    },
+    {
+      "eligible": 1308,
+      "plans_sha256": {
+        "R": "91a4f56e655d6e434c862897290cf9584aac78812777a1cb0bf9a34148d00fc8",
+        "T": "535577b720100572faa3589218b86d8ec224a6822c1f7e3b29ab51c725d286aa",
+        "none": "3ca93a1fa663f29553423951f8c3b10e3bcbc649b7b751edbbed3842fe308440",
+        "ratio": "d504eae2d393c037cd7c4530b48cef6f9fe66c5b60e19eb9e186841ad1e33746",
+        "risk": "d1aa2e96948787c64a1b66699face87256e32ae64546ecdd6e1fa97962fcb4ce"
+      },
+      "seed": 8832
+    }
+  ],
+  "effective_limits": 1537,
+  "eligible_total": 42504,
+  "js_budgets": [
+    0,
+    3999,
+    4000,
+    12000,
+    52000,
+    768000,
+    1536000,
+    2304000,
+    3068000,
+    3072000,
+    3072001,
+    3076000,
+    4608000,
+    6143999,
+    6144000
+  ],
+  "js_environment_checks_at_base": 480,
+  "js_plans_checked": 2400,
+  "notice": "Mô phỏng độc lập • dữ liệu giả lập • chưa được VietinBank xác nhận",
+  "schedules": 245920,
+  "scope": "exploratory development only",
+  "seeds": 32,
+  "unit": "VND/90 days",
+  "witnesses": {
+    "drop_R_by_T": {
+      "after": {
+        "assisted": 72,
+        "by_R": 8267813,
+        "by_T": 8129751,
+        "cheap": 553,
+        "contacts": 625,
+        "forecast": 8267813,
+        "future": 8628269.911160402,
+        "future_draw": 8115513.430000001,
+        "null": -3076000.0,
+        "null_draw": -3076000.0,
+        "shock": -7434726.322804409,
+        "shock_draw": -7387819.48,
+        "spent": 3076000
+      },
+      "before": {
+        "assisted": 72,
+        "by_R": 8266460,
+        "by_T": 8130683,
+        "cheap": 552,
+        "contacts": 624,
+        "forecast": 8266460,
+        "future": 8629466.098564992,
+        "future_draw": 8119513.430000001,
+        "null": -3072000.0,
+        "null_draw": -3072000.0,
+        "shock": -7422433.331691542,
+        "shock_draw": -7383819.48,
+        "spent": 3072000
+      },
+      "budget": 3072000,
+      "changed_customers": 1,
+      "first_changes": [
+        [
+          44001,
+          0,
+          1
+        ]
+      ],
+      "measure": "by_T",
+      "method": "R",
+      "next_budget": 3076000,
+      "seed": 8811
+    },
+    "drop_R_contacts": {
+      "after": {
+        "assisted": 33,
+        "by_R": 11787261,
+        "by_T": 12458181,
+        "cheap": 670,
+        "contacts": 703,
+        "forecast": 11787261,
+        "future": 12116017.47154806,
+        "future_draw": 12231012.41,
+        "null": -3076000.0,
+        "null_draw": -3076000.0,
+        "shock": -5070116.420488602,
+        "shock_draw": -5098063.569999999,
+        "spent": 3076000
+      },
+      "before": {
+        "assisted": 32,
+        "by_R": 11783726,
+        "by_T": 12454520,
+        "cheap": 672,
+        "contacts": 704,
+        "forecast": 11783726,
+        "future": 12140592.691816742,
+        "future_draw": 12394584.280000001,
+        "null": -3072000.0,
+        "null_draw": -3072000.0,
+        "shock": -5069166.0503947055,
+        "shock_draw": -5094063.569999999,
+        "spent": 3072000
+      },
+      "budget": 3072000,
+      "changed_customers": 3,
+      "first_changes": [
+        [
+          42637,
+          0,
+          2
+        ],
+        [
+          44332,
+          1,
+          0
+        ],
+        [
+          44667,
+          1,
+          0
+        ]
+      ],
+      "measure": "contacts",
+      "method": "R",
+      "next_budget": 3076000,
+      "seed": 8804
+    },
+    "drop_R_future": {
+      "after": {
+        "assisted": 5,
+        "by_R": 11943595,
+        "by_T": 12551883,
+        "cheap": 754,
+        "contacts": 759,
+        "forecast": 11943595,
+        "future": 10896329.294149995,
+        "future_draw": 9974758.27,
+        "null": -3076000.0,
+        "null_draw": -3076000.0,
+        "shock": -7611618.447772291,
+        "shock_draw": -7985776.249999999,
+        "spent": 3076000
+      },
+      "before": {
+        "assisted": 5,
+        "by_R": 11938229,
+        "by_T": 12546713,
+        "cheap": 753,
+        "contacts": 758,
+        "forecast": 11938229,
+        "future": 10907976.114575638,
+        "future_draw": 9978758.27,
+        "null": -3072000.0,
+        "null_draw": -3072000.0,
+        "shock": -7580442.386440325,
+        "shock_draw": -7981776.249999999,
+        "spent": 3072000
+      },
+      "budget": 3072000,
+      "changed_customers": 1,
+      "first_changes": [
+        [
+          43934,
+          0,
+          1
+        ]
+      ],
+      "measure": "future",
+      "method": "R",
+      "next_budget": 3076000,
+      "seed": 8802
+    },
+    "drop_R_future_draw": {
+      "after": {
+        "assisted": 5,
+        "by_R": 9484813,
+        "by_T": 9820464,
+        "cheap": 754,
+        "contacts": 759,
+        "forecast": 9484813,
+        "future": 13149967.783269996,
+        "future_draw": 14829110.24,
+        "null": -3076000.0,
+        "null_draw": -3076000.0,
+        "shock": -5001195.9645459,
+        "shock_draw": -5184524.51,
+        "spent": 3076000
+      },
+      "before": {
+        "assisted": 5,
+        "by_R": 9482704,
+        "by_T": 9817946,
+        "cheap": 753,
+        "contacts": 758,
+        "forecast": 9482704,
+        "future": 13149720.019790724,
+        "future_draw": 14833110.24,
+        "null": -3072000.0,
+        "null_draw": -3072000.0,
+        "shock": -4980722.5521438,
+        "shock_draw": -5180524.51,
+        "spent": 3072000
+      },
+      "budget": 3072000,
+      "changed_customers": 1,
+      "first_changes": [
+        [
+          44463,
+          0,
+          1
+        ]
+      ],
+      "measure": "future_draw",
+      "method": "R",
+      "next_budget": 3076000,
+      "seed": 8801
+    },
+    "drop_R_null": {
+      "after": {
+        "assisted": 5,
+        "by_R": 9484813,
+        "by_T": 9820464,
+        "cheap": 754,
+        "contacts": 759,
+        "forecast": 9484813,
+        "future": 13149967.783269996,
+        "future_draw": 14829110.24,
+        "null": -3076000.0,
+        "null_draw": -3076000.0,
+        "shock": -5001195.9645459,
+        "shock_draw": -5184524.51,
+        "spent": 3076000
+      },
+      "before": {
+        "assisted": 5,
+        "by_R": 9482704,
+        "by_T": 9817946,
+        "cheap": 753,
+        "contacts": 758,
+        "forecast": 9482704,
+        "future": 13149720.019790724,
+        "future_draw": 14833110.24,
+        "null": -3072000.0,
+        "null_draw": -3072000.0,
+        "shock": -4980722.5521438,
+        "shock_draw": -5180524.51,
+        "spent": 3072000
+      },
+      "budget": 3072000,
+      "changed_customers": 1,
+      "first_changes": [
+        [
+          44463,
+          0,
+          1
+        ]
+      ],
+      "measure": "null",
+      "method": "R",
+      "next_budget": 3076000,
+      "seed": 8801
+    },
+    "drop_R_null_draw": {
+      "after": {
+        "assisted": 5,
+        "by_R": 9484813,
+        "by_T": 9820464,
+        "cheap": 754,
+        "contacts": 759,
+        "forecast": 9484813,
+        "future": 13149967.783269996,
+        "future_draw": 14829110.24,
+        "null": -3076000.0,
+        "null_draw": -3076000.0,
+        "shock": -5001195.9645459,
+        "shock_draw": -5184524.51,
+        "spent": 3076000
+      },
+      "before": {
+        "assisted": 5,
+        "by_R": 9482704,
+        "by_T": 9817946,
+        "cheap": 753,
+        "contacts": 758,
+        "forecast": 9482704,
+        "future": 13149720.019790724,
+        "future_draw": 14833110.24,
+        "null": -3072000.0,
+        "null_draw": -3072000.0,
+        "shock": -4980722.5521438,
+        "shock_draw": -5180524.51,
+        "spent": 3072000
+      },
+      "budget": 3072000,
+      "changed_customers": 1,
+      "first_changes": [
+        [
+          44463,
+          0,
+          1
+        ]
+      ],
+      "measure": "null_draw",
+      "method": "R",
+      "next_budget": 3076000,
+      "seed": 8801
+    },
+    "drop_R_shock": {
+      "after": {
+        "assisted": 5,
+        "by_R": 9484813,
+        "by_T": 9820464,
+        "cheap": 754,
+        "contacts": 759,
+        "forecast": 9484813,
+        "future": 13149967.783269996,
+        "future_draw": 14829110.24,
+        "null": -3076000.0,
+        "null_draw": -3076000.0,
+        "shock": -5001195.9645459,
+        "shock_draw": -5184524.51,
+        "spent": 3076000
+      },
+      "before": {
+        "assisted": 5,
+        "by_R": 9482704,
+        "by_T": 9817946,
+        "cheap": 753,
+        "contacts": 758,
+        "forecast": 9482704,
+        "future": 13149720.019790724,
+        "future_draw": 14833110.24,
+        "null": -3072000.0,
+        "null_draw": -3072000.0,
+        "shock": -4980722.5521438,
+        "shock_draw": -5180524.51,
+        "spent": 3072000
+      },
+      "budget": 3072000,
+      "changed_customers": 1,
+      "first_changes": [
+        [
+          44463,
+          0,
+          1
+        ]
+      ],
+      "measure": "shock",
+      "method": "R",
+      "next_budget": 3076000,
+      "seed": 8801
+    },
+    "drop_R_shock_draw": {
+      "after": {
+        "assisted": 5,
+        "by_R": 9484813,
+        "by_T": 9820464,
+        "cheap": 754,
+        "contacts": 759,
+        "forecast": 9484813,
+        "future": 13149967.783269996,
+        "future_draw": 14829110.24,
+        "null": -3076000.0,
+        "null_draw": -3076000.0,
+        "shock": -5001195.9645459,
+        "shock_draw": -5184524.51,
+        "spent": 3076000
+      },
+      "before": {
+        "assisted": 5,
+        "by_R": 9482704,
+        "by_T": 9817946,
+        "cheap": 753,
+        "contacts": 758,
+        "forecast": 9482704,
+        "future": 13149720.019790724,
+        "future_draw": 14833110.24,
+        "null": -3072000.0,
+        "null_draw": -3072000.0,
+        "shock": -4980722.5521438,
+        "shock_draw": -5180524.51,
+        "spent": 3072000
+      },
+      "budget": 3072000,
+      "changed_customers": 1,
+      "first_changes": [
+        [
+          44463,
+          0,
+          1
+        ]
+      ],
+      "measure": "shock_draw",
+      "method": "R",
+      "next_budget": 3076000,
+      "seed": 8801
+    },
+    "drop_T_by_R": {
+      "after": {
+        "assisted": 44,
+        "by_R": 7714720,
+        "by_T": 8511616,
+        "cheap": 637,
+        "contacts": 681,
+        "forecast": 8511616,
+        "future": 11064411.629162338,
+        "future_draw": 10302320.93,
+        "null": -3076000.0,
+        "null_draw": -3076000.0,
+        "shock": -5977358.098570114,
+        "shock_draw": -6065422.67,
+        "spent": 3076000
+      },
+      "before": {
+        "assisted": 43,
+        "by_R": 7715949,
+        "by_T": 8509457,
+        "cheap": 639,
+        "contacts": 682,
+        "forecast": 8509457,
+        "future": 11062329.436353128,
+        "future_draw": 10306320.93,
+        "null": -3072000.0,
+        "null_draw": -3072000.0,
+        "shock": -5986109.8170161415,
+        "shock_draw": -6061422.67,
+        "spent": 3072000
+      },
+      "budget": 3072000,
+      "changed_customers": 3,
+      "first_changes": [
+        [
+          42154,
+          1,
+          0
+        ],
+        [
+          43235,
+          0,
+          2
+        ],
+        [
+          44663,
+          1,
+          0
+        ]
+      ],
+      "measure": "by_R",
+      "method": "T",
+      "next_budget": 3076000,
+      "seed": 8813
+    },
+    "drop_T_contacts": {
+      "after": {
+        "assisted": 53,
+        "by_R": 8151316,
+        "by_T": 8256063,
+        "cheap": 610,
+        "contacts": 663,
+        "forecast": 8256063,
+        "future": 9272194.943431333,
+        "future_draw": 8605926.7,
+        "null": -3076000.0,
+        "null_draw": -3076000.0,
+        "shock": -7862512.813669613,
+        "shock_draw": -7686911.129999999,
+        "spent": 3076000
+      },
+      "before": {
+        "assisted": 52,
+        "by_R": 8145498,
+        "by_T": 8254604,
+        "cheap": 612,
+        "contacts": 664,
+        "forecast": 8254604,
+        "future": 9274716.336582165,
+        "future_draw": 8609926.7,
+        "null": -3072000.0,
+        "null_draw": -3072000.0,
+        "shock": -7880074.438296158,
+        "shock_draw": -7682911.129999999,
+        "spent": 3072000
+      },
+      "budget": 3072000,
+      "changed_customers": 3,
+      "first_changes": [
+        [
+          41175,
+          1,
+          0
+        ],
+        [
+          41635,
+          0,
+          2
+        ],
+        [
+          43968,
+          1,
+          0
+        ]
+      ],
+      "measure": "contacts",
+      "method": "T",
+      "next_budget": 3076000,
+      "seed": 8811
+    },
+    "drop_T_future": {
+      "after": {
+        "assisted": 12,
+        "by_R": 9439290,
+        "by_T": 9870217,
+        "cheap": 733,
+        "contacts": 745,
+        "forecast": 9870217,
+        "future": 13217242.47845556,
+        "future_draw": 14547592.979999999,
+        "null": -3076000.0,
+        "null_draw": -3076000.0,
+        "shock": -4419714.867965416,
+        "shock_draw": -4408506.319999999,
+        "spent": 3076000
+      },
+      "before": {
+        "assisted": 12,
+        "by_R": 9437454,
+        "by_T": 9868596,
+        "cheap": 732,
+        "contacts": 744,
+        "forecast": 9868596,
+        "future": 13228659.658548426,
+        "future_draw": 14551592.979999999,
+        "null": -3072000.0,
+        "null_draw": -3072000.0,
+        "shock": -4399431.585763117,
+        "shock_draw": -4404506.319999999,
+        "spent": 3072000
+      },
+      "budget": 3072000,
+      "changed_customers": 1,
+      "first_changes": [
+        [
+          41030,
+          0,
+          1
+        ]
+      ],
+      "measure": "future",
+      "method": "T",
+      "next_budget": 3076000,
+      "seed": 8801
+    },
+    "drop_T_future_draw": {
+      "after": {
+        "assisted": 12,
+        "by_R": 9439290,
+        "by_T": 9870217,
+        "cheap": 733,
+        "contacts": 745,
+        "forecast": 9870217,
+        "future": 13217242.47845556,
+        "future_draw": 14547592.979999999,
+        "null": -3076000.0,
+        "null_draw": -3076000.0,
+        "shock": -4419714.867965416,
+        "shock_draw": -4408506.319999999,
+        "spent": 3076000
+      },
+      "before": {
+        "assisted": 12,
+        "by_R": 9437454,
+        "by_T": 9868596,
+        "cheap": 732,
+        "contacts": 744,
+        "forecast": 9868596,
+        "future": 13228659.658548426,
+        "future_draw": 14551592.979999999,
+        "null": -3072000.0,
+        "null_draw": -3072000.0,
+        "shock": -4399431.585763117,
+        "shock_draw": -4404506.319999999,
+        "spent": 3072000
+      },
+      "budget": 3072000,
+      "changed_customers": 1,
+      "first_changes": [
+        [
+          41030,
+          0,
+          1
+        ]
+      ],
+      "measure": "future_draw",
+      "method": "T",
+      "next_budget": 3076000,
+      "seed": 8801
+    },
+    "drop_T_null": {
+      "after": {
+        "assisted": 12,
+        "by_R": 9439290,
+        "by_T": 9870217,
+        "cheap": 733,
+        "contacts": 745,
+        "forecast": 9870217,
+        "future": 13217242.47845556,
+        "future_draw": 14547592.979999999,
+        "null": -3076000.0,
+        "null_draw": -3076000.0,
+        "shock": -4419714.867965416,
+        "shock_draw": -4408506.319999999,
+        "spent": 3076000
+      },
+      "before": {
+        "assisted": 12,
+        "by_R": 9437454,
+        "by_T": 9868596,
+        "cheap": 732,
+        "contacts": 744,
+        "forecast": 9868596,
+        "future": 13228659.658548426,
+        "future_draw": 14551592.979999999,
+        "null": -3072000.0,
+        "null_draw": -3072000.0,
+        "shock": -4399431.585763117,
+        "shock_draw": -4404506.319999999,
+        "spent": 3072000
+      },
+      "budget": 3072000,
+      "changed_customers": 1,
+      "first_changes": [
+        [
+          41030,
+          0,
+          1
+        ]
+      ],
+      "measure": "null",
+      "method": "T",
+      "next_budget": 3076000,
+      "seed": 8801
+    },
+    "drop_T_null_draw": {
+      "after": {
+        "assisted": 12,
+        "by_R": 9439290,
+        "by_T": 9870217,
+        "cheap": 733,
+        "contacts": 745,
+        "forecast": 9870217,
+        "future": 13217242.47845556,
+        "future_draw": 14547592.979999999,
+        "null": -3076000.0,
+        "null_draw": -3076000.0,
+        "shock": -4419714.867965416,
+        "shock_draw": -4408506.319999999,
+        "spent": 3076000
+      },
+      "before": {
+        "assisted": 12,
+        "by_R": 9437454,
+        "by_T": 9868596,
+        "cheap": 732,
+        "contacts": 744,
+        "forecast": 9868596,
+        "future": 13228659.658548426,
+        "future_draw": 14551592.979999999,
+        "null": -3072000.0,
+        "null_draw": -3072000.0,
+        "shock": -4399431.585763117,
+        "shock_draw": -4404506.319999999,
+        "spent": 3072000
+      },
+      "budget": 3072000,
+      "changed_customers": 1,
+      "first_changes": [
+        [
+          41030,
+          0,
+          1
+        ]
+      ],
+      "measure": "null_draw",
+      "method": "T",
+      "next_budget": 3076000,
+      "seed": 8801
+    },
+    "drop_T_shock": {
+      "after": {
+        "assisted": 12,
+        "by_R": 9439290,
+        "by_T": 9870217,
+        "cheap": 733,
+        "contacts": 745,
+        "forecast": 9870217,
+        "future": 13217242.47845556,
+        "future_draw": 14547592.979999999,
+        "null": -3076000.0,
+        "null_draw": -3076000.0,
+        "shock": -4419714.867965416,
+        "shock_draw": -4408506.319999999,
+        "spent": 3076000
+      },
+      "before": {
+        "assisted": 12,
+        "by_R": 9437454,
+        "by_T": 9868596,
+        "cheap": 732,
+        "contacts": 744,
+        "forecast": 9868596,
+        "future": 13228659.658548426,
+        "future_draw": 14551592.979999999,
+        "null": -3072000.0,
+        "null_draw": -3072000.0,
+        "shock": -4399431.585763117,
+        "shock_draw": -4404506.319999999,
+        "spent": 3072000
+      },
+      "budget": 3072000,
+      "changed_customers": 1,
+      "first_changes": [
+        [
+          41030,
+          0,
+          1
+        ]
+      ],
+      "measure": "shock",
+      "method": "T",
+      "next_budget": 3076000,
+      "seed": 8801
+    },
+    "drop_T_shock_draw": {
+      "after": {
+        "assisted": 12,
+        "by_R": 9439290,
+        "by_T": 9870217,
+        "cheap": 733,
+        "contacts": 745,
+        "forecast": 9870217,
+        "future": 13217242.47845556,
+        "future_draw": 14547592.979999999,
+        "null": -3076000.0,
+        "null_draw": -3076000.0,
+        "shock": -4419714.867965416,
+        "shock_draw": -4408506.319999999,
+        "spent": 3076000
+      },
+      "before": {
+        "assisted": 12,
+        "by_R": 9437454,
+        "by_T": 9868596,
+        "cheap": 732,
+        "contacts": 744,
+        "forecast": 9868596,
+        "future": 13228659.658548426,
+        "future_draw": 14551592.979999999,
+        "null": -3072000.0,
+        "null_draw": -3072000.0,
+        "shock": -4399431.585763117,
+        "shock_draw": -4404506.319999999,
+        "spent": 3072000
+      },
+      "budget": 3072000,
+      "changed_customers": 1,
+      "first_changes": [
+        [
+          41030,
+          0,
+          1
+        ]
+      ],
+      "measure": "shock_draw",
+      "method": "T",
+      "next_budget": 3076000,
+      "seed": 8801
+    },
+    "drop_ratio_by_R": {
+      "after": {
+        "assisted": 12,
+        "by_R": 9439154,
+        "by_T": 9869672,
+        "cheap": 733,
+        "contacts": 745,
+        "forecast": 9869672,
+        "future": 13227000.43050055,
+        "future_draw": 14798493.07,
+        "null": -3076000.0,
+        "null_draw": -3076000.0,
+        "shock": -4453121.250524015,
+        "shock_draw": -4601997.39,
+        "spent": 3076000
+      },
+      "before": {
+        "assisted": 11,
+        "by_R": 9440395,
+        "by_T": 9868038,
+        "cheap": 735,
+        "contacts": 746,
+        "forecast": 9868038,
+        "future": 13187824.803044818,
+        "future_draw": 14551592.979999999,
+        "null": -3072000.0,
+        "null_draw": -3072000.0,
+        "shock": -4476662.247261488,
+        "shock_draw": -4597997.39,
+        "spent": 3072000
+      },
+      "budget": 3072000,
+      "changed_customers": 3,
+      "first_changes": [
+        [
+          41030,
+          1,
+          0
+        ],
+        [
+          41484,
+          1,
+          0
+        ],
+        [
+          43765,
+          0,
+          2
+        ]
+      ],
+      "measure": "by_R",
+      "method": "ratio",
+      "next_budget": 3076000,
+      "seed": 8801
+    },
+    "drop_ratio_contacts": {
+      "after": {
+        "assisted": 12,
+        "by_R": 9439154,
+        "by_T": 9869672,
+        "cheap": 733,
+        "contacts": 745,
+        "forecast": 9869672,
+        "future": 13227000.43050055,
+        "future_draw": 14798493.07,
+        "null": -3076000.0,
+        "null_draw": -3076000.0,
+        "shock": -4453121.250524015,
+        "shock_draw": -4601997.39,
+        "spent": 3076000
+      },
+      "before": {
+        "assisted": 11,
+        "by_R": 9440395,
+        "by_T": 9868038,
+        "cheap": 735,
+        "contacts": 746,
+        "forecast": 9868038,
+        "future": 13187824.803044818,
+        "future_draw": 14551592.979999999,
+        "null": -3072000.0,
+        "null_draw": -3072000.0,
+        "shock": -4476662.247261488,
+        "shock_draw": -4597997.39,
+        "spent": 3072000
+      },
+      "budget": 3072000,
+      "changed_customers": 3,
+      "first_changes": [
+        [
+          41030,
+          1,
+          0
+        ],
+        [
+          41484,
+          1,
+          0
+        ],
+        [
+          43765,
+          0,
+          2
+        ]
+      ],
+      "measure": "contacts",
+      "method": "ratio",
+      "next_budget": 3076000,
+      "seed": 8801
+    },
+    "drop_ratio_future": {
+      "after": {
+        "assisted": 17,
+        "by_R": 13039192,
+        "by_T": 14054512,
+        "cheap": 718,
+        "contacts": 735,
+        "forecast": 14054512,
+        "future": 10864535.329129621,
+        "future_draw": 11321127.65,
+        "null": -3076000.0,
+        "null_draw": -3076000.0,
+        "shock": -7832627.9297937015,
+        "shock_draw": -8335427.979999999,
+        "spent": 3076000
+      },
+      "before": {
+        "assisted": 17,
+        "by_R": 13032999,
+        "by_T": 14048519,
+        "cheap": 717,
+        "contacts": 734,
+        "forecast": 14048519,
+        "future": 10869502.01773332,
+        "future_draw": 11325127.65,
+        "null": -3072000.0,
+        "null_draw": -3072000.0,
+        "shock": -7816488.557347334,
+        "shock_draw": -8331427.979999999,
+        "spent": 3072000
+      },
+      "budget": 3072000,
+      "changed_customers": 1,
+      "first_changes": [
+        [
+          41301,
+          0,
+          1
+        ]
+      ],
+      "measure": "future",
+      "method": "ratio",
+      "next_budget": 3076000,
+      "seed": 8807
+    },
+    "drop_ratio_future_draw": {
+      "after": {
+        "assisted": 10,
+        "by_R": 11889735,
+        "by_T": 12589937,
+        "cheap": 739,
+        "contacts": 749,
+        "forecast": 12589937,
+        "future": 10898400.739682531,
+        "future_draw": 9993001.07,
+        "null": -3076000.0,
+        "null_draw": -3076000.0,
+        "shock": -7411580.356448602,
+        "shock_draw": -8000864.029999999,
+        "spent": 3076000
+      },
+      "before": {
+        "assisted": 10,
+        "by_R": 11884556,
+        "by_T": 12584726,
+        "cheap": 738,
+        "contacts": 748,
+        "forecast": 12584726,
+        "future": 10893811.293869931,
+        "future_draw": 9997001.07,
+        "null": -3072000.0,
+        "null_draw": -3072000.0,
+        "shock": -7392743.913974142,
+        "shock_draw": -7878028.499999999,
+        "spent": 3072000
+      },
+      "budget": 3072000,
+      "changed_customers": 1,
+      "first_changes": [
+        [
+          42284,
+          0,
+          1
+        ]
+      ],
+      "measure": "future_draw",
+      "method": "ratio",
+      "next_budget": 3076000,
+      "seed": 8802
+    },
+    "drop_ratio_null": {
+      "after": {
+        "assisted": 12,
+        "by_R": 9439154,
+        "by_T": 9869672,
+        "cheap": 733,
+        "contacts": 745,
+        "forecast": 9869672,
+        "future": 13227000.43050055,
+        "future_draw": 14798493.07,
+        "null": -3076000.0,
+        "null_draw": -3076000.0,
+        "shock": -4453121.250524015,
+        "shock_draw": -4601997.39,
+        "spent": 3076000
+      },
+      "before": {
+        "assisted": 11,
+        "by_R": 9440395,
+        "by_T": 9868038,
+        "cheap": 735,
+        "contacts": 746,
+        "forecast": 9868038,
+        "future": 13187824.803044818,
+        "future_draw": 14551592.979999999,
+        "null": -3072000.0,
+        "null_draw": -3072000.0,
+        "shock": -4476662.247261488,
+        "shock_draw": -4597997.39,
+        "spent": 3072000
+      },
+      "budget": 3072000,
+      "changed_customers": 3,
+      "first_changes": [
+        [
+          41030,
+          1,
+          0
+        ],
+        [
+          41484,
+          1,
+          0
+        ],
+        [
+          43765,
+          0,
+          2
+        ]
+      ],
+      "measure": "null",
+      "method": "ratio",
+      "next_budget": 3076000,
+      "seed": 8801
+    },
+    "drop_ratio_null_draw": {
+      "after": {
+        "assisted": 12,
+        "by_R": 9439154,
+        "by_T": 9869672,
+        "cheap": 733,
+        "contacts": 745,
+        "forecast": 9869672,
+        "future": 13227000.43050055,
+        "future_draw": 14798493.07,
+        "null": -3076000.0,
+        "null_draw": -3076000.0,
+        "shock": -4453121.250524015,
+        "shock_draw": -4601997.39,
+        "spent": 3076000
+      },
+      "before": {
+        "assisted": 11,
+        "by_R": 9440395,
+        "by_T": 9868038,
+        "cheap": 735,
+        "contacts": 746,
+        "forecast": 9868038,
+        "future": 13187824.803044818,
+        "future_draw": 14551592.979999999,
+        "null": -3072000.0,
+        "null_draw": -3072000.0,
+        "shock": -4476662.247261488,
+        "shock_draw": -4597997.39,
+        "spent": 3072000
+      },
+      "budget": 3072000,
+      "changed_customers": 3,
+      "first_changes": [
+        [
+          41030,
+          1,
+          0
+        ],
+        [
+          41484,
+          1,
+          0
+        ],
+        [
+          43765,
+          0,
+          2
+        ]
+      ],
+      "measure": "null_draw",
+      "method": "ratio",
+      "next_budget": 3076000,
+      "seed": 8801
+    },
+    "drop_ratio_shock": {
+      "after": {
+        "assisted": 10,
+        "by_R": 11889735,
+        "by_T": 12589937,
+        "cheap": 739,
+        "contacts": 749,
+        "forecast": 12589937,
+        "future": 10898400.739682531,
+        "future_draw": 9993001.07,
+        "null": -3076000.0,
+        "null_draw": -3076000.0,
+        "shock": -7411580.356448602,
+        "shock_draw": -8000864.029999999,
+        "spent": 3076000
+      },
+      "before": {
+        "assisted": 10,
+        "by_R": 11884556,
+        "by_T": 12584726,
+        "cheap": 738,
+        "contacts": 748,
+        "forecast": 12584726,
+        "future": 10893811.293869931,
+        "future_draw": 9997001.07,
+        "null": -3072000.0,
+        "null_draw": -3072000.0,
+        "shock": -7392743.913974142,
+        "shock_draw": -7878028.499999999,
+        "spent": 3072000
+      },
+      "budget": 3072000,
+      "changed_customers": 1,
+      "first_changes": [
+        [
+          42284,
+          0,
+          1
+        ]
+      ],
+      "measure": "shock",
+      "method": "ratio",
+      "next_budget": 3076000,
+      "seed": 8802
+    },
+    "drop_ratio_shock_draw": {
+      "after": {
+        "assisted": 12,
+        "by_R": 9439154,
+        "by_T": 9869672,
+        "cheap": 733,
+        "contacts": 745,
+        "forecast": 9869672,
+        "future": 13227000.43050055,
+        "future_draw": 14798493.07,
+        "null": -3076000.0,
+        "null_draw": -3076000.0,
+        "shock": -4453121.250524015,
+        "shock_draw": -4601997.39,
+        "spent": 3076000
+      },
+      "before": {
+        "assisted": 11,
+        "by_R": 9440395,
+        "by_T": 9868038,
+        "cheap": 735,
+        "contacts": 746,
+        "forecast": 9868038,
+        "future": 13187824.803044818,
+        "future_draw": 14551592.979999999,
+        "null": -3072000.0,
+        "null_draw": -3072000.0,
+        "shock": -4476662.247261488,
+        "shock_draw": -4597997.39,
+        "spent": 3072000
+      },
+      "budget": 3072000,
+      "changed_customers": 3,
+      "first_changes": [
+        [
+          41030,
+          1,
+          0
+        ],
+        [
+          41484,
+          1,
+          0
+        ],
+        [
+          43765,
+          0,
+          2
+        ]
+      ],
+      "measure": "shock_draw",
+      "method": "ratio",
+      "next_budget": 3076000,
+      "seed": 8801
+    },
+    "drop_risk_by_R": {
+      "after": {
+        "assisted": 0,
+        "by_R": 104126,
+        "by_T": -497664,
+        "cheap": 769,
+        "contacts": 769,
+        "forecast": -497664,
+        "future": -2713595.9859597962,
+        "future_draw": -2202097.37,
+        "null": -3076000.0,
+        "null_draw": -3076000.0,
+        "shock": -15233235.541850714,
+        "shock_draw": -16235398.779999997,
+        "spent": 3076000
+      },
+      "before": {
+        "assisted": 0,
+        "by_R": 120982,
+        "by_T": -477039,
+        "cheap": 768,
+        "contacts": 768,
+        "forecast": -477039,
+        "future": -2691614.873997453,
+        "future_draw": -2198097.37,
+        "null": -3072000.0,
+        "null_draw": -3072000.0,
+        "shock": -15190879.19429269,
+        "shock_draw": -16231398.779999997,
+        "spent": 3072000
+      },
+      "budget": 3072000,
+      "changed_customers": 1,
+      "first_changes": [
+        [
+          43089,
+          0,
+          1
+        ]
+      ],
+      "measure": "by_R",
+      "method": "risk",
+      "next_budget": 3076000,
+      "seed": 8816
+    },
+    "drop_risk_by_T": {
+      "after": {
+        "assisted": 0,
+        "by_R": 104126,
+        "by_T": -497664,
+        "cheap": 769,
+        "contacts": 769,
+        "forecast": -497664,
+        "future": -2713595.9859597962,
+        "future_draw": -2202097.37,
+        "null": -3076000.0,
+        "null_draw": -3076000.0,
+        "shock": -15233235.541850714,
+        "shock_draw": -16235398.779999997,
+        "spent": 3076000
+      },
+      "before": {
+        "assisted": 0,
+        "by_R": 120982,
+        "by_T": -477039,
+        "cheap": 768,
+        "contacts": 768,
+        "forecast": -477039,
+        "future": -2691614.873997453,
+        "future_draw": -2198097.37,
+        "null": -3072000.0,
+        "null_draw": -3072000.0,
+        "shock": -15190879.19429269,
+        "shock_draw": -16231398.779999997,
+        "spent": 3072000
+      },
+      "budget": 3072000,
+      "changed_customers": 1,
+      "first_changes": [
+        [
+          43089,
+          0,
+          1
+        ]
+      ],
+      "measure": "by_T",
+      "method": "risk",
+      "next_budget": 3076000,
+      "seed": 8816
+    },
+    "drop_risk_forecast": {
+      "after": {
+        "assisted": 0,
+        "by_R": 104126,
+        "by_T": -497664,
+        "cheap": 769,
+        "contacts": 769,
+        "forecast": -497664,
+        "future": -2713595.9859597962,
+        "future_draw": -2202097.37,
+        "null": -3076000.0,
+        "null_draw": -3076000.0,
+        "shock": -15233235.541850714,
+        "shock_draw": -16235398.779999997,
+        "spent": 3076000
+      },
+      "before": {
+        "assisted": 0,
+        "by_R": 120982,
+        "by_T": -477039,
+        "cheap": 768,
+        "contacts": 768,
+        "forecast": -477039,
+        "future": -2691614.873997453,
+        "future_draw": -2198097.37,
+        "null": -3072000.0,
+        "null_draw": -3072000.0,
+        "shock": -15190879.19429269,
+        "shock_draw": -16231398.779999997,
+        "spent": 3072000
+      },
+      "budget": 3072000,
+      "changed_customers": 1,
+      "first_changes": [
+        [
+          43089,
+          0,
+          1
+        ]
+      ],
+      "measure": "forecast",
+      "method": "risk",
+      "next_budget": 3076000,
+      "seed": 8816
+    },
+    "drop_risk_future": {
+      "after": {
+        "assisted": 0,
+        "by_R": -971777,
+        "by_T": -1096305,
+        "cheap": 769,
+        "contacts": 769,
+        "forecast": -1096305,
+        "future": -950303.914271568,
+        "future_draw": -1378.7399999998743,
+        "null": -3076000.0,
+        "null_draw": -3076000.0,
+        "shock": -13816254.607773598,
+        "shock_draw": -12722983.290000001,
+        "spent": 3076000
+      },
+      "before": {
+        "assisted": 0,
+        "by_R": -974760,
+        "by_T": -1098988,
+        "cheap": 768,
+        "contacts": 768,
+        "forecast": -1098988,
+        "future": -947711.9494349998,
+        "future_draw": 2621.2600000001257,
+        "null": -3072000.0,
+        "null_draw": -3072000.0,
+        "shock": -13777053.845419107,
+        "shock_draw": -12520357.360000001,
+        "spent": 3072000
+      },
+      "budget": 3072000,
+      "changed_customers": 1,
+      "first_changes": [
+        [
+          42156,
+          0,
+          1
+        ]
+      ],
+      "measure": "future",
+      "method": "risk",
+      "next_budget": 3076000,
+      "seed": 8801
+    },
+    "drop_risk_future_draw": {
+      "after": {
+        "assisted": 0,
+        "by_R": -971777,
+        "by_T": -1096305,
+        "cheap": 769,
+        "contacts": 769,
+        "forecast": -1096305,
+        "future": -950303.914271568,
+        "future_draw": -1378.7399999998743,
+        "null": -3076000.0,
+        "null_draw": -3076000.0,
+        "shock": -13816254.607773598,
+        "shock_draw": -12722983.290000001,
+        "spent": 3076000
+      },
+      "before": {
+        "assisted": 0,
+        "by_R": -974760,
+        "by_T": -1098988,
+        "cheap": 768,
+        "contacts": 768,
+        "forecast": -1098988,
+        "future": -947711.9494349998,
+        "future_draw": 2621.2600000001257,
+        "null": -3072000.0,
+        "null_draw": -3072000.0,
+        "shock": -13777053.845419107,
+        "shock_draw": -12520357.360000001,
+        "spent": 3072000
+      },
+      "budget": 3072000,
+      "changed_customers": 1,
+      "first_changes": [
+        [
+          42156,
+          0,
+          1
+        ]
+      ],
+      "measure": "future_draw",
+      "method": "risk",
+      "next_budget": 3076000,
+      "seed": 8801
+    },
+    "drop_risk_null": {
+      "after": {
+        "assisted": 0,
+        "by_R": -971777,
+        "by_T": -1096305,
+        "cheap": 769,
+        "contacts": 769,
+        "forecast": -1096305,
+        "future": -950303.914271568,
+        "future_draw": -1378.7399999998743,
+        "null": -3076000.0,
+        "null_draw": -3076000.0,
+        "shock": -13816254.607773598,
+        "shock_draw": -12722983.290000001,
+        "spent": 3076000
+      },
+      "before": {
+        "assisted": 0,
+        "by_R": -974760,
+        "by_T": -1098988,
+        "cheap": 768,
+        "contacts": 768,
+        "forecast": -1098988,
+        "future": -947711.9494349998,
+        "future_draw": 2621.2600000001257,
+        "null": -3072000.0,
+        "null_draw": -3072000.0,
+        "shock": -13777053.845419107,
+        "shock_draw": -12520357.360000001,
+        "spent": 3072000
+      },
+      "budget": 3072000,
+      "changed_customers": 1,
+      "first_changes": [
+        [
+          42156,
+          0,
+          1
+        ]
+      ],
+      "measure": "null",
+      "method": "risk",
+      "next_budget": 3076000,
+      "seed": 8801
+    },
+    "drop_risk_null_draw": {
+      "after": {
+        "assisted": 0,
+        "by_R": -971777,
+        "by_T": -1096305,
+        "cheap": 769,
+        "contacts": 769,
+        "forecast": -1096305,
+        "future": -950303.914271568,
+        "future_draw": -1378.7399999998743,
+        "null": -3076000.0,
+        "null_draw": -3076000.0,
+        "shock": -13816254.607773598,
+        "shock_draw": -12722983.290000001,
+        "spent": 3076000
+      },
+      "before": {
+        "assisted": 0,
+        "by_R": -974760,
+        "by_T": -1098988,
+        "cheap": 768,
+        "contacts": 768,
+        "forecast": -1098988,
+        "future": -947711.9494349998,
+        "future_draw": 2621.2600000001257,
+        "null": -3072000.0,
+        "null_draw": -3072000.0,
+        "shock": -13777053.845419107,
+        "shock_draw": -12520357.360000001,
+        "spent": 3072000
+      },
+      "budget": 3072000,
+      "changed_customers": 1,
+      "first_changes": [
+        [
+          42156,
+          0,
+          1
+        ]
+      ],
+      "measure": "null_draw",
+      "method": "risk",
+      "next_budget": 3076000,
+      "seed": 8801
+    },
+    "drop_risk_shock": {
+      "after": {
+        "assisted": 0,
+        "by_R": -971777,
+        "by_T": -1096305,
+        "cheap": 769,
+        "contacts": 769,
+        "forecast": -1096305,
+        "future": -950303.914271568,
+        "future_draw": -1378.7399999998743,
+        "null": -3076000.0,
+        "null_draw": -3076000.0,
+        "shock": -13816254.607773598,
+        "shock_draw": -12722983.290000001,
+        "spent": 3076000
+      },
+      "before": {
+        "assisted": 0,
+        "by_R": -974760,
+        "by_T": -1098988,
+        "cheap": 768,
+        "contacts": 768,
+        "forecast": -1098988,
+        "future": -947711.9494349998,
+        "future_draw": 2621.2600000001257,
+        "null": -3072000.0,
+        "null_draw": -3072000.0,
+        "shock": -13777053.845419107,
+        "shock_draw": -12520357.360000001,
+        "spent": 3072000
+      },
+      "budget": 3072000,
+      "changed_customers": 1,
+      "first_changes": [
+        [
+          42156,
+          0,
+          1
+        ]
+      ],
+      "measure": "shock",
+      "method": "risk",
+      "next_budget": 3076000,
+      "seed": 8801
+    },
+    "drop_risk_shock_draw": {
+      "after": {
+        "assisted": 0,
+        "by_R": -971777,
+        "by_T": -1096305,
+        "cheap": 769,
+        "contacts": 769,
+        "forecast": -1096305,
+        "future": -950303.914271568,
+        "future_draw": -1378.7399999998743,
+        "null": -3076000.0,
+        "null_draw": -3076000.0,
+        "shock": -13816254.607773598,
+        "shock_draw": -12722983.290000001,
+        "spent": 3076000
+      },
+      "before": {
+        "assisted": 0,
+        "by_R": -974760,
+        "by_T": -1098988,
+        "cheap": 768,
+        "contacts": 768,
+        "forecast": -1098988,
+        "future": -947711.9494349998,
+        "future_draw": 2621.2600000001257,
+        "null": -3072000.0,
+        "null_draw": -3072000.0,
+        "shock": -13777053.845419107,
+        "shock_draw": -12520357.360000001,
+        "spent": 3072000
+      },
+      "budget": 3072000,
+      "changed_customers": 1,
+      "first_changes": [
+        [
+          42156,
+          0,
+          1
+        ]
+      ],
+      "measure": "shock_draw",
+      "method": "risk",
+      "next_budget": 3076000,
+      "seed": 8801
+    },
+    "future_R_beats_T": {
+      "T": {
+        "assisted": 10,
+        "by_R": 11884556,
+        "by_T": 12584726,
+        "cheap": 738,
+        "contacts": 748,
+        "forecast": 12584726,
+        "future": 10893811.293869931,
+        "future_draw": 9997001.07,
+        "null": -3072000.0,
+        "null_draw": -3072000.0,
+        "shock": -7392743.913974142,
+        "shock_draw": -7878028.499999999,
+        "spent": 3072000
+      },
+      "budget": 3072000,
+      "opponent": "R",
+      "other": {
+        "assisted": 5,
+        "by_R": 11938229,
+        "by_T": 12546713,
+        "cheap": 753,
+        "contacts": 758,
+        "forecast": 11938229,
+        "future": 10907976.114575638,
+        "future_draw": 9978758.27,
+        "null": -3072000.0,
+        "null_draw": -3072000.0,
+        "shock": -7580442.386440325,
+        "shock_draw": -7981776.249999999,
+        "spent": 3072000
+      },
+      "scene": "future",
+      "seed": 8802
+    },
+    "future_ratio_beats_T": {
+      "T": {
+        "assisted": 32,
+        "by_R": 9296659,
+        "by_T": 10611796,
+        "cheap": 672,
+        "contacts": 704,
+        "forecast": 10611796,
+        "future": 11504940.436381858,
+        "future_draw": 13376487.309999999,
+        "null": -3072000.0,
+        "null_draw": -3072000.0,
+        "shock": -5851642.086651267,
+        "shock_draw": -5431452.720000001,
+        "spent": 3072000
+      },
+      "budget": 3072000,
+      "opponent": "ratio",
+      "other": {
+        "assisted": 30,
+        "by_R": 9296137,
+        "by_T": 10609487,
+        "cheap": 678,
+        "contacts": 708,
+        "forecast": 10609487,
+        "future": 11521461.621337034,
+        "future_draw": 13376487.309999999,
+        "null": -3072000.0,
+        "null_draw": -3072000.0,
+        "shock": -5913023.682146381,
+        "shock_draw": -5724040.070000001,
+        "spent": 3072000
+      },
+      "scene": "future",
+      "seed": 8806
+    },
+    "null_R_beats_T": {
+      "T": {
+        "assisted": 71,
+        "by_R": 7295513,
+        "by_T": 7983848,
+        "cheap": 741,
+        "contacts": 812,
+        "forecast": 7983848,
+        "future": 10947332.57069151,
+        "future_draw": 12201299.08,
+        "null": -3816000.0,
+        "null_draw": -3816000.0,
+        "shock": -8509231.785704846,
+        "shock_draw": -6395431.0,
+        "spent": 3816000
+      },
+      "budget": 3816000,
+      "opponent": "R",
+      "other": {
+        "assisted": 66,
+        "by_R": 7390181,
+        "by_T": 7897069,
+        "cheap": 755,
+        "contacts": 821,
+        "forecast": 7390181,
+        "future": 11077975.26461686,
+        "future_draw": 12076095.91,
+        "null": -3812000.0,
+        "null_draw": -3812000.0,
+        "shock": -8829867.106012166,
+        "shock_draw": -6795785.949999999,
+        "spent": 3812000
+      },
+      "scene": "null",
+      "seed": 8817
+    },
+    "null_none_beats_T": {
+      "T": {
+        "assisted": 12,
+        "by_R": 9437454,
+        "by_T": 9868596,
+        "cheap": 732,
+        "contacts": 744,
+        "forecast": 9868596,
+        "future": 13228659.658548426,
+        "future_draw": 14551592.979999999,
+        "null": -3072000.0,
+        "null_draw": -3072000.0,
+        "shock": -4399431.585763117,
+        "shock_draw": -4404506.319999999,
+        "spent": 3072000
+      },
+      "budget": 3072000,
+      "opponent": "none",
+      "other": {
+        "assisted": 0,
+        "by_R": 0,
+        "by_T": 0,
+        "cheap": 0,
+        "contacts": 0,
+        "forecast": 0,
+        "future": 0.0,
+        "future_draw": 0.0,
+        "null": 0.0,
+        "null_draw": 0.0,
+        "shock": 0.0,
+        "shock_draw": 0.0,
+        "spent": 0
+      },
+      "scene": "null",
+      "seed": 8801
+    },
+    "null_ratio_beats_T": {
+      "T": {
+        "assisted": 30,
+        "by_R": 9619575,
+        "by_T": 9981405,
+        "cheap": 801,
+        "contacts": 831,
+        "forecast": 9981405,
+        "future": 13635207.84735237,
+        "future_draw": 14767180.89,
+        "null": -3564000.0,
+        "null_draw": -3564000.0,
+        "shock": -5989089.181322001,
+        "shock_draw": -5642645.37,
+        "spent": 3564000
+      },
+      "budget": 3564000,
+      "opponent": "ratio",
+      "other": {
+        "assisted": 27,
+        "by_R": 9618162,
+        "by_T": 9971377,
+        "cheap": 809,
+        "contacts": 836,
+        "forecast": 9971377,
+        "future": 13576317.124911537,
+        "future_draw": 14771180.89,
+        "null": -3560000.0,
+        "null_draw": -3560000.0,
+        "shock": -6152924.408872854,
+        "shock_draw": -6131128.91,
+        "spent": 3560000
+      },
+      "scene": "null",
+      "seed": 8801
+    },
+    "null_risk_beats_T": {
+      "T": {
+        "assisted": 164,
+        "by_R": 14636442,
+        "by_T": 15122238,
+        "cheap": 824,
+        "contacts": 988,
+        "forecast": 15122238,
+        "future": 11789060.404423997,
+        "future_draw": 14748688.2,
+        "null": -5264000.0,
+        "null_draw": -5264000.0,
+        "shock": -11397842.344208486,
+        "shock_draw": -10881635.219999999,
+        "spent": 5264000
+      },
+      "budget": 5264000,
+      "opponent": "risk",
+      "other": {
+        "assisted": 0,
+        "by_R": 10601934,
+        "by_T": 10684060,
+        "cheap": 1315,
+        "contacts": 1315,
+        "forecast": 10684060,
+        "future": 6374075.915066225,
+        "future_draw": 8903182.73,
+        "null": -5260000.0,
+        "null_draw": -5260000.0,
+        "shock": -20086949.17450208,
+        "shock_draw": -21653334.51,
+        "spent": 5260000
+      },
+      "scene": "null",
+      "seed": 8828
+    },
+    "shock_R_beats_T": {
+      "T": {
+        "assisted": 22,
+        "by_R": 12813089,
+        "by_T": 12850930,
+        "cheap": 702,
+        "contacts": 724,
+        "forecast": 12850930,
+        "future": 11041597.887177438,
+        "future_draw": 13064914.719999999,
+        "null": -3072000.0,
+        "null_draw": -3072000.0,
+        "shock": -6638886.713030452,
+        "shock_draw": -4970630.0,
+        "spent": 3072000
+      },
+      "budget": 3072000,
+      "opponent": "R",
+      "other": {
+        "assisted": 35,
+        "by_R": 12919847,
+        "by_T": 12706291,
+        "cheap": 663,
+        "contacts": 698,
+        "forecast": 12919847,
+        "future": 10969027.679092297,
+        "future_draw": 13409732.959999997,
+        "null": -3072000.0,
+        "null_draw": -3072000.0,
+        "shock": -5777149.8830864355,
+        "shock_draw": -4182968.17,
+        "spent": 3072000
+      },
+      "scene": "shock",
+      "seed": 8808
+    },
+    "shock_none_beats_T": {
+      "T": {
+        "assisted": 12,
+        "by_R": 9437454,
+        "by_T": 9868596,
+        "cheap": 732,
+        "contacts": 744,
+        "forecast": 9868596,
+        "future": 13228659.658548426,
+        "future_draw": 14551592.979999999,
+        "null": -3072000.0,
+        "null_draw": -3072000.0,
+        "shock": -4399431.585763117,
+        "shock_draw": -4404506.319999999,
+        "spent": 3072000
+      },
+      "budget": 3072000,
+      "opponent": "none",
+      "other": {
+        "assisted": 0,
+        "by_R": 0,
+        "by_T": 0,
+        "cheap": 0,
+        "contacts": 0,
+        "forecast": 0,
+        "future": 0.0,
+        "future_draw": 0.0,
+        "null": 0.0,
+        "null_draw": 0.0,
+        "shock": 0.0,
+        "shock_draw": 0.0,
+        "spent": 0
+      },
+      "scene": "shock",
+      "seed": 8801
+    },
+    "shock_ratio_beats_T": {
+      "T": {
+        "assisted": 25,
+        "by_R": 10505872,
+        "by_T": 11141214,
+        "cheap": 696,
+        "contacts": 721,
+        "forecast": 11141214,
+        "future": 10236594.660583492,
+        "future_draw": 10572575.2,
+        "null": -3084000.0,
+        "null_draw": -3084000.0,
+        "shock": -7649891.484274842,
+        "shock_draw": -8421461.059999999,
+        "spent": 3084000
+      },
+      "budget": 3084000,
+      "opponent": "ratio",
+      "other": {
+        "assisted": 25,
+        "by_R": 10500879,
+        "by_T": 11136180,
+        "cheap": 696,
+        "contacts": 721,
+        "forecast": 11136180,
+        "future": 10248711.103195995,
+        "future_draw": 10572575.2,
+        "null": -3084000.0,
+        "null_draw": -3084000.0,
+        "shock": -7640747.275273218,
+        "shock_draw": -8421461.059999999,
+        "spent": 3084000
+      },
+      "scene": "shock",
+      "seed": 8832
+    },
+    "shock_risk_beats_T": {
+      "T": {
+        "assisted": 0,
+        "by_R": 53179,
+        "by_T": 48478,
+        "cheap": 1,
+        "contacts": 1,
+        "forecast": 48478,
+        "future": 30344.858949537134,
+        "future_draw": -4000.0,
+        "null": -4000.0,
+        "null_draw": -4000.0,
+        "shock": -19012.17957152259,
+        "shock_draw": -4000.0,
+        "spent": 4000
+      },
+      "budget": 4000,
+      "opponent": "risk",
+      "other": {
+        "assisted": 0,
+        "by_R": -9995,
+        "by_T": -7691,
+        "cheap": 1,
+        "contacts": 1,
+        "forecast": -7691,
+        "future": -7324.117921865448,
+        "future_draw": -4000.0,
+        "null": -4000.0,
+        "null_draw": -4000.0,
+        "shock": -8606.671214439135,
+        "shock_draw": -4000.0,
+        "spent": 4000
+      },
+      "scene": "shock",
+      "seed": 8811
+    }
+  }
+}

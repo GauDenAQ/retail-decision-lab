@@ -1,0 +1,23 @@
+{
+  "implementation": {
+    "__init__.py": "ae8ac36470f10db1179a6dd498903042c43d7577cfcc989a166eb18d1be4ad7f",
+    "__main__.py": "e531a5f7089730a6740aa58eb303bab94ca6a36465e49bc98625efef615d3779",
+    "artifacts.py": "f3e8a5d70deb038bf570db009572e5298761142b27e4fa3d6ca84a5e2a1f5976",
+    "assess.py": "e0657aaaf7e426f50b672b30a0cccc643bd03f8b1b574192f7a1c030d7518c0c",
+    "bridge.cjs": "4b9e9af9972323bf4fa511541e05a36792f78473c73ba91602a2a1448f0dfe75",
+    "frontier.py": "d18508cc7cbde22c872d73928a2de8f1a7657ab638afcd4d656e664251df8f54",
+    "summary.py": "ad14fc48755a4cf295fc7a05d74c852d3a94ef4692e6239b5c8b00c1caf6b632"
+  },
+  "inputs": {
+    "docs/impact/solver.js": "acf59b92271df427d2b9ec5a16e811a9be8b154532061b76f389a3018b96b82d",
+    "impact/examples.py": "416d68be45407b86bad1a3b91e73d455aba68f0f99757b83954b2fb92ac42256",
+    "quality/impact_frontier/PROTOCOL.md": "e87acd8f9f09452aceaf9680c2d4dd9e1d628be55df51a57de49330684c51b8b",
+    "research/uplift/FREEZE.json": "d608beab19b83e08b88e69623ea0195319b732d078a969bc9e340d411e7f3eb2",
+    "research/uplift/development.jsonl": "7cc0568ce8f5dd399ad8c4b970494de876fa313594acfade7cf354afc9ce2706"
+  },
+  "notice": "Mô phỏng độc lập • dữ liệu giả lập • chưa được VietinBank xác nhận",
+  "outputs": {
+    "frontier.csv": "77ca7464af0bb6523e65b4f37e16761972e5e483c7ec6977498c2116b3ce73aa",
+    "report.json": "4e8cd38409c7f32e83d184018f0b28c4d9eb7e24df2d849aee3a45e2a47b275c"
+  }
+}
