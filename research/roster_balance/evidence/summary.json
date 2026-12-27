@@ -1,0 +1,790 @@
+{
+  "notice": "Mô phỏng độc lập • dữ liệu giả lập • chưa được VietinBank xác nhận",
+  "scope": "development",
+  "n_days": 20,
+  "jobs_per_day": 750,
+  "unit": "hồ sơ đúng hạn / ngày",
+  "t_975_df19": 2.093024054408263,
+  "scenarios": {
+    "-2": {
+      "policies": {
+        "fixed": {
+          "mean": {
+            "on_time": 734.1,
+            "late_completed": 15.65,
+            "backlog": 0.25,
+            "p50_wait_min": 11.4,
+            "p95_wait_min": 109.0125,
+            "long_wait_count": 21.65,
+            "repeat_required": 121.15,
+            "repeat_done": 120.9,
+            "service_min": 22044.85
+          },
+          "min_on_time": 718,
+          "worst_seeds": [
+            2209
+          ],
+          "max_backlog": 1,
+          "max_p95_wait_min": 121.0
+        },
+        "roster": {
+          "mean": {
+            "on_time": 454.15,
+            "late_completed": 295.35,
+            "backlog": 0.5,
+            "p50_wait_min": 79.275,
+            "p95_wait_min": 156.5625,
+            "long_wait_count": 172.55,
+            "repeat_required": 121.15,
+            "repeat_done": 120.65,
+            "service_min": 22039.95
+          },
+          "min_on_time": 331,
+          "worst_seeds": [
+            2209
+          ],
+          "max_backlog": 1,
+          "max_p95_wait_min": 169.2
+        },
+        "balanced": {
+          "mean": {
+            "on_time": 686.15,
+            "late_completed": 62.85,
+            "backlog": 1.0,
+            "p50_wait_min": 42.075,
+            "p95_wait_min": 130.17,
+            "long_wait_count": 62.0,
+            "repeat_required": 121.1,
+            "repeat_done": 120.4,
+            "service_min": 22022.1
+          },
+          "min_on_time": 618,
+          "worst_seeds": [
+            2209
+          ],
+          "max_backlog": 6,
+          "max_p95_wait_min": 141.1
+        }
+      },
+      "contrasts": {
+        "balanced_minus_roster": {
+          "mean": {
+            "on_time": 232.0,
+            "late_completed": -232.5,
+            "backlog": 0.5,
+            "p50_wait_min": -37.2,
+            "p95_wait_min": -26.3925,
+            "long_wait_count": -110.55,
+            "repeat_required": -0.05,
+            "repeat_done": -0.25,
+            "service_min": -17.85
+          },
+          "wins": 20,
+          "ties": 0,
+          "losses": 0,
+          "min": 163,
+          "worst_seeds": [
+            2218
+          ],
+          "max": 326,
+          "best_seeds": [
+            2212
+          ],
+          "sd": 45.415045,
+          "descriptive_t95": [
+            210.745105,
+            253.254895
+          ]
+        },
+        "balanced_minus_fixed": {
+          "mean": {
+            "on_time": -47.95,
+            "late_completed": 47.2,
+            "backlog": 0.75,
+            "p50_wait_min": 30.675,
+            "p95_wait_min": 21.1575,
+            "long_wait_count": 40.35,
+            "repeat_required": -0.05,
+            "repeat_done": -0.5,
+            "service_min": -22.75
+          },
+          "wins": 0,
+          "ties": 0,
+          "losses": 20,
+          "min": -100,
+          "worst_seeds": [
+            2209
+          ],
+          "max": -12,
+          "best_seeds": [
+            2217
+          ],
+          "sd": 22.836893,
+          "descriptive_t95": [
+            -58.637995,
+            -37.262005
+          ]
+        },
+        "roster_minus_fixed": {
+          "mean": {
+            "on_time": -279.95,
+            "late_completed": 279.7,
+            "backlog": 0.25,
+            "p50_wait_min": 67.875,
+            "p95_wait_min": 47.55,
+            "long_wait_count": 150.9,
+            "repeat_required": 0.0,
+            "repeat_done": -0.25,
+            "service_min": -4.9
+          },
+          "wins": 0,
+          "ties": 0,
+          "losses": 20,
+          "min": -387,
+          "worst_seeds": [
+            2209
+          ],
+          "max": -182,
+          "best_seeds": [
+            2218
+          ],
+          "sd": 60.269985,
+          "descriptive_t95": [
+            -308.157221,
+            -251.742779
+          ]
+        }
+      }
+    },
+    "-1": {
+      "policies": {
+        "fixed": {
+          "mean": {
+            "on_time": 614.95,
+            "late_completed": 63.15,
+            "backlog": 71.9,
+            "p50_wait_min": 3.5,
+            "p95_wait_min": 146.15,
+            "long_wait_count": 67.0,
+            "repeat_required": 111.15,
+            "repeat_done": 103.45,
+            "service_min": 19809.05
+          },
+          "min_on_time": 574,
+          "worst_seeds": [
+            2211
+          ],
+          "max_backlog": 91,
+          "max_p95_wait_min": 157.55
+        },
+        "roster": {
+          "mean": {
+            "on_time": 710.9,
+            "late_completed": 37.55,
+            "backlog": 1.55,
+            "p50_wait_min": 21.525,
+            "p95_wait_min": 100.435,
+            "long_wait_count": 17.1,
+            "repeat_required": 121.1,
+            "repeat_done": 119.6,
+            "service_min": 22016.45
+          },
+          "min_on_time": 674,
+          "worst_seeds": [
+            2203
+          ],
+          "max_backlog": 4,
+          "max_p95_wait_min": 111.0
+        },
+        "balanced": {
+          "mean": {
+            "on_time": 708.15,
+            "late_completed": 17.65,
+            "backlog": 24.2,
+            "p50_wait_min": 7.975,
+            "p95_wait_min": 110.98,
+            "long_wait_count": 24.7,
+            "repeat_required": 118.35,
+            "repeat_done": 112.75,
+            "service_min": 21232.85
+          },
+          "min_on_time": 669,
+          "worst_seeds": [
+            2214
+          ],
+          "max_backlog": 44,
+          "max_p95_wait_min": 124.0
+        }
+      },
+      "contrasts": {
+        "balanced_minus_roster": {
+          "mean": {
+            "on_time": -2.75,
+            "late_completed": -19.9,
+            "backlog": 22.65,
+            "p50_wait_min": -13.55,
+            "p95_wait_min": 10.545,
+            "long_wait_count": 7.6,
+            "repeat_required": -2.75,
+            "repeat_done": -6.85,
+            "service_min": -783.6
+          },
+          "wins": 9,
+          "ties": 2,
+          "losses": 9,
+          "min": -58,
+          "worst_seeds": [
+            2210
+          ],
+          "max": 60,
+          "best_seeds": [
+            2203
+          ],
+          "sd": 27.898076,
+          "descriptive_t95": [
+            -15.806701,
+            10.306701
+          ]
+        },
+        "balanced_minus_fixed": {
+          "mean": {
+            "on_time": 93.2,
+            "late_completed": -45.5,
+            "backlog": -47.7,
+            "p50_wait_min": 4.475,
+            "p95_wait_min": -35.17,
+            "long_wait_count": -42.3,
+            "repeat_required": 7.2,
+            "repeat_done": 9.3,
+            "service_min": 1423.8
+          },
+          "wins": 20,
+          "ties": 0,
+          "losses": 0,
+          "min": 45,
+          "worst_seeds": [
+            2219
+          ],
+          "max": 131,
+          "best_seeds": [
+            2211
+          ],
+          "sd": 24.42949,
+          "descriptive_t95": [
+            81.766647,
+            104.633353
+          ]
+        },
+        "roster_minus_fixed": {
+          "mean": {
+            "on_time": 95.95,
+            "late_completed": -25.6,
+            "backlog": -70.35,
+            "p50_wait_min": 18.025,
+            "p95_wait_min": -45.715,
+            "long_wait_count": -49.9,
+            "repeat_required": 9.95,
+            "repeat_done": 16.15,
+            "service_min": 2207.4
+          },
+          "wins": 20,
+          "ties": 0,
+          "losses": 0,
+          "min": 3,
+          "worst_seeds": [
+            2203
+          ],
+          "max": 146,
+          "best_seeds": [
+            2218
+          ],
+          "sd": 42.063204,
+          "descriptive_t95": [
+            76.263814,
+            115.636186
+          ]
+        }
+      }
+    },
+    "0": {
+      "policies": {
+        "fixed": {
+          "mean": {
+            "on_time": 545.75,
+            "late_completed": 34.95,
+            "backlog": 169.3,
+            "p50_wait_min": 5.9,
+            "p95_wait_min": 136.725,
+            "long_wait_count": 58.95,
+            "repeat_required": 94.9,
+            "repeat_done": 87.25,
+            "service_min": 16887.9
+          },
+          "min_on_time": 516,
+          "worst_seeds": [
+            2212
+          ],
+          "max_backlog": 193,
+          "max_p95_wait_min": 149.0
+        },
+        "roster": {
+          "mean": {
+            "on_time": 692.7,
+            "late_completed": 4.95,
+            "backlog": 52.35,
+            "p50_wait_min": 5.775,
+            "p95_wait_min": 72.2625,
+            "long_wait_count": 0.6,
+            "repeat_required": 114.7,
+            "repeat_done": 104.8,
+            "service_min": 20462.35
+          },
+          "min_on_time": 673,
+          "worst_seeds": [
+            2211
+          ],
+          "max_backlog": 70,
+          "max_p95_wait_min": 89.1
+        },
+        "balanced": {
+          "mean": {
+            "on_time": 630.5,
+            "late_completed": 7.6,
+            "backlog": 111.9,
+            "p50_wait_min": 5.0,
+            "p95_wait_min": 107.2625,
+            "long_wait_count": 20.15,
+            "repeat_required": 104.45,
+            "repeat_done": 95.8,
+            "service_min": 18471.0
+          },
+          "min_on_time": 612,
+          "worst_seeds": [
+            2216
+          ],
+          "max_backlog": 131,
+          "max_p95_wait_min": 123.55
+        }
+      },
+      "contrasts": {
+        "balanced_minus_roster": {
+          "mean": {
+            "on_time": -62.2,
+            "late_completed": 2.65,
+            "backlog": 59.55,
+            "p50_wait_min": -0.775,
+            "p95_wait_min": 35.0,
+            "long_wait_count": 19.55,
+            "repeat_required": -10.25,
+            "repeat_done": -9.0,
+            "service_min": -1991.35
+          },
+          "wins": 0,
+          "ties": 0,
+          "losses": 20,
+          "min": -72,
+          "worst_seeds": [
+            2205
+          ],
+          "max": -46,
+          "best_seeds": [
+            2203
+          ],
+          "sd": 7.613008,
+          "descriptive_t95": [
+            -65.762998,
+            -58.637002
+          ]
+        },
+        "balanced_minus_fixed": {
+          "mean": {
+            "on_time": 84.75,
+            "late_completed": -27.35,
+            "backlog": -57.4,
+            "p50_wait_min": -0.9,
+            "p95_wait_min": -29.4625,
+            "long_wait_count": -38.8,
+            "repeat_required": 9.55,
+            "repeat_done": 8.55,
+            "service_min": 1583.1
+          },
+          "wins": 20,
+          "ties": 0,
+          "losses": 0,
+          "min": 57,
+          "worst_seeds": [
+            2203
+          ],
+          "max": 110,
+          "best_seeds": [
+            2205
+          ],
+          "sd": 12.242613,
+          "descriptive_t95": [
+            79.020281,
+            90.479719
+          ]
+        },
+        "roster_minus_fixed": {
+          "mean": {
+            "on_time": 146.95,
+            "late_completed": -30.0,
+            "backlog": -116.95,
+            "p50_wait_min": -0.125,
+            "p95_wait_min": -64.4625,
+            "long_wait_count": -58.35,
+            "repeat_required": 19.8,
+            "repeat_done": 17.55,
+            "service_min": 3574.45
+          },
+          "wins": 20,
+          "ties": 0,
+          "losses": 0,
+          "min": 103,
+          "worst_seeds": [
+            2203
+          ],
+          "max": 182,
+          "best_seeds": [
+            2205
+          ],
+          "sd": 18.363221,
+          "descriptive_t95": [
+            138.355748,
+            155.544252
+          ]
+        }
+      }
+    },
+    "1": {
+      "policies": {
+        "fixed": {
+          "mean": {
+            "on_time": 504.0,
+            "late_completed": 4.15,
+            "backlog": 241.85,
+            "p50_wait_min": 4.7,
+            "p95_wait_min": 93.48,
+            "long_wait_count": 4.9,
+            "repeat_required": 84.65,
+            "repeat_done": 75.8,
+            "service_min": 14785.05
+          },
+          "min_on_time": 487,
+          "worst_seeds": [
+            2218
+          ],
+          "max_backlog": 260,
+          "max_p95_wait_min": 105.0
+        },
+        "roster": {
+          "mean": {
+            "on_time": 600.9,
+            "late_completed": 3.6,
+            "backlog": 145.5,
+            "p50_wait_min": 2.2,
+            "p95_wait_min": 47.6425,
+            "long_wait_count": 0.0,
+            "repeat_required": 99.3,
+            "repeat_done": 88.15,
+            "service_min": 17533.8
+          },
+          "min_on_time": 579,
+          "worst_seeds": [
+            2216
+          ],
+          "max_backlog": 168,
+          "max_p95_wait_min": 57.55
+        },
+        "balanced": {
+          "mean": {
+            "on_time": 552.2,
+            "late_completed": 3.2,
+            "backlog": 194.6,
+            "p50_wait_min": 2.4,
+            "p95_wait_min": 69.2975,
+            "long_wait_count": 0.05,
+            "repeat_required": 92.45,
+            "repeat_done": 81.4,
+            "service_min": 16042.1
+          },
+          "min_on_time": 533,
+          "worst_seeds": [
+            2216,
+            2218
+          ],
+          "max_backlog": 214,
+          "max_p95_wait_min": 82.55
+        }
+      },
+      "contrasts": {
+        "balanced_minus_roster": {
+          "mean": {
+            "on_time": -48.7,
+            "late_completed": -0.4,
+            "backlog": 49.1,
+            "p50_wait_min": 0.2,
+            "p95_wait_min": 21.655,
+            "long_wait_count": 0.05,
+            "repeat_required": -6.85,
+            "repeat_done": -6.75,
+            "service_min": -1491.7
+          },
+          "wins": 0,
+          "ties": 0,
+          "losses": 20,
+          "min": -59,
+          "worst_seeds": [
+            2217
+          ],
+          "max": -40,
+          "best_seeds": [
+            2215
+          ],
+          "sd": 5.478186,
+          "descriptive_t95": [
+            -51.26387,
+            -46.13613
+          ]
+        },
+        "balanced_minus_fixed": {
+          "mean": {
+            "on_time": 48.2,
+            "late_completed": -0.95,
+            "backlog": -47.25,
+            "p50_wait_min": -2.3,
+            "p95_wait_min": -24.1825,
+            "long_wait_count": -4.85,
+            "repeat_required": 7.8,
+            "repeat_done": 5.6,
+            "service_min": 1257.05
+          },
+          "wins": 20,
+          "ties": 0,
+          "losses": 0,
+          "min": 40,
+          "worst_seeds": [
+            2211
+          ],
+          "max": 62,
+          "best_seeds": [
+            2219
+          ],
+          "sd": 5.022057,
+          "descriptive_t95": [
+            45.849605,
+            50.550395
+          ]
+        },
+        "roster_minus_fixed": {
+          "mean": {
+            "on_time": 96.9,
+            "late_completed": -0.55,
+            "backlog": -96.35,
+            "p50_wait_min": -2.5,
+            "p95_wait_min": -45.8375,
+            "long_wait_count": -4.9,
+            "repeat_required": 14.65,
+            "repeat_done": 12.35,
+            "service_min": 2748.75
+          },
+          "wins": 20,
+          "ties": 0,
+          "losses": 0,
+          "min": 81,
+          "worst_seeds": [
+            2215
+          ],
+          "max": 107,
+          "best_seeds": [
+            2219
+          ],
+          "sd": 7.025517,
+          "descriptive_t95": [
+            93.611957,
+            100.188043
+          ]
+        }
+      }
+    },
+    "2": {
+      "policies": {
+        "fixed": {
+          "mean": {
+            "on_time": 432.9,
+            "late_completed": 1.95,
+            "backlog": 315.15,
+            "p50_wait_min": 10.525,
+            "p95_wait_min": 56.865,
+            "long_wait_count": 0.0,
+            "repeat_required": 72.0,
+            "repeat_done": 62.3,
+            "service_min": 12620.9
+          },
+          "min_on_time": 418,
+          "worst_seeds": [
+            2218
+          ],
+          "max_backlog": 331,
+          "max_p95_wait_min": 67.0
+        },
+        "roster": {
+          "mean": {
+            "on_time": 500.85,
+            "late_completed": 2.1,
+            "backlog": 247.05,
+            "p50_wait_min": 2.1,
+            "p95_wait_min": 42.06,
+            "long_wait_count": 0.0,
+            "repeat_required": 84.45,
+            "repeat_done": 71.3,
+            "service_min": 14524.55
+          },
+          "min_on_time": 478,
+          "worst_seeds": [
+            2211
+          ],
+          "max_backlog": 270,
+          "max_p95_wait_min": 46.0
+        },
+        "balanced": {
+          "mean": {
+            "on_time": 468.6,
+            "late_completed": 1.9,
+            "backlog": 279.5,
+            "p50_wait_min": 5.05,
+            "p95_wait_min": 48.61,
+            "long_wait_count": 0.0,
+            "repeat_required": 78.75,
+            "repeat_done": 67.2,
+            "service_min": 13579.5
+          },
+          "min_on_time": 450,
+          "worst_seeds": [
+            2211
+          ],
+          "max_backlog": 298,
+          "max_p95_wait_min": 54.0
+        }
+      },
+      "contrasts": {
+        "balanced_minus_roster": {
+          "mean": {
+            "on_time": -32.25,
+            "late_completed": -0.2,
+            "backlog": 32.45,
+            "p50_wait_min": 2.95,
+            "p95_wait_min": 6.55,
+            "long_wait_count": 0.0,
+            "repeat_required": -5.7,
+            "repeat_done": -4.1,
+            "service_min": -945.05
+          },
+          "wins": 0,
+          "ties": 0,
+          "losses": 20,
+          "min": -41,
+          "worst_seeds": [
+            2201
+          ],
+          "max": -25,
+          "best_seeds": [
+            2208,
+            2212
+          ],
+          "sd": 4.399462,
+          "descriptive_t95": [
+            -34.309011,
+            -30.190989
+          ]
+        },
+        "balanced_minus_fixed": {
+          "mean": {
+            "on_time": 35.7,
+            "late_completed": -0.05,
+            "backlog": -35.65,
+            "p50_wait_min": -5.475,
+            "p95_wait_min": -8.255,
+            "long_wait_count": 0.0,
+            "repeat_required": 6.75,
+            "repeat_done": 4.9,
+            "service_min": 958.6
+          },
+          "wins": 20,
+          "ties": 0,
+          "losses": 0,
+          "min": 21,
+          "worst_seeds": [
+            2206
+          ],
+          "max": 58,
+          "best_seeds": [
+            2219
+          ],
+          "sd": 8.921293,
+          "descriptive_t95": [
+            31.524706,
+            39.875294
+          ]
+        },
+        "roster_minus_fixed": {
+          "mean": {
+            "on_time": 67.95,
+            "late_completed": 0.15,
+            "backlog": -68.1,
+            "p50_wait_min": -8.425,
+            "p95_wait_min": -14.805,
+            "long_wait_count": 0.0,
+            "repeat_required": 12.45,
+            "repeat_done": 9.0,
+            "service_min": 1903.65
+          },
+          "wins": 20,
+          "ties": 0,
+          "losses": 0,
+          "min": 49,
+          "worst_seeds": [
+            2208
+          ],
+          "max": 93,
+          "best_seeds": [
+            2219
+          ],
+          "sd": 10.932689,
+          "descriptive_t95": [
+            62.833344,
+            73.066656
+          ]
+        }
+      }
+    }
+  },
+  "sensitivity": {
+    "fixed": {
+      "worst_mean": 432.9,
+      "worst_deltas": [
+        2
+      ],
+      "equal_weight_mean": 566.34
+    },
+    "roster": {
+      "worst_mean": 454.15,
+      "worst_deltas": [
+        -2
+      ],
+      "equal_weight_mean": 591.9
+    },
+    "balanced": {
+      "worst_mean": 468.6,
+      "worst_deltas": [
+        2
+      ],
+      "equal_weight_mean": 609.12
+    }
+  },
+  "legacy": {
+    "compared": 80,
+    "identical": 80,
+    "differences": []
+  }
+}

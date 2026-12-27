@@ -259,7 +259,8 @@ const directory = (() => {
     ['practice/','07','Bảo vệ quyết định','Lập luận của bạn đủ chặt chưa?', 'Chốt phương án, mở dữ liệu mới và đối chiếu 62 phép tính trong 12 tình huống.'],
     ['reserve/','08','Dự phòng vốn','Phí nào làm đổi lựa chọn?', 'So hai cách chừa vốn trên 1.000 danh mục. Thay phí cho phần thiếu hụt lớn nhất rồi xem khi nào điểm đảo chiều.'],
     ['refill/','09','Tiếp quỹ ATM','Mạng đạt 98%, máy nào cạn tiền?', 'Theo dõi từng ngày tại 180 máy. Đổi lịch tiếp quỹ, xem số bó thiếu và chi phí trong 32 kỳ.'],
-    ['shift/','10','Điều phối tại quầy','Đổi lịch giữa ca có đáng không?', 'Giữ các việc đã bắt đầu, thử hai kiểu chậm trên cùng lịch và đo chi phí hủy hoặc lùi hẹn.']
+    ['shift/','10','Điều phối tại quầy','Đổi lịch giữa ca có đáng không?', 'Giữ các việc đã bắt đầu, thử hai kiểu chậm trên cùng lịch và đo chi phí hủy hoặc lùi hẹn.'],
+    ['roster/','11','Xếp ca sớm','Nên bố trí bao nhiêu người khi hồ sơ dồn sớm?', 'Thử ba lịch cho 68 người. Thay trọng số rồi xem 750 hồ sơ mỗi ngày được xử lý ra sao.']
   )
   files.unshift(
     ['Đổi lịch giữa ca P07','shift/word/Shift_Review','shift/slides/Shift_Brief','Điểm tiền tăng có thể đi cùng nhiều hẹn bị hủy hoặc lùi giờ hơn'],
