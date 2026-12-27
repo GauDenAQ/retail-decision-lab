@@ -11,6 +11,7 @@ import sys
 from urllib.parse import urlsplit
 import webbrowser
 
+from atm_view import build as refill
 from impact.web import Handler as Impact
 from schedule_web import shift
 from scheduling_app.rules import BadConfig, config
@@ -73,7 +74,7 @@ def solve(recipe):
 
 
 class Handler(Impact):
-    workspaces = Impact.workspaces + ("scheduling", *STATIC)
+    workspaces = Impact.workspaces + ("scheduling", *STATIC, "refill")
 
     def respond(self, status, body, kind="application/json"):
         # The browser may leave the page before a long calculation ends.
@@ -101,6 +102,18 @@ class Handler(Impact):
 
     def do_GET(self):
         raw_path = urlsplit(self.path).path
+        if raw_path == "/refill" or raw_path.startswith("/refill/"):
+            if not self.allowed():
+                return self.fail(403, "Chỉ dùng trên máy này.")
+            if raw_path == "/refill":
+                self.send_response(302)
+                self.send_header("Location", "/refill/")
+                self.end_headers()
+                return
+            item = refill.asset(raw_path)
+            if item is None:
+                return self.fail(404, "Không tìm thấy nội dung.")
+            return self.respond(200, item.read_bytes(), TYPES[item.suffix])
         for section in STATIC:
             if raw_path == "/"+section or raw_path.startswith("/"+section+"/"):
                 return self.auxiliary(section, raw_path)

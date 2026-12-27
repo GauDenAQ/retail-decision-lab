@@ -1,0 +1,55 @@
+{
+  "archive_sha256": "2584480f9fa1ad0a1be03dc0f0e50519f6d7efff8b4cb548db4b572a8d940fe9",
+  "at_least_29_everywhere": [],
+  "comparator": "p180-w75-c0-s0",
+  "method": "p180-w75-c1-s1",
+  "methods": 23,
+  "notice": "Mô phỏng độc lập • dữ liệu giả lập • chưa được VietinBank xác nhận",
+  "panel_totals": {
+    "base": {
+      "cost_delta_k": 3827,
+      "count_better_service_higher_cost": 19,
+      "empty_delta": 2,
+      "gained": 6,
+      "lost": 0,
+      "lost_bundles_delta": -1881,
+      "minimum_machine_on_pass": 0.7653061224489796,
+      "pass_with_repeated_shortages": 17,
+      "pass_with_weak_machines": 24,
+      "passed": 26,
+      "prior_passed": 20,
+      "terminal_adjusted_delta_k": 2711
+    },
+    "reversal": {
+      "cost_delta_k": 84704,
+      "count_better_service_higher_cost": 24,
+      "empty_delta": 0,
+      "gained": 3,
+      "lost": 0,
+      "lost_bundles_delta": -421,
+      "minimum_machine_on_pass": 0.7402597402597403,
+      "pass_with_repeated_shortages": 18,
+      "pass_with_weak_machines": 23,
+      "passed": 23,
+      "prior_passed": 20,
+      "terminal_adjusted_delta_k": 81668
+    },
+    "shift": {
+      "cost_delta_k": 53784,
+      "count_better_service_higher_cost": 23,
+      "empty_delta": -1,
+      "gained": 0,
+      "lost": 0,
+      "lost_bundles_delta": -66,
+      "minimum_machine_on_pass": 0.8461538461538461,
+      "pass_with_repeated_shortages": 0,
+      "pass_with_weak_machines": 13,
+      "passed": 32,
+      "prior_passed": 32,
+      "terminal_adjusted_delta_k": 54108
+    }
+  },
+  "periods": 32,
+  "schedules": 2208,
+  "top": "p360-w50-c1-s1"
+}

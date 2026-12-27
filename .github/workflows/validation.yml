@@ -109,6 +109,12 @@ jobs:
       - run: python -B -S -X utf8 -m reserve_view.publish
       - run: python -B -m pytest -q reserve_view
       - run: node --test reserve_view/test_model.cjs reserve_view/test_dom.cjs
+      - run: python -B -S -X utf8 -m quality.refill_claims --check
+      - run: python -B -X utf8 -m atm_view.build --check
+      - run: python -B -m pytest -q atm_view
+      - run: node --test --test-concurrency=1 atm_view/test_data.cjs atm_view/test_model.cjs atm_view/test_client.cjs
+        env:
+          ATM_VIEW_DIR: docs/refill/data
       - run: python -B -S -X utf8 -m quality.p02_education --check
       - run: node --test tests/test_practice_model.cjs tests/test_practice_dom.cjs
       - run: python -B -S -m tools.portable_course --out .cache/Lab-offline-v2.7.0.zip
