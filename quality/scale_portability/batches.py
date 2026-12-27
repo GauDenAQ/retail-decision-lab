@@ -12,7 +12,7 @@ import tempfile
 from xml.etree import ElementTree as ET
 
 ROOT = Path(__file__).resolve().parents[2]
-PRODUCT = "tests projects studies pilots repair training tools/offline impact dispatch desk commercial/operations scheduling_app schedule_web tools/portable_catalog publication tools/portable_course reserve_view atm_view appointment_view roster_view scale_view".split()
+PRODUCT = "tests projects studies pilots repair training tools/offline impact dispatch desk commercial/operations scheduling_app schedule_web tools/portable_catalog publication tools/portable_course reserve_view atm_view appointment_view roster_view scale_view tools/portable_studies".split()
 ISOLATE = {
     "research": ("stream_bound", "stream_scale", "scale_trial"),
     "quality": ("stream_bound_review", "stream_scale_review", "scale_delivery",
