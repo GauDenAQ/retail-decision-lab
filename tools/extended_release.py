@@ -3,56 +3,37 @@
 from pathlib import Path
 import sys
 import os
-import subprocess
-import importlib.util
-import shutil
-import csv
+import argparse
 import statistics
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import lab  # noqa: F401
 from retail_lab.engine import ROOT, RUNS, DISCLAIMER, read
 from extensions.runner import IDS, audit, version
-from release import num, require
-from explorer import build
+from tools.release import num, require
+from tools import report_guard as guard
 
 D = ROOT / "reports/extended"
 
 
-def review(pid, export):
-    spec = importlib.util.spec_from_file_location(
-        "independent_extension", ROOT / "tests/extended/review.py"
-    )
-    impl = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(impl)
+def _export_review(pid, review, outputs):
+    src = review["folder"]
     dest = D / "reviews" / pid
-    if export:
-        require(impl.check_latest(pid) == 0, pid)
-        src = sorted(RUNS.glob(f"reviewer_{pid}_????????T????????????Z"))[-1]
-        dest.mkdir(exist_ok=True, parents=True)
-        for f in src.iterdir():
-            if f.is_file():
-                shutil.copyfile(f, dest / f.name)
-    meta = read(dest / "review.json")
-    require(
-        meta["project"] == pid
-        and meta["code_hash"] == version(pid)
-        and meta["stable_sources"]
-        and meta["review_exit"] == meta["pytest_exit"] == 0
-        and not meta["skipped_or_xfail"]
-        and all(meta[k] == v for k, v in impl.signatures(pid).items())
-        and meta["artifacts_sha256"] == impl.artifacts(dest),
-        pid,
-    )
-    passed, skip = impl.parse_log((dest / "pytest.txt").read_text(encoding="utf8"))
-    require(not skip and passed == meta["passed"] >= 3, pid)
-    return passed
+    files = set(review["artifacts"]) | {"review.json"}
+    if dest.exists():
+        require({p.name for p in dest.iterdir()} <= files, f"{pid} · tệp thừa ở thư mục đích")
+    for name in sorted(files):
+        raw = guard.file_bytes(src / name)
+        if name == "review.json":
+            require(guard.digest(raw) == review["review_digest"], f"{pid} · biên bản đã đổi")
+        else:
+            require(guard.digest(raw) == review["artifacts"][name], f"{pid} · tệp đính kèm đã đổi")
+        outputs[dest / name] = raw
 
 
-def main(export):
-    os.chdir(ROOT)
-    subprocess.run([sys.executable, "extended.py", "report"], check=True)
-    data = build()
+def prepare(export, evidence):
+    """Render in memory only. The caller commits after checking its entire scope."""
+    outputs = {}
     rows = []
     notes = []
     counts = []
@@ -63,10 +44,13 @@ def main(export):
         "Quy hoạch nguyên theo quý và quan hệ phụ thuộc",
     ]
     for i, pid in enumerate(IDS):
-        group = read(D / f"{pid}.json")
+        group = evidence["extended"][pid]
         trials = group["runs"]
-        counts.append(review(pid, export))
+        review = evidence["reviews"][pid]
+        counts.append(review["passed"])
+        require(review["version"] == version(pid), pid)
         if export:
+            _export_review(pid, review, outputs)
             for t in trials:
                 folder = RUNS / group["evidence"] / str(t["meta"]["seed"]) / pid
                 require(audit(folder)["violations"] == 0, pid)
@@ -75,8 +59,9 @@ def main(export):
                     and t["methods"] == read(folder / "metrics.json")["methods"],
                     pid,
                 )
-        g = data[pid]
-        mean = g["mean"]
+        g = group
+        first = trials[0]
+        mean = evidence["means"][pid]
         key = max(g["paired"], key=mean.get)
         d = g["paired"][key]
         outcome = (
@@ -111,13 +96,13 @@ def main(export):
         rows.append(
             dict(
                 project=pid,
-                problem=g["title"],
+                problem=first["title"],
                 method=names[i],
                 business="D",
-                n=g["n"],
+                n=first["meta"]["n"],
                 seeds=" ".join(map(str, g["seeds"])),
-                kpi=g["kpi"],
-                unit=g["unit"],
+                kpi=first["kpi"],
+                unit=first["unit"],
                 baseline=mean["baseline"],
                 solve=mean["solve"],
                 comparator=key,
@@ -144,10 +129,7 @@ def main(export):
                 notice=DISCLAIMER,
             )
         )
-    with (D / "summary.csv").open("w", encoding="utf-8-sig", newline="") as f:
-        w = csv.DictWriter(f, fieldnames=rows[0].keys(), lineterminator="\n")
-        w.writeheader()
-        w.writerows(rows)
+    outputs[D / "summary.csv"] = guard.table_bytes(rows)
     lines = [
         "# Bốn bài mở rộng về mạng lưới, dự báo và đầu tư",
         f"**{DISCLAIMER}**",
@@ -175,10 +157,25 @@ def main(export):
         "Chạy từ thư mục gốc sau khi cài phụ thuộc. Lệnh evaluate ghi lại bốn JSON trong bản sao đang dùng. Chạy kiểm định độc lập sau mỗi thay đổi rồi đối chiếu bằng chứng trước khi xuất báo cáo.",
         "~~~sh\npython extended.py list\npython extended.py run P16 --profile small --seed 42\npython extended.py verify all --profile smoke\npython extended.py evaluate\npython extended.py report\npython tests/extended/review.py all\npython tests/extended/review.py --check-latest all\npython tools/extended_release.py --export\npython tools/explorer.py\n~~~",
     ]
-    (D / "README.md").write_text("\n\n".join(lines) + "\n", encoding="utf8", newline="\n")
+    outputs[D / "README.md"] = ("\n\n".join(lines) + "\n").encode("utf8")
+    return rows, outputs
+
+
+def main(export):
+    os.chdir(ROOT)
+    evidence = guard.preflight(ROOT, extension_only=True, exporting=export)
+    rows, outputs = prepare(export, evidence)
+    guard.publish(ROOT, outputs)
+    print(DISCLAIMER)
     print("Verified", len(rows), "additional reports")
     return rows
 
 
 if __name__ == "__main__":
-    main("--export" in sys.argv)
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--export", action="store_true")
+    try:
+        main(parser.parse_args().export)
+    except (ValueError, KeyError, OSError, TypeError, ArithmeticError, IndexError) as exc:
+        print(f"Không xuất phụ lục · {exc}", file=sys.stderr)
+        raise SystemExit(1)

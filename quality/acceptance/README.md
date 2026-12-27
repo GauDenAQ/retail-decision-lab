@@ -19,6 +19,12 @@ Kết quả hiện trên màn hình. Đọc **mã thoát** trước khi dùng s�
 
 `python lab.py report` trong [report.py](../../src/retail_lab/report.py) rà các lượt gần nhất trên máy cho 12 bài và tạo `runs/latest.csv`. Mã 0 của lệnh đó có thể đi kèm `MISSING` hoặc `STALE`. [tools/release.py](../../tools/release.py) và [tools/extended_release.py](../../tools/extended_release.py) là hai công cụ tạo lại báo cáo. Chúng thay nội dung tệp khi chạy. Nếu cần tái sinh, hãy dùng bản sao riêng và lưu bằng chứng trước. Công cụ tại đây không gọi các lệnh đó.
 
+## Kiểm riêng phần đo tải
+
+Ngoài 73 dấu của bản công bố, [bộ kiểm phụ lục](appendix.py) giữ riêng dấu của [12 lượt đo tải](../../reports/loads.json) và [2 lượt đổi thời gian ở P04](../../reports/time_limit.json). Bộ kiểm yêu cầu đúng mã phiên bản, trạng thái bộ giải hợp lệ, không vi phạm ràng buộc và đúng mã thoát ở các lượt P04. Hai lượt đổi thời gian phải cùng dấu dữ liệu với ca tải P04 và cho đúng chênh lệch điểm. Trường `supporting` báo phạm vi kiểm thêm.
+
+Các phép đo có thời gian gắn với lần chạy gốc. Kiểm bằng dấu ở đây chỉ áp dụng cho hồ sơ đã công bố. Để đánh giá tốc độ trên máy khác cần chạy lại trong thư mục riêng và đo thời gian mới.
+
 ## Đọc đúng ba chênh lệch
 
 So điểm **đã chấm**, cao hơn tốt hơn. Mỗi cặp dùng cùng hạt, cùng dữ liệu và ngân sách. Với mỗi định nghĩa, lấy điểm đề xuất trừ điểm đối chứng ngay trên từng lượt, rồi lấy trung bình các hiệu. Không cộng điểm giữa các bài có đơn vị khác nhau.

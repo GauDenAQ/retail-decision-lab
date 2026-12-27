@@ -20,6 +20,8 @@ def text_report(report):
           f"{report['reviewer_checks']} lượt kiểm ghi trong 16 biên bản.")
     print(f"Bảng ghi {report['decisions_hashed_in_reports']} dấu quyết định. "
           f"Đã đọc đối chiếu {report['decision_files_checked']} tệp quyết định gốc.")
+    extra = report["supporting"]
+    print(f"Đối chiếu thêm {extra['loads']} phép đo tải và {extra['time_limits']} lượt so giới hạn thời gian.")
     print("Δ là điểm đề xuất trừ đối chứng. Số dưới đây là bình quân theo cặp.")
     print("Gốc = baseline. Cố định = tốt nhất theo trung bình cả bài. Từng lượt = chọn lại sau chấm.")
     print("Bài   Cặp      Δ gốc        Δ cố định   Δ từng lượt   Đối chứng cố định  Đơn vị")

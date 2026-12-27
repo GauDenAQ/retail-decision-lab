@@ -21,7 +21,7 @@ def minimal_copy(dst):
     paths = set(read(Path(__file__).with_name("snapshot.json"))["sha256_lf"])
     paths.update(["lab.py", "extended.py", "requirements.lock", "pytest.ini",
                   "tools/release.py", "tools/extended_release.py", "quality/__init__.py",
-                  "quality/acceptance/snapshot.json"])
+                  "quality/acceptance/snapshot.json", "reports/loads.json", "reports/time_limit.json"])
     for pattern in ("configs/*.json", "src/retail_lab/*.py", "extensions/*.py",
                     "tests/independent/**/*.py", "tests/extended/*.py",
                     "projects/P*/**/*.py", "quality/acceptance/*.py"):
@@ -96,6 +96,18 @@ class TestPublic(unittest.TestCase):
         wrong = subprocess.run([*cmd, "--bad-arg"], cwd=self.root, capture_output=True, check=False)
         self.assertEqual(wrong.returncode, 2)
         self.assertEqual(tree(), original)
+
+    def test_supporting_experiments(self):
+        self.assertEqual(verify(self.root)["supporting"],
+                         {"files_checked": 2, "loads": 12, "time_limits": 2})
+        key = ["runs", 0]
+        self.reject("reports/loads.json", edit(key+["methods", "solve", "status"], "FAILED"), "status")
+        self.reject("reports/loads.json", edit(key+["wall_s"], 3), "khác bản lưu")
+        for field, value in (("state", "FAILED"), ("exit_code", 1), ("exit_code", False),
+                             ("data_hash", "0"*64), ("seed", 0)):
+            with self.subTest(field=field):
+                self.reject("reports/time_limit.json", edit(key+["manifest", field], value), field)
+        self.reject("reports/time_limit.json", edit(["delta_k"], 0), "delta_k")
 
     def test_totals_and_three_controls(self):
         q = verify(self.root)
