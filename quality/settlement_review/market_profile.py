@@ -59,9 +59,8 @@ class Vectors:
         return self._op("log1p",x)
 
 
-def measured(data,spec,expected=None):
+def isolated_model(vectors):
     model,_ = load("P02")
-    vectors = Vectors(expected)
 
     def clone(fn):
         # Separate globals for just the two market methods. Everything else is shared.
@@ -74,9 +73,25 @@ def measured(data,spec,expected=None):
         __init__ = clone(model.Market.__init__)
         offer = clone(model.Market.offer)
 
-    shadow = SimpleNamespace(Market=Market,NAMES=model.NAMES)
+    return SimpleNamespace(Market=Market,NAMES=model.NAMES)
+
+
+def measured(data,spec,expected=None):
+    vectors = Vectors(expected)
+    shadow = isolated_model(vectors)
     rows = list(proposals("P02",shadow,data,spec["policy"]["rows"],spec["config"]))
     return rows,dict(calls=vectors.calls,proposed=digest(rows))
+
+
+def checked_score(data,spec,calls=None):
+    vectors = Vectors(calls)
+    market = isolated_model(vectors).Market(data,spec["config"])
+    policy = spec["policy"]
+    score = market.forecast(policy["rows"])
+    same([score,score],[policy["objective"],policy["bound"]],"P02 fixed menu score")
+    if calls is not None:
+        same(vectors.calls,calls,"P02 scoring operations")
+    return score
 
 
 def report(data,spec,name):
@@ -96,7 +111,8 @@ def report(data,spec,name):
                 target = arg.exp() if op=="exp" else (1+arg).ln()
                 offset = abs(bits(float.fromhex(y))-bits(float(target)))
                 counts["decimal_steps"] = max(counts["decimal_steps"],offset)
-    return dict(counts,proposal_sha256=actual["proposed"],offers=len(rows))
+    return dict(counts,proposal_sha256=actual["proposed"],offers=len(rows),
+                fixed_menu_objective=checked_score(data,spec))
 
 
 def project(data,linked,world,name):
@@ -106,6 +122,7 @@ def project(data,linked,world,name):
     snapshot = profile(name)
     rows,actual = measured(data,spec,snapshot["calls"])
     same(actual,snapshot,"P02 replay")
+    checked_score(data,spec,snapshot["calls"])
     same(len(rows),spec["proposed"],"P02 count")
     offers = {(o["id"],o["channel"]):o for o in obj["offers"] if o["source"]=="P02"}
     for i,value,cost,label,expiry in rows:

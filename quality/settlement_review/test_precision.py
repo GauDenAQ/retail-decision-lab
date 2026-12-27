@@ -228,3 +228,67 @@ def test_mutation_on_paid_contact_after_aggregate_is_checked(monkeypatch):
     monkeypatch.setattr(diagnostic,"contact_changes",bad)
     out=diagnostic.diagnose()
     assert not out["ok"] and out["error"]=="unregistered contact cash"
+
+
+
+@pytest.mark.parametrize("name",["Linux","Windows"])
+def test_p02_all_480_results_fixed_menu_and_changed_order(name,assets):
+    from .market_profile import measured,profile,checked_score
+    _,products,_,_,archive,_ = assets
+    data = products["P02"]
+    spec = archive[0]["upstream"]["P02"]
+    snapshot = profile(name)
+    calls = snapshot["calls"]
+    rows,measured_table = measured(data,spec,calls)
+    assert measured_table==snapshot and len(rows)==77
+    assert checked_score(data,spec,calls)==1783.3917370936038
+    assert len(calls)==6 and all(len(x)==len(y)==80 for _,x,y in calls)
+    base = profile("Windows")["calls"]
+    if name=="Linux":
+        assert [sum(a!=b for a,b in zip(cur[2],old[2]))
+                for cur,old in zip(calls,base)]==[3,2,10,6,7,4]
+        assert [sum(a!=b for a,b in zip(cur[1],old[1]))
+                for cur,old in zip(calls,base)]==[0,0,0,2,2,1]
+    wrong = deepcopy(calls)
+    wrong[0][1][0]=math.nextafter(float.fromhex(wrong[0][1][0]),0.).hex()
+    with pytest.raises(Invalid,match="P02 arguments"):
+        measured(data,spec,wrong)
+    with pytest.raises(Invalid,match="P02 arguments"):
+        measured(data,spec,calls[::-1])
+    forged = deepcopy(spec)
+    forged["policy"]["objective"]=math.nextafter(forged["policy"]["objective"],0.)
+    with pytest.raises(Invalid,match="P02 fixed menu"):
+        checked_score(data,forged,calls)
+
+
+@pytest.mark.parametrize("what",["output","proposal_hash","omitted_operation"])
+def test_fresh_p02_measurements_must_match_even_if_aggregate_unchanged(what,monkeypatch):
+    from . import market_profile
+    measure = market_profile.measured
+
+    def changed(data,spec,expected=None):
+        rows,details = measure(data,spec,expected)
+        if expected is None:
+            if what=="output":
+                value = details["calls"][0][2][0]
+                details["calls"][0][2][0]=math.nextafter(float.fromhex(value),0.).hex()
+            elif what=="proposal_hash":
+                details["proposed"]="0"*64
+            else:
+                details["calls"].pop()
+        return rows,details
+
+    monkeypatch.setattr(market_profile,"measured",changed)
+    out = diagnostic.diagnose()
+    assert not out["ok"] and out["error"].startswith("unregistered P02 pricing")
+
+
+def test_profile_has_no_side_effect_on_source(assets):
+    from .market_profile import measured,profile
+    from projects.P02 import market
+    import numpy
+    _,products,_,_,archive,_ = assets
+    spec=archive[0]["upstream"]["P02"]
+    before=market.Market
+    measured(products["P02"],spec,profile("Linux")["calls"])
+    assert market.np is numpy and market.Market is before

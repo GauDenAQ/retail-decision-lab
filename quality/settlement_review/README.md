@@ -17,6 +17,7 @@ Thay `runs/<run_id>/integrated` bằng đường dẫn lệnh đầu in ra. Có 
 
 ```text
 python -B -m quality.settlement_review --public
+python -B -m quality.settlement_review --diagnose
 python -B -m pytest -p no:cacheprovider -q quality/settlement_review
 ```
 
@@ -26,8 +27,11 @@ Mỗi lần kiểm trả một đối tượng JSON UTF-8. Mã thoát **0** nế
 |---|---|
 | `run` | Kiểm cả năm tệp. Cả ba cờ `saved_settlement_checked`, `saved_preferred_checked`, `independent_checked` đều đúng. |
 | `public_reconstruction` | Kiểm đầu vào và hai lịch đã lưu. Tính mới quyết toán và lựa chọn dự báo. Ba cờ đều sai vì bản công khai không lưu các giá trị đó hay danh sách trước gỡ trùng. |
+| `numeric_diagnosis` | Đối chiếu riêng ca công khai giữa các máy đã đo. Phân biệt `exact` và `known_numeric_variant`. Cả ba cờ vẫn sai. |
 
-Tệp [evidence.json](evidence.json) ghi kết quả tái lập tối thiểu, gồm số chưa làm tròn của ca công khai và đường dẫn lỗi của sáu phép thử. Bộ kiểm không dùng tệp này làm đáp án. [Các kiểm thử](test_settlement_review.py) đối chiếu nó với kết quả chạy lại.
+**Nếu `--public` dừng ở `P03.input_sha256`, giữ nguyên kết quả đó.** Lệnh `--diagnose` chỉ giải thích các biến thể đã kiểm chứng, giữ cố định hai lịch và chấm lại. Xem [giới hạn số học, lệnh CI và cách giải mới trong bộ nhớ](BOUNDARY.md).
+
+Tệp [evidence.json](evidence.json) ghi kết quả tái lập tối thiểu, gồm số chưa làm tròn của ca công khai và đường dẫn lỗi của sáu phép thử. Hai chế độ `RUN` và `--public` không dùng tệp này làm đáp án. `--diagnose` kiểm thêm dấu của tệp và so bảng mốc sau khi tính lại độc lập. [Các kiểm thử](test_settlement_review.py) đối chiếu nó với kết quả chạy lại.
 
 ## Một tình huống để bảo vệ lựa chọn
 
@@ -66,4 +70,4 @@ Trên Windows Python 3.10.7, một luồng, kiểm thử tạo hồ sơ bằng l
 
 - Bộ kiểm dùng chung bộ sinh, cấu hình, hàm băm của kho, các bộ kiểm nguồn, định giá `Market.offer` của P02 và `quote` của P03. Không gọi bộ giải, hàm đề xuất nguồn, điều phối, kiểm kế hoạch hay quyết toán của `integrated`. Vì vậy đây là kiểm độc lập phần liên thông, chưa kiểm độc lập mọi giả định nguồn.
 - Chỉ vòng thắng lưu đủ dòng. Các vòng khác kiểm được cấu trúc, hàng chờ, tính nhất quán và thứ tự chọn theo số đã ghi. Không thể cộng lại các dòng vắng mặt, xác nhận tối ưu, chứng minh lịch thực sự do bộ giải sinh hay đo lại thời lượng. Dấu băm không xác thực tác giả. Thay cả bộ bằng hồ sơ khác tự nhất quán cần mốc tham chiếu ngoài để phát hiện.
-- Khác phiên bản mã, thư viện hoặc số học nền tảng có thể làm lệch dấu hay giá trị cuối. Khi đó kiểm dừng, cần đối chiếu trong môi trường tương ứng. Chưa xác minh tính di động Linux. Dự phòng chỉ chặn chi trong [mô hình liên thông](../../docs/INTEGRATION.md), không bảo đảm thanh toán hợp đồng thật.
+- Khác phiên bản mã, thư viện hoặc số học nền tảng có thể làm lệch dấu hay giá trị cuối. Khi đó kiểm dừng, cần đối chiếu trong môi trường tương ứng. Các máy Ubuntu được đo có [khác biệt số học đã truy vết](BOUNDARY.md). Dự phòng chỉ chặn chi trong [mô hình liên thông](../../docs/INTEGRATION.md), không bảo đảm thanh toán hợp đồng thật.
