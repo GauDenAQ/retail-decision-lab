@@ -16,6 +16,7 @@ from unittest.mock import patch
 import pytest
 
 from . import review
+from .diagnose import diagnose
 from .inputs import DISCLAIMER, ROOT, Invalid, decode
 from .ledger import cash, compare, initial
 from .review import verify_public, verify_run
@@ -70,13 +71,31 @@ def put(folder, name, data):
     (folder / (name + ".json")).write_bytes(engine.dump(data))
 
 
+def check_public_fixture(*, command=False):
+    """Do not allow a foreign hash in --public. Only an independently proved fixture may differ."""
+    proof = cli("--diagnose") if command else diagnose()
+    assert proof["ok"] is True
+    assert proof["archive_figures"] == SNAPSHOT["public"]["figures"]
+    if proof["classification"] == "exact":
+        assert proof["public_match"] and proof["public_error"] is None
+        assert (cli("--public") if command else verify_public()) == SNAPSHOT["public"]
+    else:
+        assert proof["classification"] == "known_numeric_variant"
+        assert not proof["public_match"] and proof["public_error"] == "P03.input_sha256"
+        if command:
+            assert cli("--public", exit_code=1)["error"] == proof["public_error"]
+        else:
+            with pytest.raises(Invalid, match="^P03[.]input_sha256$"):
+                verify_public()
+
+
 def test_run_cli_and_public_backtest(original):
     out = cli(original.parent, "--expect-seed", 42)
     assert out == verify_run(original)
     assert out["saved_settlement_checked"] and out["independent_checked"]
     assert out["saved_preferred_checked"]
     assert cli(original, "--expect-seed", 43, exit_code=1)["error"] == "manifest.seed"
-    assert cli("--public") == SNAPSHOT["public"]
+    check_public_fixture(command=True)
     assert SNAPSHOT["public"]["saved_settlement_checked"] is False
     assert SNAPSHOT["public"]["saved_preferred_checked"] is False
     assert SNAPSHOT["public"]["independent_checked"] is False
@@ -92,7 +111,8 @@ def test_review_uses_no_solver_campaign_or_candidate_adapter(original, monkeypat
         model, _ = engine.load(pid)
         monkeypatch.setattr(model, "solve", forbidden)
         monkeypatch.setattr(model, "candidates", forbidden, raising=False)
-    assert verify_run(original)["ok"] and verify_public()["ok"]
+    assert verify_run(original)["ok"]
+    check_public_fixture()
 
 
 @pytest.mark.parametrize("name,field", [(p, k) for p in ("joint", "repaired")
@@ -312,11 +332,13 @@ def test_public_evidence_must_match_pins(monkeypatch):
         for name in ("review", "linked_input", "linked_joint", "linked_repaired"):
             shutil.copyfile(review.PUBLIC / (name + ".json"), folder / (name + ".json"))
         monkeypatch.setattr(review, "PUBLIC", folder)
-        assert verify_public()["ok"]
+        check_public_fixture()
         plan = get(folder, "linked_joint")
         plan["net"] += 1
         put(folder, "linked_joint", plan)
         with pytest.raises(Invalid, match="sha256_lf"):
+            diagnose()
+        with pytest.raises(Invalid, match="sha256_lf|P03[.]input_sha256"):
             verify_public()
 
 

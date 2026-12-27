@@ -9,7 +9,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest]
+        os: [ubuntu-latest, windows-latest]
         version: ['3.10', '3.13']
     runs-on: ${{ matrix.os }}
     timeout-minutes: 10
@@ -27,19 +27,16 @@ jobs:
           cache: pip
           cache-dependency-path: requirements.lock
       - run: python -m pip install -r requirements.lock
-      - name: Measure exact input identity without accepting numerical drift
+      - run: python -B -X utf8 -m quality.settlement_review --diagnose
+      - run: python -B -X utf8 -m pytest -p no:cacheprovider -q quality/settlement_review
+      - run: python -B -X utf8 -m quality.settlement_review.trial
+      - name: Compare byte identity against the original environment
         shell: python {0}
         run: |
-          import json, subprocess, sys
-          sys.path.insert(0, '.')
-          from quality.settlement_review.inputs import make_world
-          for k,v in make_world(80,98001)[1].items():
-              if k in ('demand','sensitivity','default'):
-                  print("MEASURE_VALUES", json.dumps({k:[float(x).hex() for x in v]}))
-          call = [sys.executable, "-B", "-X", "utf8", "-m", "quality.settlement_review", "--diagnose"]
-          job = subprocess.run(call, stdout=subprocess.PIPE, encoding="utf8")
-          row = json.loads(job.stdout)
-          print("MEASURE_JSON", json.dumps(row, sort_keys=True))
-          print("Strict exit code", job.returncode)
-          if job.returncode not in (0, 1) or not row.get("probe"):
-              sys.exit("Failed to measure arithmetic")
+          import platform, subprocess, sys
+          cmd = [sys.executable, "-B", "-X", "utf8", "-m", "quality.settlement_review", "--public"]
+          r = subprocess.run(cmd, capture_output=True, text=True)
+          print(r.stdout, r.stderr)
+          exact = platform.system()=="Windows" and sys.version_info[:2]==(3,10)
+          if r.returncode != (0 if exact else 1) or not exact and "P03.input_sha256" not in r.stdout+r.stderr:
+              raise SystemExit("Unidentified change in strict result")

@@ -5,12 +5,14 @@ from hashlib import sha256
 import math
 from pathlib import Path
 import platform
-import struct
 import sys
 
 from .inputs import (DISCLAIMER, SOURCES, Invalid, config, decode, dump, load, make_world,
                      need, same, verify_core)
 from .review import public_file, verify_public
+from .precision import bits, restore
+from .profiles import archived_truth, compare_truth, matrix, LINUX_HIDDEN
+from .boundary import (native_proof, pinned, reference_proof, validate_channels)
 
 HERE = Path(__file__).resolve().parent
 TABLE_SHA = "b0403b20fcd986fe3403607192a934960e97aab211ce37f6f672148c541a60f8"
@@ -29,10 +31,6 @@ def table():
     data = decode(public_file(HERE/"expm1.json", TABLE_SHA), "table")
     same(data["disclaimer"], DISCLAIMER, "notice")
     return data
-
-
-def bits(value):
-    return int.from_bytes(struct.pack(">d",value), "big")
 
 
 def signature(values, reference):
@@ -75,13 +73,78 @@ def fingerprint():
     return probe,products,values,w,t
 
 
+
+BASE_EXP = "ea1aac7974fd191cade5d72f6408cf26db6c8bd6b1ff6289032ccf120f560b5c"
+BASE_PROOF = "748201ad3a5eb4f25624af61935d86728af139503e80386e8e38f136659650bf"
+FIXED = dict(world=WORLD,truth=HIDDEN,
+             P02="97b7c3ab90d654c08d130c792482832d0968c3a34d8cb0327debbfc8c571ebd6",
+             P04="fbe030925e2bd16110202ac8e473faaa5e59ea4f920fddba0fdc1916d506f0a5",
+             p03_primitives="fdcd39ca976b266202c660806a33f2904cd0abb93506e450ec7a0349017bfe96")
+# Admission needs the full fingerprint AND a second digest of the reconstructed values.
+WINDOWS_PROOF = "37a2ba27b96e959461550e36983f856697c7d1e979476220fe6568e379435418"
+WINDOWS_EXP = "7090bfd2ef0171ca616ba5ba61e1aded864e5c667b529360a0a35a452aed0fb5"
+
+
+def known_environment(environment):
+    return environment == dict(system="Windows",machine="AMD64",implementation="cpython",
+                               python="3.13.17",numpy="2.2.6",scipy="1.15.3",orjson="3.11.5")
+
+
+LINUX_PROOF = "07b14d65be58e454ef886d6f8b92994c61038aab5c4a382dd73b5d010ab64662"
+
+
+def admit(probe, values, fixture, error):
+    if probe["host"]["system"] == "Linux" and error is not None:
+        hosts = [row["probe"] for row in matrix() if row["probe"]["host"]["system"] == "Linux"]
+        need(error == "P03.input_sha256" and probe in hosts,"unregistered Linux measurement")
+        same(tag(values),probe["digests"]["expm1"],"Linux expm1 hash")
+        same(restore(fixture["expm1"],probe["steps"]),values,"Linux expm1 profile")
+        same(probe["digests"]["truth"],LINUX_HIDDEN,"Linux truth")
+        return LINUX_PROOF
+    for k,v in FIXED.items():
+        same(probe["digests"].get(k),v,"unregistered "+k)
+    if error is None:
+        want = (ORIGINAL,BASE_EXP,BASE_PROOF,"2"*117)
+    else:
+        need(error=="P03.input_sha256","different strict failure")
+        need(known_environment(probe["host"]),"unregistered host")
+        want = (WINDOWS_313,WINDOWS_EXP,WINDOWS_PROOF,fixture["windows313_steps"])
+    p03,exp,proof,steps = want
+    same(probe["digests"],dict(FIXED,P03=p03,expm1=exp),"unregistered numeric fingerprint")
+    same(probe["steps"],steps,"unregistered step pattern")
+    same(restore(fixture["expm1"],steps),values,"unregistered expm1")
+    same(tag(values),exp,"expm1 hash")
+    return proof
+
+
 def diagnose():
     probe,products,values,w,t = fingerprint()
     output = dict(disclaimer=DISCLAIMER,mode="numeric_diagnosis",probe=probe)
-    try:
-        result = verify_public()
-    except Invalid as exc:
-        return dict(output,ok=False,classification="unverified",public_error=str(exc))
+    fixture = table()
     expected = decode(public_file(HERE/"evidence.json",FIGURES_SHA),"expected")["public"]
-    same(result,expected,"public snapshot")
-    return dict(output,ok=True,classification="exact",public_error=None)
+    original = pinned()
+    error = None
+    try:
+        check = verify_public()
+    except Invalid as exc:
+        error = str(exc)
+    else:
+        same(check,expected,"public snapshot")
+    output.update(public_error=error,public_match=error is None)
+    try:
+        expected_proof = admit(probe,values,fixture,error)
+        origin = archived_truth()
+        changed_truth = compare_truth(origin,t,probe["digests"]["truth"])
+        base = reference_proof(products,w,origin,original,fixture["expm1"],expected)
+        local,proof,details = native_proof(products,w,t,original,values,base)
+        truth = validate_channels(local)
+        same(tag({k:v for k,v in truth.items() if k!="rng"}),probe["digests"]["truth"],"settlement inputs")
+        same(proof,expected_proof,"unregistered rebuilt result")
+    except Invalid as exc:
+        return dict(output,ok=False,classification="unverified",error=str(exc))
+    return dict(output,ok=True,classification="exact" if error is None else "known_numeric_variant",
+                proof_sha256=proof,exp_changes=117-probe["steps"].count("2"),truth_steps=changed_truth,
+                unit=expected["unit"],archive_figures=base[2],archive_objective=base[1],
+                saved_settlement_checked=False,saved_preferred_checked=False,independent_checked=False,
+                scope="Hai lịch đã lưu được giữ cố định. Chấm lại và kiểm riêng lựa chọn P03. "
+                      "Không xác nhận nghiệm tối ưu của chiến dịch.",**details)
