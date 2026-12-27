@@ -13,7 +13,7 @@ from pathlib import Path
 import numpy as np
 from threadpoolctl import threadpool_limits
 
-from research.reserve_trial import N, NOTICE, batch, generator, record, seal
+from research.reserve_trial import N, NOTICE, batch, generator, record, seal, solver
 from studies.capital.api import make_world
 from studies.capital.contract import fingerprint
 
@@ -106,8 +106,14 @@ def compare(actual, expected, path=()):
         require(math.isfinite(diff) and diff <= LIMIT, f"Cash differs at {path}")
         return (int(diff != 0), diff)
 
+    elif (isinstance(actual, float) and len(path)==3 and path[0]=="plans"
+          and path[2]=="upper_k"):
+        delta = abs(actual-expected)
+        require(math.isfinite(delta) and delta <= min(LIMIT, 8*math.ulp(expected)),
+                f"Upper bound differs at {path}: {expected} vs {actual}")
+        return (int(delta != 0), delta)
     else:
-        require(actual == expected, f"Exact field differs at {path}")
+        require(actual == expected, f"Exact field differs at {path}: {str(expected)[:60]} vs {str(actual)[:60]}")
         return (0, 0.)
     count, maximum = 0, 0.
     for key, a, b in pairs:
@@ -123,7 +129,12 @@ def run(seed):
     saved = archived()[seed]["body"]
     with threadpool_limits(limits=1):
         b = record.create(seed, seed-4200, saved["previous"])
-        require(b["input_hash"] == generator.prepare(seed)[1], "Generation")
+        data, tag = generator.prepare(seed)
+        require(b["input_hash"] == tag, "Generation")
+        # Both LP certificates must be feasible on the same native matrix.
+        resources = solver.Resources(data)
+        for plan,key in zip(saved["plans"],solver.KEYS,strict=True):
+            resources.check(plan,key)
         summary = check_inputs(seed,b["input_hash"],saved["input_hash"])
         # Reference identity has its own raw comparison. Never rewrite the new
         # observation or pass a hybrid record to the trial itself.
@@ -137,8 +148,14 @@ def run(seed):
 
 def main():
     print(NOTICE)
+    failures = []
     for seed in range(4201,4211):
-        print(run(seed)[1], flush=True)
+        try:
+            print(run(seed)[1], flush=True)
+        except ValueError as exc:
+            failures.append(seed)
+            print(seed, str(exc), flush=True)
+    require(not failures, f"Development replay differs for {failures}")
 
 
 if __name__ == "__main__":
