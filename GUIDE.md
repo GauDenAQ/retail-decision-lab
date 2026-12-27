@@ -2,9 +2,19 @@
 
 [![Validation](https://github.com/GauDenAQ/retail-decision-lab/actions/workflows/validation.yml/badge.svg)](https://github.com/GauDenAQ/retail-decision-lab/actions/workflows/validation.yml)
 
-**[Giữ chân khách hàng](https://gaudenaq.github.io/retail-decision-lab/impact/) · [Điều phối lại](https://gaudenaq.github.io/retail-decision-lab/desk/) · [Mở Decision Studio](https://gaudenaq.github.io/retail-decision-lab/studio/) · [Thử độ bền](https://gaudenaq.github.io/retail-decision-lab/adaptive/) · [Tự xếp lịch](https://gaudenaq.github.io/retail-decision-lab/studio/sandbox/) · [16 bài toán](https://gaudenaq.github.io/retail-decision-lab/#results) · [Tải bản phát hành](https://github.com/GauDenAQ/retail-decision-lab/releases)**
+**[Lập lại lịch P01](https://gaudenaq.github.io/retail-decision-lab/scheduling/) · [Giữ chân khách hàng](https://gaudenaq.github.io/retail-decision-lab/impact/) · [Điều phối lại](https://gaudenaq.github.io/retail-decision-lab/desk/) · [Mở Decision Studio](https://gaudenaq.github.io/retail-decision-lab/studio/) · [Thử độ bền](https://gaudenaq.github.io/retail-decision-lab/adaptive/) · [Tự xếp lịch](https://gaudenaq.github.io/retail-decision-lab/studio/sandbox/) · [16 bài toán](https://gaudenaq.github.io/retail-decision-lab/#results) · [Tải bản phát hành](https://github.com/GauDenAQ/retail-decision-lab/releases)**
 
 **Mô phỏng độc lập • dữ liệu giả lập • chưa được VietinBank xác nhận**
+
+## Lập lại lịch khi ngân sách bị cắt
+
+Mở [phòng lập lịch P01](https://gaudenaq.github.io/retail-decision-lab/scheduling/) và chọn **Đổi một lấy hai**. Lịch v0 giữ chỗ 52 triệu cho một đề xuất. Lịch v3 dùng trọn quỹ 101 triệu cho hai đề xuất khác, nâng điểm dự báo 30 ngày từ 5.200.001 lên 10.075.000 đồng. Hãy đổi quỹ xuống 99%. Hai đề xuất đó có còn đi cùng nhau được không?
+
+Mở **Khi cận còn mở**. Điểm của lịch là 1.400.954 đồng. Cận trên cao hơn 141 đồng. Phần chênh này đo điều chưa chứng minh được. Chạy thêm quy hoạch động loại được mọi lịch tốt hơn, giữ nguyên điểm. Trên máy cá nhân, chạy `python -m schedule_web` để tạo lại đề và giải theo giới hạn thời gian tự chọn. Trang công khai cho phép thử ràng buộc trên các lịch đã lưu.
+
+[Thực hành trong 5 phút](scheduling_app/web/README.md) · [Tự sinh đề](scheduling_app/README.md) · [Chứng minh và điều kiện dừng](research/certificate_engine/THEORY.md) · [Các vòng thí nghiệm](research/scheduling/INDEX.md) · [Word](reports/scheduling/word/Scheduling_Review.docx) · [PowerPoint](reports/scheduling/slides/Scheduling_Brief.pptx)
+
+## Xếp ca khi đỉnh nhu cầu dịch chuyển
 
 Khi nào một thuật toán phức tạp thua một quy tắc đơn giản? Thử đổi ca khi hồ sơ đến sớm hai giờ. Trên 100 ngày giả lập, phương án mới xử lý đúng hạn thêm **310,48 hồ sơ/ngày** so với lịch tối ưu cũ. Thay đối chứng bằng lịch cố định, lợi thế còn **5,42**. Cho phép đối chứng đổi ca và ưu tiên hạn gần nhất, phương án mới **kém 1,13**. Đổi lại, nó giảm số hồ sơ chờ quá 120 phút. [Xem từng ngày](https://gaudenaq.github.io/retail-decision-lab/studio/#queueing/shift/reference) và [kiểm lại cách chấm](studies/queueing/PROTOCOL.md).
 

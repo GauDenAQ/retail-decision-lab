@@ -1,0 +1,137 @@
+{
+  "disclaimer": "Mô phỏng độc lập • dữ liệu giả lập • chưa được VietinBank xác nhận",
+  "unit": "đồng dự báo trong 30 ngày",
+  "counts": {
+    "problems": 3200,
+    "schedules": 339633,
+    "optimal": 3200,
+    "contract": 2736,
+    "secondary": 3106,
+    "dp": 3106,
+    "partition": 131,
+    "fallback": 0,
+    "negative": 469,
+    "strictly_suboptimal_empty": 2658
+  },
+  "leaves": {
+    "price": 2988,
+    "closed": 266,
+    "open": 95,
+    "forced": 9
+  },
+  "digest": "f3ef8f794971ca1b136ee16a37474517bac0c47e2df5fb7645cbaa058b8f7e6d",
+  "regression": {
+    "budget": 3,
+    "optimum": 299500,
+    "indices": [
+      0,
+      150
+    ],
+    "v0": 299500,
+    "v1": {
+      "rows": [
+        [
+          0,
+          null
+        ],
+        [
+          150,
+          null
+        ]
+      ],
+      "score": 299500,
+      "ceiling": 299999,
+      "status": "FEASIBLE",
+      "strategy": "fill",
+      "proof": {
+        "budget": 99999500000,
+        "capacity": [
+          0,
+          0,
+          0
+        ],
+        "staff": []
+      }
+    },
+    "secondary": {
+      "states": 152,
+      "leaves": [
+        {
+          "upper": 299999,
+          "reason": "enumerated"
+        }
+      ],
+      "split_ceiling": 299999,
+      "secondary_ceiling": 299500,
+      "proved": true
+    },
+    "dp": {
+      "leaves": [
+        {
+          "upper": 299999,
+          "dp": "closed",
+          "transitions": 598
+        }
+      ],
+      "split": 299999,
+      "upper": 299500,
+      "proved": true
+    },
+    "before_fill": 200000
+  },
+  "exchange": {
+    "budget": 101,
+    "optimum": 10074999,
+    "indices": [
+      1,
+      150
+    ],
+    "v0": 10074999,
+    "v1": {
+      "rows": [
+        [
+          0,
+          null
+        ]
+      ],
+      "score": 5200000,
+      "ceiling": 10099999,
+      "status": "FEASIBLE",
+      "strategy": "lp__staff_integral_mip_done_done",
+      "proof": {
+        "budget": 99999980392,
+        "capacity": [
+          0,
+          0,
+          0
+        ],
+        "staff": []
+      }
+    },
+    "secondary": {
+      "states": 227,
+      "leaves": [
+        {
+          "upper": 10099999,
+          "reason": "open"
+        }
+      ],
+      "split_ceiling": 10099999,
+      "secondary_ceiling": 10099999,
+      "proved": false
+    },
+    "dp": {
+      "leaves": [
+        {
+          "upper": 10099999,
+          "dp": "open",
+          "transitions": 1202
+        }
+      ],
+      "split": 10099999,
+      "upper": 10099999,
+      "proved": false
+    },
+    "before_fill": null
+  }
+}

@@ -1,0 +1,3246 @@
+{
+  "disclaimer": "Mô phỏng độc lập • dữ liệu giả lập • chưa được VietinBank xác nhận",
+  "versions": {
+    "python": "3.10.7",
+    "os": "Windows",
+    "numpy": "2.2.6",
+    "scipy": "1.15.3"
+  },
+  "source": {
+    "research/portfolio_solver/__init__.py": "1882a02e969087ec9636dd72c78002549bf2cd9a35efb191012f5d13fa3d1ec5",
+    "research/portfolio_solver/benchmark.py": "acea6c05aefe6ef9f131e2734b5ff3e055f71c640e72476cfa01f363bd68d5f1",
+    "research/portfolio_solver/cases.py": "6da3b85252c62917645ee292b896670bdab90b58ffe0ba4facc11388ed29b3eb",
+    "research/portfolio_solver/exact.py": "4fcc005e47bfb98d6abde618dfcfd67a372d7ab064b08f30eb731815baf80cc2",
+    "research/portfolio_solver/review.py": "ab214d9bccbfaa844475dc01729c01a53c0f37d6f9397e8f2eeee353ed0bfa9b",
+    "research/portfolio_solver/solver.py": "a3390d8ff978314a0c9c45a09496d90a3c32fee976077a75f57bdfa5d583a063",
+    "research/portfolio_solver/test_portfolio.py": "3231a2acfcde797e06c1d93767eb0e31ce5d924a654d529c7fe9220d03924c3b",
+    "research/scheduling/__init__.py": "72b07bb7156c435769338419b36bfe1e98371315863382911415ae89fe432ad7",
+    "research/scheduling/blocks.py": "1f3210201ac2e72ec08667dcea3ad6745b6099ad8da12d1b4705952178c1ec40",
+    "research/scheduling/certificate.py": "339f38b2d0c2e4d279f03aec56fec855654ed29e04f5da454a3aeb61cb0dca91",
+    "research/scheduling/digital.py": "541bf7a9c99c677627b04ac2cc023d4f1193af0d99d35eeaf95026c1adc00eb7",
+    "research/scheduling/patterns.py": "7b926f874810e43c60e1280af480b19d5a956d0fe64715afb12826211af2cfd0",
+    "research/scheduling/relaxation.py": "614785646e3d3be73500ec714cce97124c831dfa1d238001767ed742f576bb64",
+    "research/scheduling/solver.py": "aca47518b91bd043f24ed8376ec462bfc0c8128da6118686cae21b23459d038d",
+    "dispatch/audit.py": "04cd9f719517b3536d4a86dceb83f22873c9baecc34bdc06b2de75e8667aea3d",
+    "dispatch/market.py": "24acc55e0ebe6dca7d4658fb7e069ab901956fc3d9fe55c640f3aefc8aebb4e2",
+    "dispatch/opt_flow.py": "16de6c3c88a634501d48f80b2577a0a2a541a561da129ef8c7691de6cdfce39c",
+    "dispatch/opt_model.py": "4190209ef8af7a896221c9d05cfbc72acbb7ff8adc10339df22a5d927936b660",
+    "dispatch/optimizer.py": "2d5490124c7f5f241e765b921094e971c4a939dc9f50d323618e44414d299dc6"
+  },
+  "unit": "đồng dự báo trong 30 ngày",
+  "summary": {
+    "smoke": {
+      "n": 10,
+      "v0": {
+        "wins": 0,
+        "ties": 10,
+        "losses": 0,
+        "min_delta": 0,
+        "max_delta": 0,
+        "median_ratio": 1.0,
+        "slower": 0,
+        "median_s": 0.050779,
+        "max_s": 0.3163816,
+        "median_external_s": 0.000631
+      },
+      "v1": {
+        "wins": 0,
+        "ties": 10,
+        "losses": 0,
+        "min_delta": 0,
+        "max_delta": 0,
+        "median_ratio": 7.43923,
+        "slower": 0,
+        "median_s": 0.007508,
+        "max_s": 0.0222509,
+        "median_external_s": 0.00052
+      },
+      "guard": {
+        "wins": 0,
+        "ties": 10,
+        "losses": 0,
+        "min_delta": 0,
+        "max_delta": 0,
+        "median_ratio": 5.58083,
+        "slower": 0,
+        "median_s": 0.012306,
+        "max_s": 0.038868,
+        "median_external_s": 0.004047,
+        "proved": 10,
+        "v0_called": 0,
+        "specialists": 0
+      },
+      "compare": {
+        "wins": 0,
+        "ties": 10,
+        "losses": 0,
+        "min_delta": 0,
+        "max_delta": 0,
+        "median_ratio": 0.76418,
+        "slower": 10,
+        "median_s": 0.065922,
+        "max_s": 0.3495558,
+        "median_external_s": 0.00467,
+        "proved": 10,
+        "v0_called": 10,
+        "specialists": 0
+      }
+    },
+    "small": {
+      "n": 10,
+      "v0": {
+        "wins": 0,
+        "ties": 10,
+        "losses": 0,
+        "min_delta": 0,
+        "max_delta": 0,
+        "median_ratio": 1.0,
+        "slower": 0,
+        "median_s": 0.210904,
+        "max_s": 0.7348033,
+        "median_external_s": 0.009692
+      },
+      "v1": {
+        "wins": 1,
+        "ties": 9,
+        "losses": 0,
+        "min_delta": 0,
+        "max_delta": 2,
+        "median_ratio": 2.23533,
+        "slower": 2,
+        "median_s": 0.081553,
+        "max_s": 0.4854976,
+        "median_external_s": 0.010778
+      },
+      "guard": {
+        "wins": 1,
+        "ties": 9,
+        "losses": 0,
+        "min_delta": 0,
+        "max_delta": 2,
+        "median_ratio": 1.27618,
+        "slower": 4,
+        "median_s": 0.166033,
+        "max_s": 1.1610291,
+        "median_external_s": 0.070397,
+        "proved": 8,
+        "v0_called": 2,
+        "specialists": 0
+      },
+      "compare": {
+        "wins": 1,
+        "ties": 9,
+        "losses": 0,
+        "min_delta": 0,
+        "max_delta": 2,
+        "median_ratio": 0.55383,
+        "slower": 10,
+        "median_s": 0.45692,
+        "max_s": 1.1944095,
+        "median_external_s": 0.077778,
+        "proved": 8,
+        "v0_called": 10,
+        "specialists": 0
+      }
+    },
+    "standard": {
+      "n": 10,
+      "v0": {
+        "wins": 0,
+        "ties": 10,
+        "losses": 0,
+        "min_delta": 0,
+        "max_delta": 0,
+        "median_ratio": 1.0,
+        "slower": 0,
+        "median_s": 2.129522,
+        "max_s": 3.108057,
+        "median_external_s": 0.090815
+      },
+      "v1": {
+        "wins": 2,
+        "ties": 8,
+        "losses": 0,
+        "min_delta": 0,
+        "max_delta": 2,
+        "median_ratio": 2.92437,
+        "slower": 0,
+        "median_s": 0.841969,
+        "max_s": 2.3842997,
+        "median_external_s": 0.091587
+      },
+      "guard": {
+        "wins": 2,
+        "ties": 8,
+        "losses": 0,
+        "min_delta": 0,
+        "max_delta": 2,
+        "median_ratio": 1.17408,
+        "slower": 5,
+        "median_s": 2.505187,
+        "max_s": 4.4861323,
+        "median_external_s": 0.84729,
+        "proved": 6,
+        "v0_called": 4,
+        "specialists": 0
+      },
+      "compare": {
+        "wins": 2,
+        "ties": 8,
+        "losses": 0,
+        "min_delta": 0,
+        "max_delta": 2,
+        "median_ratio": 0.53211,
+        "slower": 10,
+        "median_s": 4.154279,
+        "max_s": 6.9968848,
+        "median_external_s": 0.883142,
+        "proved": 6,
+        "v0_called": 10,
+        "specialists": 0
+      }
+    },
+    "stress": {
+      "n": 21,
+      "v0": {
+        "wins": 0,
+        "ties": 21,
+        "losses": 0,
+        "min_delta": 0,
+        "max_delta": 0,
+        "median_ratio": 1.0,
+        "slower": 0,
+        "median_s": 0.024532,
+        "max_s": 0.5432478,
+        "median_external_s": 0.001744,
+        "matches": 4
+      },
+      "v1": {
+        "wins": 4,
+        "ties": 16,
+        "losses": 1,
+        "min_delta": -4874999,
+        "max_delta": 98,
+        "median_ratio": 0.81067,
+        "slower": 12,
+        "median_s": 0.044343,
+        "max_s": 0.2747347,
+        "median_external_s": 0.001542,
+        "matches": 7
+      },
+      "guard": {
+        "wins": 15,
+        "ties": 6,
+        "losses": 0,
+        "min_delta": 0,
+        "max_delta": 4874999,
+        "median_ratio": 0.42335,
+        "slower": 16,
+        "median_s": 0.067417,
+        "max_s": 0.2825809,
+        "median_external_s": 0.014561,
+        "proved": 18,
+        "v0_called": 3,
+        "specialists": 12,
+        "matches": 19
+      },
+      "compare": {
+        "wins": 15,
+        "ties": 6,
+        "losses": 0,
+        "min_delta": 0,
+        "max_delta": 4874999,
+        "median_ratio": 0.32641,
+        "slower": 21,
+        "median_s": 0.084417,
+        "max_s": 0.8387764,
+        "median_external_s": 0.015896,
+        "proved": 18,
+        "v0_called": 21,
+        "specialists": 12,
+        "matches": 19
+      }
+    }
+  },
+  "rows": [
+    {
+      "input_sha256": "3947a709029e337463cba2a208bb2065062c4e0946129d8b623f3a67cb0fa217",
+      "seconds": {
+        "v1": 0.012292,
+        "guard": 0.0113104,
+        "compare": 0.0663769,
+        "v0": 0.0494009
+      },
+      "verification_s": {
+        "v0": 0.0006258,
+        "v1": 0.0004833,
+        "guard": 0.002928,
+        "compare": 0.0031405
+      },
+      "v0": {
+        "score": 94713,
+        "ceiling": 94833,
+        "strategy": "lp_band_mip__lp_ok_mip_done",
+        "digest": "681469eb6adbb4b4356f2910009d71fd17c725007e3f832983544cee22804f5f"
+      },
+      "v1": {
+        "score": 94713,
+        "ceiling": 94833,
+        "strategy": "split__staff_done_mip_skip",
+        "digest": "8653619839ac1efff0182f36442fad2c47f13938ef166995bf45a3cb5471b971"
+      },
+      "guard": {
+        "score": 94713,
+        "ceiling": 94833,
+        "strategy": "guard_v1_optimal",
+        "digest": "7041c706f05306f3843c6d9d22dd57468f22a8c824aa0f6f315abb502694154e",
+        "winner": "v1",
+        "price": "v1",
+        "basis": "optimal",
+        "upper": 94713,
+        "v0_called": false,
+        "record_sha256": "149191a5403b76e7e189f5df6e9f69b67435bf99bcee64ada41552f9f6830118",
+        "specialist": null,
+        "passes": 1
+      },
+      "compare": {
+        "score": 94713,
+        "ceiling": 94833,
+        "strategy": "compare_v0_optimal",
+        "digest": "1b7d927e470b93f2a57daf2839a94afad0bebdc513606bdd6e42020d0aafa2d1",
+        "winner": "v0",
+        "price": "v0",
+        "basis": "optimal",
+        "upper": 94713,
+        "v0_called": true,
+        "record_sha256": "189744253c0e08a2513f3325deed5253a87d3567fb0f1cdef1f00d15ecee8806",
+        "specialist": null,
+        "passes": 1
+      },
+      "profile": "smoke",
+      "seed": 7201,
+      "case": "initial"
+    },
+    {
+      "input_sha256": "9f193a1690a7b2c62d21c783025f6f22f316ac8713fee1f6ed3dce3bae57fe11",
+      "seconds": {
+        "guard": 0.0101406,
+        "compare": 0.0647428,
+        "v0": 0.0380423,
+        "v1": 0.00538
+      },
+      "verification_s": {
+        "v0": 0.0005746,
+        "v1": 0.0005141,
+        "guard": 0.0039648,
+        "compare": 0.0045979
+      },
+      "v0": {
+        "score": 81993,
+        "ceiling": 82319,
+        "strategy": "lp_filtered_mip__lp_ok_mip_done",
+        "digest": "79dee516b38a780baa3cfd0acb0ca69410cbe4782bbbb41a5e795186c239cae0"
+      },
+      "v1": {
+        "score": 81993,
+        "ceiling": 82319,
+        "strategy": "split__staff_integral_mip_skip",
+        "digest": "aa582a36e7de47bd65b1daa685578370977ba7fa754fe1f3a76bdafeea6acbe9"
+      },
+      "guard": {
+        "score": 81993,
+        "ceiling": 82319,
+        "strategy": "guard_v1_optimal",
+        "digest": "175f9488bed0be7e08d27de3eec5aa0f73db4f981cc471d27fe39078d2864102",
+        "winner": "v1",
+        "price": "v1",
+        "basis": "optimal",
+        "upper": 81993,
+        "v0_called": false,
+        "record_sha256": "b384d48ed7c5ea36678caa531588897641a5d13e98fcdd794d1a9345dd8ce919",
+        "specialist": null,
+        "passes": 1
+      },
+      "compare": {
+        "score": 81993,
+        "ceiling": 82319,
+        "strategy": "compare_v0_optimal",
+        "digest": "54b11df2d5f9057dc1457c2f8be760cb2c0ce5793e902349bba22c813229b70d",
+        "winner": "v0",
+        "price": "v0",
+        "basis": "optimal",
+        "upper": 81993,
+        "v0_called": true,
+        "record_sha256": "3784db9eb7bc1cb4c1ed9970db769e44c67cac7377ebed3472fa8a8cb5493b3b",
+        "specialist": null,
+        "passes": 1
+      },
+      "profile": "smoke",
+      "seed": 7201,
+      "case": "combined"
+    },
+    {
+      "input_sha256": "d2c29e0343c4ae20c934dc5a139302c779120a6057ae4c0a1c0304588311bf8a",
+      "seconds": {
+        "guard": 0.0065888,
+        "compare": 0.0616163,
+        "v0": 0.0502242,
+        "v1": 0.0064329
+      },
+      "verification_s": {
+        "v0": 0.0009755,
+        "v1": 0.0010459,
+        "guard": 0.0039089,
+        "compare": 0.0039135
+      },
+      "v0": {
+        "score": 94927,
+        "ceiling": 95051,
+        "strategy": "lp_band_mip__lp_ok_mip_done",
+        "digest": "e905b0beaafa8d58622e1bbb960a5dfd77e4b7443eacb2c36dd4c24fdee42175"
+      },
+      "v1": {
+        "score": 94927,
+        "ceiling": 95051,
+        "strategy": "split__staff_integral_mip_skip",
+        "digest": "d5778f4f7bf1583f5ead7c71e4d0a201fb3e60199341d7bf906880481dd24472"
+      },
+      "guard": {
+        "score": 94927,
+        "ceiling": 95051,
+        "strategy": "guard_v1_optimal",
+        "digest": "0e46cfb853a8e330b67e4e8ed6edff4e92de1b966601600dd4ddcd8d7e5878a3",
+        "winner": "v1",
+        "price": "v1",
+        "basis": "optimal",
+        "upper": 94927,
+        "v0_called": false,
+        "record_sha256": "e4855d898aefe42248e0687e0324ecfa244c018bc7a90d64c369a5a26ac225aa",
+        "specialist": null,
+        "passes": 1
+      },
+      "compare": {
+        "score": 94927,
+        "ceiling": 95051,
+        "strategy": "compare_v0_optimal",
+        "digest": "4d4e1904e250e2d25ed89bb1bdaecd6117ef37109b8fdeec7c31b00e74601365",
+        "winner": "v0",
+        "price": "v0",
+        "basis": "optimal",
+        "upper": 94927,
+        "v0_called": true,
+        "record_sha256": "7d804c4efae82580355cfbe3f79fd99e1944d7837ee5fa42ceaff186d0dff7cf",
+        "specialist": null,
+        "passes": 1
+      },
+      "profile": "smoke",
+      "seed": 7202,
+      "case": "initial"
+    },
+    {
+      "input_sha256": "af0ce39e471d992d55bcab6e62afb88761d1a142bbfd9fba38e08974d0103f0f",
+      "seconds": {
+        "compare": 0.3495558,
+        "v0": 0.3163816,
+        "v1": 0.0222509,
+        "guard": 0.038868
+      },
+      "verification_s": {
+        "v0": 0.0012357,
+        "v1": 0.0009426,
+        "guard": 0.0199145,
+        "compare": 0.015165
+      },
+      "v0": {
+        "score": 82222,
+        "ceiling": 82838,
+        "strategy": "lp_band_mip__lp_ok_mip_done",
+        "digest": "d7eaa47b81efab7d53cfe6d85acf7d3f516f9f9302df1ce904b6f4f81b0ffc14"
+      },
+      "v1": {
+        "score": 82222,
+        "ceiling": 82838,
+        "strategy": "tree_split__staff_integral_mip_skip",
+        "digest": "3c63b4e4409192417eb554a30e4b0945add967b7233366e0fd7f2f37c64b4799"
+      },
+      "guard": {
+        "score": 82222,
+        "ceiling": 82838,
+        "strategy": "guard_v1_optimal",
+        "digest": "169bdead5a25d7692e89bd69314f1565e905e4b7d0e4dde83e0bfdea323d93d5",
+        "winner": "v1",
+        "price": "v1",
+        "basis": "optimal",
+        "upper": 82222,
+        "v0_called": false,
+        "record_sha256": "4a2221873065f86f169aa1b17a0653a52ab892e679875084b18d898ae6265882",
+        "specialist": null,
+        "passes": 1
+      },
+      "compare": {
+        "score": 82222,
+        "ceiling": 82838,
+        "strategy": "compare_v0_optimal",
+        "digest": "12ce8507ce5877ec700d1d082c55cf4d2eea57317b4ed6a61efc44b7c9da9608",
+        "winner": "v0",
+        "price": "v0",
+        "basis": "optimal",
+        "upper": 82222,
+        "v0_called": true,
+        "record_sha256": "b5ff2cb8d6e0e0fc5c70edf979f64d8994c37a13d7d00da669c8c84ab79329ba",
+        "specialist": null,
+        "passes": 1
+      },
+      "profile": "smoke",
+      "seed": 7202,
+      "case": "combined"
+    },
+    {
+      "input_sha256": "3d2ce35f7dd44151dd9a9b9e7879ffb23fe10e4468afa152b6ae8a441b24e385",
+      "seconds": {
+        "compare": 0.0654668,
+        "v0": 0.0513334,
+        "v1": 0.0051654,
+        "guard": 0.0067435
+      },
+      "verification_s": {
+        "v0": 0.0006009,
+        "v1": 0.0004905,
+        "guard": 0.0030234,
+        "compare": 0.0034526
+      },
+      "v0": {
+        "score": 163453,
+        "ceiling": 163609,
+        "strategy": "lp_filtered_mip__lp_ok_mip_done",
+        "digest": "f3dad197f542b594e49b318de5cddd5353116f1ca35674efe60bf1023d5a7685"
+      },
+      "v1": {
+        "score": 163453,
+        "ceiling": 163609,
+        "strategy": "split__staff_integral_mip_skip",
+        "digest": "283280ff42c770b485d7b90896d8aef0881d4b53ff4122362d17a3d86a0f967b"
+      },
+      "guard": {
+        "score": 163453,
+        "ceiling": 163609,
+        "strategy": "guard_v1_optimal",
+        "digest": "284a9ce2693f62a2d66c3480efa1b72b188225b5f981d6f9f2c1833804bb8bb1",
+        "winner": "v1",
+        "price": "v1",
+        "basis": "optimal",
+        "upper": 163453,
+        "v0_called": false,
+        "record_sha256": "2a9be73cfcce75b40f2650077dfa9305d952e30993985f8eeeeecb2b801f087e",
+        "specialist": null,
+        "passes": 1
+      },
+      "compare": {
+        "score": 163453,
+        "ceiling": 163609,
+        "strategy": "compare_v0_optimal",
+        "digest": "94210b35ef81d7c2e56f73abe428b9704324a80ca31674e5835cc07c1c7a3bec",
+        "winner": "v0",
+        "price": "v0",
+        "basis": "optimal",
+        "upper": 163453,
+        "v0_called": true,
+        "record_sha256": "35b66e3fc414e65f1c0588925d3b02576358e32a9cc17bc33ba634f2c197ad7d",
+        "specialist": null,
+        "passes": 1
+      },
+      "profile": "smoke",
+      "seed": 7203,
+      "case": "initial"
+    },
+    {
+      "input_sha256": "55c37ef12177ad9b061a4f8fb2b2fa9c1af38f35f3f310276b3a2af8f193be5d",
+      "seconds": {
+        "v0": 0.0300404,
+        "v1": 0.0111572,
+        "guard": 0.0161528,
+        "compare": 0.0512939
+      },
+      "verification_s": {
+        "v0": 0.000725,
+        "v1": 0.000849,
+        "guard": 0.0036731,
+        "compare": 0.0044336
+      },
+      "v0": {
+        "score": 137280,
+        "ceiling": 137724,
+        "strategy": "lp_filtered_mip__lp_ok_mip_done",
+        "digest": "885b5111c9814dbc7e67230d7a6c8344749222bd6d8942e08c0bd9d0adbfca95"
+      },
+      "v1": {
+        "score": 137280,
+        "ceiling": 137724,
+        "strategy": "tree_split__staff_integral_mip_skip",
+        "digest": "8e26d34cb8b2f3ef66de9912ac7adfe3c53c7e8b7442b72aece36c26216e089b"
+      },
+      "guard": {
+        "score": 137280,
+        "ceiling": 137724,
+        "strategy": "guard_v1_optimal",
+        "digest": "058bea46262130a6c53c7eba7766d4321664f0c21bd8ed3c1afbf0010b4d6282",
+        "winner": "v1",
+        "price": "v1",
+        "basis": "optimal",
+        "upper": 137280,
+        "v0_called": false,
+        "record_sha256": "28af137da8ee0792977eb3c1f759d7db12b33862b318ee905a1d6c83f61ad52a",
+        "specialist": null,
+        "passes": 1
+      },
+      "compare": {
+        "score": 137280,
+        "ceiling": 137724,
+        "strategy": "compare_v0_optimal",
+        "digest": "0eb64a39437b8ec7cabcf50aa906b9b8858f3688f567098f544bde51283b9b45",
+        "winner": "v0",
+        "price": "v0",
+        "basis": "optimal",
+        "upper": 137280,
+        "v0_called": true,
+        "record_sha256": "7d83677ba69e2a33d0c1efbd96aef967b1d5cccc309598dd57cb4a79b01790fc",
+        "specialist": null,
+        "passes": 1
+      },
+      "profile": "smoke",
+      "seed": 7203,
+      "case": "combined"
+    },
+    {
+      "input_sha256": "341a5dc445462a1e072141daf43dd76d57a17c72a22367f4b06a61814e790451",
+      "seconds": {
+        "v0": 0.0850733,
+        "v1": 0.0155432,
+        "guard": 0.0188767,
+        "compare": 0.1153635
+      },
+      "verification_s": {
+        "v0": 0.0005909,
+        "v1": 0.0007286,
+        "guard": 0.0055114,
+        "compare": 0.0067848
+      },
+      "v0": {
+        "score": 112015,
+        "ceiling": 112224,
+        "strategy": "lp_band_mip__lp_ok_mip_done",
+        "digest": "668a110ab54aebbdcbc6c1a86fe1bc6830a318f51bd34d7de115f98c165779e7"
+      },
+      "v1": {
+        "score": 112015,
+        "ceiling": 112224,
+        "strategy": "tree_split__staff_integral_mip_skip",
+        "digest": "443edb52ed493d29d3f7229a5faa78498ead9341ac9207bbba720556ca7ec65a"
+      },
+      "guard": {
+        "score": 112015,
+        "ceiling": 112224,
+        "strategy": "guard_v1_optimal",
+        "digest": "5cb399909aaffdcc80bd9b28267ed3297d85e6b55b6a81c8518661f2fd933254",
+        "winner": "v1",
+        "price": "v1",
+        "basis": "optimal",
+        "upper": 112015,
+        "v0_called": false,
+        "record_sha256": "5565eee4fc73a728b658033d01a709c0f9f2032e805f4c7ecb2c207d15c54d17",
+        "specialist": null,
+        "passes": 1
+      },
+      "compare": {
+        "score": 112015,
+        "ceiling": 112224,
+        "strategy": "compare_v0_optimal",
+        "digest": "eecc8afc8328792568e5b1854ae00736b184a95049ccdf39c2c1e7e2e3a5ab69",
+        "winner": "v0",
+        "price": "v0",
+        "basis": "optimal",
+        "upper": 112015,
+        "v0_called": true,
+        "record_sha256": "1221266177d5af2e30fcf3ae3903307c71af2ba0ccb11af1f99c8fbcc885b42b",
+        "specialist": null,
+        "passes": 1
+      },
+      "profile": "smoke",
+      "seed": 7204,
+      "case": "initial"
+    },
+    {
+      "input_sha256": "5f53a4459255a19dca7359367a718168bc6cf981be3e209c399628bf42f37e0a",
+      "seconds": {
+        "v1": 0.0055042,
+        "guard": 0.0133008,
+        "compare": 0.1606258,
+        "v0": 0.1593672
+      },
+      "verification_s": {
+        "v0": 0.0005677,
+        "v1": 0.0005252,
+        "guard": 0.0045183,
+        "compare": 0.0084614
+      },
+      "v0": {
+        "score": 94968,
+        "ceiling": 95199,
+        "strategy": "lp_filtered_mip__lp_ok_mip_limit",
+        "digest": "4c93f216c79f4fa89666b5f890db8a2eab762c6075a4ac160aaca8bfcb3cf35e"
+      },
+      "v1": {
+        "score": 94968,
+        "ceiling": 95199,
+        "strategy": "split__staff_integral_mip_skip",
+        "digest": "80dc76ade4eab10931a3eab2ffd0384e09b0d83b64ea3e45ca38cb160af86607"
+      },
+      "guard": {
+        "score": 94968,
+        "ceiling": 95199,
+        "strategy": "guard_v1_optimal",
+        "digest": "ba4348e0125053b275920f94097981dd1ceb40f38c4f551ef1f669ff7923451f",
+        "winner": "v1",
+        "price": "v1",
+        "basis": "optimal",
+        "upper": 94968,
+        "v0_called": false,
+        "record_sha256": "61d66c7dd20f599c4a1b48437f6844621109cede4ca11fb37295bf65826893c9",
+        "specialist": null,
+        "passes": 1
+      },
+      "compare": {
+        "score": 94968,
+        "ceiling": 95199,
+        "strategy": "compare_v0_optimal",
+        "digest": "2862fabdd33c55d6cb9879e84765007c84709692344a7c80dd5d67b980f565ba",
+        "winner": "v0",
+        "price": "v0",
+        "basis": "optimal",
+        "upper": 94968,
+        "v0_called": true,
+        "record_sha256": "c27e75e9301a7e9cf832877ff81566c0be07e0f85f23b16f9b6dcbc2c303eee3",
+        "specialist": null,
+        "passes": 1
+      },
+      "profile": "smoke",
+      "seed": 7204,
+      "case": "combined"
+    },
+    {
+      "input_sha256": "e8e2518128bf5de8d384bf3aae49899f54152c918a8dc98a228880454991a7d9",
+      "seconds": {
+        "v1": 0.0078863,
+        "guard": 0.0133133,
+        "compare": 0.0958999,
+        "v0": 0.0885984
+      },
+      "verification_s": {
+        "v0": 0.0006647,
+        "v1": 0.0005007,
+        "guard": 0.0049034,
+        "compare": 0.0049306
+      },
+      "v0": {
+        "score": 104053,
+        "ceiling": 104225,
+        "strategy": "lp_filtered_mip__lp_ok_mip_done",
+        "digest": "e233ef362632771d9c009c42f0d45ca9fdbbf85ecab37614fb3227023eb97ff7"
+      },
+      "v1": {
+        "score": 104053,
+        "ceiling": 104225,
+        "strategy": "patterns__staff_none_mip_skip",
+        "digest": "82cceef6b67519ad1be2eb88c0e7df075cc4deec772ff9634bd7531a604e70d0"
+      },
+      "guard": {
+        "score": 104053,
+        "ceiling": 104225,
+        "strategy": "guard_v1_optimal",
+        "digest": "0a6f6d55b6b39c6a682432b2beded59a4630c4898943008a28c3d5a28fede604",
+        "winner": "v1",
+        "price": "v1",
+        "basis": "optimal",
+        "upper": 104053,
+        "v0_called": false,
+        "record_sha256": "7082ac6f4e5096cc4cfa1bad23ea663ca9ae6943c90577bc16e97d783c6846ff",
+        "specialist": null,
+        "passes": 1
+      },
+      "compare": {
+        "score": 104053,
+        "ceiling": 104225,
+        "strategy": "compare_v0_optimal",
+        "digest": "4ef61370c60daaddf2647a780e87b563cf207010138a20c626647ec70fc2b1a8",
+        "winner": "v0",
+        "price": "v0",
+        "basis": "optimal",
+        "upper": 104053,
+        "v0_called": true,
+        "record_sha256": "d2743d2e06c67a1caebc4aa322eee7c24a2761bab406b7fce87b6659c984ae8d",
+        "specialist": null,
+        "passes": 1
+      },
+      "profile": "smoke",
+      "seed": 7205,
+      "case": "initial"
+    },
+    {
+      "input_sha256": "3ac6e10590ed1ecc80b116bc67837e6ab2f0a406308089d4d8e66700909c7704",
+      "seconds": {
+        "guard": 0.0101184,
+        "compare": 0.0528056,
+        "v0": 0.0296441,
+        "v1": 0.0071296
+      },
+      "verification_s": {
+        "v0": 0.0006354,
+        "v1": 0.0005041,
+        "guard": 0.00413,
+        "compare": 0.004743
+      },
+      "v0": {
+        "score": 89751,
+        "ceiling": 90074,
+        "strategy": "lp_filtered_mip__lp_ok_mip_done",
+        "digest": "4542c8dfb1e9233270bde6187dd86778b08b193c4d71d768b6c34c09ed173ad0"
+      },
+      "v1": {
+        "score": 89751,
+        "ceiling": 90074,
+        "strategy": "split__staff_integral_mip_skip",
+        "digest": "91436db95ae1df92302d0b03507151ec22562f42f4b7cab4b3369c2b6307121a"
+      },
+      "guard": {
+        "score": 89751,
+        "ceiling": 90074,
+        "strategy": "guard_v1_optimal",
+        "digest": "bde43c981f1bc1e4682d08c394639567d05a03654d1507d2be7ca11062f5a6e0",
+        "winner": "v1",
+        "price": "v1",
+        "basis": "optimal",
+        "upper": 89751,
+        "v0_called": false,
+        "record_sha256": "0110ecb1ef27fb2ce25758e8ae24ba5fe98be6a88c69b9bec6c8d0579e005038",
+        "specialist": null,
+        "passes": 1
+      },
+      "compare": {
+        "score": 89751,
+        "ceiling": 90074,
+        "strategy": "compare_v0_optimal",
+        "digest": "5b93527bcec1e4e7329f1f058daa2361cbbb96cd333ee6dc8a744dc94671f85b",
+        "winner": "v0",
+        "price": "v0",
+        "basis": "optimal",
+        "upper": 89751,
+        "v0_called": true,
+        "record_sha256": "5531d23881aaf601391e377d5a728092c86cfe1f43dc768bb1f94ab8163bc82b",
+        "specialist": null,
+        "passes": 1
+      },
+      "profile": "smoke",
+      "seed": 7205,
+      "case": "combined"
+    },
+    {
+      "input_sha256": "afa228fe0ae8745c7a20c7f9eb7a0244a349fcdbd60ab5caf995803b66ecfcb5",
+      "seconds": {
+        "guard": 0.7608243,
+        "compare": 0.8663937,
+        "v0": 0.6377865,
+        "v1": 0.3938526
+      },
+      "verification_s": {
+        "v0": 0.0089109,
+        "v1": 0.0079449,
+        "guard": 0.0488795,
+        "compare": 0.0696705
+      },
+      "v0": {
+        "score": 1367126,
+        "ceiling": 1367521,
+        "strategy": "lp_band_mip__lp_ok_mip_limit_done",
+        "digest": "2eca6049b3ebbd9204ab0eba4263cc10dbffc5f7e992bb211db51540912f11bd"
+      },
+      "v1": {
+        "score": 1367126,
+        "ceiling": 1367521,
+        "strategy": "split__staff_done_mip_limit_limit",
+        "digest": "42bacb15d5ba1d06a740fa4565bdb2d69a3b288ee709f51d0e396a7724d8f3c9"
+      },
+      "guard": {
+        "score": 1367126,
+        "ceiling": 1367521,
+        "strategy": "guard_v0_compared",
+        "digest": "85b771183402c04b94fb41e2b6aabdf635017e022426de4512c93bb52c0ff1c5",
+        "winner": "v0",
+        "price": "v0",
+        "basis": "compared",
+        "upper": 1367521,
+        "v0_called": true,
+        "record_sha256": "decb89cb87d4f7054b1c0422f82abb1291466cfec1d916d3ed540beb29e34b44",
+        "specialist": null,
+        "passes": 1
+      },
+      "compare": {
+        "score": 1367126,
+        "ceiling": 1367521,
+        "strategy": "compare_v0_compared",
+        "digest": "507e723d268d09e92760bd09f2e6dd421c7d3d155ee033f43bcf474318972d98",
+        "winner": "v0",
+        "price": "v0",
+        "basis": "compared",
+        "upper": 1367521,
+        "v0_called": true,
+        "record_sha256": "e99a5e00967ac15980883651c5f302b3548c825c8c0f62457ef46b6b6a3ee6d0",
+        "specialist": null,
+        "passes": 1
+      },
+      "profile": "small",
+      "seed": 7201,
+      "case": "initial"
+    },
+    {
+      "input_sha256": "27f803fd746b5a539f41354bfec97abbd1a9b9483fe696d1afd5cf898f6c6543",
+      "seconds": {
+        "compare": 0.5502699,
+        "v0": 0.1859517,
+        "v1": 0.301468,
+        "guard": 0.3975201
+      },
+      "verification_s": {
+        "v0": 0.0094454,
+        "v1": 0.0105735,
+        "guard": 0.0802307,
+        "compare": 0.0901226
+      },
+      "v0": {
+        "score": 1144240,
+        "ceiling": 1144345,
+        "strategy": "lp_band_mip__lp_ok_mip_done_done",
+        "digest": "dba19a5e93a203075246d123d13d4f4bf4c16ffd912a20713b4fa3e90d13b773"
+      },
+      "v1": {
+        "score": 1144240,
+        "ceiling": 1144345,
+        "strategy": "joint__staff_done_mip_limit_done",
+        "digest": "4953e22545d3812a2b6af16d0172855c113ebe156bac8d655f1e0288b6a4567d"
+      },
+      "guard": {
+        "score": 1144240,
+        "ceiling": 1144345,
+        "strategy": "guard_v1_optimal",
+        "digest": "3daeaa5f00adb7a8579c76ab9e847c6ebf90ccffc7e8a3a4955efbfa24578fae",
+        "winner": "v1",
+        "price": "v1",
+        "basis": "optimal",
+        "upper": 1144240,
+        "v0_called": false,
+        "record_sha256": "55b9e8da1979ff7539b05fbda6f98a6a31db5a5315ae16c1dab1d4c914717ecd",
+        "specialist": null,
+        "passes": 1
+      },
+      "compare": {
+        "score": 1144240,
+        "ceiling": 1144345,
+        "strategy": "compare_v0_optimal",
+        "digest": "06bbd73a5ec6e71a006e41e0acccea42a4709d0c163afc79a55754df0a25f42c",
+        "winner": "v0",
+        "price": "v0",
+        "basis": "optimal",
+        "upper": 1144240,
+        "v0_called": true,
+        "record_sha256": "6e0b146d2b69a2d1ec9c1610193373fb914a785aa76b2fa23d10af3f850e0aaa",
+        "specialist": null,
+        "passes": 1
+      },
+      "profile": "small",
+      "seed": 7201,
+      "case": "combined"
+    },
+    {
+      "input_sha256": "29691df0ba8e6d97f7248866413adb71a75b5925cda365f6200cea86a2018546",
+      "seconds": {
+        "compare": 0.5759652,
+        "v0": 0.2836358,
+        "v1": 0.1471578,
+        "guard": 0.2110705
+      },
+      "verification_s": {
+        "v0": 0.0101477,
+        "v1": 0.0104779,
+        "guard": 0.0842095,
+        "compare": 0.0889798
+      },
+      "v0": {
+        "score": 1471714,
+        "ceiling": 1471729,
+        "strategy": "lp_band_mip__lp_ok_mip_done",
+        "digest": "5feaddce4f50e13aeabc42fc03bf6771dcfed38241f0a34826c0e2d0a2cefc5a"
+      },
+      "v1": {
+        "score": 1471714,
+        "ceiling": 1471729,
+        "strategy": "split__staff_integral_mip_limit",
+        "digest": "a9f06928def70dbef1b52ab0cc9906f599f6041a9e6d7b2f3064ee512421754b"
+      },
+      "guard": {
+        "score": 1471714,
+        "ceiling": 1471729,
+        "strategy": "guard_v1_optimal",
+        "digest": "6d8ff9ef17787e8cebb9fb2c9b61f967f50d5334d2e81f519c4197e857222774",
+        "winner": "v1",
+        "price": "v1",
+        "basis": "optimal",
+        "upper": 1471714,
+        "v0_called": false,
+        "record_sha256": "8d25acdcf3a4b207f0cb81ff4c1dbacf303f0949975511f0acd017289027b15a",
+        "specialist": null,
+        "passes": 1
+      },
+      "compare": {
+        "score": 1471714,
+        "ceiling": 1471729,
+        "strategy": "compare_v0_optimal",
+        "digest": "68e224e954836ef1167e560e384c5350b9334b97e96d958559c0b64c27ee8809",
+        "winner": "v0",
+        "price": "v0",
+        "basis": "optimal",
+        "upper": 1471714,
+        "v0_called": true,
+        "record_sha256": "e59533d94722e4f43ce09f87535bb6a3f691e948fb3ce5deae4d6c44cc744dfa",
+        "specialist": null,
+        "passes": 1
+      },
+      "profile": "small",
+      "seed": 7202,
+      "case": "initial"
+    },
+    {
+      "input_sha256": "9c255d06f5ee6467c2479c6b8632e71c3e72281c27d9e5e13f4eb696a504cae4",
+      "seconds": {
+        "v0": 0.1295044,
+        "v1": 0.0509213,
+        "guard": 0.1071555,
+        "compare": 0.2713757
+      },
+      "verification_s": {
+        "v0": 0.0105158,
+        "v1": 0.0127223,
+        "guard": 0.0712087,
+        "compare": 0.0816213
+      },
+      "v0": {
+        "score": 1243896,
+        "ceiling": 1243961,
+        "strategy": "lp_band_mip__lp_ok_mip_done",
+        "digest": "f95bf363edbc82d71f0d44ce3e002fcc91e4cd8e81e5749a6d77cee0febd4142"
+      },
+      "v1": {
+        "score": 1243896,
+        "ceiling": 1243961,
+        "strategy": "split__staff_done_mip_skip",
+        "digest": "7a1ecae96b2ed3f5de26f585d06e3a939975bfb6b10961bb956b28e60e47d8bc"
+      },
+      "guard": {
+        "score": 1243896,
+        "ceiling": 1243961,
+        "strategy": "guard_v1_optimal",
+        "digest": "9baf59b2e783566b9d7c1ad434e771f38c550c69fdabc75c3417629f64f76061",
+        "winner": "v1",
+        "price": "v1",
+        "basis": "optimal",
+        "upper": 1243896,
+        "v0_called": false,
+        "record_sha256": "e39088d66f79b30fb4ae15770af9b30d9cee2c598811dbb92f9ab9f68b98c159",
+        "specialist": null,
+        "passes": 1
+      },
+      "compare": {
+        "score": 1243896,
+        "ceiling": 1243961,
+        "strategy": "compare_v0_optimal",
+        "digest": "962a9da894ee49af88ee6a319a85d34ad5f42098fe09eaf5b92f273edc7db402",
+        "winner": "v0",
+        "price": "v0",
+        "basis": "optimal",
+        "upper": 1243896,
+        "v0_called": true,
+        "record_sha256": "ce3d4ae6581d44a9a4ff22c048741b796b62a235c36674abe3e5284ce0180ce8",
+        "specialist": null,
+        "passes": 1
+      },
+      "profile": "small",
+      "seed": 7202,
+      "case": "combined"
+    },
+    {
+      "input_sha256": "5fe07e8768fd648260b04b51e9f96c5c505d42b49d4db648f53db609d9b6ba94",
+      "seconds": {
+        "v0": 0.1648783,
+        "v1": 0.0572344,
+        "guard": 0.1209949,
+        "compare": 0.2416962
+      },
+      "verification_s": {
+        "v0": 0.009014,
+        "v1": 0.0109829,
+        "guard": 0.0558527,
+        "compare": 0.0646434
+      },
+      "v0": {
+        "score": 1603921,
+        "ceiling": 1603941,
+        "strategy": "lp_band_mip__lp_ok_mip_done",
+        "digest": "60b135e0ff057aeafc5223edda04cbe263644e953b8808f0f447c7fdad8f5e35"
+      },
+      "v1": {
+        "score": 1603921,
+        "ceiling": 1603941,
+        "strategy": "split__staff_integral_mip_skip",
+        "digest": "765bdea0a96d187fb4b539069ebe1db65a9183f9ac2e68b9b4174abb7931f92b"
+      },
+      "guard": {
+        "score": 1603921,
+        "ceiling": 1603941,
+        "strategy": "guard_v1_optimal",
+        "digest": "9bb5aa3387e12a722869ed7f428e35b1b0effb508552f6b03d837a61e6ef66cb",
+        "winner": "v1",
+        "price": "v1",
+        "basis": "optimal",
+        "upper": 1603921,
+        "v0_called": false,
+        "record_sha256": "3e15e64bbb0e2eac52d5d1d6edede61a695e9511737de03f872301ab34c2e6f7",
+        "specialist": null,
+        "passes": 1
+      },
+      "compare": {
+        "score": 1603921,
+        "ceiling": 1603941,
+        "strategy": "compare_v0_optimal",
+        "digest": "c366afd8eda8d291e0e757bf204468ad280949788a64c400c5d4cc551fb2f2f9",
+        "winner": "v0",
+        "price": "v0",
+        "basis": "optimal",
+        "upper": 1603921,
+        "v0_called": true,
+        "record_sha256": "61d6e594169170842deff57546195201db1e44f851859716d1c4cd4afcca5814",
+        "specialist": null,
+        "passes": 1
+      },
+      "profile": "small",
+      "seed": 7203,
+      "case": "initial"
+    },
+    {
+      "input_sha256": "0ae79ff56c9a47169724d3201c7c5d7d47eacaf19cbacc62313b12d02190b240",
+      "seconds": {
+        "v1": 0.4854976,
+        "guard": 1.1610291,
+        "compare": 1.1194124,
+        "v0": 0.3553186
+      },
+      "verification_s": {
+        "v0": 0.0102458,
+        "v1": 0.0098463,
+        "guard": 0.3032096,
+        "compare": 0.3139783
+      },
+      "v0": {
+        "score": 1360191,
+        "ceiling": 1360311,
+        "strategy": "lp_filtered_mip__lp_ok_mip_done_done",
+        "digest": "05a27bbecd77a67ab9f977f25df07a7fa56d5ac361851399076fe95028029ee0"
+      },
+      "v1": {
+        "score": 1360191,
+        "ceiling": 1360311,
+        "strategy": "tree_joint__staff_integral_mip_limit_done",
+        "digest": "2e564be3ee10058dd6ee3d759afd1d0e87127c10d3db18b7f6063feb3538b912"
+      },
+      "guard": {
+        "score": 1360191,
+        "ceiling": 1360311,
+        "strategy": "guard_v0_compared",
+        "digest": "92cf77cf026542a3b3be4e0a3cc4389e584c1bb83fecf66d24c1970db45391a6",
+        "winner": "v0",
+        "price": "v0",
+        "basis": "compared",
+        "upper": 1360281,
+        "v0_called": true,
+        "record_sha256": "3b4e44fec2d7efe61b36d21b457bce04bcbb4bb9faaddcbb494cf006ff8d045a",
+        "specialist": null,
+        "passes": 4
+      },
+      "compare": {
+        "score": 1360191,
+        "ceiling": 1360311,
+        "strategy": "compare_v0_compared",
+        "digest": "847a4d876ca6852cb1fe53bf0badc03a965a0b9a34b7c6813d2d72557da809ac",
+        "winner": "v0",
+        "price": "v0",
+        "basis": "compared",
+        "upper": 1360281,
+        "v0_called": true,
+        "record_sha256": "e7b4830afe289545d333851ef46ea77b33bd6f04f9afab2aeda85f55b3a09d80",
+        "specialist": null,
+        "passes": 4
+      },
+      "profile": "small",
+      "seed": 7203,
+      "case": "combined"
+    },
+    {
+      "input_sha256": "ef2cd2fef21b51c447c7d73b07d0e1badc8620877619650abb6504bf90e974ea",
+      "seconds": {
+        "v1": 0.0503664,
+        "guard": 0.1167659,
+        "compare": 0.3635706,
+        "v0": 0.2358555
+      },
+      "verification_s": {
+        "v0": 0.0095775,
+        "v1": 0.0059683,
+        "guard": 0.0505881,
+        "compare": 0.0675951
+      },
+      "v0": {
+        "score": 1589630,
+        "ceiling": 1589648,
+        "strategy": "lp_band_mip__lp_ok_mip_done",
+        "digest": "afdf6fd185bc0d1a83da052b3bd11625b72a0922c7f4137cd28660f79f6d13c3"
+      },
+      "v1": {
+        "score": 1589630,
+        "ceiling": 1589648,
+        "strategy": "split__staff_done_mip_skip",
+        "digest": "98427c4496eb19216c70d55fa619e826a7eccd5cef47d5b6db64fb77fc50bb3a"
+      },
+      "guard": {
+        "score": 1589630,
+        "ceiling": 1589648,
+        "strategy": "guard_v1_optimal",
+        "digest": "83a52a896bb774d115f0190f3d22ffed85c724623e067f9aac1b59b40b319a25",
+        "winner": "v1",
+        "price": "v1",
+        "basis": "optimal",
+        "upper": 1589630,
+        "v0_called": false,
+        "record_sha256": "4cecde5ac6a18b2ef1f84037b090aaa473bc828cb99c7d0dd0f81c91a75a1640",
+        "specialist": null,
+        "passes": 1
+      },
+      "compare": {
+        "score": 1589630,
+        "ceiling": 1589648,
+        "strategy": "compare_v0_optimal",
+        "digest": "e88fd72c510e051870aad95094694461dcf1f50808069369c418f5de796a1cd4",
+        "winner": "v0",
+        "price": "v0",
+        "basis": "optimal",
+        "upper": 1589630,
+        "v0_called": true,
+        "record_sha256": "ed22d504b57176d79bb6bc3eeada7e7165079fda76e5f06c6012af4c0743f2bc",
+        "specialist": null,
+        "passes": 1
+      },
+      "profile": "small",
+      "seed": 7204,
+      "case": "initial"
+    },
+    {
+      "input_sha256": "990033a2b10cfb1a7523d47a08e358a98135e240d95a80cdb3650159a7913806",
+      "seconds": {
+        "guard": 0.0922836,
+        "compare": 0.1774745,
+        "v0": 0.0658284,
+        "v1": 0.0430539
+      },
+      "verification_s": {
+        "v0": 0.0118452,
+        "v1": 0.0122247,
+        "guard": 0.0695854,
+        "compare": 0.0739348
+      },
+      "v0": {
+        "score": 1362846,
+        "ceiling": 1362874,
+        "strategy": "lp_band_mip__lp_ok_mip_done",
+        "digest": "393e716bf205eb4175332bcac28d041225f283d452b34f45cd5b280ffa05e161"
+      },
+      "v1": {
+        "score": 1362846,
+        "ceiling": 1362874,
+        "strategy": "split__staff_done_mip_skip",
+        "digest": "19aff07c38a5bcfa532eeeaf241d24d460631d0af84f27fc3089e79760ddbeb8"
+      },
+      "guard": {
+        "score": 1362846,
+        "ceiling": 1362874,
+        "strategy": "guard_v1_optimal",
+        "digest": "d59cc1e98f6cdf857d839524c3470dea4aa9f8791afffab83da828a4a0ae1aed",
+        "winner": "v1",
+        "price": "v1",
+        "basis": "optimal",
+        "upper": 1362846,
+        "v0_called": false,
+        "record_sha256": "d3c2c1173a5f7e8618c670ec8f414486fe3ceccc5fd74d20fef03d7266588e41",
+        "specialist": null,
+        "passes": 1
+      },
+      "compare": {
+        "score": 1362846,
+        "ceiling": 1362874,
+        "strategy": "compare_v0_optimal",
+        "digest": "473001b32293af1b064cea9056e3f618b7c8da9ea0618c414902cb3bc0331b4d",
+        "winner": "v0",
+        "price": "v0",
+        "basis": "optimal",
+        "upper": 1362846,
+        "v0_called": true,
+        "record_sha256": "6f71bd9e07c31dcc1aec99205c0ecca64911b3469aaccbfad26d272b7dcb0aec",
+        "specialist": null,
+        "passes": 1
+      },
+      "profile": "small",
+      "seed": 7204,
+      "case": "combined"
+    },
+    {
+      "input_sha256": "2010198c998f6e808d6351ea82b61eb49a048b89c66393980ec7a42f401c6b2d",
+      "seconds": {
+        "guard": 0.2223472,
+        "compare": 1.1944095,
+        "v0": 0.7348033,
+        "v1": 0.1058713
+      },
+      "verification_s": {
+        "v0": 0.0085747,
+        "v1": 0.0123643,
+        "guard": 0.1012938,
+        "compare": 0.1008412
+      },
+      "v0": {
+        "score": 1515871,
+        "ceiling": 1515892,
+        "strategy": "lp_filtered_mip__lp_ok_mip_limit_done",
+        "digest": "d00f22ca843b1c8660bc9cf724df1ec7e7103526a68011699bf01914238aa997"
+      },
+      "v1": {
+        "score": 1515871,
+        "ceiling": 1515892,
+        "strategy": "split__staff_integral_mip_skip",
+        "digest": "c1eaaa8e36c4f6f8a5b2ba5c3bf4742c75757e0e20e8e489194cdbd3aed0d8c6"
+      },
+      "guard": {
+        "score": 1515871,
+        "ceiling": 1515892,
+        "strategy": "guard_v1_optimal",
+        "digest": "49f3adce93f62966fed64589a869379e907462887126f4d1865fa72e42bfe3d1",
+        "winner": "v1",
+        "price": "v1",
+        "basis": "optimal",
+        "upper": 1515871,
+        "v0_called": false,
+        "record_sha256": "2555a2dc9a14f3c91b6fe294fd3773a962a777e8a31bc7b13e04bbbceb4c7129",
+        "specialist": null,
+        "passes": 1
+      },
+      "compare": {
+        "score": 1515871,
+        "ceiling": 1515892,
+        "strategy": "compare_v0_optimal",
+        "digest": "612e27485c2fac8f9cadb3e48fe767977a05e491e8e31dd989376bab427c2e2f",
+        "winner": "v0",
+        "price": "v0",
+        "basis": "optimal",
+        "upper": 1515871,
+        "v0_called": true,
+        "record_sha256": "6125230e14bf8ca6b29f5ed325ceecb022de4a428c0ad5f57eafc0978efec8df",
+        "specialist": null,
+        "passes": 1
+      },
+      "profile": "small",
+      "seed": 7205,
+      "case": "initial"
+    },
+    {
+      "input_sha256": "64dd8fcb77879731697704f06c2c363cab68e4576f3d973ad22c798d337579c3",
+      "seconds": {
+        "compare": 0.2082678,
+        "v0": 0.1312841,
+        "v1": 0.0312782,
+        "guard": 0.0736061
+      },
+      "verification_s": {
+        "v0": 0.0098068,
+        "v1": 0.0125965,
+        "guard": 0.0639051,
+        "compare": 0.0670318
+      },
+      "v0": {
+        "score": 1274202,
+        "ceiling": 1274232,
+        "strategy": "lp_band_mip__lp_ok_mip_limit",
+        "digest": "c938f618436a4e7192fcca6ebff663627e826f9832a94b521d7b175ecc24e5ae"
+      },
+      "v1": {
+        "score": 1274204,
+        "ceiling": 1274232,
+        "strategy": "split__staff_integral_mip_skip",
+        "digest": "4c75b8248c5d69bf5418db71e6e947f959d86ed82e038a446738ec18ab3c306c"
+      },
+      "guard": {
+        "score": 1274204,
+        "ceiling": 1274232,
+        "strategy": "guard_v1_optimal",
+        "digest": "e50ac143ca1b23f433d2cb1d970754a65e75f8e708f596407889bf4cb04fd49b",
+        "winner": "v1",
+        "price": "v1",
+        "basis": "optimal",
+        "upper": 1274204,
+        "v0_called": false,
+        "record_sha256": "fce103477cb35a2adbc70d0aa29b63b78e7b71291e11c003314d0e9d4f61bf0a",
+        "specialist": null,
+        "passes": 1
+      },
+      "compare": {
+        "score": 1274204,
+        "ceiling": 1274232,
+        "strategy": "compare_v1_optimal",
+        "digest": "9a9b30b5bf1814bb5097eed183ee6d05306b2c0596eea4e545751f8d2012d127",
+        "winner": "v1",
+        "price": "v0",
+        "basis": "optimal",
+        "upper": 1274204,
+        "v0_called": true,
+        "record_sha256": "8553b4a5293df93f719e98e12521488e478be89a1f75ba7d19bd56e0b551e855",
+        "specialist": null,
+        "passes": 1
+      },
+      "profile": "small",
+      "seed": 7205,
+      "case": "combined"
+    },
+    {
+      "input_sha256": "d1cd4fe0cd62b25abd3368741976e72afee7c92d35f8a1567dd54517aeb17890",
+      "seconds": {
+        "compare": 3.1639621,
+        "v0": 2.2196448,
+        "v1": 0.5628987,
+        "guard": 0.9926549
+      },
+      "verification_s": {
+        "v0": 0.0911295,
+        "v1": 0.0827065,
+        "guard": 0.6443474,
+        "compare": 0.7348392
+      },
+      "v0": {
+        "score": 16721543,
+        "ceiling": 16721545,
+        "strategy": "lp_band_mip__lp_ok_mip_limit",
+        "digest": "c52845e8f734740f31e7ce04b00ea32bac2cd62d69f10143a8c889ed6e383849"
+      },
+      "v1": {
+        "score": 16721543,
+        "ceiling": 16721545,
+        "strategy": "split__staff_integral_mip_limit",
+        "digest": "c8c9b2788fcb0ec0627f6a7d530e16f0886b823fb9cfaf27980edcb9d581d830"
+      },
+      "guard": {
+        "score": 16721543,
+        "ceiling": 16721545,
+        "strategy": "guard_v1_optimal",
+        "digest": "13dfa223b0bca7303e84166783713895a691f69f402ee8c2ff85281fe8a0138c",
+        "winner": "v1",
+        "price": "v1",
+        "basis": "optimal",
+        "upper": 16721543,
+        "v0_called": false,
+        "record_sha256": "9d9a2e801c78f75f0afb66378565104796747cdfc34db029aa10b1bbc5bba3b6",
+        "specialist": null,
+        "passes": 1
+      },
+      "compare": {
+        "score": 16721543,
+        "ceiling": 16721545,
+        "strategy": "compare_v0_optimal",
+        "digest": "161ec37dfb41c5c04cdee2da74993031dcea23b2c8cfe2fef578351c2ec708f6",
+        "winner": "v0",
+        "price": "v0",
+        "basis": "optimal",
+        "upper": 16721543,
+        "v0_called": true,
+        "record_sha256": "764d1208525a775c301717865fa8886ffbd39a975393ea8ca5c2403c58276db8",
+        "specialist": null,
+        "passes": 1
+      },
+      "profile": "standard",
+      "seed": 7201,
+      "case": "initial"
+    },
+    {
+      "input_sha256": "ded8d08ed8b4f5daf8a449cc7cebb06022af058065c6efaa2c06118db54dc74d",
+      "seconds": {
+        "v0": 2.1062053,
+        "v1": 0.8945229,
+        "guard": 4.4861323,
+        "compare": 4.3897803
+      },
+      "verification_s": {
+        "v0": 0.1086707,
+        "v1": 0.100196,
+        "guard": 1.7063228,
+        "compare": 1.8547072
+      },
+      "v0": {
+        "score": 14400349,
+        "ceiling": 14400357,
+        "strategy": "lp_filtered_mip__lp_ok_mip_limit_done",
+        "digest": "ae3a6a09bfe95f479e7e4f0bdebd04814bfe6115159a0ac17e2ecad73685a152"
+      },
+      "v1": {
+        "score": 14400349,
+        "ceiling": 14400357,
+        "strategy": "split__staff_integral_mip_limit_limit",
+        "digest": "af70323383d5c9f0bc4dc69158aa391a8af9fd381a2bac54d4f607573f693b16"
+      },
+      "guard": {
+        "score": 14400349,
+        "ceiling": 14400357,
+        "strategy": "guard_v0_compared",
+        "digest": "1fe56346ce8537450815dcd4f13fe310328e98dbb30a7e25e09052b36fad3c42",
+        "winner": "v0",
+        "price": "v0",
+        "basis": "compared",
+        "upper": 14400357,
+        "v0_called": true,
+        "record_sha256": "b6d1c79e9309b76454df335d5f571778fa22bbb30c9760355b6eca031b518b1d",
+        "specialist": null,
+        "passes": 4
+      },
+      "compare": {
+        "score": 14400349,
+        "ceiling": 14400357,
+        "strategy": "compare_v0_compared",
+        "digest": "8ef943a0af0d5e61837d60cc2607bdb212497f1a3d137e0f333619ba695961af",
+        "winner": "v0",
+        "price": "v0",
+        "basis": "compared",
+        "upper": 14400357,
+        "v0_called": true,
+        "record_sha256": "6ef07f1982d628f4092cef8e22d05bb73dd500386fffe0ed9f88a2a07741cdc2",
+        "specialist": null,
+        "passes": 4
+      },
+      "profile": "standard",
+      "seed": 7201,
+      "case": "combined"
+    },
+    {
+      "input_sha256": "3873a6032c30b5bc83dba4e65bf87663f6132b81f12546d43b1040596432d3b7",
+      "seconds": {
+        "v0": 2.4351846,
+        "v1": 1.1230105,
+        "guard": 1.7434028,
+        "compare": 4.3994233
+      },
+      "verification_s": {
+        "v0": 0.072592,
+        "v1": 0.0722004,
+        "guard": 0.7938209,
+        "compare": 0.8259317
+      },
+      "v0": {
+        "score": 16594217,
+        "ceiling": 16594222,
+        "strategy": "lp_filtered_mip__lp_ok_mip_limit_limit",
+        "digest": "ceb563bb4ebf16b919b660791519952e68a53be19b265dbb0275db33542adb31"
+      },
+      "v1": {
+        "score": 16594217,
+        "ceiling": 16594222,
+        "strategy": "split__staff_done_mip_limit_limit",
+        "digest": "a682f3ee94b462e7be5aba802d0cff6417012d99eee247fcd0aa642597b34328"
+      },
+      "guard": {
+        "score": 16594217,
+        "ceiling": 16594222,
+        "strategy": "guard_v1_optimal",
+        "digest": "2d6f413353347346523dfdd9c5d3bf207cae9f2c94c89e09bda98da6fc144217",
+        "winner": "v1",
+        "price": "v1",
+        "basis": "optimal",
+        "upper": 16594217,
+        "v0_called": false,
+        "record_sha256": "2b3df71ca99f36b4fdc0f44ff094313550abc4864ef008251f425d4fe3f78560",
+        "specialist": null,
+        "passes": 2
+      },
+      "compare": {
+        "score": 16594217,
+        "ceiling": 16594222,
+        "strategy": "compare_v0_optimal",
+        "digest": "f87cdd5780a695bc7a9079a804f53a8c1de861600b0cf3008fa27f8f79465541",
+        "winner": "v0",
+        "price": "v0",
+        "basis": "optimal",
+        "upper": 16594217,
+        "v0_called": true,
+        "record_sha256": "03fdb77ac7bfa2bc2fc8c6a0f1251238f7500063611af6a303082039b42489f4",
+        "specialist": null,
+        "passes": 2
+      },
+      "profile": "standard",
+      "seed": 7202,
+      "case": "initial"
+    },
+    {
+      "input_sha256": "ab2ec692352c34fa398597e1cbcc8db807b3be2d5b2c9e36ededa729564a5205",
+      "seconds": {
+        "v1": 0.5666167,
+        "guard": 4.0738779,
+        "compare": 4.0929962,
+        "v0": 1.9798616
+      },
+      "verification_s": {
+        "v0": 0.086795,
+        "v1": 0.0959105,
+        "guard": 1.8348313,
+        "compare": 1.8082662
+      },
+      "v0": {
+        "score": 14308113,
+        "ceiling": 14308124,
+        "strategy": "lp_filtered_mip__lp_ok_mip_limit_limit",
+        "digest": "cc31d5019a916fc28d2c19d0bc0b7b9e0e53c1426baea5947bdd34faf5163801"
+      },
+      "v1": {
+        "score": 14308113,
+        "ceiling": 14308124,
+        "strategy": "joint__staff_done_mip_done_limit",
+        "digest": "f595a19f4c4d137ddbad44e6eaf64b5bd409944be06d9645b6956c83564fe55e"
+      },
+      "guard": {
+        "score": 14308113,
+        "ceiling": 14308124,
+        "strategy": "guard_v0_compared",
+        "digest": "e811ff0bd8f821b420486e721602e101f972b504347997d9a42f5a374e6f6060",
+        "winner": "v0",
+        "price": "v0",
+        "basis": "compared",
+        "upper": 14308124,
+        "v0_called": true,
+        "record_sha256": "b0ca9be92516285df7d5bdcc153b59a89b8c7add67b5092c50a7418a32f1c52b",
+        "specialist": null,
+        "passes": 4
+      },
+      "compare": {
+        "score": 14308113,
+        "ceiling": 14308124,
+        "strategy": "compare_v0_compared",
+        "digest": "42ace17f175aa461d95ec071f452a648a90667b6aa204bd2dec942c097889ac3",
+        "winner": "v0",
+        "price": "v0",
+        "basis": "compared",
+        "upper": 14308124,
+        "v0_called": true,
+        "record_sha256": "41c735c91507294a12f4af6ae355b7b4e43b812a652f57d0ed6904d0b6ef694e",
+        "specialist": null,
+        "passes": 4
+      },
+      "profile": "standard",
+      "seed": 7202,
+      "case": "combined"
+    },
+    {
+      "input_sha256": "620798bf4fd064634756f293d427dda907df55586c8f7eca18b2232ce2818938",
+      "seconds": {
+        "v1": 0.3385588,
+        "guard": 0.7135422,
+        "compare": 2.5257548,
+        "v0": 1.8254047
+      },
+      "verification_s": {
+        "v0": 0.0797244,
+        "v1": 0.0970463,
+        "guard": 0.5244229,
+        "compare": 0.6154284
+      },
+      "v0": {
+        "score": 16681496,
+        "ceiling": 16681499,
+        "strategy": "lp_band_mip__lp_ok_mip_done",
+        "digest": "e4f42b825b96ee33ea9298ff1c2ccfbd7050018f1a0bb7ccde1b2021353b78d6"
+      },
+      "v1": {
+        "score": 16681496,
+        "ceiling": 16681499,
+        "strategy": "split__staff_done_mip_skip",
+        "digest": "1815dfbaf79bae8e546d5b22d1869218aa1d7fa8056dcd7f036574dbcfcda8cf"
+      },
+      "guard": {
+        "score": 16681496,
+        "ceiling": 16681499,
+        "strategy": "guard_v1_optimal",
+        "digest": "17ca3f0c325329068fe6048279d7701546f2776b0316719b9842e82e75918696",
+        "winner": "v1",
+        "price": "v1",
+        "basis": "optimal",
+        "upper": 16681496,
+        "v0_called": false,
+        "record_sha256": "2976f16e37f59603d95b721a489ba049463a96917758497a53c2b177c00ebfaf",
+        "specialist": null,
+        "passes": 1
+      },
+      "compare": {
+        "score": 16681496,
+        "ceiling": 16681499,
+        "strategy": "compare_v0_optimal",
+        "digest": "4eca27a78888c5b1f9b402d6621ee53cc0c9f3cc6c4198a5b834f3ca447c26f8",
+        "winner": "v0",
+        "price": "v0",
+        "basis": "optimal",
+        "upper": 16681496,
+        "v0_called": true,
+        "record_sha256": "008536e429ea08f236ec3a142ea164310a4ecaae97b35b86b28bfc038aa3bddf",
+        "specialist": null,
+        "passes": 1
+      },
+      "profile": "standard",
+      "seed": 7203,
+      "case": "initial"
+    },
+    {
+      "input_sha256": "dbfc986acc0bee19d32df32110fb12c5632229420cae75a575668e3204998a8d",
+      "seconds": {
+        "guard": 0.9699177,
+        "compare": 2.8103313,
+        "v0": 1.8599331,
+        "v1": 0.5029086
+      },
+      "verification_s": {
+        "v0": 0.0964397,
+        "v1": 0.1154543,
+        "guard": 0.6105664,
+        "compare": 0.6509068
+      },
+      "v0": {
+        "score": 14303179,
+        "ceiling": 14303184,
+        "strategy": "lp_filtered_mip__lp_ok_mip_limit_limit",
+        "digest": "1bb14e1becf6eefcbc1c0d2cdc01cd91e4be6c337deae5a0714a45ed537da059"
+      },
+      "v1": {
+        "score": 14303179,
+        "ceiling": 14303184,
+        "strategy": "split__staff_done_mip_limit",
+        "digest": "1813aeb9ef66fb1037b012218cd79da2115cc99a156d1622751bed487dc5b21e"
+      },
+      "guard": {
+        "score": 14303179,
+        "ceiling": 14303184,
+        "strategy": "guard_v1_optimal",
+        "digest": "e29602bf499550c7d4c157ae7b895651736d823371f91894fa9aa80cce74abb2",
+        "winner": "v1",
+        "price": "v1",
+        "basis": "optimal",
+        "upper": 14303179,
+        "v0_called": false,
+        "record_sha256": "4c415ee95b0b9a2294f88acd7b64a210b1293f3ee0fc8b08a84e72b86473b88a",
+        "specialist": null,
+        "passes": 1
+      },
+      "compare": {
+        "score": 14303179,
+        "ceiling": 14303184,
+        "strategy": "compare_v0_optimal",
+        "digest": "6f801794fb8faffd9fc7d30b46def843bee39588d2ecce47ee336887e7df9bfd",
+        "winner": "v0",
+        "price": "v0",
+        "basis": "optimal",
+        "upper": 14303179,
+        "v0_called": true,
+        "record_sha256": "57b5edb473a4f93d535b71742da4381cefe8c8ab369ef773566e5d0b1c5704c8",
+        "specialist": null,
+        "passes": 1
+      },
+      "profile": "standard",
+      "seed": 7203,
+      "case": "combined"
+    },
+    {
+      "input_sha256": "07ced3eafa7bdbe51ce2b1df741865965c592e015b3bca770bd2473d2ca2a717",
+      "seconds": {
+        "guard": 3.266972,
+        "compare": 6.9968848,
+        "v0": 3.108057,
+        "v1": 2.3842997
+      },
+      "verification_s": {
+        "v0": 0.0862861,
+        "v1": 0.0797231,
+        "guard": 0.9119157,
+        "compare": 1.0157096
+      },
+      "v0": {
+        "score": 16412721,
+        "ceiling": 16412730,
+        "strategy": "lp_filtered_mip__lp_ok_mip_limit_limit",
+        "digest": "8ed57862135b9a004067da6b6e51faaaa8e9077a76aae673794201721afffb41"
+      },
+      "v1": {
+        "score": 16412722,
+        "ceiling": 16412730,
+        "strategy": "tree_split__staff_done_mip_skip",
+        "digest": "47702b17d96b1710a113474269c3f55fb10dbcc8e939d2992411a334e8834247"
+      },
+      "guard": {
+        "score": 16412722,
+        "ceiling": 16412730,
+        "strategy": "guard_v1_optimal",
+        "digest": "9d0967188a1bdd2a93e34f4efcde5bf9f2ebee81a5ada20da02302eccfa6cb97",
+        "winner": "v1",
+        "price": "v1",
+        "basis": "optimal",
+        "upper": 16412722,
+        "v0_called": false,
+        "record_sha256": "bc2b99bca6de7022ab9f4977b811165a8cb4bd19ac228084cdf6e08e774b6174",
+        "specialist": null,
+        "passes": 1
+      },
+      "compare": {
+        "score": 16412722,
+        "ceiling": 16412730,
+        "strategy": "compare_v1_optimal",
+        "digest": "69c72993c0e47215766cd60dcada20d4bb7f8c6775e5366767a9463a290b2e61",
+        "winner": "v1",
+        "price": "v0",
+        "basis": "optimal",
+        "upper": 16412722,
+        "v0_called": true,
+        "record_sha256": "055ab21779dfd18731dc793e535fb5191679720cc078326cb1b9e55aa5d21f5e",
+        "specialist": null,
+        "passes": 1
+      },
+      "profile": "standard",
+      "seed": 7204,
+      "case": "initial"
+    },
+    {
+      "input_sha256": "a5d68750d0b73ce6530ee2cc4c5fed4ce190e929619cf8e46d12963126ea5878",
+      "seconds": {
+        "compare": 4.2155619,
+        "v0": 2.1528378,
+        "v1": 1.3640949,
+        "guard": 4.0205898
+      },
+      "verification_s": {
+        "v0": 0.0905011,
+        "v1": 0.0823513,
+        "guard": 0.9973605,
+        "compare": 1.0059914
+      },
+      "v0": {
+        "score": 14142670,
+        "ceiling": 14142681,
+        "strategy": "lp_filtered_mip__lp_ok_mip_limit_limit",
+        "digest": "eea2089b9cf57b2c37180d16eca0b841d41d298ec85dc036309faf25bb2d116b"
+      },
+      "v1": {
+        "score": 14142670,
+        "ceiling": 14142681,
+        "strategy": "joint__staff_done_mip_limit_limit",
+        "digest": "d49b66943bbf18bdbbc9b904143f26aed752440a96d99d3ec5cf07f185354e9b"
+      },
+      "guard": {
+        "score": 14142670,
+        "ceiling": 14142681,
+        "strategy": "guard_v0_compared",
+        "digest": "9aca53773e1ad23e4bee37cc553736d4bc0ccfa45b6f6c9cf6259384f4275049",
+        "winner": "v0",
+        "price": "v0",
+        "basis": "compared",
+        "upper": 14142681,
+        "v0_called": true,
+        "record_sha256": "ed9b384e98e2769d6555cf4c609c3a36782f76a9932960767abb8e00cf82237a",
+        "specialist": null,
+        "passes": 2
+      },
+      "compare": {
+        "score": 14142670,
+        "ceiling": 14142681,
+        "strategy": "compare_v0_compared",
+        "digest": "e60cf4ced3809f77b63c2524b875a38fd721dac3e41d0a36af5ea85602b3628f",
+        "winner": "v0",
+        "price": "v0",
+        "basis": "compared",
+        "upper": 14142681,
+        "v0_called": true,
+        "record_sha256": "d7d3056f43b188ff89410a087473d22cff35fcb155160e3665c11d196fe13b79",
+        "specialist": null,
+        "passes": 2
+      },
+      "profile": "standard",
+      "seed": 7204,
+      "case": "combined"
+    },
+    {
+      "input_sha256": "2e38babc20d1c970144d740351f09c05d6697f2c4ae88582255c9347cf5603b0",
+      "seconds": {
+        "compare": 4.3628497,
+        "v0": 2.8854216,
+        "v1": 0.7894158,
+        "guard": 1.1702554
+      },
+      "verification_s": {
+        "v0": 0.0926185,
+        "v1": 0.0872643,
+        "guard": 0.6154088,
+        "compare": 0.6476634
+      },
+      "v0": {
+        "score": 16594394,
+        "ceiling": 16594400,
+        "strategy": "lp_filtered_mip__lp_ok_mip_limit_limit",
+        "digest": "d6e298f155c7f1c2ec29f8de9e04ddab8c42a94c0c837c3b672970fad705100b"
+      },
+      "v1": {
+        "score": 16594396,
+        "ceiling": 16594400,
+        "strategy": "split__staff_done_mip_limit_limit",
+        "digest": "126119d2198e5dc664103ab1ad05a58cfb50a308531b6e930f0b6eee15630ca1"
+      },
+      "guard": {
+        "score": 16594396,
+        "ceiling": 16594400,
+        "strategy": "guard_v1_optimal",
+        "digest": "6c2e37dfa8f88ef413992c29c1e799d3c86bb1ce303689d1c4cd12d7c01abe8a",
+        "winner": "v1",
+        "price": "v1",
+        "basis": "optimal",
+        "upper": 16594396,
+        "v0_called": false,
+        "record_sha256": "cb29a0993989fad88c186ad4a10f70208a90ef393d95c8c0ff3ae3ae74e46b40",
+        "specialist": null,
+        "passes": 1
+      },
+      "compare": {
+        "score": 16594396,
+        "ceiling": 16594400,
+        "strategy": "compare_v1_optimal",
+        "digest": "06ef73a1a3407cd32a36cdef91ccd491221d6e01645cedfb48d2f7e3a0484cec",
+        "winner": "v1",
+        "price": "v0",
+        "basis": "optimal",
+        "upper": 16594396,
+        "v0_called": true,
+        "record_sha256": "37a45948e1b8a0f39f7e2e9589c69257ff6edbf809e975c4f8fc80a089435875",
+        "specialist": null,
+        "passes": 1
+      },
+      "profile": "standard",
+      "seed": 7205,
+      "case": "initial"
+    },
+    {
+      "input_sha256": "f99f5735420f5b0b4535ba4f589eec379a124083451539965be938991faac91a",
+      "seconds": {
+        "v0": 1.7984376,
+        "v1": 0.9152908,
+        "guard": 3.5821538,
+        "compare": 3.7205893
+      },
+      "verification_s": {
+        "v0": 0.0997825,
+        "v1": 0.0979224,
+        "guard": 0.9007582,
+        "compare": 0.9403521
+      },
+      "v0": {
+        "score": 14329769,
+        "ceiling": 14329783,
+        "strategy": "lp_filtered_mip__lp_ok_mip_done_limit",
+        "digest": "a5ad7bb9fd9284c46bac6809092992877770dc22ca1e9f6904d670d1871e0b8c"
+      },
+      "v1": {
+        "score": 14329769,
+        "ceiling": 14329783,
+        "strategy": "split__staff_integral_mip_limit_limit",
+        "digest": "319a4deddb9438d992508f00364f00f42c587872b6d9aa597979126d65c3c963"
+      },
+      "guard": {
+        "score": 14329769,
+        "ceiling": 14329783,
+        "strategy": "guard_v0_compared",
+        "digest": "c34d5e14b6d87daf7a7629a6bb5b3c4db2d6d7cc5a46d36e6666b27293874119",
+        "winner": "v0",
+        "price": "v0",
+        "basis": "compared",
+        "upper": 14329783,
+        "v0_called": true,
+        "record_sha256": "6b5ce159aadd9de8a0c27d3a13a6e5cc5dc251910484933defd5b18fbdd9c80f",
+        "specialist": null,
+        "passes": 2
+      },
+      "compare": {
+        "score": 14329769,
+        "ceiling": 14329783,
+        "strategy": "compare_v0_compared",
+        "digest": "67d3692c148129c2903f3bbee8357a51b94f2ae7161b4aebcc63fae9ca72806e",
+        "winner": "v0",
+        "price": "v0",
+        "basis": "compared",
+        "upper": 14329783,
+        "v0_called": true,
+        "record_sha256": "7fa2ea99ae873d4c0d5f7db04a1b3863c98aa8de19254c791b0b98370fa41744",
+        "specialist": null,
+        "passes": 2
+      },
+      "profile": "standard",
+      "seed": 7205,
+      "case": "combined"
+    },
+    {
+      "input_sha256": "9353dce664540473f802023dfc3cd0692524c364d77bac0d9ccd631e14f181a6",
+      "seconds": {
+        "v0": 0.0115444,
+        "v1": 0.0755173,
+        "guard": 0.0486658,
+        "compare": 0.070003
+      },
+      "verification_s": {
+        "v0": 0.0003335,
+        "v1": 0.0003168,
+        "guard": 0.0107801,
+        "compare": 0.0107745
+      },
+      "v0": {
+        "score": 10074999,
+        "ceiling": 10099999,
+        "strategy": "lp_filtered_mip__lp_ok_mip_done_done",
+        "digest": "a9731c0ee84fe925d13662430de764c8ea6a8c275efdd61015b6e7e299192421"
+      },
+      "v1": {
+        "score": 5200000,
+        "ceiling": 10099999,
+        "strategy": "lp__staff_integral_mip_done_done",
+        "digest": "bdfb64b35468504c03d11ff8128415dd6f426435dfbe37ad41f718868aec648a"
+      },
+      "guard": {
+        "score": 10074999,
+        "ceiling": 10099999,
+        "strategy": "guard_grid_optimal",
+        "digest": "f46e1fb3797f62e76b49742e6c6a06a7b94f123c8cd338e47d3b748bcfce3333",
+        "winner": "grid",
+        "price": "v1",
+        "basis": "optimal",
+        "upper": 10074999,
+        "v0_called": false,
+        "record_sha256": "56b0b1b590c69f8ec8c0e23712880e801a4ce2a0b319b0fe51b1b7c639138db9",
+        "specialist": "grid",
+        "passes": 1
+      },
+      "compare": {
+        "score": 10074999,
+        "ceiling": 10099999,
+        "strategy": "compare_v0_optimal",
+        "digest": "d8f804f6492e83951079ed934d281673090930834fbc74628a12c84d5b5b5a26",
+        "winner": "v0",
+        "price": "v0",
+        "basis": "optimal",
+        "upper": 10074999,
+        "v0_called": true,
+        "record_sha256": "e57e1aba4b7480a40e737619adb695aa3ac6ee3499643240457548a415475826",
+        "specialist": "grid",
+        "passes": 1
+      },
+      "known_optimum": 10074999,
+      "profile": "stress",
+      "seed": null,
+      "case": "exchange_101"
+    },
+    {
+      "input_sha256": "7cafdafbbee833488f73ec04a28ea996d95034d1c6cc162cb277105cfb2a50c1",
+      "seconds": {
+        "v1": 0.047058,
+        "guard": 0.0975531,
+        "compare": 0.0971354,
+        "v0": 0.0260749
+      },
+      "verification_s": {
+        "v0": 0.0011583,
+        "v1": 0.0012598,
+        "guard": 0.0194686,
+        "compare": 0.0285244
+      },
+      "v0": {
+        "score": 5200000,
+        "ceiling": 10100808,
+        "strategy": "greedy__lp_ok_mip_done_done",
+        "digest": "5791d3c39763721c0a2c87d5de07c1a6d81de438592f5be669bbe66fed7c92df"
+      },
+      "v1": {
+        "score": 5200000,
+        "ceiling": 10100808,
+        "strategy": "lp__staff_integral_mip_done_done",
+        "digest": "0a1bf34bcc5bc348755e5b3a1911eb75464b808e42010da6e119cdd9da0d5cfe"
+      },
+      "guard": {
+        "score": 10074999,
+        "ceiling": 10100808,
+        "strategy": "guard_grid_optimal",
+        "digest": "d11f8fd1970ea55ed74fb283a5f2289f5c3e5b1e8706b14753bfb03fbbbf910a",
+        "winner": "grid",
+        "price": "v1",
+        "basis": "optimal",
+        "upper": 10074999,
+        "v0_called": false,
+        "record_sha256": "e1e9f32816c6536b37261e0217d9fa222fc5b162d63910b139d0bd032b94f217",
+        "specialist": "grid",
+        "passes": 1
+      },
+      "compare": {
+        "score": 10074999,
+        "ceiling": 10100808,
+        "strategy": "compare_grid_optimal",
+        "digest": "4c65cf0b9abac79c519cdcc2bf705411e92df79aa054d3b0404fb26b4e1c04ee",
+        "winner": "grid",
+        "price": "v0",
+        "basis": "optimal",
+        "upper": 10074999,
+        "v0_called": true,
+        "record_sha256": "e0348debc821c77a6933e4ff4508c54e8e046b363215f100de7d73173a3ad276",
+        "specialist": "grid",
+        "passes": 1
+      },
+      "known_optimum": 10074999,
+      "profile": "stress",
+      "seed": null,
+      "case": "exchange_scaled"
+    },
+    {
+      "input_sha256": "7db5622c3d900799448ca45a583f0756b15aa2b1580bd214cc41fa5e65eef167",
+      "seconds": {
+        "guard": 0.0035293,
+        "compare": 0.0068816,
+        "v0": 0.0026554,
+        "v1": 0.0022598
+      },
+      "verification_s": {
+        "v0": 0.0002274,
+        "v1": 0.0001716,
+        "guard": 0.0008552,
+        "compare": 0.0010108
+      },
+      "v0": {
+        "score": 800,
+        "ceiling": 800,
+        "strategy": "greedy__lp_ok_mip_skip",
+        "digest": "1b417ce7a68f3b555bc02b3bfc1de213a058bf3e4fdec288df7ba4ce96e2c971"
+      },
+      "v1": {
+        "score": 800,
+        "ceiling": 800,
+        "strategy": "lp",
+        "digest": "224d682f3e8173b1b64db62393d8b90f55b3b070377292e4952a4046c7619c2a"
+      },
+      "guard": {
+        "score": 800,
+        "ceiling": 800,
+        "strategy": "guard_v1_optimal",
+        "digest": "0188bdb855d75ba0901c762dc67ee3f758c0648a034bd7f07e98331b58a83197",
+        "winner": "v1",
+        "price": "v1",
+        "basis": "optimal",
+        "upper": 800,
+        "v0_called": false,
+        "record_sha256": "9a69687c638eac1e5a176590e16f49c45db3fd40ea4df7ac2634378ca782e5a9",
+        "specialist": null,
+        "passes": 0
+      },
+      "compare": {
+        "score": 800,
+        "ceiling": 800,
+        "strategy": "compare_v0_optimal",
+        "digest": "8769a03c3085b9b5a837631f74dcb7edf54e854996fd5606a621fbd50f750d22",
+        "winner": "v0",
+        "price": "v0",
+        "basis": "optimal",
+        "upper": 800,
+        "v0_called": true,
+        "record_sha256": "62bee786c923a855a437bd0a06eab6597fd8cd591458c77de33a74614db91025",
+        "specialist": null,
+        "passes": 0
+      },
+      "known_optimum": 800,
+      "profile": "stress",
+      "seed": null,
+      "case": "zero_cost"
+    },
+    {
+      "input_sha256": "0f036aee49df6469aad12c8001b926e3891ec468350152b852009edfb911c147",
+      "seconds": {
+        "compare": 0.0057219,
+        "v0": 0.0031455,
+        "v1": 0.001874,
+        "guard": 0.0018316
+      },
+      "verification_s": {
+        "v0": 2.27e-05,
+        "v1": 1.87e-05,
+        "guard": 0.0001621,
+        "compare": 0.000183
+      },
+      "v0": {
+        "score": 1000000000,
+        "ceiling": 1999999997,
+        "strategy": "greedy__lp_ok_mip_done",
+        "digest": "c5eff02df01fd234ed4029b5f533a1780f5e4893668b2f6d5298d53eda303182"
+      },
+      "v1": {
+        "score": 1000000000,
+        "ceiling": 1999999997,
+        "strategy": "lp__staff_integral_mip_skip",
+        "digest": "71d7d49efc8191c8e3d5fb4e0571becbb0bd0385f09ea5f943d593226d8c7352"
+      },
+      "guard": {
+        "score": 1000000000,
+        "ceiling": 1999999997,
+        "strategy": "guard_v1_optimal",
+        "digest": "79ded03706ac0d621050354a023cd21dbbd5f4792374e184f7398878ea076ca5",
+        "winner": "v1",
+        "price": "v1",
+        "basis": "optimal",
+        "upper": 1000000000,
+        "v0_called": false,
+        "record_sha256": "6ddbbd74aa1965eab91bf6bf17928e8b82069c554159152e5addb7e6f9daedff",
+        "specialist": null,
+        "passes": 1
+      },
+      "compare": {
+        "score": 1000000000,
+        "ceiling": 1999999997,
+        "strategy": "compare_v0_optimal",
+        "digest": "390a3888314e88f0313d6c504ffbcc555b8c7642147994fe42f2722ef072cce1",
+        "winner": "v0",
+        "price": "v0",
+        "basis": "optimal",
+        "upper": 1000000000,
+        "v0_called": true,
+        "record_sha256": "56e594e79b29e47f1965e0474cd665dd1d3b8f23d0de14a247523c986c39ad0c",
+        "specialist": null,
+        "passes": 1
+      },
+      "known_optimum": 1000000000,
+      "profile": "stress",
+      "seed": null,
+      "case": "one_short"
+    },
+    {
+      "input_sha256": "4232b268b085c1fbb81d7d2687b30debee03cffdaa20046fd7bd7a76d127eb94",
+      "seconds": {
+        "v0": 0.0030928,
+        "v1": 0.0033165,
+        "guard": 0.0088107,
+        "compare": 0.0067546
+      },
+      "verification_s": {
+        "v0": 2.55e-05,
+        "v1": 2.23e-05,
+        "guard": 0.0001954,
+        "compare": 0.0001821
+      },
+      "v0": {
+        "score": 40,
+        "ceiling": 60,
+        "strategy": "greedy__lp_ok_mip_done",
+        "digest": "a6cf816fa1c9372c17843864894e87df4f3974cef0a43230a721f396d75e5e4d"
+      },
+      "v1": {
+        "score": 40,
+        "ceiling": 60,
+        "strategy": "lp__staff_done_mip_skip",
+        "digest": "13c35c5a816e7d0da0f3e0b13412be109e014c5e3db404b44ce6ae6faeb37b5a"
+      },
+      "guard": {
+        "score": 40,
+        "ceiling": 60,
+        "strategy": "guard_v0_compared",
+        "digest": "bc8ab0eef94b8d67aa63404d12066532b73703115d6503625baac094219dae38",
+        "winner": "v0",
+        "price": "v0",
+        "basis": "compared",
+        "upper": 60,
+        "v0_called": true,
+        "record_sha256": "a5136b1e754a2689fffc076e7a2c2aa4398ccca555f94ff1e8ea15901fcde1ec",
+        "specialist": null,
+        "passes": 1
+      },
+      "compare": {
+        "score": 40,
+        "ceiling": 60,
+        "strategy": "compare_v0_compared",
+        "digest": "882d8f742305e335a7988abe5d9b8c6d3d5b81186dc7d8a8150b5225fcfcb9fb",
+        "winner": "v0",
+        "price": "v0",
+        "basis": "compared",
+        "upper": 60,
+        "v0_called": true,
+        "record_sha256": "0e8f054d649d7f5de0d3ae80bc98ca18379c9cdcd0d0dcb31bffad3c5a40875d",
+        "specialist": null,
+        "passes": 1
+      },
+      "known_optimum": 40,
+      "profile": "stress",
+      "seed": null,
+      "case": "attendance"
+    },
+    {
+      "input_sha256": "853afc94c6fa393a55bc25ad47d430ada833e3107f4fa3e920e388366492e797",
+      "seconds": {
+        "v1": 0.0342551,
+        "guard": 0.0735456,
+        "compare": 0.0780234,
+        "v0": 0.0225162
+      },
+      "verification_s": {
+        "v0": 0.00151,
+        "v1": 0.001506,
+        "guard": 0.0143619,
+        "compare": 0.0181923
+      },
+      "v0": {
+        "score": 3400000,
+        "ceiling": 6700000,
+        "strategy": "greedy__lp_ok_mip_done_done",
+        "digest": "f366fa3bd8dbf62bfd0976562e5e227eb48dad253ce4ac2411e2aeb6650c264b"
+      },
+      "v1": {
+        "score": 3400000,
+        "ceiling": 6700000,
+        "strategy": "lp__staff_integral_mip_done_done",
+        "digest": "a027375ef1ee2776ab7ddfeaeaae355903b557249864a0fad638e058f2c06637"
+      },
+      "guard": {
+        "score": 6689999,
+        "ceiling": 6700000,
+        "strategy": "guard_pair_optimal",
+        "digest": "023bd64c525c2f3c3bdf5f0827a00f9207f719455fcaf9496826d913c412cdd8",
+        "winner": "pair",
+        "price": "v1",
+        "basis": "optimal",
+        "upper": 6689999,
+        "v0_called": false,
+        "record_sha256": "63a31088e7067308de74c080fd763698f535a7e6a93faaf8edafc76c2d54d4a6",
+        "specialist": "pair",
+        "passes": 1
+      },
+      "compare": {
+        "score": 6689999,
+        "ceiling": 6700000,
+        "strategy": "compare_pair_optimal",
+        "digest": "faf33985281d80b0d33279c3c0bfba136e14537ca91a92acafc40152ab775c64",
+        "winner": "pair",
+        "price": "v0",
+        "basis": "optimal",
+        "upper": 6689999,
+        "v0_called": true,
+        "record_sha256": "aac9e19a0b2e91f892859234bd6bf4ec257de05684924e525710181d5ccb5bad",
+        "specialist": "pair",
+        "passes": 1
+      },
+      "known_optimum": 6689999,
+      "profile": "stress",
+      "seed": null,
+      "case": "last_2"
+    },
+    {
+      "input_sha256": "335f9e8263965d388e5058184e35398bd6f6bc1b18541219e9ad33bf207b6cf0",
+      "seconds": {
+        "guard": 0.0838995,
+        "compare": 0.1023943,
+        "v0": 0.0420173,
+        "v1": 0.0409153
+      },
+      "verification_s": {
+        "v0": 0.0016117,
+        "v1": 0.0024136,
+        "guard": 0.0201692,
+        "compare": 0.0163167
+      },
+      "v0": {
+        "score": 6799999,
+        "ceiling": 10100000,
+        "strategy": "greedy__lp_ok_mip_done_done",
+        "digest": "33246c5b16ff15bc3baab31e2a88bb12137f6936b68f3db3a6f2b37ace17bcba"
+      },
+      "v1": {
+        "score": 6799999,
+        "ceiling": 10100000,
+        "strategy": "lp__staff_integral_mip_done_done",
+        "digest": "0886a559c13244eb955977e94ff28284eecbdf7fbfe1a16009c2a1b9f1f31906"
+      },
+      "guard": {
+        "score": 10089995,
+        "ceiling": 10100000,
+        "strategy": "guard_sparse_optimal",
+        "digest": "d9065a180f2ad6edfc8cff51e7ed0266704988212b2ce57fd848310d99223096",
+        "winner": "sparse",
+        "price": "v1",
+        "basis": "optimal",
+        "upper": 10089995,
+        "v0_called": false,
+        "record_sha256": "7434ce1c932ef9ee3cf234cbef07ac9bafa933c7446cb9ad98447739bb28b6c1",
+        "specialist": "sparse",
+        "passes": 1
+      },
+      "compare": {
+        "score": 10089995,
+        "ceiling": 10100000,
+        "strategy": "compare_sparse_optimal",
+        "digest": "5184c9566169e98464f209920fc12018bf6505e957c0f5a9d1e040ae926b0023",
+        "winner": "sparse",
+        "price": "v0",
+        "basis": "optimal",
+        "upper": 10089995,
+        "v0_called": true,
+        "record_sha256": "a4081c49e074dd76f8a23263d2663b4bc6752af21d32febc63416f42c0176db2",
+        "specialist": "sparse",
+        "passes": 1
+      },
+      "known_optimum": 10089995,
+      "profile": "stress",
+      "seed": null,
+      "case": "last_3"
+    },
+    {
+      "input_sha256": "69c8ccd8fe5a768c83e83e84681fbb4f07bb81a8231b4cb5edc1969b6314474c",
+      "seconds": {
+        "compare": 0.150528,
+        "v0": 0.0491333,
+        "v1": 0.060608,
+        "guard": 0.0724646
+      },
+      "verification_s": {
+        "v0": 0.0019631,
+        "v1": 0.0014524,
+        "guard": 0.0399313,
+        "compare": 0.0169759
+      },
+      "v0": {
+        "score": 10199997,
+        "ceiling": 13500000,
+        "strategy": "greedy__lp_ok_mip_done_done",
+        "digest": "67c837e47dff2e1e2186e93a96308c705fa5fcd1aeb16950bebf5930aa12ca9d"
+      },
+      "v1": {
+        "score": 10199997,
+        "ceiling": 13500000,
+        "strategy": "lp__staff_integral_mip_done_done",
+        "digest": "7d0caa325e0c7d54ce46f2289bfd21187cfa2e34cd900ab60ec805dbd1c94536"
+      },
+      "guard": {
+        "score": 13489988,
+        "ceiling": 13500000,
+        "strategy": "guard_sparse_optimal",
+        "digest": "427bf4cea577f737a899550b281b7941cce80cbbd6e1130f7f786d163483ab7a",
+        "winner": "sparse",
+        "price": "v1",
+        "basis": "optimal",
+        "upper": 13489988,
+        "v0_called": false,
+        "record_sha256": "151498de25458850c9d11816f8ca9ca4f6adf6b403b5755c2e0992b48f938cda",
+        "specialist": "sparse",
+        "passes": 1
+      },
+      "compare": {
+        "score": 13489988,
+        "ceiling": 13500000,
+        "strategy": "compare_sparse_optimal",
+        "digest": "94e4d2960d79a98dd5592a7759f97301ac271c92fdf6349da9a4cbd579c6181d",
+        "winner": "sparse",
+        "price": "v0",
+        "basis": "optimal",
+        "upper": 13489988,
+        "v0_called": true,
+        "record_sha256": "b1e7f596dcafdfe02a9c370d171d05630eeb8b340ac72a67a75156d81aed8eaf",
+        "specialist": "sparse",
+        "passes": 1
+      },
+      "known_optimum": 13489988,
+      "profile": "stress",
+      "seed": null,
+      "case": "last_4"
+    },
+    {
+      "input_sha256": "5526225d877036421bee072539582b1a6d3d02a7edfda814577015eb7420c05a",
+      "seconds": {
+        "v0": 0.0363818,
+        "v1": 0.0609726,
+        "guard": 0.0732573,
+        "compare": 0.1349714
+      },
+      "verification_s": {
+        "v0": 0.0017439,
+        "v1": 0.0019339,
+        "guard": 0.014715,
+        "compare": 0.0162964
+      },
+      "v0": {
+        "score": 27199972,
+        "ceiling": 30500000,
+        "strategy": "greedy__lp_ok_mip_done_done",
+        "digest": "626001275730d638bccd009819274a4d42fdc9d14068e188c4bb75dc81ec9887"
+      },
+      "v1": {
+        "score": 27199972,
+        "ceiling": 30500000,
+        "strategy": "lp__staff_integral_mip_done_done",
+        "digest": "987a1a834506ac2a039db1861178d79c6a8d5ae76c29f75170bb347bdc284bb5"
+      },
+      "guard": {
+        "score": 30489908,
+        "ceiling": 30500000,
+        "strategy": "guard_sparse_optimal",
+        "digest": "ac5565f66599c2dd8e6311f19b044372f32c59b0878169a5a4ebd29035a2d03b",
+        "winner": "sparse",
+        "price": "v1",
+        "basis": "optimal",
+        "upper": 30489908,
+        "v0_called": false,
+        "record_sha256": "f44d18524489726d480823c49357c2ad1aed0f20567a0715985f3b1cef1a9bb5",
+        "specialist": "sparse",
+        "passes": 1
+      },
+      "compare": {
+        "score": 30489908,
+        "ceiling": 30500000,
+        "strategy": "compare_sparse_optimal",
+        "digest": "0dec95d6e65b4f04a9208f6bb8af7bbf46fdfb7482fe8546667c4f837b678dd3",
+        "winner": "sparse",
+        "price": "v0",
+        "basis": "optimal",
+        "upper": 30489908,
+        "v0_called": true,
+        "record_sha256": "4252d80ce37893a27a709ce4a0e3ac454a6b3851ae2b5e351863718047715cb4",
+        "specialist": "sparse",
+        "passes": 1
+      },
+      "known_optimum": 30489908,
+      "profile": "stress",
+      "seed": null,
+      "case": "last_9"
+    },
+    {
+      "input_sha256": "d53762fe4d5f3c5a0cb85a93d3e49f96a09089ad4dda522108eca552bcf11793",
+      "seconds": {
+        "v1": 0.0673919,
+        "guard": 0.0932453,
+        "compare": 0.1496443,
+        "v0": 0.0249638
+      },
+      "verification_s": {
+        "v0": 0.0016472,
+        "v1": 0.0015421,
+        "guard": 0.0217243,
+        "compare": 0.0213935
+      },
+      "v0": {
+        "score": 50999895,
+        "ceiling": 54300000,
+        "strategy": "greedy__lp_ok_mip_done_done",
+        "digest": "418fff86a8a93770ea31d6f818ae99b1e6c6bad52a3275ab9857dd246f66b70d"
+      },
+      "v1": {
+        "score": 50999895,
+        "ceiling": 54300000,
+        "strategy": "lp__staff_integral_mip_done_done",
+        "digest": "d3aef4245b1b2f74e77ef1dccfe60e54c09cf05cb294b86171e92c7a74b66016"
+      },
+      "guard": {
+        "score": 54289670,
+        "ceiling": 54300000,
+        "strategy": "guard_sparse_optimal",
+        "digest": "f34849f9c3762ea5660b74c7a24a3d83e80f3089565d0371afa74e78cbf3ad86",
+        "winner": "sparse",
+        "price": "v1",
+        "basis": "optimal",
+        "upper": 54289670,
+        "v0_called": false,
+        "record_sha256": "00858cf86e53b1d7f274b6730a2cffbca9730d4b67ab686789f8db596054457e",
+        "specialist": "sparse",
+        "passes": 1
+      },
+      "compare": {
+        "score": 54289670,
+        "ceiling": 54300000,
+        "strategy": "compare_sparse_optimal",
+        "digest": "715c7fbfa009fef889ba804a0849b6c839d22ece5051b3608df53421edae141f",
+        "winner": "sparse",
+        "price": "v0",
+        "basis": "optimal",
+        "upper": 54289670,
+        "v0_called": true,
+        "record_sha256": "d47a25b160d3c8b1c12e157bd318a4d869bab2d7e76cee455864ad96e3b9a5c0",
+        "specialist": "sparse",
+        "passes": 1
+      },
+      "known_optimum": 54289670,
+      "profile": "stress",
+      "seed": null,
+      "case": "last_16"
+    },
+    {
+      "input_sha256": "4cc46666ef464f6def38620b794e86dc2df951e1f6ea870d085ef084ec7d8291",
+      "seconds": {
+        "guard": 0.281702,
+        "compare": 0.8387764,
+        "v0": 0.5432478,
+        "v1": 0.2747347
+      },
+      "verification_s": {
+        "v0": 0.0018193,
+        "v1": 0.0015771,
+        "guard": 0.0211323,
+        "compare": 0.0191589
+      },
+      "v0": {
+        "score": 78199747,
+        "ceiling": 81499777,
+        "strategy": "greedy__lp_ok_mip_done_limit",
+        "digest": "3f22ebb3c312aefa573a844b70de917d9d3e49cbd4886f0c36e57941f36bd14a"
+      },
+      "v1": {
+        "score": 78199747,
+        "ceiling": 81499777,
+        "strategy": "lp__staff_integral_mip_done_limit",
+        "digest": "4257aceee6075d70ab6fdf883810c19ca1cb416c8227b0cb6d0a60f58a8363ec"
+      },
+      "guard": {
+        "score": 81489218,
+        "ceiling": 81499777,
+        "strategy": "guard_sparse_optimal",
+        "digest": "c9ac319850f519d655a633013005ee5b747310c7b79e69a89b0d90fc04f4ad98",
+        "winner": "sparse",
+        "price": "v1",
+        "basis": "optimal",
+        "upper": 81489218,
+        "v0_called": false,
+        "record_sha256": "61d5d8c83052cbd2bfe185ed0611ef4a2513874e07df2049b7b604230c838ddc",
+        "specialist": "sparse",
+        "passes": 1
+      },
+      "compare": {
+        "score": 81489218,
+        "ceiling": 81499777,
+        "strategy": "compare_sparse_optimal",
+        "digest": "4e115c5359c4124e318d0684ee67ff510ea7138e9c3d29c72563420a609261fc",
+        "winner": "sparse",
+        "price": "v0",
+        "basis": "optimal",
+        "upper": 81489218,
+        "v0_called": true,
+        "record_sha256": "47e2af578d836bc9cfafef1d89e3a37197ea79f4538f31d5db3ee1a10e741a89",
+        "specialist": "sparse",
+        "passes": 1
+      },
+      "known_optimum": 81489218,
+      "profile": "stress",
+      "seed": null,
+      "case": "last_24"
+    },
+    {
+      "input_sha256": "882a0570946fc7b1a1f8fc5a48169186a4d1b38891568f285b588d314d2da4ff",
+      "seconds": {
+        "compare": 0.2763823,
+        "v0": 0.1195151,
+        "v1": 0.0957698,
+        "guard": 0.2825809
+      },
+      "verification_s": {
+        "v0": 0.0033003,
+        "v1": 0.0029812,
+        "guard": 0.0222875,
+        "compare": 0.0173241
+      },
+      "v0": {
+        "score": 159798919,
+        "ceiling": 163098960,
+        "strategy": "greedy__lp_ok_mip_done_limit",
+        "digest": "a9c722aad70726073eb0ebc96ad4bd3e63363256fe89d5b84005177c4f48c76c"
+      },
+      "v1": {
+        "score": 159798919,
+        "ceiling": 163098960,
+        "strategy": "lp__staff_integral_mip_done_limit",
+        "digest": "f15cb99f3cf09d5e9f2301dae9292b35b07de3d95b1019fe17e407dd4f5111f6"
+      },
+      "guard": {
+        "score": 159798919,
+        "ceiling": 163098960,
+        "strategy": "guard_v0_compared",
+        "digest": "c6ddb2ff1793a79106200ff4b7071b7b032275a9c64afc2d223f47c91a64d5d2",
+        "winner": "v0",
+        "price": "v0",
+        "basis": "compared",
+        "upper": 163098960,
+        "v0_called": true,
+        "record_sha256": "cf790f936ebe739aaa5ac83463b049212292ddc3b5c60cbe10bbc2b548044979",
+        "specialist": null,
+        "passes": 1
+      },
+      "compare": {
+        "score": 159798919,
+        "ceiling": 163098960,
+        "strategy": "compare_v0_compared",
+        "digest": "5f4adbeca645ce8451569ea376e689c02261bae9e11d171c5446f27079571e6c",
+        "winner": "v0",
+        "price": "v0",
+        "basis": "compared",
+        "upper": 163098960,
+        "v0_called": true,
+        "record_sha256": "a44c1c51c4d1341d0e881e885b6b0e386669daff2974f67cdf0186ed641d9b31",
+        "specialist": null,
+        "passes": 1
+      },
+      "known_optimum": 163086710,
+      "profile": "stress",
+      "seed": null,
+      "case": "last_48"
+    },
+    {
+      "input_sha256": "74c0409a206f53ab80b20c1c76420c2585987b52c2e9b072e1516684d8baf95c",
+      "seconds": {
+        "v0": 0.0424116,
+        "v1": 0.0942619,
+        "guard": 0.1799211,
+        "compare": 0.205196
+      },
+      "verification_s": {
+        "v0": 0.0030219,
+        "v1": 0.0018337,
+        "guard": 0.0186939,
+        "compare": 0.0135803
+      },
+      "v0": {
+        "score": 214198047,
+        "ceiling": 217497989,
+        "strategy": "greedy__lp_ok_mip_done_done",
+        "digest": "6a5e16c2a689d87306eeb51f591d139cfadde9d986ee5d5c11f400d2f28ccf0e"
+      },
+      "v1": {
+        "score": 214198047,
+        "ceiling": 217497989,
+        "strategy": "lp__staff_integral_mip_done_limit",
+        "digest": "eaf6f2785c533ae06295e97951a7f726fcb1b54c5a46ca02cf15f11d0cba2012"
+      },
+      "guard": {
+        "score": 214198047,
+        "ceiling": 217497989,
+        "strategy": "guard_v0_compared",
+        "digest": "54db5154f629b76c07bafec0ad6f00e0748c95ce9a1cff9845b2aab1fc96fd53",
+        "winner": "v0",
+        "price": "v0",
+        "basis": "compared",
+        "upper": 217497989,
+        "v0_called": true,
+        "record_sha256": "2a40a0135e59e05d352eadc9c404c7040ce4a19159a93b57b0ac81f461c8b051",
+        "specialist": null,
+        "passes": 1
+      },
+      "compare": {
+        "score": 214198047,
+        "ceiling": 217497989,
+        "strategy": "compare_v0_compared",
+        "digest": "0c8e419ea1bae79d96ea2a3100ab2be22886905cfd5da902ca922ad3119a5ec8",
+        "winner": "v0",
+        "price": "v0",
+        "basis": "compared",
+        "upper": 217497989,
+        "v0_called": true,
+        "record_sha256": "4625306ba3258fec584524aa008466e767c6c8ebeb2dafc90e4faffaa5ff3a24",
+        "specialist": null,
+        "passes": 1
+      },
+      "known_optimum": 217484078,
+      "profile": "stress",
+      "seed": null,
+      "case": "last_64"
+    },
+    {
+      "input_sha256": "14fe37bce178620945a6fd5f10180faf9c83c03b9bcefa60b33b6c449e75f55a",
+      "seconds": {
+        "v1": 0.0076777,
+        "guard": 0.0134743,
+        "compare": 0.0268474,
+        "v0": 0.018172
+      },
+      "verification_s": {
+        "v0": 0.0025573,
+        "v1": 0.0013339,
+        "guard": 0.0072052,
+        "compare": 0.0087693
+      },
+      "v0": {
+        "score": 100,
+        "ceiling": 198,
+        "strategy": "greedy__lp_ok_mip_done_done",
+        "digest": "debd4d713b4062889eef15077b0bdf370bd16607044bbeae6b82f3d0f1ea1ff4"
+      },
+      "v1": {
+        "score": 198,
+        "ceiling": 198,
+        "strategy": "menu_mip_done",
+        "digest": "42983a2efadff971362c7b8807706185c1f089c75f878bd1e34b19f876987e04"
+      },
+      "guard": {
+        "score": 198,
+        "ceiling": 198,
+        "strategy": "guard_v1_optimal",
+        "digest": "f77bc65f548ac387e023e09623e93d3a5f54ef9416823748cdd888f2e92fca59",
+        "winner": "v1",
+        "price": "v1",
+        "basis": "optimal",
+        "upper": 198,
+        "v0_called": false,
+        "record_sha256": "c47e55e72dcebc6e06eab057ace34ae817be77b0743df7adbd114d9365bf380c",
+        "specialist": null,
+        "passes": 0
+      },
+      "compare": {
+        "score": 198,
+        "ceiling": 198,
+        "strategy": "compare_v1_optimal",
+        "digest": "aa1cbcb5745abb654bee6cef431a3ee6541fb462913e8fd3d68b47a0fb76e6c5",
+        "winner": "v1",
+        "price": "v0",
+        "basis": "optimal",
+        "upper": 198,
+        "v0_called": true,
+        "record_sha256": "6162ca3a1fb2cf97f15fa8ada2f27ce8b9a4e17db1f956f2945973216404f4c0",
+        "specialist": null,
+        "passes": 0
+      },
+      "known_optimum": 198,
+      "profile": "stress",
+      "seed": null,
+      "case": "ties_7301"
+    },
+    {
+      "input_sha256": "03867fbfd18fc36eb3a24ba5bbf190e8f3c654765a12215e149da7d7235b9f2b",
+      "seconds": {
+        "guard": 0.0580777,
+        "compare": 0.0844173,
+        "v0": 0.0245874,
+        "v1": 0.0390857
+      },
+      "verification_s": {
+        "v0": 0.0014735,
+        "v1": 0.0014795,
+        "guard": 0.0137984,
+        "compare": 0.0158961
+      },
+      "v0": {
+        "score": 5200000,
+        "ceiling": 10100314,
+        "strategy": "greedy__lp_ok_mip_done_done",
+        "digest": "abe4d60445aa35f0746af57c4991f400a750700be8244a4cd7dfb81f16f3973a"
+      },
+      "v1": {
+        "score": 5200000,
+        "ceiling": 10100314,
+        "strategy": "lp__staff_integral_mip_done_done",
+        "digest": "6fb165c0c4c11b922d441347105646286591c80a208a23915f43a0036d31307c"
+      },
+      "guard": {
+        "score": 10074999,
+        "ceiling": 10100314,
+        "strategy": "guard_pair_optimal",
+        "digest": "f84e8d31867f97cb69a2792a60b21018e3a22d08e079acb2ed3fe2ef33e3bca7",
+        "winner": "pair",
+        "price": "v1",
+        "basis": "optimal",
+        "upper": 10074999,
+        "v0_called": false,
+        "record_sha256": "e430d38793e6790a3a268cc5284d231ae0bc450aea74334dcaa7a7ea4342544e",
+        "specialist": "pair",
+        "passes": 1
+      },
+      "compare": {
+        "score": 10074999,
+        "ceiling": 10100314,
+        "strategy": "compare_pair_optimal",
+        "digest": "e5ec78cbd592be2c21282ccd9c6d0e2addfb4058acb0b29452612eeeca27fc1f",
+        "winner": "pair",
+        "price": "v0",
+        "basis": "optimal",
+        "upper": 10074999,
+        "v0_called": true,
+        "record_sha256": "8d511bfbad17c92b74bc3e9f08f2e3b6d6333a5df18fa1dcc2a09753f1ab42ed",
+        "specialist": "pair",
+        "passes": 1
+      },
+      "known_optimum": 10074999,
+      "profile": "stress",
+      "seed": null,
+      "case": "pair_7301"
+    },
+    {
+      "input_sha256": "7dbf8240a68ad5c863564b288c32f4333e79f3b0886f293b6b567d80260872d7",
+      "seconds": {
+        "compare": 0.0389789,
+        "v0": 0.0245315,
+        "v1": 0.0054596,
+        "guard": 0.0376174
+      },
+      "verification_s": {
+        "v0": 0.0021988,
+        "v1": 0.0028415,
+        "guard": 0.0092616,
+        "compare": 0.0117973
+      },
+      "v0": {
+        "score": 100,
+        "ceiling": 198,
+        "strategy": "greedy__lp_ok_mip_done_done",
+        "digest": "debd4d713b4062889eef15077b0bdf370bd16607044bbeae6b82f3d0f1ea1ff4"
+      },
+      "v1": {
+        "score": 198,
+        "ceiling": 198,
+        "strategy": "menu_mip_done",
+        "digest": "5ed897283a116fca6c5b650ee85cee638d21c7599dc1ab285f8c3fb64acc4ba5"
+      },
+      "guard": {
+        "score": 198,
+        "ceiling": 198,
+        "strategy": "guard_v1_optimal",
+        "digest": "d02e11616d62b414c0f102702a1edc272d25823983ffb4f5c114940d28a7c8e0",
+        "winner": "v1",
+        "price": "v1",
+        "basis": "optimal",
+        "upper": 198,
+        "v0_called": false,
+        "record_sha256": "6dfb3c7b7d6a0ef83c2d6e7728b781de6c38847b80d0f0477e95664a78fe51de",
+        "specialist": null,
+        "passes": 0
+      },
+      "compare": {
+        "score": 198,
+        "ceiling": 198,
+        "strategy": "compare_v1_optimal",
+        "digest": "f784000875c36f7abd49b12db5a463a31904439ebb112b65ccefaf3d1fb340e3",
+        "winner": "v1",
+        "price": "v0",
+        "basis": "optimal",
+        "upper": 198,
+        "v0_called": true,
+        "record_sha256": "36317f7f38f2b8965b7088ba2b3985353c2f4fe7754a58f697346f9a9704503b",
+        "specialist": null,
+        "passes": 0
+      },
+      "known_optimum": 198,
+      "profile": "stress",
+      "seed": null,
+      "case": "ties_7302"
+    },
+    {
+      "input_sha256": "203f76743089109df44972e7f17c2bf21b3a96f5ff1fad6a7f62c06c75a0cb38",
+      "seconds": {
+        "v0": 0.0326213,
+        "v1": 0.0583856,
+        "guard": 0.0778205,
+        "compare": 0.1231815
+      },
+      "verification_s": {
+        "v0": 0.0036327,
+        "v1": 0.0032357,
+        "guard": 0.0194141,
+        "compare": 0.0207195
+      },
+      "v0": {
+        "score": 5200000,
+        "ceiling": 10100012,
+        "strategy": "greedy__lp_ok_mip_done_done",
+        "digest": "3de21f6102b74b988a0eb0c13ce2dfb71c4e4db66103b619541068fea7dc6f57"
+      },
+      "v1": {
+        "score": 5200000,
+        "ceiling": 10100012,
+        "strategy": "lp__staff_integral_mip_done_done",
+        "digest": "a3b9777388ceab08095cc39a19ceb64b034c74b98e6b3f5d9a247ae5fc550268"
+      },
+      "guard": {
+        "score": 10074999,
+        "ceiling": 10100012,
+        "strategy": "guard_pair_optimal",
+        "digest": "a79548f93017f6086c512430610650e8636b2d3556727cd312b0506fc19defdb",
+        "winner": "pair",
+        "price": "v1",
+        "basis": "optimal",
+        "upper": 10074999,
+        "v0_called": false,
+        "record_sha256": "c421bd479cb21586ef92992f6ef659e32ae996ec40eb9acbf5fa14da68b8009e",
+        "specialist": "pair",
+        "passes": 1
+      },
+      "compare": {
+        "score": 10074999,
+        "ceiling": 10100012,
+        "strategy": "compare_pair_optimal",
+        "digest": "3580f9fa910621792dadca0cee8ae5a0818bc28571bfce720cb5f8df41618e82",
+        "winner": "pair",
+        "price": "v0",
+        "basis": "optimal",
+        "upper": 10074999,
+        "v0_called": true,
+        "record_sha256": "3f0c74916f232145628938e6fae8b7247c39491e0e16718784d664c56ec4d9d7",
+        "specialist": "pair",
+        "passes": 1
+      },
+      "known_optimum": 10074999,
+      "profile": "stress",
+      "seed": null,
+      "case": "pair_7302"
+    },
+    {
+      "input_sha256": "58f1045034a169dd4e6d6ec0547d533d20355b3ffea5444d23084d9a9e0aaa3a",
+      "seconds": {
+        "v1": 0.0062008,
+        "guard": 0.0109599,
+        "compare": 0.0305547,
+        "v0": 0.0214519
+      },
+      "verification_s": {
+        "v0": 0.0025561,
+        "v1": 0.0015286,
+        "guard": 0.0066226,
+        "compare": 0.0100399
+      },
+      "v0": {
+        "score": 100,
+        "ceiling": 198,
+        "strategy": "greedy__lp_ok_mip_done_done",
+        "digest": "debd4d713b4062889eef15077b0bdf370bd16607044bbeae6b82f3d0f1ea1ff4"
+      },
+      "v1": {
+        "score": 198,
+        "ceiling": 198,
+        "strategy": "menu_mip_done",
+        "digest": "bbe509d2908b89c322cfe0b71cfd961e4343cf2f5df96ab7363546340d145ccb"
+      },
+      "guard": {
+        "score": 198,
+        "ceiling": 198,
+        "strategy": "guard_v1_optimal",
+        "digest": "fb1d1da4d6386e4e52beca6e76b60203d3c38723c2d2655db1b95a5e0f173ddf",
+        "winner": "v1",
+        "price": "v1",
+        "basis": "optimal",
+        "upper": 198,
+        "v0_called": false,
+        "record_sha256": "00dfc71b4073509e7a74bfb6fa4d404d0bc0dec2e385a5f18a557f05151ee319",
+        "specialist": null,
+        "passes": 0
+      },
+      "compare": {
+        "score": 198,
+        "ceiling": 198,
+        "strategy": "compare_v1_optimal",
+        "digest": "bafebf534b80259bbcc0a3a4e130fe10a767e0f28aaf9590ed21e58c5a854de6",
+        "winner": "v1",
+        "price": "v0",
+        "basis": "optimal",
+        "upper": 198,
+        "v0_called": true,
+        "record_sha256": "1db67c244bc808677993fc612455cbd602c066cd40838bf72d8d5201e53c5d94",
+        "specialist": null,
+        "passes": 0
+      },
+      "known_optimum": 198,
+      "profile": "stress",
+      "seed": null,
+      "case": "ties_7303"
+    },
+    {
+      "input_sha256": "a71fa96ca60609c012adf20fc988671d1093ab59f324d4b35ee43b45fec2ef4a",
+      "seconds": {
+        "guard": 0.0529888,
+        "compare": 0.073251,
+        "v0": 0.0209596,
+        "v1": 0.0716651
+      },
+      "verification_s": {
+        "v0": 0.0025922,
+        "v1": 0.002463,
+        "guard": 0.0151782,
+        "compare": 0.0134799
+      },
+      "v0": {
+        "score": 5200000,
+        "ceiling": 10100400,
+        "strategy": "greedy__lp_ok_mip_done_done",
+        "digest": "a23f542772cd7c2139add96560a6781d0814950c8b7d41dd2c47d7355450e36c"
+      },
+      "v1": {
+        "score": 5200000,
+        "ceiling": 10100400,
+        "strategy": "lp__staff_integral_mip_done_done",
+        "digest": "4c24656a78521b8a33e8bec148c61441695d14f889f54a64afb969e6c90dad9c"
+      },
+      "guard": {
+        "score": 10074999,
+        "ceiling": 10100400,
+        "strategy": "guard_pair_optimal",
+        "digest": "347863929c6967a242e5fd63470fc6dc2b864c5f81c8bdd0cea51c9890971106",
+        "winner": "pair",
+        "price": "v1",
+        "basis": "optimal",
+        "upper": 10074999,
+        "v0_called": false,
+        "record_sha256": "36536b7213b0c06965b19518ada419bb9d8c1ae2f61e0e4df514008808dc6c59",
+        "specialist": "pair",
+        "passes": 1
+      },
+      "compare": {
+        "score": 10074999,
+        "ceiling": 10100400,
+        "strategy": "compare_pair_optimal",
+        "digest": "dc5166ad29d9bee4829ba2e0287bf1ea4eac51accc0e87de95ed33933347c137",
+        "winner": "pair",
+        "price": "v0",
+        "basis": "optimal",
+        "upper": 10074999,
+        "v0_called": true,
+        "record_sha256": "8bdf6e1ac16a6ff4f13f4d5716e8bc3008ccd3da94095aa31ddec061f39ad2c9",
+        "specialist": "pair",
+        "passes": 1
+      },
+      "known_optimum": 10074999,
+      "profile": "stress",
+      "seed": null,
+      "case": "pair_7303"
+    },
+    {
+      "input_sha256": "ce5bf782bc98b36476fa43c4c6b952b112f4266cc5c1f6e3ef3c198dea779203",
+      "seconds": {
+        "compare": 0.0345401,
+        "v0": 0.0235248,
+        "v1": 0.0058903,
+        "guard": 0.010734
+      },
+      "verification_s": {
+        "v0": 0.0015972,
+        "v1": 0.0022362,
+        "guard": 0.0132033,
+        "compare": 0.0112177
+      },
+      "v0": {
+        "score": 100,
+        "ceiling": 198,
+        "strategy": "greedy__lp_ok_mip_done_done",
+        "digest": "debd4d713b4062889eef15077b0bdf370bd16607044bbeae6b82f3d0f1ea1ff4"
+      },
+      "v1": {
+        "score": 198,
+        "ceiling": 198,
+        "strategy": "menu_mip_done",
+        "digest": "fb9de2af5f56715ca47d5560b6e7bdbeb6a43812bd9a3b5735ba47342fdab37e"
+      },
+      "guard": {
+        "score": 198,
+        "ceiling": 198,
+        "strategy": "guard_v1_optimal",
+        "digest": "f9ea35b643388461e0e72e788ef46dd95b1ab8e02507c6cea6c4e2dd536af244",
+        "winner": "v1",
+        "price": "v1",
+        "basis": "optimal",
+        "upper": 198,
+        "v0_called": false,
+        "record_sha256": "e0fa289f42fad093bb1a1b53c019d825134570b2df63d29369c255fe03fa4a62",
+        "specialist": null,
+        "passes": 0
+      },
+      "compare": {
+        "score": 198,
+        "ceiling": 198,
+        "strategy": "compare_v1_optimal",
+        "digest": "6c83e5f64beff00023934dd1195714810f54d568fbf98a47e58c6a313399a00b",
+        "winner": "v1",
+        "price": "v0",
+        "basis": "optimal",
+        "upper": 198,
+        "v0_called": true,
+        "record_sha256": "52205854b3ff6d7a03360a739d6a582d04d9bb93ee6e4ff9d4a37751f8fcd083",
+        "specialist": null,
+        "passes": 0
+      },
+      "known_optimum": 198,
+      "profile": "stress",
+      "seed": null,
+      "case": "ties_7304"
+    },
+    {
+      "input_sha256": "b1c504a7e899fe2cb1501490f3e208ab6a70cb74ecaa0d73a0230b1c1444362b",
+      "seconds": {
+        "v0": 0.0242905,
+        "v1": 0.0443434,
+        "guard": 0.0674168,
+        "compare": 0.1058045
+      },
+      "verification_s": {
+        "v0": 0.0022952,
+        "v1": 0.001666,
+        "guard": 0.0145611,
+        "compare": 0.0225487
+      },
+      "v0": {
+        "score": 5200000,
+        "ceiling": 10100861,
+        "strategy": "greedy__lp_ok_mip_done_done",
+        "digest": "26d6a5feb42e6f1f86a7fd389984b0b1e135c011fe57d88e272d5fb7ef84bc4f"
+      },
+      "v1": {
+        "score": 5200000,
+        "ceiling": 10100861,
+        "strategy": "lp__staff_integral_mip_done_done",
+        "digest": "6f334391ef70a80409c90bb15f82ffcb20e0c14aa194e7c3dc08131a58b7da9d"
+      },
+      "guard": {
+        "score": 10074999,
+        "ceiling": 10100861,
+        "strategy": "guard_pair_optimal",
+        "digest": "e8be27beb7f0221a07a39313d0747af29510ed57c6298403c06152419181985c",
+        "winner": "pair",
+        "price": "v1",
+        "basis": "optimal",
+        "upper": 10074999,
+        "v0_called": false,
+        "record_sha256": "0f6da035f6a63e7031793b8e9c0c1c3544b01839a923c2c756249b493b8c832c",
+        "specialist": "pair",
+        "passes": 1
+      },
+      "compare": {
+        "score": 10074999,
+        "ceiling": 10100861,
+        "strategy": "compare_pair_optimal",
+        "digest": "788b6a19f89792966a81b29efb58a42fc670da181169a9ae5bc1ef39cc1531de",
+        "winner": "pair",
+        "price": "v0",
+        "basis": "optimal",
+        "upper": 10074999,
+        "v0_called": true,
+        "record_sha256": "09bef1d98306b55c4baeb098c492500e056bda06c759f1e0b73df69d614c5856",
+        "specialist": "pair",
+        "passes": 1
+      },
+      "known_optimum": 10074999,
+      "profile": "stress",
+      "seed": null,
+      "case": "pair_7304"
+    }
+  ]
+}

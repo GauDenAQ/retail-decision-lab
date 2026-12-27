@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <meta name="referrer" content="no-referrer">
+  <title>Thực hành lập lịch liên hệ · Retail Decision Lab</title>
+  <link rel="stylesheet" href="./app.css">
+  <script defer src="./cases.js"></script>
+  <script defer src="./model.js"></script>
+  <script defer src="./app.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Đến phần thực hành</a>
+  <header>
+    <div class="wrap top">
+      <a class="brand" href="../" aria-label="Mở Retail Decision Lab"><span class="logo" aria-hidden="true"><i></i><i></i><i></i></span>Retail Decision Lab <span class="index">P01</span></a>
+      <nav aria-label="Các phần"><a href="#compare">So lịch</a><a href="#records">Từng khách</a><a href="#lab">Thử điều kiện</a></nav>
+    </div>
+  </header>
+  <main class="wrap" id="main">
+    <div class="heading row">
+      <div>
+        <h1>Lập lại lịch liên hệ</h1>
+        <p class="muted">Mỗi khách nhận tối đa một đề xuất trong 30 ngày. Quỹ, lượt liên hệ và thời gian gọi đều có giới hạn.</p>
+      </div>
+      <span class="chip" id="mode">Ba hồ sơ mẫu</span>
+    </div>
+    <p class="notice">Mô phỏng độc lập • dữ liệu giả lập • chưa được VietinBank xác nhận</p>
+    <noscript>Hãy bật JavaScript để xem và kiểm tra lịch.</noscript>
+    <div id="tabs" class="samples" role="group" aria-label="Chọn hồ sơ mẫu">
+      <button id="exchange" type="button" aria-pressed="false">
+        <span class="number">01</span><span><strong>Đổi một lấy hai</strong><small>1.000 khách · Bài tập về quỹ</small></span>
+      </button>
+      <button id="combined" type="button" aria-pressed="false">
+        <span class="number">02</span><span><strong>Ca trực thiếu người</strong><small>80 khách · Có mã bị chặn</small></span>
+      </button>
+      <button id="open" type="button" aria-pressed="false">
+        <span class="number">03</span><span><strong>Khi cận còn mở</strong><small>1.000 khách · Tắt tìm dự phòng</small></span>
+      </button>
+    </div>
+    <p id="invalid" class="alert" role="alert" hidden></p>
+    <div id="result" hidden>
+      <div class="meta row" id="overview" tabindex="-1">
+        <span id="source"></span>
+        <span>Đơn vị tiền · đồng dự báo trong 30 ngày</span>
+      </div>
+      <section class="snapshot" aria-labelledby="headline">
+        <div class="verdict">
+          <div class="row"><h2 id="headline"></h2><span id="status" class="chip"></span></div>
+          <div class="score" id="score"></div>
+          <div id="impact"></div>
+          <dl class="duo">
+            <div><dt>Cận chung</dt><dd id="upper"></dd></div>
+            <div><dt>Cách cận</dt><dd id="gap"></dd></div>
+          </dl>
+        </div>
+        <div class="story">
+          <h2 id="question"></h2>
+          <p id="insight"></p>
+          <div id="chart"></div>
+          <a id="jump" href="#records">Xem khách thay đổi ↓</a>
+        </div>
+      </section>
+      <p id="interrupt" class="alert" role="status" hidden></p>
+      <section id="exercise" class="panel resources" hidden>
+        <h3>Thử tìm thêm trong 5 giây</h3>
+        <p id="lesson" class="note"></p>
+        <button type="button" id="preset">Nạp lại mẫu và đặt 5 giây</button>
+        <details id="independent" hidden>
+          <summary>Phép kiểm độc lập trên đúng hồ sơ này</summary>
+          <p>Quy hoạch động đã loại được mọi lịch có điểm từ 1.400.955 đồng trở lên. Điểm 1.400.954 đồng của mẫu đã là mức cao nhất theo mô hình. Đây là bằng chứng bổ sung sau khi chạy. Hồ sơ ban đầu vẫn giữ mã 3 và khoảng cách 141 đồng.</p>
+          <p class="hint note">Kiểm lại ba mẫu bằng Python tại thư mục gốc dự án.</p>
+          <code>python -B -S -X utf8 -m quality.scheduling_cli_review --check</code>
+        </details>
+      </section>
+      <section id="compare">
+        <div class="row sectiontitle"><h2>So ba cách lập lịch</h2><span class="hint">Chọn một lịch để xem nguồn lực và từng khách.</span></div>
+        <div class="methods" id="methods" role="group" aria-label="Chọn lịch để phân tích">
+          <button id="choose-v0" type="button" aria-pressed="false"></button>
+          <button id="choose-v3" type="button" aria-pressed="false"></button>
+          <button id="choose-screen" type="button" aria-pressed="false"></button>
+        </div>
+        <p class="hint note" id="comparison"></p>
+        <details class="sheet">
+          <summary>Cận riêng, phí và bằng chứng kiểm tra</summary>
+          <div class="inside">
+            <p id="proof"></p>
+            <div class="scroll" role="region" aria-label="Chi tiết ba lịch, cuộn ngang để đọc" tabindex="0">
+              <table>
+                <thead><tr><th scope="col">Đại lượng</th><th scope="col">v0</th><th scope="col">v3</th><th scope="col">Kiểm giá</th></tr></thead>
+                <tbody id="numbers"></tbody>
+              </table>
+            </div>
+            <p id="signal" class="hint"></p>
+            <p class="hint">Python kiểm chứng thư số nguyên trước khi tạo dữ liệu xem. Trình duyệt kiểm lại ràng buộc và sổ phí. Dấu đề dùng để đối chiếu giữa hai lần chạy.</p>
+            <code id="hash"></code>
+            <button type="button" id="download">Tải tóm tắt JSON</button>
+          </div>
+        </details>
+        <div class="resources panel">
+          <div class="row"><h3 id="allocation"></h3><a href="#lab">Thử giảm quỹ hoặc hạn mức ↓</a></div>
+          <div class="gauges" id="gauges"></div>
+          <p id="oldcontext" class="hint"></p>
+          <details><summary id="personnel"></summary><div id="workers"></div></details>
+        </div>
+      </section>
+      <section id="records">
+        <div class="row sectiontitle">
+          <h2 id="recordTitle">Từng khách trước và sau</h2>
+          <label class="inline">Mốc so sánh
+            <select id="reference"><option value="prior" id="oldoption">Lịch cũ trước biến động</option><option value="v0">v0 cùng điều kiện</option></select>
+          </label>
+        </div>
+        <p class="hint" id="events"></p>
+        <p class="hint">P02 · Gói dịch vụ &nbsp; / &nbsp; P03 · Tái tục tiền gửi &nbsp; / &nbsp; P04 · Rà soát hạn mức &nbsp; / &nbsp; NV · Nhân viên</p>
+        <div class="split">
+          <div class="panel ledger">
+            <div class="filters">
+              <label>Mã khách
+                <input id="lookup" type="search" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="Tất cả">
+              </label>
+              <label>Điều kiện
+                <select id="filter">
+                  <option value="all">Tất cả khách</option><option value="edits">Khác mốc so sánh</option>
+                  <option value="active">Có trong lịch đang xem</option><option value="calls">Có cuộc gọi</option>
+                  <option value="blocked">Mã bị chặn</option><option value="kept">Giữ nguyên</option>
+                  <option value="added">Thêm vào</option><option value="changed">Đổi đề xuất</option>
+                  <option value="moved">Đổi người gọi</option><option value="dropped">Bỏ liên hệ</option>
+                </select>
+              </label>
+            </div>
+            <div class="row hint"><span id="count" role="status"></span><button class="bare" type="button" id="clear">Xóa bộ lọc</button></div>
+            <div id="cols" class="choice cols" aria-hidden="true"></div>
+            <div id="rows" role="group" aria-label="Chọn mã khách"></div>
+            <div class="row pages">
+              <button type="button" id="prev">← Trước</button><span id="page"></span><button type="button" id="next">Sau →</button>
+            </div>
+          </div>
+          <article class="panel detail" aria-label="Phân tích khách đã chọn">
+            <div id="client"></div>
+            <div id="alternatives">
+              <h3>Nếu chỉ đổi khách này?</h3>
+              <p class="hint">Tạm trả lại nguồn lực của khách đang xem. Giữ nguyên tất cả khách khác.</p>
+              <label class="stack">Phương án thử<select id="offer"></select></label>
+              <div id="trial" role="status"></div>
+            </div>
+          </article>
+        </div>
+        <p class="hint note">Phí tính theo lịch cũ, tối đa một phí mỗi khách. Bỏ liên hệ mất 600 đồng, đổi đề xuất 200 đồng, đổi người cho cùng cuộc gọi 50 đồng. Mã bị chặn phải loại khỏi lịch và được miễn phí. Mô hình không ghi nhận lịch sử đồng ý liên hệ. Mã khách và nhân viên bắt đầu từ 0.</p>
+      </section>
+      <section id="lab">
+        <h2 class="sectiontitle">Thử điều kiện mới</h2>
+        <div class="work panel">
+          <fieldset id="inputs">
+            <legend class="hint">Thay đổi thông số để kiểm tra sức chứa.</legend>
+            <label class="stack">Kịch bản
+              <select id="scenario">
+                <option value="exchange">Đổi một lấy hai</option><option value="initial">Lập lịch lần đầu</option>
+                <option value="steady">Không có biến động</option><option value="absence">Một nhân viên vắng</option>
+                <option value="withdrawals">Chặn 10% mã khách</option><option value="contraction">Thay đổi quỹ (mặc định 75%)</option>
+                <option value="combined">Vắng người, chặn mã và thay đổi quỹ</option>
+              </select>
+            </label>
+            <div class="fields">
+              <label>Quy mô<select id="profile"><option value="smoke">80 khách</option><option value="small">1.000 khách</option></select></label>
+              <label>Hạt giả lập<input id="seed" type="number" min="13601" max="13699" step="1" required></label>
+              <label>Tìm thêm (giây)<input id="seconds" type="number" min="0" max="30" step="1" required></label>
+            </div>
+            <label class="range">Quỹ so với gốc <output id="fundsLabel" for="funds"></output>
+              <input type="range" id="funds" min="0" max="100" step="1">
+            </label>
+            <label class="range">Lượt mỗi kênh so với gốc <output id="slotsLabel" for="slots"></output>
+              <input type="range" id="slots" min="0" max="100" step="1">
+            </label>
+            <p class="hint">Hạt 13601–13699. Mốc 0–30 giây chỉ áp dụng cho bước tìm dự phòng. Tỷ lệ quỹ thay thế mặc định của kịch bản. Mỗi hạn mức được làm tròn xuống.</p>
+            <div class="actions"><button type="button" id="reset">Đặt lại theo hồ sơ</button><button id="run" type="button" class="primary" hidden>Chạy trên máy</button></div>
+          </fieldset>
+          <div class="practice">
+            <h3 id="testTitle">Kiểm tra lịch hiện tại</h3>
+            <div id="preview" role="status"></div>
+            <p id="runStatus" role="status" class="hint"></p>
+            <details open>
+              <summary>Lệnh tạo và kiểm tra lịch</summary>
+              <p class="hint">Chạy tại thư mục gốc dự án với Python đã cài thư viện. Nếu thư mục đích đã tồn tại, đổi tên ở cả hai lệnh.</p>
+              <code id="command"></code>
+              <code id="verify"></code>
+              <button id="copy" type="button">Sao chép hai lệnh</button>
+              <span class="hint" id="copied" role="status"></span>
+            </details>
+          </div>
+        </div>
+      </section>
+    </div>
+    <p id="loading" role="status">Đang kiểm tra dữ liệu mẫu…</p>
+  </main>
+  <footer class="wrap">
+    <p>Mô phỏng độc lập • dữ liệu giả lập • chưa được VietinBank xác nhận</p>
+    <p>Điểm là dự báo trong mô hình. P04 chỉ xếp cuộc gọi rà soát. Trang không gửi liên hệ, phê duyệt tín dụng hay sử dụng phản hồi tương lai.</p>
+  </footer>
+</body>
+</html>

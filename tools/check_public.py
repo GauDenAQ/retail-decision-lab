@@ -47,7 +47,7 @@ def links():
         ROOT / f for f in ["README.md", "GUIDE.md", "FINAL.md", "NOTICE.md", "RESEARCH.md", "CONTRACT.md"]
     ]
     for directory in ["commercial", "projects", "training", "reports", "research", "docs", "runs",
-                      "studies", "quality", "evidence", "pilots", "adaptive", "repair", "dispatch", "desk", "impact", "publication", "tools/offline", "tools/portable_catalog", "tools/windows"]:
+                      "studies", "quality", "evidence", "pilots", "adaptive", "repair", "dispatch", "desk", "impact", "scheduling_app", "schedule_web", "publication", "tools/offline", "tools/portable_catalog", "tools/windows"]:
         sources += [
             p
             for p in (ROOT / directory).rglob("*.md")
@@ -98,5 +98,7 @@ if __name__ == "__main__":
     check_package(ROOT / "reports/dispatch/slides/Dispatch_Brief.pptx")
     check_package(ROOT / "reports/impact/slides/Impact_Brief.pptx")
     check_package(ROOT / "reports/impact/word/Impact_Review.docx")
+    check_package(ROOT / "reports/scheduling/slides/Scheduling_Brief.pptx")
+    check_package(ROOT / "reports/scheduling/word/Scheduling_Review.docx")
     site()
     links()

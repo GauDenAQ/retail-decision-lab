@@ -1,0 +1,162 @@
+{
+  "context": {
+    "absent": [
+      3
+    ],
+    "base_budget": 132000,
+    "base_capacity": [
+      8,
+      12,
+      13
+    ],
+    "blocked": 4,
+    "budget": 105600,
+    "capacity": [
+      8,
+      12,
+      13
+    ],
+    "n": 80,
+    "offers": 178,
+    "prior_contacts": 18,
+    "prior_score": 159804,
+    "staff": 4
+  },
+  "decision": {
+    "affected": 0,
+    "bound_sources": [
+      "v3",
+      "screen"
+    ],
+    "edits": [],
+    "gap": 0,
+    "improvement": 0,
+    "method": "v0",
+    "score": 133179,
+    "tied": [
+      "v0",
+      "v3",
+      "screen"
+    ],
+    "upper": 133179
+  },
+  "degraded": false,
+  "disclaimer": "Mô phỏng độc lập • dữ liệu giả lập • chưa được VietinBank xác nhận",
+  "exit_code": 0,
+  "methods": {
+    "screen": {
+      "changed_vs_v0": 0,
+      "changes": {
+        "added": 4,
+        "changed": 2,
+        "dropped": 0,
+        "kept": 13,
+        "moved": 0,
+        "withdrawn": 3
+      },
+      "contacts": 19,
+      "delta_vs_v0": 0,
+      "gap": 0,
+      "gap_to_shared_upper": 0,
+      "gross": 133579,
+      "minutes": 0,
+      "penalty": 400,
+      "price_upper": 133987,
+      "reserve": 105546,
+      "score": 133179,
+      "upper": 133179,
+      "usage": [
+        0,
+        6,
+        13
+      ],
+      "worker_minutes": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "v0": {
+      "changed_vs_v0": 0,
+      "changes": {
+        "added": 4,
+        "changed": 2,
+        "dropped": 0,
+        "kept": 13,
+        "moved": 0,
+        "withdrawn": 3
+      },
+      "contacts": 19,
+      "delta_vs_v0": 0,
+      "gap": 808,
+      "gap_to_shared_upper": 0,
+      "gross": 133579,
+      "minutes": 0,
+      "penalty": 400,
+      "price_upper": 133987,
+      "reserve": 105546,
+      "score": 133179,
+      "upper": 133987,
+      "usage": [
+        0,
+        6,
+        13
+      ],
+      "worker_minutes": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "v3": {
+      "changed_vs_v0": 0,
+      "changes": {
+        "added": 4,
+        "changed": 2,
+        "dropped": 0,
+        "kept": 13,
+        "moved": 0,
+        "withdrawn": 3
+      },
+      "contacts": 19,
+      "delta_vs_v0": 0,
+      "gap": 0,
+      "gap_to_shared_upper": 0,
+      "gross": 133579,
+      "minutes": 0,
+      "penalty": 400,
+      "price_upper": 133987,
+      "reserve": 105546,
+      "score": 133179,
+      "upper": 133179,
+      "usage": [
+        0,
+        6,
+        13
+      ],
+      "worker_minutes": [
+        0,
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "problem_sha256": "5e24c21e371576d1f7c60b2045211677e91dd0ca61fe6436d5de843d82eaaa0a",
+  "recipe": {
+    "budget_pct": 80,
+    "capacity_pct": 100,
+    "profile": "smoke",
+    "scenario": "combined",
+    "seconds": 5,
+    "seed": 13601
+  },
+  "signals": {
+    "screen": "screened",
+    "v3": "complete"
+  },
+  "unit": "đồng dự báo trong 30 ngày",
+  "version": "dispatch-case-1"
+}

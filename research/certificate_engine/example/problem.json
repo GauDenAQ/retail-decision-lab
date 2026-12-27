@@ -1,0 +1,14 @@
+{
+  "n": 2,
+  "budget": 5000,
+  "capacity": [1, 1, 0],
+  "staff": [{"region": 0, "skills": [0, 1, 2], "minutes": 60}],
+  "offers": [
+    {"client": 0, "product": 0, "region": 0, "channel": 0, "minutes": 12, "gain": 4800, "reserve": 3000},
+    {"client": 0, "product": 0, "region": 0, "channel": 1, "minutes": 0, "gain": 3100, "reserve": 700},
+    {"client": 1, "product": 2, "region": 0, "channel": 0, "minutes": 20, "gain": 5000, "reserve": 3000}
+  ],
+  "prior": [[0, 0]],
+  "blocked": [],
+  "penalties": [600, 200, 50]
+}

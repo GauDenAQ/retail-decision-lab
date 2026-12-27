@@ -2,7 +2,7 @@
 
 [![Validation](https://github.com/GauDenAQ/retail-decision-lab/actions/workflows/validation.yml/badge.svg)](https://github.com/GauDenAQ/retail-decision-lab/actions/workflows/validation.yml)
 
-**[Mở phòng thực hành](https://gaudenaq.github.io/retail-decision-lab/) · [Tra cứu 16 dự án](https://gaudenaq.github.io/retail-decision-lab/#projects) · [Tải dữ liệu](https://github.com/GauDenAQ/retail-decision-lab/releases/download/v2.4.0/portfolio-100.zip) · [Đọc sổ tay](GUIDE.md) · [English](#english)**
+**[Mở phòng thực hành](https://gaudenaq.github.io/retail-decision-lab/) · [Lập lại lịch P01](https://gaudenaq.github.io/retail-decision-lab/scheduling/) · [Tra cứu 16 dự án](https://gaudenaq.github.io/retail-decision-lab/#projects) · [Tải dữ liệu](https://github.com/GauDenAQ/retail-decision-lab/releases/download/v2.4.0/portfolio-100.zip) · [Đọc sổ tay](GUIDE.md) · [English](#english)**
 
 Mở [P13](https://gaudenaq.github.io/retail-decision-lab/#evidence/P13/9001/baseline) và đổi lịch định kỳ sang lịch nạp có dự phòng. Cùng 180 máy ATM, cùng nhu cầu, cùng phương án đề xuất. Vì sao từ thắng cả năm lượt lại thành thua cả năm?
 
@@ -32,6 +32,7 @@ Bản kiểm thử dùng Python 3.10. Nhấn Ctrl+C để dừng. [Sổ tay](GUI
 
 | Tình huống | Thao tác | Kết quả để kiểm |
 |---|---|---|
+| [Lập lại lịch](https://gaudenaq.github.io/retail-decision-lab/scheduling/) | Chọn Đổi một lấy hai và giảm quỹ xuống 99% | Hai đề xuất cần 101 triệu đồng, vượt quỹ mới 1,01 triệu. [Giải lại trên máy](scheduling_app/web/README.md) |
 | [Giữ chân](https://gaudenaq.github.io/retail-decision-lab/impact/) | Chọn 8801, mô hình T, ghim rồi tăng quỹ 4.000 đồng | Dự báo tăng 1.621 đồng nhưng kỳ vọng theo mô phỏng giảm 11.417 đồng. [Cách chấm](quality/impact_frontier/README.md) |
 | [Điều phối](https://gaudenaq.github.io/retail-decision-lab/desk/) | Chọn 3701 và Kết hợp | 60 mã vào danh sách chặn. 16 việc đã xếp phải hủy. [Ai thực sự còn quyền liên hệ?](desk/README.md) |
 | [Xếp ca](https://gaudenaq.github.io/retail-decision-lab/studio/#queueing/shift/reference) | Chuyển đỉnh nhu cầu sớm hai giờ rồi đổi lịch đối chứng | Kết quả bình quân so với lịch tối ưu cũ là +310,48 hồ sơ đúng hạn/ngày. Với đối chứng cũng được đổi ca, mức chênh còn −1,13. [Thiết kế](studies/queueing/PROTOCOL.md) |
@@ -77,6 +78,7 @@ python -m publication.portal
 | Decision Studio | [Word](reports/studio/Decision_Studio.docx) | [PowerPoint](reports/studio/Decision_Studio.pptx) | [1.200 lượt](evidence/REPORT.md) |
 | Độ bền khi dự báo sai | [Word](reports/adaptive/word/Adaptive_Review.docx) | [PowerPoint](reports/adaptive/slides/Adaptive_Brief.pptx) | [1.500 lượt](adaptive/REPORT.md) |
 | Điều phối lại | [Word](reports/dispatch/word/Dispatch_Review.docx) | [PowerPoint](reports/dispatch/slides/Dispatch_Brief.pptx) | [400 tình huống](dispatch/evidence/REPORT.md) |
+| Lập lại lịch P01 | [Word](reports/scheduling/word/Scheduling_Review.docx) | [PowerPoint](reports/scheduling/slides/Scheduling_Brief.pptx) | [30 đề chiến dịch và 33 đề dựng tay](research/scheduling/INDEX.md) |
 | Giữ chân khách hàng | [Word](reports/impact/word/Impact_Review.docx) | [PowerPoint](reports/impact/slides/Impact_Brief.pptx) | [100 danh mục mới](research/uplift/README.md) |
 
 - **Học và trình bày** theo [lộ trình bốn tuần](training/README.md), [bài tự chấm](training/starter/README.md) và [hướng dẫn ghi CV](training/PORTFOLIO.md).
