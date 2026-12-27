@@ -1,0 +1,229 @@
+{
+  "archive_timings": {
+    "all_seconds": 35.1671,
+    "count": 128,
+    "max_peak_mib": 109.4336,
+    "reused": 32
+  },
+  "cluster_post_hoc": {
+    "common_mean": 24998.017667,
+    "independent_mean": 37546.954151,
+    "mean_shortfall": 4844.966742,
+    "p_loss": 0.259082,
+    "p_loss_above_half": [
+      19701,
+      19703,
+      19705,
+      19712,
+      19714,
+      19721,
+      19730
+    ],
+    "p_tie": 0.137182,
+    "p_win": 0.603736,
+    "positive_mean_p_loss_above_half": [
+      19701,
+      19703,
+      19705,
+      19714
+    ],
+    "reversals": [
+      19712,
+      19721,
+      19730
+    ]
+  },
+  "counts": {
+    "all_method_items": 74496,
+    "checked_records": 128,
+    "observations": 600,
+    "planning_calls": 96,
+    "prices": 18624,
+    "screen_items": 18624,
+    "search_accepted": 769,
+    "search_checked": 169207,
+    "search_truncated": 0,
+    "staff_values": 1568
+  },
+  "manifest_sha256": "f5ab6de45225bb7fbedc9c6d37a999f104bfeb2624f0b6265498ef87cf0aa59c",
+  "notice": "Mô phỏng độc lập • dữ liệu giả lập • chưa được VietinBank xác nhận",
+  "risk_table_sha256": "e2586aa04e79b185377fb5dc9d3e02742f6f9f41fc065709c85b55a0d78e8465",
+  "scenarios": {
+    "absence": {
+      "bound_met": {
+        "baseline": 0,
+        "candidate": 0,
+        "p07": 0,
+        "reference": 1,
+        "screen": 1
+      },
+      "expected_delta": 23066.75761,
+      "from_screening": 4160.166667,
+      "mean_minus": {
+        "baseline": 654266.0,
+        "p07": 49968.6,
+        "reference": 19881.466667,
+        "screen": 15721.3
+      },
+      "mean_without_fee": {
+        "change_fee": 20681.466667,
+        "late_fee": 20459.7,
+        "owner_fee": 19881.466667,
+        "queue_fee": 19081.466667
+      },
+      "nominal_delta": -7312.566667,
+      "paired": {
+        "best_seed": 19707,
+        "descriptive_ci95": [
+          -40.452406,
+          39803.38574
+        ],
+        "losses": 8,
+        "max": 191182,
+        "mean": 19881.466667,
+        "min": -71727,
+        "n": 30,
+        "sd": 53351.879126,
+        "ties": 8,
+        "wins": 14,
+        "worst_seed": 19727
+      },
+      "wins_with_more_guarded": 0,
+      "wins_with_more_queued": 0
+    },
+    "base": {
+      "bound_met": {
+        "baseline": 0,
+        "candidate": 0,
+        "p07": 0,
+        "reference": 0,
+        "screen": 0
+      },
+      "expected_delta": 39155.777181,
+      "from_screening": 8954.566667,
+      "mean_minus": {
+        "baseline": 501101.866667,
+        "p07": 225580.7,
+        "reference": 47041.1,
+        "screen": 38086.533333
+      },
+      "mean_without_fee": {
+        "change_fee": 42241.1,
+        "late_fee": 49508.166667,
+        "owner_fee": 46441.1,
+        "queue_fee": 46241.1
+      },
+      "nominal_delta": -16222.966667,
+      "paired": {
+        "best_seed": 19709,
+        "descriptive_ci95": [
+          20361.954019,
+          73720.245981
+        ],
+        "losses": 9,
+        "max": 218223,
+        "mean": 47041.1,
+        "min": -67244,
+        "n": 30,
+        "sd": 71448.065136,
+        "ties": 1,
+        "wins": 20,
+        "worst_seed": 19712
+      },
+      "wins_with_more_guarded": 0,
+      "wins_with_more_queued": 1
+    },
+    "cluster": {
+      "bound_met": {
+        "baseline": 0,
+        "candidate": 0,
+        "p07": 0,
+        "reference": 0,
+        "screen": 0
+      },
+      "expected_delta": 37546.954151,
+      "from_screening": -3248.066667,
+      "mean_minus": {
+        "baseline": 635917.0,
+        "p07": 185482.133333,
+        "reference": 18508.766667,
+        "screen": 21756.833333
+      },
+      "mean_without_fee": {
+        "change_fee": 17708.766667,
+        "late_fee": 17672.666667,
+        "owner_fee": 19708.766667,
+        "queue_fee": 18775.433333
+      },
+      "nominal_delta": -12149.733333,
+      "paired": {
+        "best_seed": 19725,
+        "descriptive_ci95": [
+          4928.778939,
+          32088.754395
+        ],
+        "losses": 8,
+        "max": 117899,
+        "mean": 18508.766667,
+        "min": -48420,
+        "n": 30,
+        "sd": 36367.875059,
+        "ties": 6,
+        "wins": 16,
+        "worst_seed": 19721
+      },
+      "wins_with_more_guarded": 1,
+      "wins_with_more_queued": 1
+    },
+    "slowdown": {
+      "bound_met": {
+        "baseline": 0,
+        "candidate": 0,
+        "p07": 0,
+        "reference": 0,
+        "screen": 0
+      },
+      "expected_delta": 37546.954151,
+      "from_screening": 1234.4,
+      "mean_minus": {
+        "baseline": 606766.533333,
+        "p07": 202737.5,
+        "reference": 39751.2,
+        "screen": 38516.8
+      },
+      "mean_without_fee": {
+        "change_fee": 38351.2,
+        "late_fee": 34252.133333,
+        "owner_fee": 40951.2,
+        "queue_fee": 38684.533333
+      },
+      "nominal_delta": -12149.733333,
+      "paired": {
+        "best_seed": 19709,
+        "descriptive_ci95": [
+          12180.382412,
+          67322.017588
+        ],
+        "losses": 8,
+        "max": 219834,
+        "mean": 39751.2,
+        "min": -88139,
+        "n": 30,
+        "sd": 73836.005554,
+        "ties": 3,
+        "wins": 19,
+        "worst_seed": 19714
+      },
+      "wins_with_more_guarded": 0,
+      "wins_with_more_queued": 0
+    }
+  },
+  "solvers": {
+    "lp_finished": 96,
+    "mip_finished": 94,
+    "mip_limit": 2,
+    "p07_FEASIBLE": 64,
+    "p07_OPTIMAL": 32
+  },
+  "unit": "đồng mô phỏng / ca"
+}

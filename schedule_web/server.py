@@ -12,6 +12,7 @@ from urllib.parse import urlsplit
 import webbrowser
 
 from impact.web import Handler as Impact
+from schedule_web import shift
 from scheduling_app.rules import BadConfig, config
 from workbench.web import SOLVING, TYPES, unique
 
@@ -21,10 +22,13 @@ UI = ROOT / "docs" / "scheduling"
 ASSETS = ("index.html", "app.css", "app.js", "cases.js", "model.js")
 RECIPE = frozenset(("seed", "profile", "scenario", "budget_pct", "capacity_pct", "seconds"))
 API = "/api/scheduling/run"
+SHIFT = "/api/shift/run"
 STATIC = {
     "stress": ("index.html", "stress.css", "data.js", "app.js"),
     "practice": ("index.html", "practice.css", "exercises.js", "model.js", "app.js"),
     "reserve": ("index.html", "app.css", "data.js", "model.js", "app.js"),
+    "shift": ASSETS,
+    "appointments": ("index.html", "app.css", "signals.js", "model.js", "outcomes.js", "app.js"),
 }
 
 
@@ -37,14 +41,15 @@ def parse(data):
     return config(**request)
 
 
-def solve(recipe):
+def compute(recipe, *, is_shift=False):
     """Use fresh thread limits without mutating the HTTP process or its environment."""
     env = os.environ.copy()
     for k in ("OMP_NUM_THREADS", "MKL_NUM_THREADS", "OPENBLAS_NUM_THREADS", "NUMEXPR_NUM_THREADS"):
         env[k] = "1"
     creation = {"creationflags": subprocess.CREATE_NO_WINDOW} if os.name == "nt" else {}
+    command = ["schedule_web.shift", "--solve"] if is_shift else ["schedule_web.worker"]
     reply = subprocess.run(
-        [sys.executable, "-B", "-X", "utf8", "-m", "schedule_web.worker"],
+        [sys.executable, "-B", "-X", "utf8", "-m", *command],
         cwd=ROOT, env=env, check=True, timeout=90,
         input=json.dumps(recipe, allow_nan=False).encode(),
         stdout=subprocess.PIPE, stderr=subprocess.PIPE, **creation,
@@ -52,10 +57,19 @@ def solve(recipe):
     if len(reply.stdout) >= 4 * 1024**2:
         raise ValueError("Oversized response")
     body = json.loads(reply.stdout, object_pairs_hook=unique)
+    if is_shift:
+        if type(body) is not dict:
+            raise ValueError("Expected a shift record")
+        shift.verify_result(body, recipe, audit=False)
+        return reply.stdout
     if (type(body) is not dict or body.keys() != {"summary", "problem", "plans"}
             or body["summary"]["recipe"] != recipe):
         raise ValueError("Response mismatch")
     return reply.stdout
+
+
+def solve(recipe):
+    return compute(recipe)
 
 
 class Handler(Impact):
@@ -90,7 +104,7 @@ class Handler(Impact):
         for section in STATIC:
             if raw_path == "/"+section or raw_path.startswith("/"+section+"/"):
                 return self.auxiliary(section, raw_path)
-        if not self.path.startswith(("/scheduling", "/api/scheduling")):
+        if not self.path.startswith(("/scheduling", "/api/scheduling", "/api/shift")):
             return super().do_GET()
         if not self.allowed():
             return self.fail(403, "Chỉ dùng trên máy này.")
@@ -111,10 +125,12 @@ class Handler(Impact):
         return self.respond(200, file.read_bytes(), TYPES[file.suffix])
 
     def do_POST(self):
-        if not self.path.startswith(("/api/scheduling", "/scheduling")):
+        if not self.path.startswith(("/api/scheduling", "/scheduling", "/api/shift", "/shift")):
             return super().do_POST()
-        if (not self.allowed() or self.path != API or len(self.headers.get_all("Origin", [])) != 1
-                or self.headers.get_all("X-RDL-Request", []) != ["schedule"]):
+        is_shift = self.path == SHIFT
+        request_type = "shift" if is_shift else "schedule"
+        if (not self.allowed() or self.path not in (API, SHIFT) or len(self.headers.get_all("Origin", [])) != 1
+                or self.headers.get_all("X-RDL-Request", []) != [request_type]):
             return self.fail(403, "Chỉ nhận yêu cầu từ trang lập lịch trên máy này.")
         try:
             size = self.headers.get_all("Content-Length", [])
@@ -126,14 +142,14 @@ class Handler(Impact):
             data = self.rfile.read(int(size[0]))
             if len(data) != int(size[0]):
                 raise ValueError
-            recipe = parse(data)
+            recipe = shift.parse(data) if is_shift else parse(data)
         except (ValueError, TypeError, BadConfig, OSError, RecursionError):
-            return self.fail(400, "Kiểm tra sáu thông số của kịch bản.")
+            return self.fail(400, "Kiểm tra tình huống, hạt và quy mô." if is_shift else "Kiểm tra sáu thông số của kịch bản.")
         if not SOLVING.acquire(blocking=False):
             return self.fail(409, "Hãy chờ lượt đang tính kết thúc.")
         try:
             try:
-                payload = solve(recipe)
+                payload = compute(recipe, is_shift=True) if is_shift else solve(recipe)
             finally:
                 SOLVING.release()
         except subprocess.TimeoutExpired:

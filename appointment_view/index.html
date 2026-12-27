@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file:; connect-src 'none'; img-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Chi phí giữ hẹn · P07 · Retail Decision Lab</title>
+<link rel="stylesheet" href="app.css">
+<script defer src="signals.js"></script>
+<script defer src="model.js"></script>
+<script defer src="outcomes.js"></script>
+<script defer src="app.js"></script>
+</head>
+<body>
+<a class="skip" href="#settings">Đến phần chọn ca</a>
+<header>
+  <div class="wrap bar">
+    <a class="brand" id="home" href="../"><b>R</b> Retail Decision Lab</a>
+    <nav aria-label="Điều hướng"><a id="shift" href="../shift/">Đổi lịch giữa ca</a><a href="#forecast">Bốn lịch</a><a href="#guide">Cách tính</a></nav>
+  </div>
+</header>
+<main class="wrap" id="work">
+  <div class="intro">
+    <p class="brow">P07 &nbsp; / &nbsp; Điều phối tại quầy</p>
+    <h1>Đổi lịch có đáng không?</h1>
+    <p>Đặt mức tổn thất giả định cho mỗi hẹn bị hủy hoặc bắt đầu quá trễ. Xem khi nào nên giữ lịch theo hạn hẹn, rồi chốt lựa chọn trước khi biết kết quả.</p>
+  </div>
+  <div class="notice">Mô phỏng độc lập • dữ liệu giả lập • chưa được VietinBank xác nhận</div>
+  <noscript>Cần bật JavaScript để so sánh các lịch.</noscript>
+  <p id="error" role="alert" hidden></p>
+  <section id="settings" class="panel picker" aria-label="Chọn tình huống và quy tắc">
+    <label>Ca mẫu<select id="seed"></select></label>
+    <label>Tín hiệu lúc chốt<select id="signal"></select></label>
+    <label>Chậm cho phép<select id="delay"></select></label>
+    <label>Quy tắc chọn<select id="rule"></select></label>
+    <button type="button" id="reset" class="outline">Đặt lại</button>
+  </section>
+  <p id="prompt" class="caption"></p>
+  <div id="screen" hidden>
+    <div class="desk">
+      <section class="panel simulator" aria-labelledby="feeTitle">
+        <div class="spread">
+          <div><p class="brow">01 &nbsp; / &nbsp; Giả định</p><h2 id="feeTitle">Chi phí một hẹn bất lợi</h2></div>
+          <label class="numeric"><input id="fee" type="number" min="0" max="20000000" step="1" value="14000" inputmode="numeric" aria-label="Chi phí bổ sung, đồng mỗi hẹn" aria-describedby="feeHelp"> đồng</label>
+        </div>
+        <div class="slider">
+          <input id="slider" type="range" min="0" max="20000" value="14000" step="1" aria-label="Đổi phí giả định mỗi hẹn">
+          <div class="spread"><span>0</span><span id="endPrice">20.000</span></div>
+        </div>
+        <div class="spread presets">
+          <div class="switch" role="group" aria-label="Mức phí mẫu">
+            <button type="button" id="zero">0</button><button type="button" id="six">6.000</button><button type="button" id="fourteen">14.000</button>
+          </div>
+          <button id="zoom" type="button" class="link">Xem toàn dải</button>
+        </div>
+        <p id="feeHelp" class="caption">Nhập số nguyên đến 20.000.000 đồng. Khoản trừ thêm có thể trùng chi phí cũ. Không thu của khách.</p>
+        <p id="validation" role="alert" hidden></p>
+        <figure aria-labelledby="titleChart">
+          <figcaption id="titleChart">Lợi thế kỳ vọng so với lịch theo hạn hẹn</figcaption>
+          <div id="chart"></div>
+          <p id="chartHelp" class="caption"></p>
+        </figure>
+      </section>
+      <section class="outlook" aria-labelledby="advice">
+        <p class="brow">Lúc chốt &nbsp; / &nbsp; Phút 125</p>
+        <h2 id="advice"></h2>
+        <p id="reason"></p>
+        <div class="callout" aria-live="polite" aria-atomic="true">
+          <span id="metric"></span><strong id="gain"></strong>
+          <span>đồng mô phỏng mỗi ca · sau khoản trừ thêm</span>
+        </div>
+        <dl id="pair"></dl>
+        <p id="band"></p>
+        <a class="action" href="#commit">Chọn lịch để kiểm chứng ↓</a>
+      </section>
+    </div>
+    <section class="panel switches" aria-labelledby="priceTitle">
+      <h2 id="priceTitle">Mốc nào làm đổi lịch?</h2>
+      <div id="turns"></div>
+      <p class="caption">Thử hai mức phí nguyên hai phía của từng mốc. Trường hợp hòa ưu tiên theo hạn hẹn, theo thời lượng, phân lại P07, rồi vá lịch cũ.</p>
+    </section>
+    <section class="panel" id="forecast" aria-labelledby="plansTitle">
+      <div class="spread">
+        <div><p class="brow">02 &nbsp; / &nbsp; Dự báo cả ca</p><h2 id="plansTitle">So sánh bốn lịch có sẵn</h2></div>
+        <div class="switch" role="group" aria-label="Mô hình dự báo đang xem"><button id="viewI">Độc lập</button><button id="viewC">Chung vùng</button></div>
+      </div>
+      <p id="lawInfo"></p>
+      <div class="scroll" tabindex="0" role="region" aria-label="So sánh kỳ vọng"><table id="projected"></table></div>
+      <p id="upper" class="caption"></p>
+      <div id="commit" class="commit">
+        <label>Lịch bạn chốt<select id="manual"></select></label>
+        <button id="reveal" aria-controls="after" aria-expanded="false">Chốt và xem kết quả</button>
+      </div>
+      <p class="caption" id="lockInfo">Đổi ca, tín hiệu, ngưỡng, quy tắc, phí hoặc lịch bạn chọn sẽ đóng kết quả. Đổi mô hình trong bảng chỉ thay cách đọc dự báo.</p>
+    </section>
+    <section class="panel" id="after" aria-labelledby="observedTitle" hidden>
+      <p class="brow">03 &nbsp; / &nbsp; Sau khi chấm</p>
+      <div class="spread">
+        <h2 id="observedTitle" tabindex="-1">Điều gì đã xảy ra?</h2>
+        <div class="switch" id="variants" role="group" aria-label="Kết quả của cùng tín hiệu chậm" hidden>
+          <button id="actualI">Chậm độc lập</button><button id="actualC">Chậm chung vùng</button>
+        </div>
+      </div>
+      <p id="actualHelp"></p>
+      <div id="receipt" aria-live="polite"></div>
+      <div class="scroll" tabindex="0" role="region" aria-label="Kết quả cùng một ca"><table id="actual"></table></div>
+      <p class="caption" id="ceiling"></p>
+      <div class="divider"></div>
+      <h2>Quy tắc này qua 30 ca</h2>
+      <p id="scope"></p>
+      <div class="stats" id="totals"></div>
+      <p id="risk"></p>
+      <div class="spread detailBar"><label>Lọc kết quả<select id="filter">
+        <option value="all">Cả 30 ca</option><option value="loss">Thua sau điều chỉnh</option><option value="win">Thắng sau điều chỉnh</option><option value="tie">Hòa sau điều chỉnh</option>
+        <option value="trade">Tăng tiền và tăng hẹn bất lợi</option><option value="reverse">Trái dấu dự báo</option>
+      </select></label><span id="rowCount" role="status"></span></div>
+      <div class="scroll records" tabindex="0" role="region" aria-label="Danh sách các ca"><table id="list"></table></div>
+      <p class="caption">Chọn mã ca để thử lại từ lúc chốt. Lọc chỉ thay đổi các dòng chi tiết. Mỗi hàng ghép cùng một ca với lịch theo hạn hẹn.</p>
+      <button type="button" id="hide" class="outline">Đóng kết quả và thử lại ↑</button>
+    </section>
+  </div>
+  <section id="guide" aria-labelledby="guideTitle">
+    <p class="brow">Góc thực hành</p><h2 id="guideTitle">Cách đọc chi phí giữ hẹn</h2>
+    <p>Thử một ca ở ngưỡng 30 phút và phí 14.000 đồng. Dự đoán trước khi mở kết quả.</p>
+    <div class="lessons" role="group" aria-label="Bài thực hành">
+      <button class="outline" id="try19710">19710 · Tìm mốc đổi lịch</button>
+      <button class="outline" id="try19725">19725 · So sánh bốn lịch</button>
+      <button class="outline" id="try19719">19719 · Kiểm dự báo</button>
+    </div>
+    <div class="two">
+      <div><h3>Hẹn nào bị ảnh hưởng?</h3>
+      <p>Chỉ xét hẹn ban đầu chưa bắt đầu ở phút 125. Hủy hoặc bắt đầu muộn <strong>hơn</strong> ngưỡng tính một lần. Đúng ngưỡng vẫn được chấp nhận. Hồ sơ mới và hẹn đã bắt đầu được loại khỏi số đếm. Điểm tiền vẫn tính cả ca.</p>
+      <p>Điểm tiền đã trừ phí hoàn tất trễ hạn, chuyển chủ, thay hẹn và tồn. Điểm điều chỉnh bằng điểm tiền trừ số hẹn bất lợi nhân phí giả định. Hai mức 6.000 và 14.000 lấy từ các hệ số thay hẹn và tồn trong mô phỏng.</p></div>
+      <div><h3>Vì sao phải thử hai mô hình?</h3>
+      <p>Mỗi việc nhanh hơn 5 phút, đúng dự kiến hoặc chậm 5 phút với xác suất 20%, 60%, 20%. Nhiễu có thể độc lập theo việc hoặc giống nhau trong một vùng. Việc đang làm chỉ xét các khả năng chưa kết thúc khi chốt.</p>
+      <p>Với từng lịch, tính lợi thế kỳ vọng so với lịch theo hạn hẹn ở hai mô hình, rồi giữ số thấp hơn. Quy tắc <strong>thận trọng</strong> chọn lịch có số này cao nhất. Luôn được giữ đối chứng nên lợi thế này ít nhất bằng 0. Từng ca vẫn có thể thua. Hai quy tắc khác tối đa hóa kỳ vọng theo một mô hình.</p></div>
+    </div>
+    <details><summary>Bốn lịch và hai giới hạn so sánh</summary>
+      <p>Theo hạn hẹn dùng thời lượng danh nghĩa và hạn hoàn tất. Theo thời lượng tìm cách cải thiện kỳ vọng. Phân lại P07 dùng mục tiêu ban đầu. Vá lịch cũ giữ hẹn rồi bổ sung việc. Mỗi lựa chọn dùng nguyên một lịch đã lưu, không xếp lại từng hồ sơ.</p>
+      <p>Nếu biết quy luật thời lượng, người chọn có thể lấy kỳ vọng cao nhất trong bốn lịch. Nếu còn biết trước kết quả, người đó có thể lấy điểm thực hiện tốt nhất của cả bốn. Hai giới hạn so sánh khác nhau và không chứng nhận tối ưu với mọi lịch khả thi.</p>
+    </details>
+    <details><summary>Mẫu và cách kiểm lại</summary>
+      <p>30 hạt phát triển từ 19701 đến 19730. Mỗi hạt tạo bốn tình huống từ ba tín hiệu. Khi chậm thêm 5 phút, cả hai đường mô phỏng dùng cùng quyết định. Không coi bốn tình huống là bốn mẫu độc lập.</p>
+      <p>Đây là hậu kiểm sau khi đã xem dữ liệu phát triển, chưa xác nhận ngoài mẫu. Dữ liệu kết quả nằm trong gói tĩnh để dùng ngoại tuyến. Trang chỉ đọc phần đó sau khi bạn chốt. Các phép so sánh quyết định dùng phân số, số hiển thị có thể làm tròn.</p>
+      <p>Trong kho mã, xem <code>quality/appointment_cost/README.md</code> và chạy <code>python -B -m quality.appointment_cost --check</code>.</p>
+      <p id="digest" class="caption"></p>
+    </details>
+  </section>
+</main>
+<footer><div class="wrap bar"><a href="../shift/" id="returnShift">← Đổi lịch giữa ca</a><a href="#work">Về đầu trang ↑</a></div></footer>
+</body></html>
