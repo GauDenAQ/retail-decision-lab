@@ -121,6 +121,12 @@ jobs:
       - run: python -B -S -X utf8 -m roster_view.build --check
       - run: python -B -m pytest -q roster_view
       - run: node --test roster_view/test_model.cjs
+      - run: python -B -S -X utf8 -m reports.scale_study.check
+      - run: python -B -S -X utf8 -m reports.scale_study.word.evidence
+      - run: node reports/scale_study/slides/evidence.mjs
+      - run: python -B -S -X utf8 -m scale_view.publish --check
+      - run: python -B -m pytest -q scale_view
+      - run: node --test scale_view/test_view.cjs
       - run: python -m publication.evidence --check
       - run: python -m publication.claims --check --replay-examples
       - run: python -m publication.portal
