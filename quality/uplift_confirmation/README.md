@@ -84,6 +84,18 @@ Số người có hiệu xác suất âm khác số người mất hoạt độn
 
 **Kiểm sáu trạng thái quan sát.** Cho một người, m = 120, e = (0,35, 0,15, 0,50), p = (0,40, 0,59, 0,46), q = (0,80, 0,20, 0,95), R chọn 1 và T chọn 2. Tính lần lượt ba cách phân công và hai nhãn. Nếu A = 1, Y = 1 thì xác suất là 0,0885. Phần đóng góp IPW bằng 808, AIPW bằng 558. Cộng cả sáu trạng thái theo đúng xác suất cho cùng kỳ vọng 120 × (0,59 − 0,46) + 8 = 23,60. Phương sai lần lượt bằng 69.644,64 và 40.741,44. Thay p bằng (0,40, 0,10, 0,05) và q bằng (0,80, 1, 1), hai phương sai đổi thành 11.004 và 113.724. Dự báo phụ sai nhiều có thể làm AIPW nhiễu hơn. [Mã bài tập](lesson.py) in bảng và kiểm các đẳng thức.
 
+## RDL-112 · Đối chiếu dự báo giữa các nền tảng
+
+Chữ ký `forecasts_sha256` gốc nhận diện chính xác biểu diễn nhị phân, kể cả bit cuối của mỗi xác suất. [Bộ kiểm](forecasts.py) đọc [bảng dự báo Windows](forecasts-win310.f64.gz) để tách hai câu hỏi. Có khôi phục đúng bằng chứng gốc không? Khi tính lại ở một môi trường khác, sai số nằm ở đâu và có đổi quyết định không?
+
+- Bảng được tái tạo hậu nghiệm bằng hệ số đã lưu trên Windows, Python 3.10.7, NumPy 2.2.6, SciPy 1.15.3, OpenBLAS Haswell một luồng. Tất cả 100 chữ ký phải khớp hồ sơ xác nhận trước khi xuất. Không huấn luyện lại, thay hệ số, thay dữ liệu xác nhận hay thay khóa nghiên cứu.
+- Tệp gzip dài 8.291.145 byte, SHA-256 `cbb4bef82b3952abd420aa885ea08aea1ca110bbed12a81cdff06772d71569b5`. Bộ đọc kiểm kích thước và dấu trước khi mở đúng một luồng gzip, giới hạn đầu ra 12.732.842 byte. Mỗi hạt ghi mã hạt, số dòng, dấu đầu vào, dấu dự báo rồi bốn ma trận `constant`, `T`, `R`, `nuisance` theo thứ tự khách và ba nhánh. Các giá trị là float64 little-endian nguyên bit. Mọi nền tảng phải khôi phục đúng dấu từng hạt từ bảng này.
+- Trên Windows, dự báo tính tại chỗ vẫn phải khớp dấu gốc từng bit. Ở các nền tảng khác, kiểm từng ô trên cùng khách và nhánh. Mọi lợi ích dự báo T và R làm tròn tới đồng, thứ tự rủi ro, nhóm hiệu chỉnh xác suất, hành động của cả năm chính sách và điểm tối ưu nguyên phải giữ nguyên. Các bước chọn và chấm luôn dùng dự báo tại chỗ. Việc so với bảng không thay giá trị tính lại.
+
+**Cận số học.** Đặt u = 2⁻⁵³, γ = 16u/(1 − 16u) và B là tổng trị tuyệt đối tám tích của một dòng đặc trưng với hệ số tương ứng. Dành 16 phép nhân và cộng làm tròn cho mỗi tích vô hướng, nên so hai phép tính dùng cận 2γB. Đạo hàm sigmoid không vượt 1/4. Dùng ngưỡng γB/2 + 16u cho T và dự báo phụ. Phần 16u là dự phòng kỹ thuật cho hàm sơ cấp và phép chia ở hai phía, không phải bảo đảm cho mọi thư viện toán. Với R, cộng vào cận của xác suất nền phần 2γB + 4u(1+B) dùng hệ số chênh lệch. Phép cắt về [0,1] không khuếch đại sai số. Dự báo hằng phải khớp tuyệt đối. Ngưỡng lớn nhất trên hồ sơ này nhỏ hơn 7,4 × 10⁻¹⁵. Dù lệch ít hơn, nếu đổi quyết định, mức tiền hoặc nhóm hiệu chỉnh thì kiểm vẫn thất bại.
+
+**Thử tách lỗi thư viện.** Trên cùng máy Windows, đổi riêng lõi tính OpenBLAS từ Haswell sang Nehalem rồi gọi trực tiếp phép so từng ô trong bộ nhớ cho toàn bộ 100 hạt. Không hạt nào còn khớp chữ ký dự báo tính tại chỗ. Có 143.940 trên 1.590.684 giá trị khác nhau, lớn nhất 3,33 × 10⁻¹⁶. Tất cả quyết định và phép kiểm kết quả vẫn đạt. Đây là phép thử chênh lệch thuật toán tính số thực trên Windows. Kết luận về Ubuntu phải dựa trên lượt CI của đúng phiên bản. Các [ca hồi quy](test_forecasts.py) kiểm cả sai lệch một bước biểu diễn, thay tệp, thay một dòng, sai chữ ký đã tính lại và biến động nhỏ làm lệch một quyết định rời rạc.
+
 ## Chạy lại
 
 Từ gốc phiên bản chứa [nghiên cứu](../../research/uplift/README.md), dùng Python 3.10 và các gói khóa của dự án. Không cần tải dữ liệu khác. Không dùng lệnh tạo kết quả mới để thay bằng chứng đã có.
@@ -93,13 +105,14 @@ $env:PYTHONDONTWRITEBYTECODE = $env:PYTHONUTF8 = '1'
 $env:OPENBLAS_NUM_THREADS = $env:OMP_NUM_THREADS = $env:MKL_NUM_THREADS = '1'
 $env:NUMEXPR_NUM_THREADS = $env:BLIS_NUM_THREADS = $env:VECLIB_MAXIMUM_THREADS = '1'
 python -B -m quality.uplift_confirmation.lesson
+python -B -m quality.uplift_confirmation.forecasts
 python -B -m pytest -p no:cacheprovider -q quality/uplift_confirmation
 python -B -m quality.uplift_confirmation.review --check
 ```
 
 Khi dùng PowerShell tại máy chưa kích hoạt môi trường, thay `python` bằng đường dẫn tới trình thông dịch của môi trường dự án. Bộ kiểm từ chối nếu bộ sinh dân số được nhập từ thư mục mã khác. [Đầu vào](inputs.py) kiểm khóa trước và sau. [Lệnh đầy đủ](review.py) so lại cả [kết quả](results.json) và chỉ đọc bằng chứng. Tùy chọn `--write` chỉ phục vụ tạo tệp kết quả kiểm lần đầu, từ chối ghi đè.
 
-Cả ba lệnh trả mã 0 trên Python 3.10.7. [23 phép thử](test_review.py) gồm vét cạn bài toán đến 5 người, hai mô hình số, ca đồng hạng, 9 cặp hành động, kiểm ba hạt đầu, giữa và cuối, cùng thay quyết định, dự báo, phạt, thống kê, giá trị và mã băm trong bộ nhớ. Lệnh kiểm đủ 100 hạt mất 30,58 giây trên máy thử, CPU 29,94 giây, bộ nhớ làm việc đỉnh 123,28 MiB, mỗi thư viện số một luồng. Không suy rộng thành bảo đảm hiệu năng.
+Ở vòng trước, [23 phép thử](test_review.py) gồm vét cạn bài toán đến 5 người, hai mô hình số, ca đồng hạng, 9 cặp hành động, kiểm ba hạt đầu, giữa và cuối, cùng thay quyết định, dự báo, phạt, thống kê, giá trị và mã băm trong bộ nhớ. RDL-112 bổ sung 11 phép thử và kiểm các quyết định trên đủ 100 danh mục. Cả 34 phép thử đạt trên Windows Python 3.10.7. Không suy rộng thành bảo đảm hiệu năng.
 
 Đây là kiểm tra chéo trong cùng dự án. Dùng chung bộ sinh dân số, NumPy và SciPy nên có thể bỏ sót lỗi chung ở các tầng đó. Đã kiểm tính nhất quán giữa giao thức, đầu vào, quyết định có thể tái tạo và kết quả. Không xác nhận hiệu quả thực địa hoặc cho phép triển khai trên người thật.
 

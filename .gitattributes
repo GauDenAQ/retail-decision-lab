@@ -5,6 +5,7 @@
 *.png binary
 *.jpg binary
 *.zip binary
+*.gz binary
 reports/scale/** -text whitespace=cr-at-eol
 reports/reviews/** -text whitespace=cr-at-eol
 reports/extended/reviews/** -text whitespace=cr-at-eol

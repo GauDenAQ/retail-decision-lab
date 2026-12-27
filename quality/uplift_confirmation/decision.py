@@ -4,7 +4,8 @@ from scipy.special import expit
 from scipy.optimize import root
 
 from .inputs import GRID, need, same
-from .panel import FEES, signature
+from .forecasts import check
+from .panel import FEES
 
 
 def envelope(values, budget, trace=True):
@@ -159,6 +160,6 @@ def decide(x, fit, selected, record):
             actions["ratio"] = ratios(scores,x.budget)
     same(opt, record["opt_vnd"], "Target integer optimum")
     same({m:"".join(str(v) for v in a) for m,a in actions.items()},record["actions"],"Policies")
-    need(signature(dict(forecasts, nuisance=nuisance)) == record["forecasts_sha256"], "Forecasts")
+    check(x,record,dict(forecasts, nuisance=nuisance))
     return actions, forecasts, nuisance
 
