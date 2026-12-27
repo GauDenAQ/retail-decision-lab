@@ -1,0 +1,25 @@
+{
+  "disclaimer": "Mô phỏng độc lập • dữ liệu giả lập • chưa được VietinBank xác nhận",
+  "source_sha256_lf": {
+    "projects/P12/design.py": "0b2b3a1ccee19fa01834b24c8278c4aea5bcc4cf78c0d7b8149a452ba706d0de",
+    "projects/P12/model.py": "3ba536e87e2009d268f3668919da45da0edee80014b3d5a4de5eb32cbc85ccb6",
+    "quality/trial_review/p12.py": "2535f576cc7fbe28da7a6277a669def4e4dcdfa2e0885cadab0c1ea333d0a14c",
+    "quality/trial_review/panel.py": "10a52b68b421023b8da50c2da23a23afe7386be10d85b64e4b2d9d78162b4c99",
+    "quality/trial_review/paths.py": "7bb5f89a62d1a849348f05660888ed03b52a98752a2ffbf027b48f6d8da2354b",
+    "research/sequential/development.json": "a8955cb28f105fef58ee2358bfa0b94de37458954ac4675f02991f6cf7d31c97",
+    "research/trial_revision/PROTOCOL.md": "ba2006675258ea26a2e753a13b3ea7deeac60a428f93f86349b35de2de828b81",
+    "research/trial_revision/__init__.py": "ac556d100c6cec3ed678cfcac51d210cfb0df4b023179cee823c7b71f22dd2db",
+    "research/trial_revision/__main__.py": "28cae121160a44ffd0d4d4387afb040e06428c28fbe904fa7396e2b50f10adcc",
+    "research/trial_revision/corrected.json": "7b6fe706e1c36a3cb830bd615921b241b58d11c3163e5a7c600ee920b6c30801",
+    "research/trial_revision/correction.py": "6603b63ad7e4dcec8f9724a8b345d59b6f2aaa68e923829f063eb1caf79442ff",
+    "research/trial_revision/demo.py": "4e9c7735d6df62d990e02a8d391fd90d9c9f7c62a279eb3a842f489fb06e12b1",
+    "research/trial_revision/drift.json": "8069a8662f33abd0ad714317c59f016e2a108fb437417556316848c19273b209",
+    "research/trial_revision/drift.py": "092ddca2ffcc1bc6d66b23ee10ecd9ddc3445d32a8ac69e8c3d7d47bebc6107e",
+    "research/trial_revision/forged.json": "cef5ecc6f0ba817c56525522613cb5f3350da0bbd99787940bcd49364de4cd77",
+    "research/trial_revision/golden.json": "f9b341f1e2de37c8e19713182ed5f04bdd39f7a5525c4add00807e544263c772",
+    "research/trial_revision/limits.py": "88c96cf304351c9b2a98551027f3838626b389ec28af01e587e2aa99b69a80a4",
+    "research/trial_revision/records.py": "22e3793ea623cd830c9e702c5723bb1af87502a63e57aff25a4848c5b3e9aa4a",
+    "research/trial_revision/test_trial_revision.py": "15e93f7e820ea8ca8a29f9520e749c7ac866100ea3ba70ea51a312a5ec23128a",
+    "src/retail_lab/engine.py": "b2db9f9d4f88092d885472bb3655c886018013cfc3fffa9a7d364c3ba7227519"
+  }
+}

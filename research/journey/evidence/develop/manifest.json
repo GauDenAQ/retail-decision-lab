@@ -1,0 +1,70 @@
+{
+  "audit_max_s": 0.045852800001739524,
+  "audit_mean_s": 0.02954966874949605,
+  "command": "python -B -m research.journey.cli develop",
+  "cpu_s": 3.046875,
+  "disclaimer": "Mô phỏng độc lập • dữ liệu giả lập • chưa được VietinBank xác nhận",
+  "ended_utc": "2026-12-27T05:22:12.597147+00:00",
+  "errors": 0,
+  "exit": 0,
+  "max_record_bytes": 24800,
+  "peak_wset_bytes": 101023744,
+  "policies": 384,
+  "pool_threads": [
+    1,
+    1
+  ],
+  "python": "3.10.7",
+  "records": 48,
+  "run_max_s": 0.043397100002039224,
+  "run_mean_s": 0.024961029167570814,
+  "sample": "develop",
+  "scale": [
+    {
+      "audit_s": 0.011341300007188693,
+      "caps": [
+        33,
+        33
+      ],
+      "n": 80,
+      "record_hash": "7850eb46f7b39ab790b4c5d47f4a5fb76c197c28044e5247b0e7af62a9e27429",
+      "run_s": 0.008770000000367872,
+      "score": 5,
+      "size_bytes": 13571
+    },
+    {
+      "audit_s": 0.02800000000570435,
+      "caps": [
+        75,
+        75
+      ],
+      "n": 180,
+      "record_hash": "bf6279957856384dcd9f895b6a6e280eaa2113aa47d757bd11b56ca6df806879",
+      "run_s": 0.02632280001125764,
+      "score": 4,
+      "size_bytes": 24481
+    },
+    {
+      "audit_s": 0.12399159999040421,
+      "caps": [
+        208,
+        208
+      ],
+      "n": 500,
+      "record_hash": "bf887442f64cfa22c69598a55159ab1c79cfbeda88bc144b5e55cfcf12f50d12",
+      "run_s": 0.12704170000506565,
+      "score": 21,
+      "size_bytes": 60017
+    }
+  ],
+  "seal": null,
+  "sha256_lf": {
+    "days.csv": "1b0a0b1875b4509bce237876ee0edb773c9ff348c8566ad1dec306f5eaf6d587",
+    "metrics.csv": "ffe8052778e993d1a5b31e3481838fb40b9d5c63aee3009bf5344d39376a02f9",
+    "summary.json": "4e71aa926d470a466c8e72e7c9aee0de1d42ce04825c35071c08c529bd289e55"
+  },
+  "source": "b1baf5dd7e7b0da171b4ac4bc0da38112061f51ce5303b618c583c72bc26b24f",
+  "started_utc": "2026-12-27T05:22:09.503757+00:00",
+  "system": "Windows",
+  "wall_s": 3.092187100002775
+}

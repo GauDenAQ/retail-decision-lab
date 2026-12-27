@@ -2,7 +2,7 @@
 
 [![Validation](https://github.com/GauDenAQ/retail-decision-lab/actions/workflows/validation.yml/badge.svg)](https://github.com/GauDenAQ/retail-decision-lab/actions/workflows/validation.yml)
 
-**[Mở Decision Studio](https://gaudenaq.github.io/retail-decision-lab/studio/) · [Thử độ bền](https://gaudenaq.github.io/retail-decision-lab/adaptive/) · [Tự xếp lịch](https://gaudenaq.github.io/retail-decision-lab/studio/sandbox/) · [16 bài toán](https://gaudenaq.github.io/retail-decision-lab/#results) · [Tải bản phát hành](https://github.com/GauDenAQ/retail-decision-lab/releases)**
+**[Điều phối lại](https://gaudenaq.github.io/retail-decision-lab/desk/) · [Mở Decision Studio](https://gaudenaq.github.io/retail-decision-lab/studio/) · [Thử độ bền](https://gaudenaq.github.io/retail-decision-lab/adaptive/) · [Tự xếp lịch](https://gaudenaq.github.io/retail-decision-lab/studio/sandbox/) · [16 bài toán](https://gaudenaq.github.io/retail-decision-lab/#results) · [Tải bản phát hành](https://github.com/GauDenAQ/retail-decision-lab/releases)**
 
 **Mô phỏng độc lập • dữ liệu giả lập • chưa được VietinBank xác nhận**
 
@@ -10,7 +10,7 @@ Khi nào một thuật toán phức tạp thua một quy tắc đơn giản? Th�
 
 ## Mở và chạy
 
-- **Xem ngay** trên web hoặc tải `Lab-offline-v2.1.zip` trong [bản phát hành](https://github.com/GauDenAQ/retail-decision-lab/releases). Giải nén rồi mở `index.html`. Hai ví dụ chạy trong trình duyệt, các thí nghiệm lớn đọc số liệu đã lưu.
+- **Xem ngay** trên web hoặc tải `Lab-offline-v2.2.zip` trong [bản phát hành](https://github.com/GauDenAQ/retail-decision-lab/releases). Giải nén rồi mở `index.html`. Bạn có thể chọn và đối chiếu sáu lịch trên 12 tình huống. Các thí nghiệm lớn dùng số liệu đã lưu.
 - **Tự giải lại trên Windows x64** bằng bản mã nguồn. Giải nén vào thư mục có quyền ghi. Khi chưa có môi trường Python, chạy [Setup_Lab.cmd](Setup_Lab.cmd) một lần với kết nối mạng. Sau đó mở [Open_Lab.cmd](Open_Lab.cmd). Xem [thành phần được tải và giới hạn](tools/windows/README.md).
 - **Học và bảo vệ kết quả** với [Word 10 trang](reports/studio/Decision_Studio.docx), [15 slide có ghi chú](reports/studio/Decision_Studio.pptx), [ba bài tự chấm](training/labs/README.md) và [hướng dẫn thuyết trình](reports/studio/slides/README.md).
 
@@ -24,6 +24,28 @@ py -3.10 -m venv .venv
 ```
 
 Trên Linux chạy `python3.10 -m venv .venv`, `source .venv/bin/activate`, `python -m pip install -r requirements.lock` rồi `python studio.py serve --port 0`. Nếu trình duyệt chưa mở, xem địa chỉ 127.0.0.1 được in ra. Dừng bằng Ctrl+C. Trên Windows thay `python` dưới đây bằng `.\.venv\Scripts\python.exe` hoặc `.\.local\win313\python.exe` tương ứng. Chỉ dùng dữ liệu giả lập.
+
+## Điều phối lại một lịch 30 ngày
+
+[Word 10 trang](reports/dispatch/word/Dispatch_Review.docx) · [PowerPoint 16 trang có ghi chú](reports/dispatch/slides/Dispatch_Brief.pptx) · [So kết quả giữa hai phiên bản Python](quality/dispatch_portability/README.md)
+
+[Thử chốt hoặc dừng lịch](https://gaudenaq.github.io/retail-decision-lab/desk/) · [Hướng dẫn ba phút](desk/README.md) · [Kiểm lại 2.400 kết quả](dispatch/README.md)
+
+Mở danh mục **3701**, chọn **Kết hợp**. Một người vắng, quỹ giảm 20% và 60 khách rút quyền liên hệ. So sánh sáu lịch trước khi mở kết quả cuối kỳ. Lịch tính phí thay đổi hơn lịch xây lại **8.422 đồng** theo dự báo, rồi kém **7.277 đồng** sau chấm. Bản cài trên máy cho phép tự đặt tình huống và mở lại những lượt đã lưu.
+
+Ở [thí nghiệm riêng trên 100 danh mục](dispatch/evidence/REPORT.md), chênh lệch trung bình so với đối chứng mạnh nhất chọn trước khi chấm là **+6.995,57 đồng cho cả 1.000 khách trong 30 ngày**. Khoảng tin cậy 95% từ +3.274,73 đến +10.716,41 đồng. Trong 138/400 tình huống, điểm kế hoạch tăng nhưng kết quả cuối kỳ giảm. Giá trị trung bình đổi dấu khi thay giả định phí. Đây là lý do cần kiểm chứng chi phí trước khi thử ngoài mô phỏng.
+
+```sh
+python -m desk
+python -m desk.receipt rdl-3701-combined-candidate.json
+python -m dispatch.publication verify
+```
+
+Dừng máy chủ bằng Ctrl+C trước lệnh tiếp theo. Thay tên biên nhận bằng đường dẫn tới tệp JSON đã tải. Lệnh kiểm công bố ở trên đọc bảng tổng hợp. [Hướng dẫn phát lại](dispatch/README.md) mô tả cách dùng kho quyết định gốc.
+
+## Đọc lại các kết quả đã được sửa
+
+[Sổ đính chính](research/ERRATA.md) tách lỗi đo lường khỏi kết quả thua đối chứng. Xem [phiếu dừng lô P09](commercial/operations/REPORT.md), tìm lý do [thay đổi cách ghép dòng tiền P11](research/customer_revision/README.md) hoặc chạy `python -m tools.trial --seed 42` để kiểm tra cả tính khả thi lẫn tuyên bố tối ưu của P12.
 
 ## Khi dự báo đổi chiều
 

@@ -1,0 +1,71 @@
+{
+  "disclaimer": "Mô phỏng độc lập • dữ liệu giả lập • chưa được VietinBank xác nhận",
+  "scope": "Windows, strict raw noise comparison",
+  "source_sha256_lf": {
+    "projects/P12/design.py": "0b2b3a1ccee19fa01834b24c8278c4aea5bcc4cf78c0d7b8149a452ba706d0de",
+    "projects/P12/model.py": "3ba536e87e2009d268f3668919da45da0edee80014b3d5a4de5eb32cbc85ccb6",
+    "quality/trial_review/p12.py": "2535f576cc7fbe28da7a6277a669def4e4dcdfa2e0885cadab0c1ea333d0a14c",
+    "quality/trial_review/panel.py": "10a52b68b421023b8da50c2da23a23afe7386be10d85b64e4b2d9d78162b4c99",
+    "quality/trial_review/paths.py": "7bb5f89a62d1a849348f05660888ed03b52a98752a2ffbf027b48f6d8da2354b",
+    "research/sequential/development.json": "a8955cb28f105fef58ee2358bfa0b94de37458954ac4675f02991f6cf7d31c97",
+    "research/trial_revision/PROTOCOL.md": "ba2006675258ea26a2e753a13b3ea7deeac60a428f93f86349b35de2de828b81",
+    "research/trial_revision/__init__.py": "ac556d100c6cec3ed678cfcac51d210cfb0df4b023179cee823c7b71f22dd2db",
+    "research/trial_revision/__main__.py": "028b9c2287b7e526950488543107314b4e955b7f0414a6b8a3d63e38012a2821",
+    "research/trial_revision/corrected.json": "7b6fe706e1c36a3cb830bd615921b241b58d11c3163e5a7c600ee920b6c30801",
+    "research/trial_revision/correction.py": "6603b63ad7e4dcec8f9724a8b345d59b6f2aaa68e923829f063eb1caf79442ff",
+    "research/trial_revision/demo.py": "4e9c7735d6df62d990e02a8d391fd90d9c9f7c62a279eb3a842f489fb06e12b1",
+    "research/trial_revision/drift.json": "8069a8662f33abd0ad714317c59f016e2a108fb437417556316848c19273b209",
+    "research/trial_revision/drift.py": "b0f5419fe52dac3708c7b090dba30acb33d076d5906a6f57f8609fac59303a72",
+    "research/trial_revision/forged.json": "cef5ecc6f0ba817c56525522613cb5f3350da0bbd99787940bcd49364de4cd77",
+    "research/trial_revision/golden.json": "f9b341f1e2de37c8e19713182ed5f04bdd39f7a5525c4add00807e544263c772",
+    "research/trial_revision/limits.py": "af1dd2c0b2acfb0f97a8b46e6838c6f2ba24fcafb95fd08fc8700464cb742e60",
+    "research/trial_revision/records.py": "16971dd8d0428112e3e5424226fa288b01aefa75a49bab823833527e3ba8e0e5",
+    "research/trial_revision/test_trial_revision.py": "39502f40dadc3cce8e4c17f7419a7e200d33d1c9cadfbb6561ad863a35d446b7",
+    "src/retail_lab/engine.py": "b2db9f9d4f88092d885472bb3655c886018013cfc3fffa9a7d364c3ba7227519",
+    "quality/portability/values.py": "ad784d9f837e1130778fbcb59d5ac07f6be7137b678bd165f76376b47a48fb96",
+    "quality/trial_revision_review/test_rdl86.py": "c086683056c41ddafdcd1635e2808a0e24f041ba95955bda8f2a20cca6368aaa",
+    "quality/trial_revision_review/oracle.py": "1996a2c7ca163f549d866e92f0c9f0a2c0d4054e829d6c414e03571426550795",
+    "quality/trial_revision_review/p12_oracle.py": "f84c990d11628e7d9979021a63c84739621d19da6b527805797342b9e8008022",
+    "quality/trial_revision_review/commands.py": "c8c74eef3f193ba6d4546114d578ff9c0e1b70b5542baa71ce5557a87dd835b2"
+  },
+  "results": [
+    {
+      "python": "3.10.7",
+      "tests": 32,
+      "passed": 32,
+      "failed": 0,
+      "pytest_seconds": 27.2,
+      "pytest_exit": 0,
+      "commands_exit": 0,
+      "child_codes": [
+        0,
+        1,
+        1,
+        0,
+        0,
+        0
+      ],
+      "diagnose_before": 27,
+      "diagnose_after": 0
+    },
+    {
+      "python": "3.13.17",
+      "tests": 32,
+      "passed": 32,
+      "failed": 0,
+      "pytest_seconds": 32.5,
+      "pytest_exit": 0,
+      "commands_exit": 0,
+      "child_codes": [
+        0,
+        1,
+        1,
+        0,
+        0,
+        0
+      ],
+      "diagnose_before": 27,
+      "diagnose_after": 0
+    }
+  ]
+}
