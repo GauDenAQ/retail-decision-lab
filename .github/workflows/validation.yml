@@ -29,7 +29,27 @@ jobs:
           cache: pip
           cache-dependency-path: requirements.lock
       - run: python -m pip install -r requirements.lock
-      - run: python -m pytest -q ${{ matrix.suite }}
+      - if: matrix.suite == 'research'
+        name: Rebuild nine small P01 cases with the default numerical libraries
+        run: python -B -m quality.scale_portability
+      - name: Run the full suite with the P01 reference kernel
+        shell: python {0}
+        run: |
+          import os, subprocess, sys
+          from numpy._core._multiarray_umath import __cpu_features__ as flags
+          if not all(flags.get(f) for f in ("AVX2", "FMA3")):
+              sys.exit("This runner does not support the Haswell reference kernel")
+          env = dict(os.environ, OPENBLAS_CORETYPE="Haswell")
+          from numpy._core._multiarray_umath import __cpu_dispatch__ as dispatch
+          extra = [k for k in dispatch if k.startswith("AVX512") and flags.get(k)]
+          if extra:
+              env["NPY_DISABLE_CPU_FEATURES"] = ",".join(extra)
+          print("Overriding OpenBLAS to Haswell, limiting NumPy SIMD to AVX2:", extra, flush=True)
+          suite = "${{ matrix.suite }}"
+          if suite == "research":
+              subprocess.run([sys.executable, "-B", "-m", "quality.scale_portability", "--reference"],
+                             env=env, check=True)
+          subprocess.run([sys.executable, "-m", "pytest", "-q", suite], env=env, check=True)
   verify:
     strategy:
       fail-fast: false
