@@ -10,13 +10,15 @@ import numpy as np
 
 from .inputs import DISCLAIMER, decode, load, need, proposals, same
 from .precision import bits
-from .profiles import HIDDEN, LINUX_HIDDEN, digest
+from .profiles import HIDDEN, LINUX_HIDDEN, LINUX_AVX2, avx2, digest
 from .review import public_file
 
 MARKET_SHA = "d8ceec582cc302a0412b1ab66108d5d1be9c03cb894371923879f731d4073573"
 
 
 def profile(name):
+    if name == "Linux AVX2":
+        return avx2()["market"]
     obj = decode(public_file(Path(__file__).with_name("market_values.json"),MARKET_SHA),
                  "P02 measurements")
     same(obj["disclaimer"],DISCLAIMER,"P02 notice")
@@ -26,6 +28,8 @@ def profile(name):
 
 def kind(truth):
     stamp = digest({k:v for k,v in truth.items() if k!="rng"})
+    if stamp == LINUX_AVX2:
+        return "Linux AVX2"
     need(stamp in (LINUX_HIDDEN,HIDDEN),"P02 unknown joint profile")
     return "Linux" if stamp==LINUX_HIDDEN else "Windows"
 
