@@ -16,6 +16,7 @@ class PortableCourse(unittest.TestCase):
     def setUpClass(cls):
         cls.src = source.read(b.core.DOCS)
         cls.prior = b.catalog.payload()
+        cls.original_zip = b.core.archive(cls.prior)
         with patch.object(b.catalog,"payload",return_value=cls.prior):
             cls.files = b.payload()
 
@@ -25,9 +26,22 @@ class PortableCourse(unittest.TestCase):
         self.assertEqual(sha256(self.prior[b.SUMS]).hexdigest(),source.PREVIOUS)
         self.assertEqual([k for k in sorted(self.prior) if self.prior[k] != self.files[b.PREFIX+k]],
                          [b.SUMS,"index.html"])
-        original = self.files[b.CATALOG].decode().replace(pages.BACK,pages.ORIGINAL)
-        self.assertEqual(original.encode(),self.prior["index.html"])
-        self.assertEqual(b.scripts(original),b.scripts(self.files[b.CATALOG].decode()))
+        original = b.catalog_page(self.files[b.CATALOG],modern=False)
+        self.assertEqual(original,self.prior["index.html"])
+        self.assertEqual(self.files[b.CATALOG],b.catalog_page(original,modern=True))
+        restored = {k[len(b.PREFIX):]:v for k,v in self.files.items() if k.startswith(b.PREFIX)}
+        restored["index.html"] = original
+        restored[b.SUMS] = b.manifest(restored)
+        self.assertEqual(b.core.archive(restored),self.original_zip)
+        self.assertEqual(b.core.archive(self.prior),self.original_zip)
+        old, = b.scripts(original.decode())
+        modern, = b.scripts(self.files[b.CATALOG].decode())
+        self.assertEqual(b.digest(old.encode()),b.OLD_SCRIPT)
+        self.assertEqual(b.digest(modern.encode()),b.NEW_SCRIPT)
+        self.assertNotEqual(old,modern)
+        self.assertEqual(b.transform(modern,modern=False),old)
+        self.assertEqual(b.transform(old,modern=True),modern)
+        self.assertIn(pages.BACK,self.files[b.CATALOG].decode())
         self.assertEqual(self.files[b.SUMS],b.manifest(self.files))
         self.assertEqual(b.digest(self.files[b.SUMS]),b.INVENTORY)
         for key in self.files:
@@ -40,6 +54,55 @@ class PortableCourse(unittest.TestCase):
                 self.assertEqual(self.files[key].count(b"\n"),336)
             else:
                 self.assertEqual(self.files[key].count(b"\r"),0,key)
+
+    def test_reject_catalog_drift_even_with_fresh_hashes(self):
+        page = self.files[b.CATALOG].decode()
+        js, = b.scripts(page)
+        policy = b.core.policy([js])
+        old, = b.scripts(self.prior["index.html"].decode())
+        changed = js.replace("m.excess_loss","m.excess_capital")
+        tag = '<meta http-equiv="Content-Security-Policy" content="'+policy+'">'
+        self.assertIn(tag,page)
+        self.assertNotEqual(changed,js)
+        for bad,reason in (
+            (page.replace(policy,b.core.policy([old])),"Catalog CSP"),
+            (page.replace(tag,tag+tag),"Catalog CSP"),
+            (page.replace("connect-src 'none'","connect-src *"),"Catalog CSP"),
+            (page.replace(js,changed),"Catalog CSP"),
+            (page.replace(js,changed).replace(policy,b.core.policy([changed])),"Catalog script mismatch"),
+            (page.replace(js,old).replace(policy,b.core.policy([old])),"Catalog script mismatch"),
+            (page+"<script>1</script>","Catalog script count"),
+            (page.replace("v2.7.0</title>","v2.4.1</title>"),"Source edit not unique"),
+        ):
+            with self.subTest(reason=reason):
+                self.assertNotEqual(bad,page)
+                files = dict(self.files)
+                files[b.CATALOG] = bad.encode()
+                files[b.PREFIX+b.SUMS] = b.manifest({
+                    k[len(b.PREFIX):]:v for k,v in files.items() if k.startswith(b.PREFIX)
+                })
+                files[b.SUMS] = b.manifest(files)
+                with self.assertRaisesRegex(ValueError,reason):
+                    b.verify(files)
+
+    def test_p04_shocks_follow_evidence_not_plan_violations(self):
+        projects = json.loads(self.files["catalog/catalog.json"])["projects"]
+        cases = next(p for p in projects if p["pid"] == "P04")["snapshots"]
+        self.assertEqual(len(cases),9)
+        found = []
+        for case in cases:
+            result = case["result"]
+            saved = json.loads(self.files[b.PREFIX+result["evidence"]])
+            self.assertEqual(saved["methods"],result["methods"])
+            self.assertEqual(saved["violations"],result["violations"])
+            proposal = saved["methods"]["solve"]
+            for metric in ("capital","loss"):
+                cap = saved["params"][metric+"_each"] * saved["n"]
+                self.assertAlmostEqual(max(0,proposal["realized_"+metric]-cap),proposal["excess_"+metric])
+            if case["params"] == {"capital_each":125,"pd_shock":4}:
+                found.append((result["evidence"],result["violations"],
+                              round(proposal["excess_loss"],2),proposal["excess_capital"]))
+        self.assertEqual(found,[("evidence/P048.json",0,12272.41,0)])
 
     def test_refuse_version_drift_even_if_manifests_updated(self):
         damaged = self.files.copy()
@@ -97,7 +160,9 @@ class PortableCourse(unittest.TestCase):
     def test_partial_replacement_and_routes(self):
         # The inherited bundle was independently reverted and checked in setUpClass.
         for key,old,new,reason in (
-            ("index.html",b"catalog/index.html",b"unknown.html","Missing course entry"),
+            ("index.html",b'catalog/index.html"',b'unknown.html"',"Missing course entry"),
+            ("index.html",b"catalog/index.html#lab",b"catalog/index.html#home","Missing course entry"),
+            ("index.html",b"catalog/index.html#P04",b"catalog/index.html#P01","Missing course entry"),
             ("index.html",b"#course",b"#unknown","Unknown local target"),
             ("scheduling/index.html",b"../index.html",b"../other.html","Missing link home"),
             ("stress/index.html",b"summary.json",b"https://invalid.example/","Unexpected external"),

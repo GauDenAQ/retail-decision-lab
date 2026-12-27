@@ -39,6 +39,9 @@ function fragment(file, from, until) {
 
 test("Đủ 83 tệp, 12 trang, hai bảng dấu và CSP khớp từng khối JavaScript",()=>{
   assert.equal(Object.keys(files).length,83);
+  assert.equal(hash(files["SHA256SUMS.txt"]),"13b9f321bce52481a8e1a1f3dfdae091d6c5fca69dfa273825ac36e394e20915");
+  assert.equal(hash(files["catalog/SHA256SUMS.txt"]),"37e28f20988a67656ace933303a1e32c2afcfa575447047db4b0621d28b4fb59");
+  assert.equal(hash(files["catalog/classic.html"]),"0e7a219f0d6e951139044a27600c485db15481185a15e6eb636d48848d7dd831");
   for (const [prefix,count] of [["",82],["catalog/",75]]) {
     const sums = files[prefix+"SHA256SUMS.txt"].trimEnd().split("\n");
     assert.equal(sums.length,count);
@@ -55,6 +58,12 @@ test("Đủ 83 tệp, 12 trang, hai bảng dấu và CSP khớp từng khối Ja
     assert.ok(content.includes(notice));
     const policy=content.match(/http-equiv="Content-Security-Policy"\s+content="([^"]+)"/)[1];
     assert.ok(policy.includes("default-src 'none'"));
+    if (key === catalog) {
+      assert.equal(scripts(key).length,1);
+      assert.equal((content.match(/http-equiv="Content-Security-Policy"/gi)||[]).length,1);
+      assert.equal(policy,"default-src 'none'; script-src 'sha256-"+hash(scripts(key)[0],"base64")+
+        "'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'");
+    }
     for (const code of scripts(key)) {
       codeCount++;
       new vm.Script(code,{filename:key});
@@ -77,12 +86,12 @@ test("Đủ 83 tệp, 12 trang, hai bảng dấu và CSP khớp từng khối Ja
   assert.ok(!files["index.html"].includes("{{"));
 });
 
-test("Danh mục giữ đủ 16 bài và thay đổi đối chứng ở P09",()=>{
+function catalogFixture(start="") {
   const html = files[catalog].replace(/<style>[\s\S]*?<\/style>/g,"").replace(/<script>[\s\S]*?<\/script>/g,"");
   const helper = fragment("publication/portal/test_directory.cjs","const decode =","function boot(");
   const text = node=>node.textContent.replace(/\s+/g," ").trim();
   let change;
-  const url = new URL("file:///Course/catalog/index.html");
+  const url = new URL("file:///Course/catalog/index.html"+start);
   const location = {
     get href() {return url.href;}, get hash() {return url.hash;},
     set hash(v) {const old=url.hash; url.hash=v; if (url.hash!==old) change();}
@@ -90,9 +99,31 @@ test("Danh mục giữ đủ 16 bài và thay đổi đối chứng ở P09",()=
   const document = vm.runInNewContext(helper+"\nmakeDocument(location)",
     {html,location,URL,assert,text,href:n=>n.getAttribute("href")});
   const window = {addEventListener(k,cb){assert.equal(k,"hashchange");change=cb;},scrollTo(){},scrollBy(){}};
-  vm.runInNewContext(scripts(catalog)[0],{window,document,location,fetch:disconnected});
-  const all = s=>document.querySelectorAll(s);
+  class FormData {
+    constructor(form) {this.form=form;}
+    *[Symbol.iterator]() {
+      for (const el of this.form.querySelectorAll("select[name]")) {
+        if (!el.disabled) yield [el.getAttribute("name"),el.value];
+      }
+    }
+  }
+  vm.runInNewContext(scripts(catalog)[0],{window,document,location,FormData,fetch:disconnected});
+  const all = s=>Array.from(document.querySelectorAll(s));
   const one = s=>{assert.equal(all(s).length,1,s);return all(s)[0];};
+  async function submit(params) {
+    const form=one("#controls");
+    assert.equal(all("#controls select").length,Object.keys(params).length);
+    for (const [k,v] of Object.entries(params)) one("#controls select[name="+k+"]").value=String(v);
+    let prevented=false;
+    await form.onsubmit({preventDefault(){prevented=true;}});
+    assert.ok(prevented);
+    assert.match(text(one("#alert")),/^Đã đọc lượt chạy /);
+  }
+  return {text,one,all,location,submit};
+}
+
+test("Danh mục giữ đủ 16 bài và thay đổi đối chứng ở P09",()=>{
+  const {all,one,text}=catalogFixture();
   assert.equal(all("#pd-list a").length,16);
   assert.equal(one(".brand").getAttribute("href"),"../index.html");
   one("#pd-find").value="hang doi";
@@ -103,6 +134,77 @@ test("Danh mục giữ đủ 16 bài và thay đổi đối chứng ở P09",()=
   one("#pd-method").change("baseline");
   assert.match(text(one(".pd-diff")),/^\+164,2 hồ sơ/);
   assert.equal(text(one(".pd-label")),"Kém hơn");
+});
+
+// Compute both differences directly from the archived evidence, never from displayed delta.
+function differences(evidence) {
+  const {solve,baseline,...others}=evidence.methods;
+  const best=Math.max(baseline.kpi,...Object.values(others).map(m=>m.kpi));
+  return [baseline.kpi,best].map(x=>{
+    const gap=solve.kpi-x;
+    return (gap>0?"+":"")+gap.toLocaleString("vi-VN",{maximumFractionDigits:2});
+  });
+}
+
+test("Thử nghiệm hiển thị hai hiệu trên 12 dòng và đủ 44 cấu hình đã lưu",async ()=>{
+  const {location,all,one,text,submit}=catalogFixture("#lab");
+  const db=JSON.parse(files["catalog/catalog.json"]);
+  assert.match(text(one("title")),/v2\.7\.0$/);
+  assert.ok(markup("index.html").includes('href="catalog/index.html#lab"'));
+  assert.deepEqual(all("#main thead th").map(text),["Quyết định","Quy mô","Quy tắc gốc","Đề xuất",
+    "So với gốc","So với cách khác tốt nhất","Tổng thời gian","Vi phạm khi chốt"]);
+  const rows=all("#main tbody tr");
+  assert.equal(rows.length,12);
+  assert.match(text(one("#main")),/sau khi chấm từng lượt, gồm cả quy tắc gốc/);
+  const load = snapshot => JSON.parse(files["catalog/"+snapshot.result.evidence]);
+  let seen=0;
+  for (const [i,p] of db.projects.entries()) {
+    const row=rows[i], chosen=p.snapshots.find(s=>s.default);
+    assert.equal(row.querySelector("a").getAttribute("href"),"#"+p.pid);
+    assert.deepEqual(Array.from(row.querySelectorAll("td b"),text),differences(load(chosen)));
+    assert.equal(text(row.children[7]),String(load(chosen).violations));
+    location.hash="#"+p.pid;
+    for (const s of p.snapshots) {
+      if (Object.keys(s.params).length) await submit(s.params);
+      const ev=load(s);
+      assert.equal(ev.project,p.pid);
+      assert.equal(one("#results a[target=_blank]").getAttribute("href"),s.result.evidence);
+      assert.deepEqual(all("#results .kpis b").slice(0,2).map(text),differences(ev),s.result.evidence);
+      const labels=all("#results .kpis small").map(text);
+      assert.match(labels[0],/^So với gốc · .+/);
+      assert.match(labels[1],/^So với cách khác tốt nhất · .+/);
+      assert.ok(text(one("#results")).includes("Vi phạm khi chốt · "+ev.violations+"."));
+      assert.equal(text(one("#results")).includes("Sau biến động mô phỏng"),p.pid==="P04");
+      if (p.pid==="P04") {
+        const values=["loss","capital"].map(k=>Math.max(0,ev.methods.solve["realized_"+k]-ev.n*ev.params[k+"_each"])
+          .toLocaleString("vi-VN",{maximumFractionDigits:2}));
+        assert.ok(text(one("#results")).includes("vượt trần tổn thất "+values[0]+" và vượt trần vốn "+values[1]+" nghìn đồng."));
+      }
+      seen++;
+    }
+  }
+  assert.equal(seen,44);
+});
+
+test("P04 tách 0 vi phạm khi chốt khỏi 12.272,41 nghìn đồng vượt trần tổn thất sau sốc",async ()=>{
+  assert.ok(markup("index.html").includes('href="catalog/index.html#P04"'));
+  const {one,all,text,submit}=catalogFixture("#P04");
+  const result=()=>text(one("#results"));
+  const kpis=()=>all("#results .kpis b").slice(0,2).map(text);
+  const initial=result();
+  assert.match(initial,/vượt trần tổn thất 0 và vượt trần vốn 0 nghìn đồng/);
+  assert.deepEqual(kpis(),["+3.172,64","-2,28"]);
+  await submit({capital_each:125,pd_shock:4});
+  assert.deepEqual(all("#results .kpis small").slice(0,2).map(text),
+    ["So với gốc · Theo bảng bậc","So với cách khác tốt nhất · Lợi ích trên vốn"]);
+  assert.deepEqual(kpis(),["+4.166,4","+45,58"]);
+  assert.match(result(),/Vi phạm khi chốt · 0\./);
+  assert.match(result(),/Sau biến động mô phỏng · Đề xuất vượt trần tổn thất 12\.272,41 và vượt trần vốn 0 nghìn đồng\./);
+  assert.match(result(),/Việc đáp ứng giới hạn dự báo không bảo đảm đáp ứng dưới cú sốc/);
+  assert.equal(one("#results a[target=_blank]").getAttribute("href"),"evidence/P048.json");
+  one("#controls").onreset();
+  assert.equal(result(),initial);
+  assert.equal(text(one("#alert")),"");
 });
 
 test("P01 khớp bìa, ba mẫu hoạt động cả khi có tham số local và không có lệnh gửi",()=>{

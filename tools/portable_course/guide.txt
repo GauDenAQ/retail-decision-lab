@@ -9,9 +9,20 @@ duyệt chỉ tải tệp văn bản, hãy mở tệp đó bằng trình đọc 
 
 01   Đọc bằng chứng                              catalog/index.html
      Gõ “hang doi”, mở P09, thay đối chứng. Điều gì khiến dấu đổi
-     chiều? Đối chứng mạnh nhất được chọn sau quan sát. Danh mục giữ
-     phiên bản 2.4.1, có thêm đường về trang học. Xem catalog/HUONG-DAN.txt
-     để hiểu 100 cặp đề tài và hạt, 335 hàng điểm và các đợt riêng.
+     chiều? Xem catalog/HUONG-DAN.txt để hiểu 100 cặp đề tài và hạt,
+     335 hàng điểm và các đợt riêng dùng dữ liệu từ v2.4.1.
+
+     Trong Thử nghiệm (catalog/index.html#lab), so điểm đề xuất với
+     quy tắc gốc và với cách khác tốt nhất của chính lượt đã chấm.
+     Hai đối chứng có thể trùng nhau. Không dùng trung bình nhiều hạt
+     của phần Đề tài để thay cho điểm một lượt.
+
+     Mở catalog/index.html#P04. Chọn vốn trên một hồ sơ bằng 125
+     nghìn đồng, đặt “Hệ số PD khi chấm” bằng 4, nhấn
+     “Xem kết quả”. Khi chốt có 0 vi phạm. Sau biến động, đề xuất vượt
+     trần tổn thất 12.272,41 nghìn đồng và vượt trần vốn 0 nghìn đồng.
+     Nhấn “Đặt lại” rồi so sánh. Trang classic.html trong catalog giữ
+     nguyên giao diện cũ chỉ hiển thị chênh lệch với quy tắc gốc.
 
 02   Lập lại lịch liên hệ                     scheduling/index.html
      Chọn “Khi cận còn mở”. Tính cận trên trừ điểm của lịch đã chọn.
