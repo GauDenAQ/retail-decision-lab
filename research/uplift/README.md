@@ -2,6 +2,32 @@
 
 Mô phỏng độc lập • dữ liệu giả lập • chưa được VietinBank xác nhận
 
+## Kết quả sau khi khóa mã
+
+[Cam kết trước đánh giá](https://github.com/GauDenAQ/retail-decision-lab/issues/13) · [Mã dùng để xác nhận](https://github.com/GauDenAQ/retail-decision-lab/tree/25b7a2bc539d5a5fc98512b3cb0aeb9cdbaffad5/research/uplift) · [Bảng 1.500 dòng](confirmation.csv) · [Đối chiếu độc lập](../../quality/uplift_confirmation/README.md)
+
+**R thua T ở 70 trong 100 danh mục mới.** Mỗi danh mục gồm 4.096 hồ sơ trước lọc, trung bình 1.325,57 hồ sơ đủ điều kiện. Trong 90 ngày, R thấp hơn T trung bình 66,85 nghìn đồng sau phí. Khoảng tin cậy 95% của R trừ T từ −94,41 đến −39,30. Điểm này dùng xác suất ẩn của mô phỏng. Nếu chỉ có nhật ký phân công ngẫu nhiên, cả hai khoảng ước lượng IPW và AIPW đều chứa 0.
+
+| Chính sách | Sau phí | Khi tác động yếu đi | Khi không có tác động |
+|---|---:|---:|---:|
+| Không hỗ trợ | 0 | 0 | 0 |
+| Nguy cơ cao nhất | −1.229,85 | −14.705,74 | −3.072,00 |
+| Lãi dự báo trên phí | 10.536,05 | −7.236,17 | −3.072,00 |
+| T · ba hồi quy riêng | 10.547,79 | −7.135,39 | −3.072,00 |
+| R · hồi quy phần dư | 10.480,93 | −7.280,01 | −3.072,00 |
+
+Đơn vị là nghìn đồng trên cả danh mục. So với không hỗ trợ, cách xếp theo nguy cơ tăng trung bình 14,50 người duy trì hoạt động nhưng không bù được chi phí. Cả ba cột chấm cùng quyết định, vì thế không thể tính là ba lần xác nhận độc lập.
+
+```sh
+python -m research.uplift check-freeze
+python -m research.uplift study --phase confirmation --plan research/uplift/confirmation_seeds.json --check
+python -m quality.uplift_confirmation.review --check
+```
+
+Dùng Windows Python 3.10.7 để kiểm khớp từng byte theo bản tham chiếu. Cách thứ ba kiểm lại phép tính bằng mã khác với [phạm vi ghi ở đây](../../quality/uplift_confirmation/SCOPE.md).
+
+## Trước khi xác nhận
+
 **Kết luận trên tập phát triển.** Xếp người có nguy cơ rời bỏ cao nhất để liên hệ làm tăng số người duy trì hoạt động, nhưng khoản tăng không bù được phí. Chọn theo lợi ích tăng thêm cho kết quả khá hơn. Trong hai cách học có cùng bộ tối ưu, ba hồi quy logistic riêng (T) giúp danh sách đạt giá trị cao hơn hồi quy phần dư (R) trung bình 104,08 nghìn đồng mỗi kỳ. Khi hiệu quả can thiệp giảm đột ngột, cả hai cách đều lỗ.
 
 [Phương pháp và dữ liệu](METHODS.md) · [Giao thức](PROTOCOL.md) · [Bài tập](EXERCISE.md) · [Biên bản chạy](HANDOFF.md)

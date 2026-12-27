@@ -37,7 +37,7 @@ $py = ".venv/Scripts/python.exe"
 & $py -B -m quality.uplift_review.coupling
 ```
 
-Với Python nhúng 3.13, đặt thư mục làm việc lên đầu đường dẫn nhập như [lệnh kiểm P12](../trial_revision_review/README.md) và dùng đúng tên mô-đun nêu trên. Kiểm trên Windows không thay cho kiểm Linux.
+Với Python nhúng 3.13, cài ngay tại gốc bản nguồn đang kiểm theo [hướng dẫn cho Windows](../../tools/windows/README.md) rồi dùng `.\.local\win313\python.exe` thay cho `python`. Môi trường nhúng trong một bản nguồn khác có thể tìm nhầm mô-đun. Kết quả trên Windows và Linux được kiểm riêng.
 
 ## Biên bản RDL-91 trước sửa
 
