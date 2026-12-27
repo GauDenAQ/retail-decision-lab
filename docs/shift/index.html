@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Đổi lịch giữa ca · P07 · Retail Decision Lab</title>
+<link rel="stylesheet" href="app.css">
+<script defer src="cases.js"></script>
+<script defer src="model.js"></script>
+<script defer src="app.js"></script>
+</head>
+<body>
+<a class="skip" href="#work">Tới lịch làm việc</a>
+<header><div class="wrap bar"><a class="brand" href="../"><b>R</b> Retail Decision Lab</a>
+<nav><a href="../appointments/">Chi phí đổi hẹn</a> <a href="#ledger">Sổ hồ sơ</a> <a href="#method">Cách tính</a> <a href="https://github.com/GauDenAQ/retail-decision-lab/tree/main/research/shift_assignment">Mã nguồn ↗</a></nav></div></header>
+<main class="wrap" id="work">
+<div class="intro"><div><p class="brow">P07 &nbsp; / &nbsp; Điều phối tại quầy</p>
+<h1>Đổi lịch giữa ca</h1><p>Giữ các việc đã bắt đầu. Chọn ai nhận phần còn lại rồi xem ai phải chờ và chi phí thay đổi hẹn.</p></div>
+<div class="exports"><button id="download" class="sub" disabled>Tải 4 lịch · CSV ↓</button>
+<button id="evidence" class="sub" disabled>Tải một ca · JSON ↓</button></div></div>
+<div class="notice">Mô phỏng độc lập • dữ liệu giả lập • chưa được VietinBank xác nhận</div>
+<div class="form panel">
+<label>Ca mẫu<select id="sample"></select></label>
+<label>Lịch đang xem<select id="methodA"></select></label>
+<label>So sánh với<select id="methodB"></select></label>
+<button id="swap" type="button">Đổi hai lịch ⇄</button>
+</div>
+<details id="runbox"><summary>Tự tính ca khác trên máy</summary>
+<p id="runhelp">Để tính lại, mở Open_Lab.cmd trong bản tải về rồi vào phòng P07. Trên web bạn có thể khám phá các ca mẫu và tải sổ kết quả.</p>
+<form id="run" class="form" hidden>
+<label>Hạt mô phỏng<input id="seed" value="19701" type="number" min="0" max="2147483647" required></label>
+<label>Quy mô<select id="size"><option value="smoke">48 hồ sơ · 8 người</option><option value="small" selected>144 hồ sơ · 12 người</option><option value="standard">288 hồ sơ · 24 người</option></select></label>
+<label>Tình huống<select id="scene"></select></label>
+<button id="compute">Tính lại</button>
+</form></details>
+<div class="spread"><p role="status" id="status">Đang đọc dữ liệu…</p>
+<button id="paired" class="sub" type="button" hidden></button></div>
+<div id="result" hidden>
+<div class="summary">
+<article id="headline"></article>
+<article id="context"></article>
+</div>
+<section class="panel" aria-labelledby="lineTitle">
+<div class="spread"><div><p class="brow">01 &nbsp; / &nbsp; Năng lực từng người</p><h2 id="lineTitle">Từ lịch hẹn đến thực hiện</h2></div>
+<div id="mode" class="tabs" role="group" aria-label="Thời điểm"><button data-mode="original">Đã hẹn</button><button data-mode="plan">Lúc chốt</button><button data-mode="actual" aria-pressed="true">Sau chấm</button></div></div>
+<p id="lineHelp"></p><div id="key"></div>
+<div class="scroll" tabindex="0" role="region" aria-label="Lịch theo phút. Cuộn ngang để xem hết ca."><div id="timeline"></div></div>
+<div id="pick" aria-live="polite"></div>
+</section>
+<section class="panel" aria-labelledby="money">
+<p class="brow">02 &nbsp; / &nbsp; Điểm và chất lượng phục vụ</p>
+<h2 id="money">Bốn cách phân công</h2>
+<p>Mỗi dòng là một cách xử lý cùng ca. Đơn vị tiền là nghìn đồng mô phỏng. Số âm là khoản trừ.</p>
+<div class="scroll" tabindex="0" role="region" aria-label="Kết quả toàn ca"><table id="comparison"></table></div>
+<div id="balance"></div>
+<details><summary>Đọc dự kiến và cận của phần chưa bắt đầu</summary>
+<p>Cận trên chỉ áp dụng cho lịch danh nghĩa trên phần việc còn lại. Kỳ vọng dùng mô hình thời lượng độc lập. Điểm toàn ca cộng cả việc đã khóa và dùng thời lượng sau mô phỏng.</p>
+<div class="scroll" tabindex="0" role="region" aria-label="Cận và dự kiến"><table id="bounds"></table></div></details>
+</section>
+<section class="panel" aria-labelledby="waittitle">
+<p class="brow">03 &nbsp; / &nbsp; Chi phí giữ hẹn</p>
+<h2 id="waittitle">Mỗi lần lỡ hẹn đáng giá bao nhiêu?</h2>
+<p>Chỉ xét các hồ sơ đã hẹn và chưa bắt đầu khi đổi lịch. Mỗi lần hủy hoặc bắt đầu muộn <strong>hơn</strong> ngưỡng đều tính một lần. Chỉ tiêu này khác với trễ hạn hoàn tất.</p>
+<div class="fees"><div>
+<label for="grace">Số phút chậm cho phép</label>
+<select id="grace"><option>0</option><option>15</option><option selected>30</option><option>45</option><option>60</option></select>
+<label for="cost">Phí bổ sung mỗi hẹn bất lợi · <output id="costRead" for="cost"></output></label>
+<input id="cost" type="range" min="0" max="100000" step="500" value="0">
+<button class="link" id="clearCost">Đặt lại giả định</button></div>
+<div id="impact" aria-live="polite"></div></div>
+<p>Hai lịch giữ nguyên. Phí giả định cộng thêm vào chi phí đã chấm, có thể tính trùng thiệt hại. Chỉ đọc đây là phân tích độ nhạy trên ca đã chọn.</p>
+<button class="sub" id="showAffected">Xem các hẹn bất lợi ↓</button>
+</section>
+<section class="panel" id="ledger" aria-labelledby="book">
+<p class="brow">04 &nbsp; / &nbsp; Đối chiếu từng hồ sơ</p>
+<div class="spread"><h2 id="book">Ai được lợi khi đổi lịch?</h2><button id="reset" class="link">Bỏ lọc</button></div>
+<div class="filters"><label>Nhóm hồ sơ<select id="filter">
+<option value="all">Mọi hồ sơ</option><option value="diff">Khác giờ, người hoặc kết quả</option>
+<option value="lost">Điểm thấp hơn</option><option value="up">Điểm cao hơn</option>
+<option value="queued">Còn chờ</option><option value="guard">Không đủ phút an toàn</option>
+<option value="late">Trễ hạn</option><option value="changed">Đổi hoặc hủy người đã hẹn</option>
+<option value="affected">Hẹn bất lợi của lịch đang xem</option><option value="locked">Đã khóa</option></select></label>
+<label>Người nhận thực tế<select id="person"></select></label>
+<label>Mã hồ sơ<input id="query" type="text" inputmode="numeric" maxlength="3" placeholder="Nhập số"></label></div>
+<p id="counter" role="status"></p>
+<div class="scroll" tabindex="0" role="region" aria-label="Danh sách hồ sơ"><table id="rows"></table></div>
+<div id="page"><button type="button" id="prev" class="sub">← Trước</button><span id="pageNo"></span><button type="button" id="next" class="sub">Sau →</button></div>
+</section>
+<section id="method"><h2>Đọc kết quả trước khi chọn lịch</h2>
+<div class="two"><div><h3>Điều gì được biết lúc chốt?</h3>
+<p>Hồ sơ đã sẵn sàng từ đầu. Người lập lịch biết kỹ năng, hạn, việc đã làm và thời điểm nhận việc dở. Họ chưa biết việc dở sẽ kết thúc chính xác lúc nào. Người xin nghỉ hoàn tất việc đang làm.</p>
+<p>Khi tới lượt, chỉ bắt đầu nếu còn đủ số phút theo mức chậm nhất cho phép. Hồ sơ bị chặn vẫn tính vào hàng chờ. Thời gian chờ tính từ đầu ca, với hồ sơ tồn là cả ca.</p></div>
+<div><h3>Bốn quy tắc khác nhau ở đâu?</h3>
+<p>Vá lịch cũ ưu tiên giữ lịch. P07 phân lại phần chưa bắt đầu bằng mô hình ban đầu. Lịch theo hạn hẹn tối ưu cho thời lượng dự kiến với hạn và chi phí. Lịch theo thời lượng tìm cách tăng kỳ vọng trên các thời lượng có thể xảy ra.</p>
+<p>Chọn hai ca chậm cùng hạt để xem điều gì xảy ra khi thời lượng trong một vùng cùng biến động. Các quyết định ban đầu giống nhau. Điểm sau chấm có thể khác.</p></div></div>
+<p>CSV ghi đủ bốn lịch của ca đang xem. JSON lưu cả đầu vào, quyết định và sổ điểm. Hai tệp giữ điểm gốc trước khoản phí giả định. Để kiểm tra mà không giải lại, mở thư mục dự án rồi chạy <code>python -m schedule_web.shift --audit tệp.json</code> với đường dẫn tệp đã tải.</p>
+<p id="origin"></p>
+</section></div>
+<noscript>Bật JavaScript để xem các lịch đã chấm.</noscript>
+</main>
+<footer><div class="wrap bar"><a href="../">← Retail Decision Lab</a><a href="#work">Về đầu trang ↑</a></div></footer>
+</body></html>

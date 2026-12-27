@@ -17,7 +17,7 @@ Mở [P13](https://gaudenaq.github.io/retail-decision-lab/#evidence/P13/9001/bas
 | Bạn muốn | Mở ở đâu | Cách kiểm |
 |---|---|---|
 | Xem trong ba phút | [Máy 65 và 180 máy ATM](https://gaudenaq.github.io/retail-decision-lab/refill/) | So 57/77 bó tại máy 65 với 11.453/11.683 bó toàn mạng. Tải CSV và cộng lại. |
-| Tự học, có thể ngắt mạng | [Tải bộ học ngoại tuyến 2.7.0 · 1,92 MB](https://github.com/GauDenAQ/retail-decision-lab/releases/download/v2.7.0/Lab-offline-v2.7.0.zip) | Giải nén cả thư mục rồi mở `index.html`. Gói này dừng ở 12 bài bảo vệ, chưa có trang kiểm 1.000 danh mục vốn và trang máy 65. [Phạm vi](tools/portable_course/README.md) |
+| Tự học, có thể ngắt mạng | [Tải bộ học ngoại tuyến 2.7.0 · 1,92 MB](https://github.com/GauDenAQ/retail-decision-lab/releases/download/v2.7.0/Lab-offline-v2.7.0.zip) | Giải nén cả thư mục rồi mở `index.html`. Gói này dừng ở 12 bài bảo vệ, chưa có các trang về dự phòng vốn, máy ATM và đổi lịch tại quầy. [Phạm vi](tools/portable_course/README.md) |
 | Giải bài mới | [Cài trên Windows](tools/windows/README.md) hoặc dùng Python như dưới đây | Vào phòng lập lại lịch. Thay ngân sách và kiểm số vi phạm. |
 | Kiểm số đã báo cáo | [Sổ 100 cặp](publication/evidence/README.md) · [Căn cứ P13](reports/refill/README.md) | Đọc đúng hạt, đơn vị, đối chứng và giới hạn của từng nghiên cứu. [Đính chính](research/ERRATA.md) |
 
@@ -39,6 +39,8 @@ Bản kiểm thử dùng Python 3.10. Nhấn Ctrl+C để dừng. [Sổ tay](GUI
 
 | Tình huống | Thao tác | Kết quả để kiểm |
 |---|---|---|
+| [Đổi lịch P07](https://gaudenaq.github.io/retail-decision-lab/shift/) | Ca 19727 thiếu người. So theo thời lượng với theo hạn hẹn | Hồ sơ 26 làm mất 71.727 đồng trong mô phỏng. [Kiểm cả ca](reports/shift/README.md) |
+| [Chi phí giữ hẹn](https://gaudenaq.github.io/retail-decision-lab/appointments/) | Ca 19710, thử 4.548 rồi 4.549 đồng. Chọn lịch trước khi xem kết quả | Quy tắc thận trọng đổi quyết định khi mức trừ tăng một đồng. [Cách tính](quality/appointment_cost/README.md) |
 | [Tiếp quỹ ATM](https://gaudenaq.github.io/retail-decision-lab/refill/) | Kỳ 1, máy 65, chọn ngày 12 rồi ngày 13 | Mạng đạt 98,031% nhưng máy 65 chỉ giao 74,026%. [Đối chiếu 32 kỳ phát triển](reports/refill/README.md) |
 | [Dự phòng theo vùng](https://gaudenaq.github.io/retail-decision-lab/reserve/) | Đặt phí giả định cho mỗi đồng thiếu ở đuôi bằng 0,30 | Trên 1.000 danh mục, chênh lệch điểm từ +106,14 còn −0,39 nghìn đồng. [Hai phép kiểm và giới hạn](reports/reserve/README.md) |
 | [Bảo vệ quyết định](https://gaudenaq.github.io/retail-decision-lab/practice/#P10) | Chọn một liên hệ rồi mở xác suất dùng để kiểm | Sai số dự báo nhỏ hơn có thể dẫn tới lợi ích thấp hơn. [12 bài tự kiểm](training/defense/README.md) |
@@ -89,6 +91,7 @@ python -m publication.portal
 | Decision Studio | [Word](reports/studio/Decision_Studio.docx) | [PowerPoint](reports/studio/Decision_Studio.pptx) | [1.200 lượt](evidence/REPORT.md) |
 | Độ bền khi dự báo sai | [Word](reports/adaptive/word/Adaptive_Review.docx) | [PowerPoint](reports/adaptive/slides/Adaptive_Brief.pptx) | [1.500 lượt](adaptive/REPORT.md) |
 | Điều phối lại | [Word](reports/dispatch/word/Dispatch_Review.docx) | [PowerPoint](reports/dispatch/slides/Dispatch_Brief.pptx) | [400 tình huống](dispatch/evidence/REPORT.md) |
+| Đổi lịch tại quầy | [Word](reports/shift/word/Shift_Review.docx) | [PowerPoint](reports/shift/slides/Shift_Brief.pptx) | [30 ca thiếu người và ba tình huống đối chiếu](reports/shift/README.md) |
 | Đổi lịch tiếp quỹ ATM | [Word](reports/refill/word/Refill_Review.docx) | [PowerPoint](reports/refill/slides/Refill_Brief.pptx) | [23 lịch trên 32 kỳ](reports/refill/README.md) |
 | Dự phòng vốn theo vùng | [Word](reports/reserve/word/Reserve_Review.docx) | [PowerPoint](reports/reserve/slides/Reserve_Brief.pptx) | [1.000 danh mục](reports/reserve/README.md) |
 | Tập bảo vệ quyết định | [Word](reports/practice/word/Defense_Workbook.docx) | [PowerPoint](reports/practice/slides/Defense_Brief.pptx) | [12 đề, 4 phiếu mở, 62 kết quả số](training/defense/README.md) |

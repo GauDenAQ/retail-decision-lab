@@ -1,0 +1,878 @@
+{
+  "notice": "Mô phỏng độc lập • dữ liệu giả lập • chưa được VietinBank xác nhận",
+  "phase": "development",
+  "docx_sha256": "b2996e65ef61cda9957d4a88edfae09a4d9a88bbbf3224a4cddfcee5c15c374c",
+  "units": "đồng mô phỏng, phút từ đầu ca. Mẫu chính small, 19701–19730",
+  "scenario_order": [
+    "absence",
+    "base",
+    "slowdown",
+    "cluster"
+  ],
+  "main_pair": [
+    "candidate",
+    "reference"
+  ],
+  "difference": "candidate trừ reference khi không nêu mốc khác",
+  "hashes": "SHA-256, văn bản chuẩn hóa CRLF thành LF, tệp ZIP giữ nguyên",
+  "sources": {
+    "docs/shift/cases.js": "6f606166051449fec6faafd32882f1592901daa36660e5af23f7219bac1f16bb",
+    "docs/shift/model.js": "d1b223bc9a068fe82659b92bff67c8c749937736a296c681526ecc355f1fa24c",
+    "quality/shift_review/README.md": "1d50b43bb70a556bf630f2d21c0f0a33e4cd31dc2ce59c1db773522af16f432b",
+    "quality/shift_review/appointments.json": "5508e8550e291f0aafea2b03cafd505b098fec9ef9c094b813e33ef2fc0d008a",
+    "quality/shift_review/cluster.csv": "e2586aa04e79b185377fb5dc9d3e02742f6f9f41fc065709c85b55a0d78e8465",
+    "quality/shift_review/findings.json": "6b6f48c8ce8425125e89ce9696e3476935f99b642512f10ccd6c212bcf2ea046",
+    "quality/shift_review/panel.py": "f3e79f471f45969f2736d7946263ccbb69c2a2d443f05b44dab790a4bc8b3744",
+    "quality/shift_review/test_review.py": "d76675d0c2f32af7268f04fdc903d39075b2b6d28a1842fd5f7c324554ccc346",
+    "research/shift_assignment/CONTRACT.md": "9b6a50824f81b73533491f02bb579e84d3ef725f9f279335b2e0d68f7072ded7",
+    "research/shift_assignment/METHODS.md": "b0aeefd5e7ba772b21117798f33a763852dcc58df32495236ad350cf2c5a4b84",
+    "research/shift_assignment/PROTOCOL.md": "e7c8349ec7235f73ed0eb4738cbaeedb018abb308ae516450fd6a62cae2d1706",
+    "research/shift_assignment/development/manifest.json": "f5ab6de45225bb7fbedc9c6d37a999f104bfeb2624f0b6265498ef87cf0aa59c",
+    "research/shift_assignment/development/observations.csv": "425f4b7cc1250f87579cef3ea0eee64380755042947ac6389549acd4cdb3d836",
+    "research/shift_assignment/development/records.zip": "c6b91485c13aba355c5e8dff35b609038a5c62cbdaf6dcda49a6c54424c83b0b",
+    "research/shift_assignment/development/summary.json": "95c20b8309a57c9878ca476af944e5a7c0df2d3fb818750367cc2fad9d4899da",
+    "research/shift_assignment/market.py": "09c51756f41516ac214d23e6816dab70a40c3a2c5196dda3a1cd56ceda3a3e96",
+    "research/shift_assignment/nominal.py": "674d4c07e40459111af24c73e1a7492cafa174badd58b0bc27951d7e910cba5a",
+    "research/shift_assignment/plan.py": "57b452599b7269607f8ed9a53410c48c139d48a382007a1ab18615f1890cf462",
+    "research/shift_assignment/posthoc/README.md": "376f98b6ca7772f9252203115874387a2d94610ca1d7d800b22c65b51d61a0ab",
+    "research/shift_assignment/posthoc/correlation.csv": "e576d244473d0e7beb78e4137c0f85e6385136629db9f0e8e50444cd6b177ab9",
+    "research/shift_assignment/posthoc/summary.json": "0994cd21c41c9fbdf59d1e9b4cab680d658e68fee445d8552112d60d3270c417",
+    "research/shift_assignment/scoring.py": "6d3c1c4534946d419ac0a1bc076d79133cd9b0bb54d1e5aac434a43699390289",
+    "research/shift_assignment/search.py": "272d35f5f140ba6c80ee34e97bf704dd9ed41321cb83d5c344a8436561b449ad"
+  },
+  "pages": [
+    {
+      "page": 1,
+      "prose_numbers": [
+        "125",
+        "360",
+        "19.881,47",
+        "95%",
+        "−40,45",
+        "39.803,39",
+        "0",
+        "1.959",
+        "30",
+        "46",
+        "2",
+        "4",
+        "5",
+        "8",
+        "9",
+        "12",
+        "07",
+        "19701",
+        "19730"
+      ],
+      "heading": "Đổi lịch khi ca đang diễn ra",
+      "sources": [
+        "research/shift_assignment/PROTOCOL.md",
+        "research/shift_assignment/development/observations.csv",
+        "quality/shift_review/findings.json",
+        "quality/shift_review/appointments.json"
+      ],
+      "locator": "absence. Tổng điểm chia 30, cộng on_time, đếm hẹn gốc chưa bắt đầu bị ảnh hưởng. Khoảng t mô tả như trang 6.",
+      "tables": [
+        [
+          [
+            "30 ca thiếu người",
+            "Theo hạn",
+            "Theo thời lượng"
+          ],
+          [
+            "Điểm ròng bình quân (đồng/ca)",
+            "6.624.272,53",
+            "6.644.154,00"
+          ],
+          [
+            "Hoàn tất đúng hạn (hồ sơ)",
+            "2.978",
+            "2.979"
+          ],
+          [
+            "Hẹn bị ảnh hưởng (hậu kiểm)",
+            "775",
+            "821"
+          ]
+        ]
+      ]
+    },
+    {
+      "page": 2,
+      "prose_numbers": [
+        "125",
+        "144",
+        "12",
+        "4",
+        "20",
+        "110",
+        "15",
+        "20",
+        "25",
+        "1",
+        "3",
+        "1",
+        "125",
+        "15",
+        "130",
+        "135",
+        "3",
+        "4",
+        "1",
+        "4",
+        "360",
+        "135",
+        "5",
+        "220",
+        "130",
+        "19727",
+        "52",
+        "43",
+        "9",
+        "92",
+        "26",
+        "8",
+        "2"
+      ],
+      "heading": "Phút 125 chia ca thành hai phần",
+      "sources": [
+        "research/shift_assignment/PROTOCOL.md",
+        "research/shift_assignment/CONTRACT.md",
+        "research/shift_assignment/METHODS.md",
+        "research/shift_assignment/market.py",
+        "research/shift_assignment/development/records.zip"
+      ],
+      "locator": "small, problem.cut, horizon, staff, absent, locked. Ví dụ 20 phút từ 110 loại nhánh kết thúc đúng 125. Quỹ phút = 360 − 135 − 5.",
+      "tables": [
+        [
+          [
+            "Trạng thái",
+            "Thông tin có ở phút 125",
+            "Quyền điều chỉnh"
+          ],
+          [
+            "Đã xong",
+            "Biết giờ vào và ra, kể cả khi kết thúc đúng phút 125.",
+            "Giữ nguyên người và giờ. Cộng điểm vào sổ cả ca."
+          ],
+          [
+            "Đang làm",
+            "Biết giờ bắt đầu và việc vẫn chưa xong. Giờ kết thúc còn ẩn.",
+            "Giữ nguyên người. Người xin nghỉ làm nốt rồi rời ca."
+          ],
+          [
+            "Chưa bắt đầu",
+            "Biết kỹ năng, vùng, giá trị, hạn và hẹn gốc nếu có.",
+            "Đổi thứ tự, đổi người đủ chuẩn trong vùng hoặc để chờ."
+          ]
+        ]
+      ]
+    },
+    {
+      "page": 3,
+      "prose_numbers": [
+        "230",
+        "480",
+        "270",
+        "290",
+        "40",
+        "0",
+        "5",
+        "360",
+        "5",
+        "25",
+        "20",
+        "20",
+        "15",
+        "270",
+        "290",
+        "26",
+        "19727"
+      ],
+      "heading": "Giờ hẹn bắt đầu và hạn hoàn tất",
+      "sources": [
+        "research/shift_assignment/PROTOCOL.md",
+        "research/shift_assignment/scoring.py",
+        "docs/shift/model.js",
+        "research/shift_assignment/development/records.zip"
+      ],
+      "locator": "problem.late_pct, jobs[].switch, change_fee, queue_fee. small-19727-absence, hồ sơ 26. Phút 270 và 290 chỉ minh họa.",
+      "tables": [
+        [
+          [
+            "Khoản trừ",
+            "Khi nào tính",
+            "Mức trừ"
+          ],
+          [
+            "Trễ hạn",
+            "Hoàn tất sau hạn nghiệp vụ.",
+            "40% giá trị, làm tròn xuống"
+          ],
+          [
+            "Bàn giao",
+            "Có chủ quan hệ cũ và người thực hiện khác chủ đó.",
+            "18.000 đồng"
+          ],
+          [
+            "Cập nhật hẹn",
+            "Đã hẹn nhưng đổi người thực hiện hoặc hủy. Tính một lần.",
+            "6.000 đồng"
+          ],
+          [
+            "Tồn cuối ca",
+            "Chưa phục vụ lúc đóng ca, kể cả khi hạn nằm sau phút 360.",
+            "8.000 đồng"
+          ]
+        ]
+      ]
+    },
+    {
+      "page": 4,
+      "prose_numbers": [
+        "1.000",
+        "4",
+        "2.000",
+        "3",
+        "5",
+        "7"
+      ],
+      "heading": "Cận trên áp dụng cho điểm nào?",
+      "sources": [
+        "research/shift_assignment/METHODS.md",
+        "research/shift_assignment/nominal.py",
+        "research/shift_assignment/plan.py",
+        "research/shift_assignment/search.py"
+      ],
+      "locator": "Mục 3–5. min(independent, empty + floor((sum(prices)+sum(staff))/scale)). Cận không bao gồm phần khóa.",
+      "tables": [
+        [
+          [
+            "Đại lượng",
+            "Thời lượng dùng để chấm",
+            "Phần được tính"
+          ],
+          [
+            "Danh nghĩa",
+            "Số phút trung tâm, bắt đầu từ lúc rảnh muộn nhất.",
+            "Việc chưa bắt đầu"
+          ],
+          [
+            "Kỳ vọng",
+            "Xét từng giờ rảnh có thể xảy ra và xác suất hoàn tất hoặc bị chặn.",
+            "Việc chưa bắt đầu"
+          ],
+          [
+            "Điểm thực hiện",
+            "Thời lượng đã rút trong mô phỏng, chỉ mở khi thực hiện.",
+            "Cả ca, gồm việc đã khóa"
+          ]
+        ]
+      ]
+    },
+    {
+      "page": 5,
+      "prose_numbers": [
+        "60",
+        "40%",
+        "0",
+        "5",
+        "5",
+        "1",
+        "5",
+        "3",
+        "5",
+        "1",
+        "5",
+        "35",
+        "25",
+        "30",
+        "25",
+        "30",
+        "50.000",
+        "4",
+        "5",
+        "100.000",
+        "130.000",
+        "20",
+        "25",
+        "35",
+        "30.000",
+        "30",
+        "35",
+        "100.000",
+        "1",
+        "5",
+        "50.000",
+        "3",
+        "5",
+        "4",
+        "5",
+        "50.000",
+        "1",
+        "5",
+        "30.000",
+        "137.600",
+        "55",
+        "50.000",
+        "25",
+        "150.000",
+        "7.600",
+        "30"
+      ],
+      "heading": "Tự tính hai thứ tự trong ca 60 phút",
+      "sources": [
+        "docs/shift/cases.js",
+        "research/shift_assignment/market.py",
+        "research/shift_assignment/PROTOCOL.md"
+      ],
+      "locator": "spill, việc A=0, B=1. Duyệt 3 × 3 nhiễu theo trọng số 1, 3, 1. So với trường hợp thực hiện A=30 B=25.",
+      "tables": [
+        [
+          [
+            "Việc",
+            "Phút dự kiến",
+            "Hạn (phút)",
+            "Giá trị (đồng)"
+          ],
+          [
+            "A",
+            "25",
+            "60",
+            "100.000"
+          ],
+          [
+            "B",
+            "30",
+            "55",
+            "50.000"
+          ]
+        ],
+        [
+          [
+            "Thứ tự",
+            "Danh nghĩa",
+            "Kỳ vọng",
+            "A mất 30, B mất 25 phút"
+          ],
+          [
+            "B rồi A",
+            "150.000",
+            "130.000",
+            "150.000"
+          ],
+          [
+            "A rồi B",
+            "150.000",
+            "137.600",
+            "100.000"
+          ]
+        ]
+      ]
+    },
+    {
+      "page": 6,
+      "prose_numbers": [
+        "30",
+        "120",
+        "5",
+        "30",
+        "29",
+        "2,04523",
+        "2,045229642132703",
+        "53.351,88",
+        "0",
+        "19707",
+        "+191.182",
+        "19727",
+        "−71.727",
+        "19701",
+        "125"
+      ],
+      "heading": "Thiếu người là phép so sánh chính",
+      "sources": [
+        "research/shift_assignment/PROTOCOL.md",
+        "research/shift_assignment/development/summary.json",
+        "research/shift_assignment/development/observations.csv",
+        "quality/shift_review/findings.json",
+        "quality/shift_review/panel.py"
+      ],
+      "locator": "Theo scenario, lấy hiệu score theo cặp. Trung bình ± t(0,975,29) × sd / √30. Tính với 2,045229642132703, hệ số 2,04523 chỉ để minh họa. Đếm dấu từng hiệu.",
+      "tables": [
+        [
+          [
+            "Tình huống",
+            "Chênh bình quân",
+            "Khoảng mô tả 95%"
+          ],
+          [
+            "Thiếu người",
+            "+19.881,47",
+            "−40,45 đến 39.803,39"
+          ],
+          [
+            "Ca thường",
+            "+47.041,10",
+            "20.361,95 đến 73.720,25"
+          ],
+          [
+            "Chậm độc lập",
+            "+39.751,20",
+            "12.180,38 đến 67.322,02"
+          ],
+          [
+            "Chậm theo vùng",
+            "+18.508,77",
+            "4.928,78 đến 32.088,75"
+          ]
+        ]
+      ],
+      "chart": {
+        "title": "Số ca thắng, hòa và thua về điểm ròng so với lịch theo hạn trong từng kịch bản",
+        "categories": [
+          "Thiếu người",
+          "Ca thường",
+          "Chậm độc lập",
+          "Chậm theo vùng"
+        ],
+        "series": {
+          "Thắng": [
+            14,
+            20,
+            19,
+            16
+          ],
+          "Hòa": [
+            8,
+            1,
+            3,
+            6
+          ],
+          "Thua": [
+            8,
+            9,
+            8,
+            8
+          ]
+        }
+      }
+    },
+    {
+      "page": 7,
+      "prose_numbers": [
+        "30",
+        "3.010",
+        "3.013",
+        "808",
+        "815",
+        "+4.160,17",
+        "+15.721,30"
+      ],
+      "heading": "Phần tăng đến từ giá trị hồ sơ",
+      "sources": [
+        "research/shift_assignment/development/observations.csv",
+        "research/shift_assignment/development/records.zip",
+        "quality/shift_review/findings.json"
+      ],
+      "locator": "absence, tổng gross trừ bốn phí, cộng on_time, late, moves, cancelled. Bảng sau là hiệu so từng policy chia 30. screen trừ reference đo phần chọn vùng.",
+      "tables": [
+        [
+          [
+            "Khoản mục",
+            "Theo hạn",
+            "Theo thời lượng",
+            "Tác động"
+          ],
+          [
+            "Giá trị hoàn tất",
+            "234.652.791",
+            "235.266.582",
+            "+613.791"
+          ],
+          [
+            "Trễ hạn",
+            "1.024.615",
+            "1.041.962",
+            "−17.347"
+          ],
+          [
+            "Bàn giao",
+            "16.344.000",
+            "16.344.000",
+            "0"
+          ],
+          [
+            "Cập nhật hẹn",
+            "8.076.000",
+            "8.100.000",
+            "−24.000"
+          ],
+          [
+            "Tồn cuối ca",
+            "10.480.000",
+            "10.456.000",
+            "+24.000"
+          ],
+          [
+            "Điểm ròng",
+            "198.728.176",
+            "199.324.620",
+            "+596.444"
+          ]
+        ],
+        [
+          [
+            "Lịch dùng làm mốc",
+            "Cách xếp phần còn lại",
+            "Tăng (đồng/ca)"
+          ],
+          [
+            "Vá lịch cũ",
+            "Giữ việc còn phù hợp, rồi bổ sung.",
+            "+654.266,00"
+          ],
+          [
+            "P07 gốc",
+            "Xét giá trị và phí bàn giao trong quỹ phút.",
+            "+49.968,60"
+          ],
+          [
+            "Theo hạn",
+            "Tính hạn hoàn tất và đủ bốn khoản trừ.",
+            "+19.881,47"
+          ],
+          [
+            "Chọn theo vùng",
+            "Chọn theo kỳ vọng từ ba lịch trên, chưa thử sửa.",
+            "+15.721,30"
+          ]
+        ]
+      ]
+    },
+    {
+      "page": 8,
+      "prose_numbers": [
+        "19727",
+        "5",
+        "26",
+        "230",
+        "3",
+        "11",
+        "20",
+        "480",
+        "360",
+        "11",
+        "29",
+        "340",
+        "20",
+        "25",
+        "26",
+        "20",
+        "63.727",
+        "6.000",
+        "57.727",
+        "6.000",
+        "8.000",
+        "−14.000",
+        "−71.727",
+        "2.991.365",
+        "3.024.660",
+        "33.295",
+        "+9.420,54",
+        "30",
+        "−7.312,57",
+        "+23.066,76",
+        "+19.881,47",
+        "19727",
+        "26",
+        "29",
+        "12"
+      ],
+      "heading": "Ca 19727 thua vì thiếu 5 phút dự phòng",
+      "sources": [
+        "research/shift_assignment/development/records.zip",
+        "research/shift_assignment/CONTRACT.md",
+        "quality/shift_review/findings.json"
+      ],
+      "locator": "small-19727-absence, items[26], items[29], decisions và score. Kỳ vọng tính phân số theo routes trước khi lấy hiệu. Bình quân theo scenarios.absence.nominal_delta, expected_delta và paired.mean.",
+      "tables": [
+        [
+          [
+            "Chỉ tiêu",
+            "Theo hạn",
+            "Theo thời lượng"
+          ],
+          [
+            "Khoảng xử lý dự kiến",
+            "200–220",
+            "335–355"
+          ],
+          [
+            "Phút rảnh khi đến lượt",
+            "200",
+            "340"
+          ],
+          [
+            "Phút còn đến lúc đóng ca",
+            "160",
+            "20"
+          ],
+          [
+            "Kết quả hồ sơ 26",
+            "Xong lúc 220",
+            "Không thể nhận"
+          ],
+          [
+            "Điểm hồ sơ 26 (đồng)",
+            "57.727",
+            "−14.000"
+          ],
+          [
+            "Điểm cả ca (đồng)",
+            "7.104.323",
+            "7.032.596"
+          ]
+        ]
+      ]
+    },
+    {
+      "page": 9,
+      "prose_numbers": [
+        "1.959",
+        "125",
+        "30",
+        "30",
+        "30",
+        "3",
+        "49",
+        "39,56%",
+        "41,91%",
+        "30",
+        "78",
+        "124",
+        "14",
+        "10"
+      ],
+      "heading": "Hậu kiểm giờ hẹn phát hiện điều gì?",
+      "sources": [
+        "research/shift_assignment/development/records.zip",
+        "quality/shift_review/appointments.json",
+        "research/shift_assignment/posthoc/summary.json",
+        "research/shift_assignment/posthoc/README.md"
+      ],
+      "locator": "absence, phase=pending có booked. Đếm start trống hoặc start > appointment + 30. Ghép cùng hạt và id. Tỷ lệ gộp tính trên tổng hẹn.",
+      "tables": [
+        [
+          [
+            "Lịch theo hạn",
+            "Lịch mới đạt",
+            "Lịch mới không đạt"
+          ],
+          [
+            "Đạt",
+            "1.060",
+            "124"
+          ],
+          [
+            "Không đạt",
+            "78",
+            "697"
+          ]
+        ]
+      ],
+      "chart": {
+        "title": "Hẹn ban đầu chưa bắt đầu tại mốc chốt trong 30 ca thiếu người",
+        "categories": [
+          "Hủy",
+          "Trễ trên 30 phút",
+          "Tổng ảnh hưởng"
+        ],
+        "series": {
+          "Theo hạn": [
+            538,
+            237,
+            775
+          ],
+          "Theo thời lượng": [
+            535,
+            286,
+            821
+          ]
+        }
+      }
+    },
+    {
+      "page": 10,
+      "prose_numbers": [
+        "596.444",
+        "30",
+        "46",
+        "596.444",
+        "46",
+        "12.966,17",
+        "12.967",
+        "30",
+        "596.444",
+        "49",
+        "12.172,33",
+        "12.173",
+        "12.500",
+        "21.444",
+        "16.056",
+        "1"
+      ],
+      "heading": "Mức phí nào làm đảo quyết định?",
+      "sources": [
+        "quality/shift_review/appointments.json",
+        "research/shift_assignment/development/records.zip",
+        "research/shift_assignment/posthoc/README.md"
+      ],
+      "locator": "score_gain − k × c. k là chênh tổng ảnh hưởng hoặc chỉ chênh trễ. Thử hai số nguyên kề điểm hòa vốn và minh họa c=12500.",
+      "tables": [
+        [
+          [
+            "Phạm vi tính phí",
+            "Đồng/hẹn",
+            "Số hẹn tăng",
+            "Hiệu cả mẫu (đồng)"
+          ],
+          [
+            "Hủy hoặc trễ",
+            "12.966",
+            "46",
+            "+8"
+          ],
+          [
+            "Hủy hoặc trễ",
+            "12.967",
+            "46",
+            "−38"
+          ],
+          [
+            "Chỉ trễ",
+            "12.172",
+            "49",
+            "+16"
+          ],
+          [
+            "Chỉ trễ",
+            "12.173",
+            "49",
+            "−33"
+          ]
+        ]
+      ]
+    },
+    {
+      "page": 11,
+      "prose_numbers": [
+        "5",
+        "+5",
+        "30",
+        "19721",
+        "19721",
+        "62,31%"
+      ],
+      "heading": "Khi nhiều hồ sơ cùng kéo dài",
+      "sources": [
+        "research/shift_assignment/development/records.zip",
+        "quality/shift_review/cluster.csv",
+        "research/shift_assignment/posthoc/correlation.csv",
+        "research/shift_assignment/posthoc/README.md",
+        "quality/shift_review/findings.json"
+      ],
+      "locator": "cluster. Tái tính trung bình từ giờ rảnh và nhiễu từng việc so với nhiễu chung. Cột loss từ phân số hậu kiểm. threshold = independent / (independent − common).",
+      "tables": [
+        [
+          [
+            "Cách tính hiệu",
+            "Bình quân (đồng/ca)",
+            "Ca 19721 (đồng)"
+          ],
+          [
+            "Kỳ vọng độc lập",
+            "+37.546,95",
+            "+42.552,24"
+          ],
+          [
+            "Kỳ vọng chung theo vùng",
+            "+24.998,02",
+            "−25.734,76"
+          ],
+          [
+            "Một lần rút theo vùng",
+            "+18.508,77",
+            "−48.420"
+          ]
+        ],
+        [
+          [
+            "Hạt",
+            "Độc lập (đồng)",
+            "Chung vùng (đồng)",
+            "Xác suất thua"
+          ],
+          [
+            "19712",
+            "+40.071,08",
+            "−2.669,60",
+            "67,84%"
+          ],
+          [
+            "19721",
+            "+42.552,24",
+            "−25.734,76",
+            "77,05%"
+          ],
+          [
+            "19730",
+            "+44.128,42",
+            "−10.253,80",
+            "74,88%"
+          ]
+        ]
+      ]
+    },
+    {
+      "page": 12,
+      "prose_numbers": [
+        "30",
+        "2",
+        "32",
+        "5",
+        "30",
+        "19727"
+      ],
+      "heading": "Trước khi cho phép đổi lịch",
+      "sources": [
+        "quality/shift_review/test_review.py",
+        "quality/shift_review/README.md",
+        "research/shift_assignment/development/manifest.json",
+        "research/shift_assignment/development/records.zip",
+        "research/shift_assignment/development/observations.csv",
+        "quality/shift_review/findings.json"
+      ],
+      "locator": "Ghép slowdown và cluster theo cỡ và hạt. counts, scenarios.absence.bound_met. Lọc đủ 5 dòng mỗi ca trong absence. Hai dòng BOUND_MET ở 19730 có decisions.reference = diagnostics.screen, cùng 2.037.058 đồng danh nghĩa.",
+      "tables": [
+        [
+          [
+            "Đối chiếu lưu trữ",
+            "Phạm vi và kết quả"
+          ],
+          [
+            "Dữ liệu phát triển",
+            "120 lượt × 5 lịch kể cả bước chọn theo vùng, tạo 600 dòng điểm. Tách 8 lượt đo tải."
+          ],
+          [
+            "Kiểm chéo",
+            "128 bản ghi, 96 lần lập lịch. Không có vi phạm cứng hoặc phút vượt ca trong sổ."
+          ],
+          [
+            "Cận và giới hạn",
+            "Trong 30 ca thiếu người, chỉ ca 19730 chạm cận danh nghĩa. Lịch theo hạn và bước chọn theo vùng cho cùng một lịch, cùng đạt 2.037.058 đồng. Lịch theo thời lượng không chạm cận ở ca nào."
+          ]
+        ]
+      ]
+    }
+  ]
+}

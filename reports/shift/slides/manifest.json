@@ -1,0 +1,856 @@
+{
+  "notice": "Mô phỏng độc lập • dữ liệu giả lập • chưa được VietinBank xác nhận",
+  "units": "Đồng mô phỏng, phút tính từ đầu ca. Riêng trang 5 dùng nghìn đồng.",
+  "fingerprints": "SHA-256 chuẩn hóa LF cho tệp văn bản, giữ byte ZIP",
+  "sources_sha256_lf": {
+    "research/shift_assignment/PROTOCOL.md": "e7c8349ec7235f73ed0eb4738cbaeedb018abb308ae516450fd6a62cae2d1706",
+    "research/shift_assignment/README.md": "9c45477a9c0adff0c95f19c516898e9392442755a396208ac3f3674d085e7049",
+    "research/shift_assignment/METHODS.md": "b0aeefd5e7ba772b21117798f33a763852dcc58df32495236ad350cf2c5a4b84",
+    "research/shift_assignment/CONTRACT.md": "9b6a50824f81b73533491f02bb579e84d3ef725f9f279335b2e0d68f7072ded7",
+    "research/shift_assignment/ANSWERS.md": "b28e0a30e22c4a5311428c1896d5c83934e2b6745fb6e5329d77de56947a50b7",
+    "research/shift_assignment/posthoc/README.md": "376f98b6ca7772f9252203115874387a2d94610ca1d7d800b22c65b51d61a0ab",
+    "research/shift_assignment/test_shift.py": "7a8625e8cd24520df9e8be88cb7aa707aaa7ab762ae90dde5665caa9318c017c",
+    "research/shift_assignment/scoring.py": "6d3c1c4534946d419ac0a1bc076d79133cd9b0bb54d1e5aac434a43699390289",
+    "research/shift_assignment/market.py": "09c51756f41516ac214d23e6816dab70a40c3a2c5196dda3a1cd56ceda3a3e96",
+    "research/shift_assignment/reliability/README.md": "6cef9c6f878411e933b0207ddadd15d6f6958da4add354289a43f6dd688eded9",
+    "research/shift_assignment/reliability/study.py": "0948f74b6671a44772e13a9665087d0884fe4735657afb30965b602ec6de6d90",
+    "research/shift_assignment/validation.py": "86952976632c267e25d0d0562b226d58fa8b721c95d624b0234294ad4fa1c547",
+    "research/shift_assignment/plan.py": "57b452599b7269607f8ed9a53410c48c139d48a382007a1ab18615f1890cf462",
+    "research/shift_assignment/search.py": "272d35f5f140ba6c80ee34e97bf704dd9ed41321cb83d5c344a8436561b449ad",
+    "research/shift_assignment/nominal.py": "674d4c07e40459111af24c73e1a7492cafa174badd58b0bc27951d7e910cba5a",
+    "research/shift_assignment/analysis.py": "dedf3defe26fa2d22825315f373e2e230c2f090b916290f34df741d29634f4d7",
+    "research/shift_assignment/trial.py": "580ba553e08826d8b567fdab6adf6a42dad4b45c62dbaacb365aaf9626de2337",
+    "quality/shift_review/README.md": "1d50b43bb70a556bf630f2d21c0f0a33e4cd31dc2ce59c1db773522af16f432b",
+    "quality/shift_review/ledger.py": "3794178a95dd16c940409123465eaaccaab5feb19d31d4aad19f18df50a5f316",
+    "quality/shift_review/test_review.py": "d76675d0c2f32af7268f04fdc903d39075b2b6d28a1842fd5f7c324554ccc346",
+    "quality/shift_review/bound.py": "29865449ed9b19561ce6a914f62834686f1b2168219958938eec7034b0a97e45",
+    "quality/shift_review/audit.py": "f4dafc1fd84ca6c39c5858aeff75aa3165bbfcd0c505ad2d700cf8f84bc671c0",
+    "quality/shift_review/oracle.py": "2eedb4513292b59cbed95faee50af661121cb3b8fe82d030b262e41cd259a458",
+    "quality/shift_review/local.py": "69473898bb245b705193c4d7aa9384028edb708f28739b9f1d4cd64bace3ce6d",
+    "docs/shift/index.html": "ca4ea0e5a1e98c73ed71bbb2dbbd18df997ff4c49444d3031d4553fe07ea130c",
+    "docs/shift/model.js": "d1b223bc9a068fe82659b92bff67c8c749937736a296c681526ecc355f1fa24c",
+    "docs/mark.svg": "7c9ded4b52df42c2fc52b6c04e84d4cd594136889b781e0d5f33a829e0589404",
+    "research/shift_assignment/development/manifest.json": "f5ab6de45225bb7fbedc9c6d37a999f104bfeb2624f0b6265498ef87cf0aa59c",
+    "research/shift_assignment/development/observations.csv": "425f4b7cc1250f87579cef3ea0eee64380755042947ac6389549acd4cdb3d836",
+    "research/shift_assignment/development/records.zip": "c6b91485c13aba355c5e8dff35b609038a5c62cbdaf6dcda49a6c54424c83b0b",
+    "research/shift_assignment/development/summary.json": "95c20b8309a57c9878ca476af944e5a7c0df2d3fb818750367cc2fad9d4899da",
+    "research/shift_assignment/development/timings.csv": "551c817ea24a4a2c9f25d97d282bb5d5fdf16371c200cc98b86bd97d6407d255",
+    "quality/shift_review/findings.json": "6b6f48c8ce8425125e89ce9696e3476935f99b642512f10ccd6c212bcf2ea046",
+    "quality/shift_review/appointments.json": "5508e8550e291f0aafea2b03cafd505b098fec9ef9c094b813e33ef2fc0d008a",
+    "research/shift_assignment/posthoc/summary.json": "0994cd21c41c9fbdf59d1e9b4cab680d658e68fee445d8552112d60d3270c417",
+    "research/shift_assignment/reliability/evidence.json": "bb82cc6662cc13b38a693c4da6e7979b30b47090cddb8f324a63b9d7f3a53a7a",
+    "docs/shift/cases.js": "6f606166051449fec6faafd32882f1592901daa36660e5af23f7219bac1f16bb",
+    "research/shift_assignment/posthoc/appointments.csv": "1a4c87128511e0acce2648427642b78c1a522bb049216b8750029ab6dc230525",
+    "quality/shift_review/cluster.csv": "e2586aa04e79b185377fb5dc9d3e02742f6f9f41fc065709c85b55a0d78e8465"
+  },
+  "scores": [
+    [
+      17403557,
+      17232853
+    ],
+    [
+      17569000,
+      17278573
+    ]
+  ],
+  "mean": {
+    "baseline": 5989888,
+    "p07": 6594185.4,
+    "reference": 6624272.533333333,
+    "screen": 6628432.7,
+    "candidate": 6644154
+  },
+  "money": [
+    613791,
+    -17347,
+    0,
+    -24000,
+    24000
+  ],
+  "change": 596444,
+  "paired": {
+    "absence": {
+      "best_seed": 19707,
+      "descriptive_ci95": [
+        -40.452406,
+        39803.38574
+      ],
+      "losses": 8,
+      "max": 191182,
+      "mean": 19881.466667,
+      "min": -71727,
+      "n": 30,
+      "sd": 53351.879126,
+      "ties": 8,
+      "wins": 14,
+      "worst_seed": 19727
+    },
+    "base": {
+      "best_seed": 19709,
+      "descriptive_ci95": [
+        20361.954019,
+        73720.245981
+      ],
+      "losses": 9,
+      "max": 218223,
+      "mean": 47041.1,
+      "min": -67244,
+      "n": 30,
+      "sd": 71448.065136,
+      "ties": 1,
+      "wins": 20,
+      "worst_seed": 19712
+    },
+    "slowdown": {
+      "best_seed": 19709,
+      "descriptive_ci95": [
+        12180.382412,
+        67322.017588
+      ],
+      "losses": 8,
+      "max": 219834,
+      "mean": 39751.2,
+      "min": -88139,
+      "n": 30,
+      "sd": 73836.005554,
+      "ties": 3,
+      "wins": 19,
+      "worst_seed": 19714
+    },
+    "cluster": {
+      "best_seed": 19725,
+      "descriptive_ci95": [
+        4928.778939,
+        32088.754395
+      ],
+      "losses": 8,
+      "max": 117899,
+      "mean": 18508.766667,
+      "min": -48420,
+      "n": 30,
+      "sd": 36367.875059,
+      "ties": 6,
+      "wins": 16,
+      "worst_seed": 19721
+    }
+  },
+  "appointment": {
+    "candidate_late": 286,
+    "failed_both": 697,
+    "less": 5,
+    "more": 20,
+    "newly_failed": 124,
+    "original_slots": 1959,
+    "reference_late": 237,
+    "restored": 78,
+    "score_gain": 596444,
+    "tie": 5,
+    "wins_with_more": 10
+  },
+  "delay": {
+    "reference": [
+      1959,
+      538,
+      237,
+      775
+    ],
+    "candidate": [
+      1959,
+      535,
+      286,
+      821
+    ]
+  },
+  "common": {
+    "seed": "19721",
+    "independent_mean": "42552.240128",
+    "common_mean": "-25734.76",
+    "slowdown_realized": "-36462",
+    "cluster_realized": "-48420",
+    "p_loss": "0.7704576",
+    "p_tie": "0.0",
+    "p_win": "0.2295424",
+    "mean_shortfall": "33479.9745024",
+    "minimum": "-73086",
+    "maximum": "129568",
+    "unit": "đồng mô phỏng / ca",
+    "notice": "Mô phỏng độc lập • dữ liệu giả lập • chưa được VietinBank xác nhận"
+  },
+  "repeat": {
+    "candidate_gap": 158460,
+    "cluster": 134657,
+    "decisions_hash": "1eabe743835015a0c5c3aad5b38c2dbb60a35be5c62cc3276ae2b7b79de3786b",
+    "input_hash": "f805034ebe11adef88030e09f7e61b7e93b985684d76584464417fca76c812d5",
+    "lp": "finished",
+    "mip": "limit",
+    "nodes": 3,
+    "notice": "Mô phỏng độc lập • dữ liệu giả lập • chưa được VietinBank xác nhận",
+    "original_cluster": 134657,
+    "original_slowdown": -170704,
+    "profile": "standard",
+    "reference_gap": 119843,
+    "round": 4,
+    "same": false,
+    "seed": 19701,
+    "slowdown": -290427
+  },
+  "cluster": {
+    "common_mean": 24998.017667,
+    "independent_mean": 37546.954151,
+    "mean_shortfall": 4844.966742,
+    "p_loss": 0.259082,
+    "p_loss_above_half": [
+      19701,
+      19703,
+      19705,
+      19712,
+      19714,
+      19721,
+      19730
+    ],
+    "p_tie": 0.137182,
+    "p_win": 0.603736,
+    "positive_mean_p_loss_above_half": [
+      19701,
+      19703,
+      19705,
+      19714
+    ],
+    "reversals": [
+      19712,
+      19721,
+      19730
+    ]
+  },
+  "bound_met_absence": [
+    [
+      19730,
+      "reference",
+      2037058,
+      2037058
+    ],
+    [
+      19730,
+      "screen",
+      2037058,
+      2037058
+    ]
+  ],
+  "t_975_df29": 2.045229642132703,
+  "audit": {
+    "all_method_items": 74496,
+    "checked_records": 128,
+    "observations": 600,
+    "planning_calls": 96,
+    "prices": 18624,
+    "screen_items": 18624,
+    "search_accepted": 769,
+    "search_checked": 169207,
+    "search_truncated": 0,
+    "staff_values": 1568
+  },
+  "main": {
+    "bound_met": {
+      "baseline": 0,
+      "candidate": 0,
+      "p07": 0,
+      "reference": 1,
+      "screen": 1
+    },
+    "expected_delta": 23066.75761,
+    "from_screening": 4160.166667,
+    "mean_minus": {
+      "baseline": 654266,
+      "p07": 49968.6,
+      "reference": 19881.466667,
+      "screen": 15721.3
+    },
+    "mean_without_fee": {
+      "change_fee": 20681.466667,
+      "late_fee": 20459.7,
+      "owner_fee": 19881.466667,
+      "queue_fee": 19081.466667
+    },
+    "nominal_delta": -7312.566667,
+    "paired": {
+      "best_seed": 19707,
+      "descriptive_ci95": [
+        -40.452406,
+        39803.38574
+      ],
+      "losses": 8,
+      "max": 191182,
+      "mean": 19881.466667,
+      "min": -71727,
+      "n": 30,
+      "sd": 53351.879126,
+      "ties": 8,
+      "wins": 14,
+      "worst_seed": 19727
+    },
+    "wins_with_more_guarded": 0,
+    "wins_with_more_queued": 0
+  },
+  "slides": [
+    {
+      "page": 1,
+      "title": "Đổi lịch khi có người\nnghỉ giữa ca",
+      "subtitle": "P07   Xếp lại hồ sơ ở phút 125\nvà đánh giá cả ca 360 phút",
+      "sources": [
+        "research/shift_assignment/PROTOCOL.md, câu hỏi và tình huống chính.",
+        "docs/shift/index.html, tên hai phương án. Biểu trưng từ docs/mark.svg."
+      ],
+      "annotations": [
+        "Retail Decision Lab",
+        "Mô phỏng độc lập • dữ liệu giả lập • chưa được VietinBank xác nhận"
+      ],
+      "tables": [],
+      "charts": []
+    },
+    {
+      "page": 2,
+      "title": "Chưa đủ căn cứ đổi cách xếp lịch",
+      "subtitle": "So với lịch theo hạn hẹn, lịch theo thời lượng tăng điểm trung bình nhưng có thêm 46 hẹn bị ảnh hưởng",
+      "sources": [
+        "research/shift_assignment/PROTOCOL.md, mục so sánh chính. quality/shift_review/findings.json, scenarios.absence.paired.",
+        "quality/shift_review/appointments.json, extra. research/shift_assignment/development/observations.csv, tổng on_time chênh 1."
+      ],
+      "annotations": [
+        "+19.881,47 đ/ca",
+        "Điểm ròng mô phỏng tăng",
+        "Khoảng t 95% mô tả chênh lệch từ −40,45 đến +39.803,39 đồng/ca. Khoảng này chứa 0.",
+        "14 thắng, 8 hòa, 8 thua",
+        "Kết quả trên 30 ca có người nghỉ",
+        "Mỗi ca gồm 144 hồ sơ và 12 chuyên viên ở 4 vùng. Cùng một ca, hai lịch chịu cùng thời lượng thực của từng việc.",
+        "Nên giữ lịch theo hạn hẹn làm mốc so sánh trong thử nghiệm tiếp theo."
+      ],
+      "tables": [],
+      "charts": []
+    },
+    {
+      "page": 3,
+      "title": "Phút 125, trưởng ca còn được đổi việc nào?",
+      "subtitle": "Ca kéo dài 360 phút. Mỗi vùng có một người xin nghỉ sau khi làm nốt hồ sơ đang xử lý",
+      "sources": [
+        "research/shift_assignment/METHODS.md §2 và CONTRACT.md, problem.locked. research/shift_assignment/development/records.zip, small-19727-absence.json, nhân viên 3."
+      ],
+      "annotations": [
+        "Nhân viên 3 nhận hồ sơ 122 từ phút 115 nên phải xử lý xong hồ sơ này trước khi nghỉ."
+      ],
+      "tables": [
+        [
+          [
+            "Tình trạng khi chốt",
+            "Trưởng ca xử lý thế nào?"
+          ],
+          [
+            "Đã xong, kể cả đúng phút 125",
+            "Giữ nguyên người và giờ thực hiện."
+          ],
+          [
+            "Đang làm từ trước phút 125",
+            "Để người cũ làm nốt. Người xin nghỉ sẽ dừng sau đó."
+          ],
+          [
+            "Chưa bắt đầu",
+            "Đổi thứ tự, giao người cùng vùng đủ kỹ năng hoặc để chờ."
+          ]
+        ]
+      ],
+      "charts": []
+    },
+    {
+      "page": 4,
+      "title": "Hai lịch xử lý thời lượng chưa biết như thế nào?",
+      "subtitle": "Cả hai lịch cùng xét hạn hoàn tất và chi phí. Sau khi chốt, cả hai dùng cùng quy tắc chấm",
+      "sources": [
+        "docs/shift/model.js, methods. research/shift_assignment/METHODS.md §3 và §5. research/shift_assignment/plan.py và search.py."
+      ],
+      "annotations": [
+        "Một việc dự kiến 20 phút chỉ được bắt đầu khi còn ít nhất 25 phút trong ca."
+      ],
+      "tables": [
+        [
+          [
+            "Cách xếp",
+            "Theo hạn hẹn",
+            "Theo thời lượng"
+          ],
+          [
+            "Thời gian xử lý",
+            "Dùng số phút dự kiến cho mỗi việc.",
+            "Xét lệch −5, 0 hoặc +5 phút với xác suất lần lượt 20%, 60% và 20%."
+          ],
+          [
+            "Cách chọn",
+            "Tìm người và thứ tự để tăng điểm theo số phút dự kiến.",
+            "Ghép lịch theo vùng, rồi thử đổi người hoặc thứ tự để tăng kỳ vọng."
+          ],
+          [
+            "Điều phải kiểm",
+            "Khi đến lượt, phải còn đủ phút cho trường hợp dài nhất.",
+            "Cùng điều kiện nhận việc và cùng mức phí."
+          ]
+        ]
+      ],
+      "charts": []
+    },
+    {
+      "page": 5,
+      "title": "Lịch có kỳ vọng cao hơn vẫn có thể thua",
+      "subtitle": "Ví dụ spill trong ca 60 phút. Việc A dự kiến 25 phút, hạn 60. Việc B dự kiến 30 phút, hạn 55",
+      "sources": [
+        "docs/shift/cases.js, spill.problem, decisions và methods. research/shift_assignment/ANSWERS.md, ví dụ spill.",
+        "Kiểm tay cả 25 cặp đồng xác suất có lặp theo trọng số 1, 3, 1."
+      ],
+      "annotations": [
+        "Nếu làm A trước",
+        "A kết thúc ở phút 30. Ca còn 30 phút, trong khi B cần dự phòng 35 phút nên phải chờ.",
+        "Nếu làm B trước",
+        "B xong ở phút 25. A có đủ thời gian và xong ở phút 55. Cả hai việc đều kịp hạn."
+      ],
+      "tables": [],
+      "charts": [
+        {
+          "axis": "Phép đo",
+          "source": "docs/shift/cases.js, spill. Điểm chia 1.000.",
+          "rows": 3,
+          "cols": 3,
+          "series": [
+            {
+              "name": "B trước, theo hạn hẹn (nghìn đồng)",
+              "values": [
+                130,
+                150
+              ],
+              "fill": "#102F37"
+            },
+            {
+              "name": "A trước, theo thời lượng (nghìn đồng)",
+              "values": [
+                137.6,
+                100
+              ],
+              "fill": "#007158"
+            }
+          ],
+          "categories": [
+            "Kỳ vọng",
+            "Khi A mất 30 phút, B mất 25 phút"
+          ]
+        }
+      ]
+    },
+    {
+      "page": 6,
+      "title": "Cận danh nghĩa chỉ áp dụng cho việc chưa bắt đầu",
+      "subtitle": "Trong 30 ca có người nghỉ, lấy điểm lịch theo thời lượng trừ điểm lịch theo hạn hẹn",
+      "sources": [
+        "quality/shift_review/bound.py và README.md, mục Kiểm cận và Đối chứng nhỏ. research/shift_assignment/development/observations.csv, 19730 absence. research/shift_assignment/development/records.zip, small-19730-absence.json, decisions.reference và diagnostics.screen.",
+        "quality/shift_review/findings.json, scenarios.absence, nominal_delta, expected_delta và paired.mean. research/shift_assignment/METHODS.md §4–5."
+      ],
+      "annotations": [
+        "Một việc có thể xong sớm hơn dự kiến. Khi đó kỳ vọng có thể vượt cả cận danh nghĩa."
+      ],
+      "tables": [
+        [
+          [
+            "Phép đo",
+            "Phạm vi tính",
+            "Bình quân (đồng/ca)"
+          ],
+          [
+            "Điểm danh nghĩa",
+            "Việc chưa bắt đầu, mỗi việc mất đúng số phút dự kiến.",
+            "−7.312,57"
+          ],
+          [
+            "Kỳ vọng mô hình",
+            "Việc chưa bắt đầu, lấy trung bình theo xác suất thời lượng độc lập.",
+            "+23.066,76"
+          ],
+          [
+            "Điểm sau thực hiện",
+            "Toàn ca, kể cả việc đã khóa và hồ sơ tồn.",
+            "+19.881,47"
+          ]
+        ]
+      ],
+      "charts": []
+    },
+    {
+      "page": 7,
+      "title": "Khoản tăng 596.444 đồng đến từ đâu?",
+      "subtitle": "Cộng cả 30 ca có người nghỉ. Dấu dương làm tăng lợi thế của lịch theo thời lượng",
+      "sources": [
+        "research/shift_assignment/development/observations.csv, absence, candidate trừ reference. Các cột gross, late_fee, owner_fee, change_fee, queue_fee và score.",
+        "research/shift_assignment/PROTOCOL.md, hạch toán. research/shift_assignment/scoring.py."
+      ],
+      "annotations": [
+        "Bình quân mỗi ca",
+        "596.444 đồng chia cho 30 ca cho mức tăng 19.881,47 đồng/ca.",
+        "Điều điểm ròng bỏ sót",
+        "Dời giờ mà vẫn giữ nguyên nhân viên có thể khiến khách chờ lâu hơn mà lịch không chịu phí đổi hẹn."
+      ],
+      "tables": [
+        [
+          [
+            "Khoản thay đổi",
+            "Tác động (đồng)"
+          ],
+          [
+            "Giá trị hồ sơ đã hoàn tất",
+            "+613.791"
+          ],
+          [
+            "Phạt hoàn tất trễ hạn",
+            "−17.347"
+          ],
+          [
+            "Phí đổi chủ quan hệ",
+            "0"
+          ],
+          [
+            "Phí đổi hoặc hủy hẹn",
+            "−24.000"
+          ],
+          [
+            "Chi phí hồ sơ tồn",
+            "+24.000"
+          ],
+          [
+            "Chênh lệch ròng",
+            "+596.444"
+          ]
+        ]
+      ],
+      "charts": []
+    },
+    {
+      "page": 8,
+      "title": "Mức tăng phụ thuộc vào lịch dùng để so sánh",
+      "subtitle": "Mức tăng của lịch theo thời lượng so với từng đối chứng, bình quân 30 ca có người nghỉ (đồng/ca)",
+      "sources": [
+        "research/shift_assignment/development/observations.csv, scenario=absence. Điểm của từng phương pháp lấy trung bình score trên 30 hạt.",
+        "quality/shift_review/findings.json, scenarios.absence.mean_minus và from_screening."
+      ],
+      "annotations": [
+        "Cùng một lịch ứng viên",
+        "Lịch theo thời lượng đạt 6.644.154 đồng/ca. So với cách vá lịch cũ, mức tăng là 654.266 đồng/ca.",
+        "Đối chứng chính",
+        "So với lịch theo hạn hẹn, mức tăng còn 19.881,47 đồng/ca. Hai lịch đều xét hạn hoàn tất và chi phí."
+      ],
+      "tables": [],
+      "charts": [
+        {
+          "axis": "Đối chứng",
+          "source": "research/shift_assignment/development/observations.csv, absence. Trung bình candidate trừ từng đối chứng, làm tròn đến đồng.",
+          "rows": 5,
+          "cols": 2,
+          "series": [
+            {
+              "name": "Điểm tăng so với từng lịch (đồng/ca)",
+              "values": [
+                654266,
+                49969,
+                19881,
+                15721
+              ],
+              "fill": "#007158"
+            }
+          ],
+          "categories": [
+            "Vá lịch cũ",
+            "P07 gốc",
+            "Theo hạn hẹn",
+            "Chỉ ghép vùng"
+          ]
+        }
+      ]
+    },
+    {
+      "page": 9,
+      "title": "Một hồ sơ giải thích cả khoản thua 71.727 đồng",
+      "subtitle": "Ca 19727 có người nghỉ. Cả hai lịch đều chuyển hồ sơ 26 từ nhân viên 3 sang nhân viên 11",
+      "sources": [
+        "research/shift_assignment/development/records.zip, small-19727-absence.json, methods.reference và methods.candidate, items 26, 29.",
+        "quality/shift_review/README.md, Ca thua 19727. Kiểm bằng python -B -m quality.shift_review --case 19727 absence"
+      ],
+      "annotations": [
+        "Cả hai lịch đều hợp lệ. Lịch xếp hồ sơ 26 cuối ca chịu rủi ro từ các việc phía trước."
+      ],
+      "tables": [
+        [
+          [
+            "Hồ sơ 26",
+            "Theo hạn hẹn",
+            "Theo thời lượng"
+          ],
+          [
+            "Dự kiến xử lý",
+            "Phút 200–220",
+            "Phút 335–355"
+          ],
+          [
+            "Khi đến lượt",
+            "Làm từ phút 200 đến 220.",
+            "Phút 340 mới rảnh. Còn 20 phút, cần ít nhất 25 phút."
+          ],
+          [
+            "Kết quả",
+            "Hoàn tất đúng hạn",
+            "Để lại hàng chờ"
+          ],
+          [
+            "Ròng của hồ sơ",
+            "+57.727 đồng",
+            "−14.000 đồng"
+          ]
+        ]
+      ],
+      "charts": []
+    },
+    {
+      "page": 10,
+      "title": "Trong 1.959 hẹn, số hẹn bất lợi tăng từ 775 lên 821",
+      "subtitle": "Hậu kiểm 30 ca có người nghỉ. Tính một lần cho mỗi hẹn bị hủy hoặc bắt đầu muộn quá 30 phút",
+      "sources": [
+        "quality/shift_review/appointments.json, counts và rows. research/shift_assignment/posthoc/appointments.csv, absence.",
+        "docs/shift/model.js, hàm tính hẹn bất lợi theo ngưỡng."
+      ],
+      "annotations": [
+        "Thêm 46 hẹn bất lợi",
+        "Lịch theo thời lượng giảm 3 hẹn hủy nhưng tăng 49 hẹn bắt đầu trễ trên 30 phút.",
+        "Đổi giờ và trễ hạn",
+        "Một hồ sơ vẫn có thể hoàn tất đúng hạn nghiệp vụ dù khách phải chờ quá giờ hẹn."
+      ],
+      "tables": [],
+      "charts": [
+        {
+          "axis": "Tình trạng hẹn",
+          "source": "research/shift_assignment/posthoc/appointments.csv, cộng 30 ca absence, cancelled và delayed_over_30.",
+          "rows": 4,
+          "cols": 3,
+          "series": [
+            {
+              "name": "Theo hạn hẹn (số hẹn)",
+              "values": [
+                538,
+                237,
+                775
+              ],
+              "fill": "#102F37"
+            },
+            {
+              "name": "Theo thời lượng (số hẹn)",
+              "values": [
+                535,
+                286,
+                821
+              ],
+              "fill": "#007158"
+            }
+          ],
+          "categories": [
+            "Hủy hẹn",
+            "Bắt đầu trễ trên 30 phút",
+            "Tổng hẹn bất lợi"
+          ]
+        }
+      ]
+    },
+    {
+      "page": 11,
+      "title": "Mức bù nào làm mất lợi thế về điểm?",
+      "subtitle": "Hậu kiểm trên lịch giữ nguyên. Mỗi cách tính áp dụng cùng một mức bù cho cả hai lịch",
+      "sources": [
+        "quality/shift_review/appointments.json, counts.score_gain, extra, penalty_per_extra. research/shift_assignment/posthoc/README.md, phân tích chi phí bắt đầu muộn.",
+        "Lấy 596.444 chia cho chênh lệch số hẹn. Lấy phần nguyên rồi cộng 1 để tìm mức đảo dấu."
+      ],
+      "annotations": [
+        "Hai giả định khác nhau cho hai mức hòa. Đây là phép thử độ nhạy, chưa có dữ liệu để định giá thời gian chờ của khách."
+      ],
+      "tables": [
+        [
+          [
+            "Những hẹn nhận bù",
+            "Tăng thêm",
+            "Mức hòa (đồng/hẹn)",
+            "Bắt đầu thua (đồng/hẹn)"
+          ],
+          [
+            "Hủy hoặc trễ trên 30 phút",
+            "46 hẹn",
+            "12.966,17",
+            "12.967"
+          ],
+          [
+            "Đã phục vụ nhưng bắt đầu trễ trên 30 phút",
+            "49 hẹn",
+            "12.172,33",
+            "12.173"
+          ]
+        ]
+      ],
+      "charts": []
+    },
+    {
+      "page": 12,
+      "title": "Bốn tình huống trên cùng 30 ca phát triển",
+      "subtitle": "Chênh lệch dương khi lịch theo thời lượng đạt điểm cao hơn lịch theo hạn hẹn",
+      "sources": [
+        "research/shift_assignment/PROTOCOL.md, kịch bản và đơn vị quan sát. research/shift_assignment/analysis.py, contrast. quality/shift_review/findings.json, scenarios.*.paired."
+      ],
+      "annotations": [
+        "Khoảng t 95% dùng hệ số xấp xỉ 2,04523. Chỉ khoảng của ca nghỉ đột xuất chứa 0."
+      ],
+      "tables": [
+        [
+          [
+            "Tình huống",
+            "Chênh (đồng/ca)",
+            "Khoảng t 95% (đồng/ca)",
+            "Thắng / hòa / thua"
+          ],
+          [
+            "Nghỉ đột xuất",
+            "+19.881,47",
+            "−40 đến +39.803",
+            "14 / 8 / 8"
+          ],
+          [
+            "Thông thường",
+            "+47.041,10",
+            "+20.362 đến +73.720",
+            "20 / 1 / 9"
+          ],
+          [
+            "Chậm độc lập theo việc",
+            "+39.751,20",
+            "+12.180 đến +67.322",
+            "19 / 3 / 8"
+          ],
+          [
+            "Chậm chung theo vùng",
+            "+18.508,77",
+            "+4.929 đến +32.089",
+            "16 / 6 / 8"
+          ]
+        ]
+      ],
+      "charts": []
+    },
+    {
+      "page": 13,
+      "title": "Khi cả vùng cùng chậm, kỳ vọng có thể đảo dấu",
+      "subtitle": "Hậu kiểm ca 19721. Giữ nguyên hai lịch, thay giả định về tương quan thời lượng trong vùng",
+      "sources": [
+        "quality/shift_review/cluster.csv, dòng 19721. research/shift_assignment/posthoc/summary.json, correlated.flip_seeds. quality/shift_review/README.md, mục Nhiễu vùng."
+      ],
+      "annotations": [
+        "Vì sao đảo dấu?",
+        "Nhiều việc trong vùng có thể cùng kéo dài. Rủi ro chậm dồn vào cuối hàng tăng lên.",
+        "Ba ca đảo dấu",
+        "Trong 30 ca, kỳ vọng đổi dấu ở các ca 19712, 19721 và 19730."
+      ],
+      "tables": [
+        [
+          [
+            "Thước đo ở ca 19721",
+            "Chênh lệch (đồng)"
+          ],
+          [
+            "Kỳ vọng khi từng việc biến động độc lập",
+            "+42.552,24"
+          ],
+          [
+            "Kỳ vọng khi cả vùng cùng biến động",
+            "−25.734,76"
+          ],
+          [
+            "Một lần thực hiện đã lưu với nhiễu vùng",
+            "−48.420"
+          ]
+        ]
+      ],
+      "charts": []
+    },
+    {
+      "page": 14,
+      "title": "Kiểm xem lịch có dùng thông tin tương lai hay không",
+      "subtitle": "Trước khi giao việc, bộ xếp chỉ biết phần đã quan sát và cảnh báo mà trưởng ca nhận được",
+      "sources": [
+        "research/shift_assignment/test_shift.py, kiểm giờ kết thúc ẩn và test_guard_does_not_consult_hidden_duration_and_accepts_exact_end.",
+        "research/shift_assignment/validation.py và trial.py. quality/shift_review/audit.py, ledger.py. quality/shift_review/findings.json, counts và archive_timings."
+      ],
+      "annotations": [
+        "Thay giờ kết thúc chưa biết",
+        "Trong ví dụ chốt ở phút 15, cho việc dở kết thúc ở phút 20 hoặc 25. Lịch lúc chốt phải giữ nguyên.",
+        "So 32 cặp có cùng đầu vào",
+        "Khi đổi cách mô phỏng độ chậm, thứ tự công việc, cận và nhật ký tìm kiếm phải giữ nguyên.",
+        "Bộ kiểm đã đối chiếu 128 bản ghi. Cả 600 dòng kết quả chính đều đáp ứng giới hạn giờ làm và các ràng buộc khác."
+      ],
+      "tables": [],
+      "charts": []
+    },
+    {
+      "page": 15,
+      "title": "Giải lại làm mức thua tăng thêm 119.723 đồng",
+      "subtitle": "Hậu kiểm ca 19701 có 288 hồ sơ khi chậm độc lập. Điểm danh nghĩa từng lịch và cận đều giữ nguyên",
+      "sources": [
+        "research/shift_assignment/reliability/README.md và evidence.json, standard, 19701, round 4. research/shift_assignment/development/records.zip, standard-19701-slowdown.json.",
+        "research/shift_assignment/reliability/study.py, chấm lại nguyên lịch và đối chiếu decisions_hash."
+      ],
+      "annotations": [
+        "Hai hồ sơ 77 và 252 đổi chỗ giữa nhân viên 3 và 11. Muốn kiểm đúng quyết định ban đầu, phải lưu cả lịch gốc cùng với hạt."
+      ],
+      "tables": [
+        [
+          [
+            "Điểm toàn ca (đồng)",
+            "Sổ gốc",
+            "Lần giải thứ tư",
+            "Thay đổi"
+          ],
+          [
+            "Theo hạn hẹn",
+            "17.403.557",
+            "17.569.000",
+            "+165.443"
+          ],
+          [
+            "Theo thời lượng",
+            "17.232.853",
+            "17.278.573",
+            "+45.720"
+          ],
+          [
+            "Chênh giữa hai lịch",
+            "−170.704",
+            "−290.427",
+            "−119.723"
+          ]
+        ]
+      ],
+      "charts": []
+    },
+    {
+      "page": 16,
+      "title": "Điều kiện để thử lại trước khi đổi quy tắc",
+      "subtitle": "Đây là kết quả phát triển trên dữ liệu giả lập. Hạt 19701 đã xuất hiện trong lần chạy thử trước đo",
+      "sources": [
+        "research/shift_assignment/PROTOCOL.md, giới hạn phát triển. research/shift_assignment/README.md, Điều kiện để nghiên cứu tiếp.",
+        "quality/shift_review/README.md, cách xem ca. docs/shift/index.html và cases.js."
+      ],
+      "annotations": [
+        "Trước khi đo trên ca mới",
+        "Chốt mức chấp nhận hủy hẹn và bắt đầu muộn. Đo cùng điểm ròng, số hồ sơ đúng hạn và số còn chờ.",
+        "Trước khi tin vào lịch",
+        "Kiểm xem khách có thể đến sớm, người xin nghỉ có thể làm nốt và mỗi việc có thể kéo dài quá dự kiến hơn 5 phút hay không.",
+        "Giữ lịch theo hạn hẹn làm đối chứng. Chỉ cân nhắc thay khi kết quả trên ca mới đáp ứng cả mục tiêu về điểm và giữ hẹn."
+      ],
+      "tables": [],
+      "charts": []
+    }
+  ]
+}
