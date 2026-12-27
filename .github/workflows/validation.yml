@@ -30,6 +30,8 @@ jobs:
           cache-dependency-path: requirements.lock
       - run: python -m pip install -r requirements.lock
       - run: python -m pytest -q ${{ matrix.suite }}
+      - if: matrix.suite == 'research'
+        run: python -m quality.reserve_portability.compare
   verify:
     strategy:
       fail-fast: false
