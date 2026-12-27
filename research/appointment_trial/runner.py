@@ -1,5 +1,7 @@
 """Two separate invocations. The second phase cannot start without the first-phase seal."""
 
+from pathlib import Path
+
 from . import COUNT, archive, cases, journal
 from .registry import environment, need, one_thread, same, source_check, valid_hash
 
@@ -15,7 +17,15 @@ def _capture(store, kind, i, operation, *args):
     except Exception as error:
         # Retain ordinary technical failures. KeyboardInterrupt or a power cut does not
         # turn an uncommitted partial calculation into a second observation.
-        store.append(journal.FAILED, i, dict(stage=kind, error=type(error).__name__))
+        bottom = error.__traceback__
+        while bottom.tb_next is not None:
+            bottom = bottom.tb_next
+        code = bottom.tb_frame.f_code
+        diagnostic = dict(stage=kind, index=i, error=type(error).__name__,
+                          file=Path(code.co_filename).name, function=code.co_name, line=bottom.tb_lineno)
+        if isinstance(error, cases.solver.SolverFailure):
+            diagnostic["solver"] = error.detail
+        store.append(journal.FAILED, i, diagnostic)
         raise
     store.append(kind, i, result)
     return result

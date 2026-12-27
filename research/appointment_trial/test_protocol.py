@@ -121,7 +121,9 @@ def test_public_selection_against_archived_development_and_direct_law():
                 assert x[label]["selected"] == frozen[h][c]
                 assert Fraction(x[label]["gain"]) >= 0
             cases._settings(r["diagnostics"])
-            cases._audit(r, dict(choices=x, visible_sha256=cases.visible(r["problem"], routes)))
+            # These archived v1 shifts predate the new per-region solver receipts.
+            assert cases.api.audit(r) == []
+            cases._correct_choice(r["problem"], routes, x, r["decisions"])
             if seed in registry.DEVELOPMENT:
                 x["R30"]["gain"] = "-1"
                 with pytest.raises(ValueError):

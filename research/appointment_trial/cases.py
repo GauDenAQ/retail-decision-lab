@@ -6,7 +6,7 @@ from time import perf_counter_ns, process_time_ns
 from research.shift_assignment import api, market
 from quality.appointment_cost import choice
 
-from . import NOTICE, METHODS, POLICIES
+from . import NOTICE, METHODS, POLICIES, solver
 from .registry import digest, need, peak_bytes, same
 
 
@@ -52,7 +52,7 @@ def decision(i, seed):
     problem = market.prepare(seed, "absence", "small")[0]
     input_hash = digest(problem)
     start = perf_counter_ns()
-    decisions, proof, diagnostics = api.decide(problem)
+    decisions, proof, diagnostics, receipt = solver.decide(problem)
     solved = perf_counter_ns()
     _settings(diagnostics)
     routes = _routes(decisions)
@@ -60,7 +60,7 @@ def decision(i, seed):
     choices = select(problem, routes)
     need(digest(problem) == input_hash and visible(problem, routes) == exposed, "Thay đổi đầu vào")
     frozen = dict(**_index(i, seed), input_hash=input_hash, decisions=decisions, proof=proof,
-                  diagnostics=diagnostics, choices=choices, visible_sha256=exposed)
+                  diagnostics=diagnostics, choices=choices, visible_sha256=exposed, solver=receipt)
     end = perf_counter_ns()
     times = dict(prepare_ns=start - now, solve_ns=solved - start, choose_ns=end - solved,
                  plan_cpu_ns=process_time_ns() - cpu, plan_peak_bytes=peak_bytes())
@@ -103,7 +103,7 @@ def check_plan(saved, i, seed):
     need(type(saved) is dict and set(saved) == {"frozen", "commitment", "timing"}, "Phiếu chốt")
     a = saved["frozen"]
     need(set(a) == {"index", "seed", "input_hash", "decisions", "proof", "diagnostics",
-                    "choices", "visible_sha256"}, "Cấu trúc cam kết")
+                    "choices", "visible_sha256", "solver"}, "Cấu trúc cam kết")
     same([a["index"], a["seed"]], [i, seed], "Lượt hoặc hạt không khớp")
     _settings(a["diagnostics"])
     _timing(saved["timing"], PLAN_TIMES)
@@ -117,6 +117,7 @@ def _audit(r, frozen):
     same([r["profile"], r["scenario"], r["n"]], ["small", "absence", 144], "Sai bài")
     routes = _routes(r["decisions"])
     need(visible(r["problem"], routes) == frozen["visible_sha256"], "Dấu đầu vào chọn lịch")
+    solver.replay(r["problem"], r["decisions"], r["proof"], r["diagnostics"], frozen["solver"])
     _correct_choice(r["problem"], routes, frozen["choices"], r["decisions"])
 
 
@@ -137,17 +138,17 @@ def grade(saved, i, seed):
     timing = dict(**saved["timing"], rebuild_ns=rebuilt - start, score_ns=scored - rebuilt,
                   audit_ns=now - scored, grade_cpu_ns=process_time_ns() - cpu, grade_peak_bytes=peak_bytes())
     return dict(index=i, record=record, choices=a["choices"], visible_sha256=a["visible_sha256"],
-                commitment=key, timing=timing, notice=NOTICE)
+                commitment=key, timing=timing, notice=NOTICE, solver=a["solver"])
 
 
 def readback(w, i, seed, *, audit=True):
     """Restore a sealed object from the public artifact and check the whole shift."""
-    need(set(w) == {"index", "record", "choices", "visible_sha256", "commitment", "timing", "notice"}
+    need(set(w) == {"index", "record", "choices", "visible_sha256", "commitment", "timing", "notice", "solver"}
          and w["notice"] == NOTICE, "Cấu trúc bản ghi")
     r = w["record"]
     f = dict(index=w["index"], seed=r["seed"], input_hash=r["input_hash"], decisions=r["decisions"],
              proof=r["proof"], diagnostics=r["diagnostics"], choices=w["choices"],
-             visible_sha256=w["visible_sha256"])
+             visible_sha256=w["visible_sha256"], solver=w["solver"])
     _timing(w["timing"], (*PLAN_TIMES, *GRADE_TIMES))
     saved = dict(frozen=f, timing={k: w["timing"][k] for k in PLAN_TIMES}, commitment=w["commitment"])
     key = check_plan(saved, i, seed)

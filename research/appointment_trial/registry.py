@@ -71,7 +71,7 @@ def sources():
              "quality/appointment_cost/__init__.py", "quality/appointment_cost/choice.py",
              "quality/appointment_cost/PROTOCOL.md", "research/shift_assignment/PROTOCOL.md",
              "research/shift_assignment/CONTRACT.md", "research/appointment_trial/PROTOCOL.md",
-             "research/appointment_trial/README.md"]
+             "research/appointment_trial/README.md", "research/appointment_trial/diagnostic.json"]
     for folder in ("research/shift_assignment", "research/appointment_trial"):
         files += [p.relative_to(BASE).as_posix() for p in (BASE / folder).glob("*.py")]
     for name in ("projects/__init__.py", "research/__init__.py"):
@@ -111,7 +111,7 @@ class Registration:
         return parse_seeds(self.raw, self.h)
 
     def header(self):
-        return dict(schema=SCHEMA if not self.rehearsal else "p07-rehearsal/1", notice=NOTICE,
+        return dict(schema=SCHEMA if not self.rehearsal else "p07-rehearsal/2", notice=NOTICE,
                     count=len(self.seeds()), plan_sha256=self.h, code_sha256=self.c)
 
     def seal(self, commitments):

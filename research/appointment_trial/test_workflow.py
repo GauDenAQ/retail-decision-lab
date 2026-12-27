@@ -39,7 +39,7 @@ def test_two_phase_observation_barrier_and_resume(tmp_path, monkeypatch):
     folder = tmp_path / "partial"
     seen = []
     count = []
-    solve, pick = cases.api.decide, cases.choice.decide
+    solve, pick = cases.solver.decide, cases.choice.decide
 
     def guarded(problem):
         assert set(problem) == set("jobs staff prior locked cut horizon absent extra change_fee queue_fee late_pct".split())
@@ -53,7 +53,8 @@ def test_two_phase_observation_barrier_and_resume(tmp_path, monkeypatch):
         return pick(problem, routes, delay=delay, fee=fee, rule=rule)
 
     with monkeypatch.context() as m:
-        m.setattr(cases.api, "decide", guarded)
+        m.setattr(cases.solver, "decide", guarded)
+        m.setattr(cases.api, "decide", forbid)
         m.setattr(cases.choice, "decide", public)
         for name in ("score", "assemble", "audit"):
             m.setattr(cases.api, name, forbid)
@@ -74,6 +75,9 @@ def test_two_phase_observation_barrier_and_resume(tmp_path, monkeypatch):
         assert seen == [(30, 14000, "R"), (30, 0, "R"), (60, 14000, "R")] * 3
     assert not (folder / "trial.zip").exists()
     monkeypatch.setattr(cases.api, "decide", forbid)
+    monkeypatch.setattr(cases.solver, "decide", forbid)
+    monkeypatch.setattr(cases.solver, "milp", forbid)
+    monkeypatch.setattr(cases.solver, "linprog", forbid)
     monkeypatch.setattr(cases.choice, "decide", forbid)
     monkeypatch.setattr(cases.choice, "choose", forbid)
     with pytest.raises(ValueError):
@@ -145,7 +149,7 @@ def test_rehashed_lie_cannot_pass_and_seal_is_external(bundle, tmp_path):
     falsified["choices"]["R30"]["gain"] = "-123"
     committed = dict(index=w["index"], seed=r["seed"], decisions=r["decisions"], proof=r["proof"],
                      diagnostics=r["diagnostics"], input_hash=r["input_hash"],
-                     choices=falsified["choices"], visible_sha256=w["visible_sha256"])
+                     choices=falsified["choices"], visible_sha256=w["visible_sha256"], solver=w["solver"])
     falsified["commitment"] = registry.digest(committed)
     with pytest.raises(ValueError):
         cases.readback(falsified, 0, r["seed"])
@@ -194,12 +198,12 @@ def test_ordinary_failure_is_terminal(tmp_path, monkeypatch):
     def fail(*args, **kw):
         raise RuntimeError("deliberate failure")
 
-    monkeypatch.setattr(cases.api, "decide", fail)
+    monkeypatch.setattr(cases.solver, "decide", fail)
     folder = tmp_path / "failure"
     reg = rehearsal()
     with pytest.raises(RuntimeError):
         runner.run(reg, folder, plan_only=True)
-    monkeypatch.setattr(cases.api, "decide", forbid)
+    monkeypatch.setattr(cases.solver, "decide", forbid)
     with pytest.raises(ValueError, match="điều tra"):
         runner.run(reg, folder, plan_only=True, resume=True)
 

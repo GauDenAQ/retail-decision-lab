@@ -1,4 +1,4 @@
-# Đăng ký trước P07 · Giữ hẹn sau khi có người xin nghỉ giữa ca
+# Đăng ký trước P07 · Giữ hẹn sau khi có người xin nghỉ giữa ca · Bản 2
 
 Mô phỏng độc lập • dữ liệu giả lập • chưa được VietinBank xác nhận
 
@@ -8,14 +8,35 @@ Liệu chọn một trong bốn lịch theo hai giả thuyết thời lượng c
 
 Trên 30 hạt cũ 19701–19730, nhóm đã thấy điểm tốt hơn của một số lịch có thể đi kèm nhiều hẹn lỡ hơn. [Phân tích thăm dò](../../quality/appointment_cost/PROTOCOL.md) đã thử nhiều trọng số, ngưỡng và quy tắc trên sổ này. Vì thế việc lấy R với ngưỡng 30 phút và trọng số 14.000 làm chính là giả thuyết sau phát triển, cần kiểm riêng trên mẫu mới. Không gộp hạt cũ, ca kiểm tay hoặc lượt đo tải vào kết luận.
 
+## Vì sao đăng ký lại
+
+Tham chiếu [#31](https://github.com/GauDenAQ/retail-decision-lab/issues/31) và [a40b38e](https://github.com/GauDenAQ/retail-decision-lab/commit/a40b38e). Đợt trước dừng trong pha lập lịch sau 330 lịch, khi bộ kiểm ghi nhận trạng thái lỗi. Chưa chốt đủ dấu B, chưa chuyển sang chấm. Không dùng kết quả từng phần hay nối tiếp lô đó. Chưa xác định nguyên nhân cụ thể từ chẩn đoán của phiên bản đầu.
+
+Ca phát triển riêng 220950 tái hiện một cơ chế có thể gây dừng. SciPy 1.15.3 đưa về mã 4 với thông báo giới hạn của HiGHS trong một vùng, kèm nghiệm. Bản cũ bỏ phương án vùng đó và đánh dấu lỗi. Bản 2 chỉ cho phép một ngoại lệ hẹp đã ghi dưới đây. Phương án vùng được giữ lại sau kiểm có thể đổi lịch tham chiếu và các lựa chọn tiếp theo. Vì thế cần đăng ký lại rồi dùng lô mới, giữ nguyên giao thức cũ trong lịch sử kho.
+
 ## Thứ tự khóa và phạm vi
 
 1. Trước khi sinh hạt, công bố phiên bản và dấu C của mã, giao thức này, lược đồ, cấu hình nguồn và phụ thuộc đã liệt kê trong `registry.sources`. SHA-256 dùng đường dẫn tương đối, nội dung văn bản chuẩn LF. Trước khi chạy, kiểm đúng C, phiên bản thư viện khóa và một luồng số học. Một tiến trình, từng ca nối tiếp.
-2. Sau khi khóa C, Leader sinh và chốt một lần danh sách đúng 1.024 hạt nguyên khác nhau, lấy ngẫu nhiên đều không hoàn lại trong [1.000.000, 2³¹−1]. Bỏ mọi hạt P07 đã biết trước. Miền này loại toàn bộ các hạt phát triển thấp đã dùng ở đây. Việc lấy ngẫu nhiên, thời điểm sinh và loại trùng thêm ngoài danh mục phát triển do Leader ghi nhận ngoài chương trình. Lưu SHA-256 H của byte tệp kế hoạch UTF-8 và công bố H trước khi chạy lô. Không sắp lại, không thay hạt xấu, không dừng sớm theo kết quả. Đơn vị là một ca, xem các hạt là gần độc lập dưới bộ sinh này. Lấy không hoàn lại từ miền lớn tạo phụ thuộc hữu hạn rất nhỏ.
+2. Sau khi khóa C bản 2, Leader sinh và chốt một lần danh sách đúng 1.024 hạt nguyên khác nhau, lấy ngẫu nhiên đều không hoàn lại trong [1.000.000, 2³¹−1] sau khi loại **toàn bộ 1.024 hạt của lô đã dừng**, kể cả hạt chưa chạy, cùng mọi hạt P07 đã biết trước. Miền này loại cả 19701–19730 và 220950. Leader ghi nhận riêng cách lấy ngẫu nhiên, thời điểm sinh và kiểm giao hai danh sách bằng rỗng. Bộ chạy không truy cập kế hoạch cũ. Lưu SHA-256 H của byte tệp kế hoạch UTF-8 và công bố H trước khi chạy lô. Không sắp lại, không thay hạt xấu, không dừng sớm theo kết quả. Đơn vị là một ca, xem các hạt là gần độc lập dưới bộ sinh này. Lấy không hoàn lại từ miền lớn tạo phụ thuộc hữu hạn rất nhỏ.
 3. Chỉ chạy cỡ small có 144 hồ sơ và 12 chuyên viên thuộc 4 vùng, mốc 125 trong ca 360 phút, kịch bản absence. Mỗi vùng có đúng một chuyên viên đa kỹ năng xin nghỉ sau việc đang làm. Giữ nguyên [giao thức xếp ca](../shift_assignment/PROTOCOL.md). Cùng vùng, đủ kỹ năng, khóa từng việc đã bắt đầu, không biết trước giờ xong việc dở, không vượt trần giờ. Các việc được xem là đã sẵn sàng, kể cả khi giờ hẹn còn ở tương lai.
-4. Chỉ truyền `problem` vào `api.decide` đúng một lần cho mỗi ca được lưu. P07 cũ có 2 giây cho bộ giải. Bản danh nghĩa có 2 giây riêng tính cho LP/MIP, tối đa 160 nút mỗi vùng. Vẫn giữ phương án khả thi khi hết giờ hoặc nút và ghi riêng số ca đó. Giữ đúng cách phá hòa của mã đã khóa. Tìm kiếm ứng viên tối đa bốn lượt mỗi vùng, mỗi lượt 2.000 sửa đổi. Không đổi thời hạn, thuật toán hoặc dữ liệu sau khi xem kết quả.
+4. Chỉ truyền `problem` vào [solver.decide](solver.py) đúng một lần cho mỗi ca được lưu. P07 cũ có 2 giây cho bộ giải. Bản danh nghĩa có 2 giây riêng tính cho LP/MIP, tối đa 160 nút mỗi vùng. Vẫn giữ phương án khả thi khi hết giờ hoặc nút và ghi riêng số ca đó. Giữ đúng cách phá hòa của mã đã khóa. Tìm kiếm ứng viên tối đa bốn lượt mỗi vùng, mỗi lượt 2.000 sửa đổi. Không đổi thời hạn, thuật toán hoặc dữ liệu sau khi xem kết quả.
 5. Chỉ tách `routes` của bốn lịch làm đầu vào cho `choice.decide(problem, routes, delay=h, fee=c, rule="R")`. Không dùng hạt, nhãn tình huống, thời lượng ẩn, cận, nhật ký giải hay điểm thực hiện để chọn. Gọi cho từng cấu hình định trước khi chưa chấm. Phần tạo đề phải rút thời lượng để dựng tiền sử, nhưng tách riêng, không chuyển chúng cho bộ chọn. Đóng toàn bộ lô trước khi chấm bất kỳ lịch nào. Lưu và công bố dấu B của các lựa chọn theo [định dạng](README.md). Điểm, thời gian đo và RAM không nằm trong B.
 6. Chỉ sau khi công bố B, dựng lại cùng thế giới, đối chiếu đầu vào, chấm bốn lịch bằng cùng đường thực hiện và gọi `api.audit` độc lập với bộ giải. Trong pha này không gọi lại hàm xếp lịch hoặc hàm ra quyết định. Phép kiểm phải khôi phục đúng mức cải thiện và tập hòa đã chốt từ các xác suất của lịch cố định. Không dùng lựa chọn khác dù lịch đã chốt cho kết quả xấu.
+
+## Cách xử lý trạng thái của bộ giải danh nghĩa
+
+Giữ nguyên bảng biến và ràng buộc của [nominal._matrix](../shift_assignment/nominal.py), chứng thư `certificate`, lớp `Board`, bước sàng và tìm lịch. Vẫn dành tối đa một phần tư ngân sách danh nghĩa cho LP, sau đó chia thời gian còn lại cho số vùng còn lại theo thứ tự tăng dần. Mỗi MIP dùng một luồng, bật tiền xử lý và đặt sai số tương đối mục tiêu bằng 0. Kiểm nghiệm nguyên sau các lần gọi thay vì kéo dài thời hạn cho HiGHS. Thời gian quyết định đo cả phần kiểm. Không tăng số nút, không thử lại.
+
+- Mã 0 thành `finished` khi đúng thông báo thành công và có nghiệm nếu là MIP. Mã 1 đi với thông báo thời gian hoặc lượt lặp thành `limit`. Nếu mã 1 không có nghiệm, dùng các phương án có sẵn. Vùng không có biến ghi `empty`. Vùng có biến nhưng thời gian còn lại đã hết trước khi gọi ghi `skipped`, tính vào giới hạn chung.
+- Riêng **MIP theo vùng**, yêu cầu đồng thời SciPy 1.15.3, mã nguyên 4, thông báo **đúng từng ký tự** như dòng dưới, số nút nguyên bằng 160 và một nghiệm qua đủ phép kiểm sau. Chỉ khi đó mới ghi `limit`. Không áp dụng ngoại lệ cho LP hoặc P07 gốc.
+
+~~~text
+The HiGHS status code was not recognized. (HiGHS Status 16: Solution limit reached)
+~~~
+
+Mọi nghiệm MIP trả về phải có đúng số cột, từng biến hữu hạn và cách tập {0,1} tối đa 10⁻⁶. Làm tròn trước khi cộng hệ số bằng số nguyên. Kiểm mọi dòng của A x ≤ b, gồm một lượt mỗi việc, tổng phút mỗi người và từng tiền tố hạn với biến hoàn tất sớm. Dựng lại tuyến theo thứ tự việc sớm trước, hạn tăng dần rồi chỉ số. Gọi `Board.check` trên từng vùng, tổ hợp các đề xuất MIP và lịch chọn cuối. Kiểm cả vùng có phương án bị loại. Chọn nguồn cho từng vùng theo điểm danh nghĩa lớn nhất, hòa lấy theo thứ tự `baseline, p07, empty, mip`. Không suy ra tối ưu từ mã trả về. Cận riêng được kiểm bằng chứng thư số nguyên. Các lỗi khác dừng lô.
+
+Cam kết B bao gồm [phiếu bộ giải](README.md) và các lựa chọn của mỗi ca. Khi kiểm sổ, dựng lại cột và cấu hình theo vùng, phân loại lại từ số liệu lưu, so nguồn thắng, lịch tham chiếu, tổng số nút và chứng thư. Việc khớp phép cộng và dấu B không tự chứng minh lịch sử chạy phần mềm hoặc thời điểm công bố.
 
 ## Đối chứng, điểm và hậu quả của lỡ hẹn
 
