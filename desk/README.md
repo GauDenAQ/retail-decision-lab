@@ -19,7 +19,7 @@ Cài môi trường theo [hướng dẫn chung](../README.md). Từ gốc dự �
 
 ## Diễn tập trong ba phút
 
-1. Mở danh mục 3701, chọn **Kết hợp**. Lịch cũ có 335 việc. NV07 vắng và quỹ còn 1.320.000 đồng. Có 60 người rút quyền trong 1.000 khách. Chỉ người đã có lịch bị hủy việc.
+1. Mở danh mục 3701, chọn **Kết hợp**. Lịch cũ có 335 việc. NV07 vắng và quỹ còn 1.320.000 đồng. Trong 1.000 hồ sơ, 60 mã bị chặn. Có 52 mã từng đồng ý liên hệ và 8 mã vốn chưa đồng ý. Cần hủy 16 việc đã xếp cho các mã bị chặn.
 2. Chọn **Tính phí khi xếp**, mở phép tính và so với **Lập từ đầu**. Điểm dự báo cao hơn 8.422 đồng. Mở chú thích **Đổi đề xuất**, xem một khách đổi kênh, rồi kiểm cột phí trong CSV. Một lượt đổi nhân viên không chịu thêm phí nếu đã chịu phí đổi đề xuất.
 3. Chốt một lịch. Ở đây phương án ban đầu dự báo tốt hơn lại thua 7.277 đồng sau thực chi. Kết quả đã chốt không đổi khi bạn bấm xem một phương án khác. Không dùng một ví dụ này để ước lượng lợi ích trung bình.
 4. Thử lại và chọn **Tạm dừng** nếu chưa xác minh mức phí. Lý do được ghi riêng. Sáu kết quả sau đó là tình huống giả định. Không chấm điểm việc chờ vì chưa có mô hình chi phí chờ.
