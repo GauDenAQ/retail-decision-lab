@@ -32,6 +32,12 @@ jobs:
       - run: python -m pytest -q dispatch
       - run: python -m dispatch.publication verify
       - run: python -m dispatch.report
+      - run: python -m pytest -q desk
+      - run: node --check docs/desk/app.js
+      - run: node --test desk/test_audit.cjs quality/desk_review/test_client.cjs
+      - run: python -m desk.examples
+      - run: python -m tools.portable_desk --out .cache/Lab-offline-v2.2.zip
+      - run: python -m tools.portable_desk --out .cache/Lab-offline-v2.2.zip --check
       - run: python -m pytest -q commercial/operations
       - run: python -m dispatch.trial run --profile small --seed 3701 --scenario combined --out runs/dispatch-smoke
       - run: python -m pytest -q tests projects research studies quality pilots repair training tools/offline
