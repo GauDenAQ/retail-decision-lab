@@ -1,5 +1,6 @@
 """Reconcile the fixed P13 demonstration. No model or solver is called."""
 import argparse
+from decimal import Context, DivisionByZero, InvalidOperation, Overflow, ROUND_HALF_EVEN, localcontext
 from hashlib import sha256
 import json
 from pathlib import Path
@@ -136,6 +137,13 @@ def check_script(text, case, original, periods, best_floor):
 
 
 def check():
+    # All comparisons, including the shared formatting routines, use the same context.
+    with localcontext(Context(prec=64, rounding=ROUND_HALF_EVEN, Emin=-999999, Emax=999999,
+                              traps=[InvalidOperation, DivisionByZero, Overflow])):
+        return _check()
+
+
+def _check():
     sample, archive = inputs()
     facts = Facts()
     by_method = analyse(facts)

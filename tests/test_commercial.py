@@ -74,3 +74,55 @@ def test_fractional_reserve_keeps_the_published_quote_reproducible(monkeypatch):
         exact = int(row["base_cost_vnd"])*(1 + Fraction(row["contingency"]))
         assert Fraction(row["reserved_cost_vnd"]) == exact
         assert int(row["pretax_vnd"]) == math.ceil(exact / (1-Fraction(row["margin"])))
+
+
+def test_price_and_estimates_ignore_ambient_decimal_context():
+    from commercial import pricing
+    from decimal import localcontext, ROUND_FLOOR, Inexact, Overflow
+    baseline = pricing.render()
+    with localcontext() as context:
+        context.prec = 1
+        context.Emax = 7
+        context.rounding = ROUND_FLOOR
+        context.traps[Inexact] = True
+        context.traps[Overflow] = False
+        assert pricing.price(92200000, ".12", ".25") == Decimal(137685334)
+        assert pricing.render() == baseline
+        assert context.prec == 1 and context.Emax == 7 and context.traps[Inexact]
+        assert not context.traps[Overflow] and context.rounding == ROUND_FLOOR
+
+
+@pytest.mark.parametrize("change", ["extra","short","negative","boolean","rate","rate_bool",
+                                   "few_rates","negative_cost","mislabel","few_plans","few_cases","missing"])
+def test_reject_misaligned_pilot_assumptions(monkeypatch,change):
+    from commercial import pricing
+    pilots = dict(pricing.PILOTS)
+    days = list(pilots["P01"])
+    plans = list(pricing.PLANS)
+    rates = list(pricing.RATES)
+    if change == "extra":
+        days[1] += (100,)
+    elif change == "short":
+        days[1] = days[1][:-1]
+    elif change in ("negative","boolean"):
+        days[1] = days[1][:-1] + ((True if change=="boolean" else -1),)
+    elif change in ("rate","rate_bool"):
+        rates[2] = True if change=="rate_bool" else Decimal(rates[2])
+    elif change == "few_rates":
+        rates.pop()
+    elif change == "negative_cost":
+        plans[0] = (plans[0][0],-1,*plans[0][2:])
+    elif change == "mislabel":
+        plans.reverse()
+    elif change == "few_plans":
+        plans.pop()
+    elif change == "few_cases":
+        days.pop()
+    elif change == "missing":
+        del pilots["P07"]
+    pilots["P01"] = tuple(days)
+    monkeypatch.setattr(pricing, "PILOTS", pilots)
+    monkeypatch.setattr(pricing, "PLANS", tuple(plans))
+    monkeypatch.setattr(pricing, "RATES", tuple(rates))
+    with pytest.raises(ValueError):
+        pricing.render()

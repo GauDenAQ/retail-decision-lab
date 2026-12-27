@@ -11,6 +11,17 @@ from commercial.atm_review import check as c
 
 
 class Gate(TestCase):
+    def test_rounding_does_not_depend_on_callers_context(self):
+        from decimal import localcontext, Inexact, ROUND_UP
+        original = c.check()
+        with localcontext() as ctx:
+            ctx.prec = 5
+            ctx.rounding = ROUND_UP
+            ctx.traps[Inexact] = True
+            self.assertEqual(c.check(), original)
+            self.assertEqual(ctx.prec, 5)
+            self.assertTrue(ctx.traps[Inexact])
+
     def test_integer_boundary_and_rounding(self):
         self.assertTrue(c.served_enough(49,50))
         self.assertFalse(c.served_enough(97999,100000))  # 98.00% on a two-decimal screen
