@@ -30,8 +30,12 @@ jobs:
           cache-dependency-path: requirements.lock
       - run: python -m pip install -r requirements.lock
       - run: python -m pytest -q ${{ matrix.suite }}
-      - if: matrix.suite == 'research'
+      - if: matrix.suite == 'research' && runner.os == 'Windows'
+        name: Re-solve all dry portfolios and verify archived decisions
         run: python -m quality.reserve_portability.compare
+      - if: matrix.suite == 'research' && runner.os == 'Linux'
+        name: Check fixed dry decisions and measure native Linux solver drift
+        run: python -m quality.reserve_portability.compare --diagnose
   verify:
     strategy:
       fail-fast: false

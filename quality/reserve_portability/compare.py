@@ -123,39 +123,97 @@ def compare(actual, expected, path=()):
     return count, maximum
 
 
-def run(seed):
-    """Solve native dry case, including all 43 plans and 5 baselines."""
+def certify_fixed(saved, data):
+    """Replay the recorded decisions. Nothing here selects new actions."""
+    seed = saved["seed"]
+    record.structure(saved, seed, seed-4200, saved["previous"])
+    resources = solver.Resources(data)
+    for plan, key in zip(saved["plans"], solver.KEYS, strict=True):
+        value = resources.check(plan, key)
+        require(value == plan["plan_value_k"], "Recorded value")
+    for name in record.HISTORY:
+        solver.check_picks(data, saved["selected"][name])
+    schedule, picks = record.calibration.calibrate(
+        data, saved["plans"], generator.draws(seed, "calibration").demand)
+    compare(schedule, saved["calibration"], ("calibration",))
+    compare(picks, {k: saved["selected"][k] for k in picks}, ("selected",))
+    scored = record.score_after_commitment(seed, data, saved["selected"])
+    return compare(scored, saved["methods"], ("methods",))
+
+
+def diagnose(saved, fresh):
+    """List actual solver drift. A different plan is never scored as an exact match."""
+    a = saved["plans"]
+    b = fresh["plans"]
+    changed = lambda field: [x["key"] for x,y in zip(a,b,strict=True)
+                             if seal.canonical(x[field]) != seal.canonical(y[field])]
+    names = sorted(saved["selected"])
+    picks = [k for k in names if saved["selected"][k] != fresh["selected"][k]]
+    events = [k for k in names if saved["methods"][k]["event"] != fresh["methods"][k]["event"]]
+    delta = max(abs(saved["methods"][k]["worlds"][w]["score"]
+                    - fresh["methods"][k]["worlds"][w]["score"])
+                for k in names for w in record.SCENES)
+    return dict(picks=changed("picks"), prices=changed("prices"), upper=changed("upper_k"),
+                same_calibration=seal.canonical(saved["calibration"])==seal.canonical(fresh["calibration"]),
+                selected=picks, events=events, max_score_diff_k=delta)
+
+
+def run(seed, *, diagnostic=False):
+    """Compare all 43 plans and 5 baselines, for development portfolios only."""
     require(type(seed) is int and 4201 <= seed <= 4210, "Development cases only")
     saved = archived()[seed]["body"]
     with threadpool_limits(limits=1):
-        b = record.create(seed, seed-4200, saved["previous"])
         data, tag = generator.prepare(seed)
+        summary = check_inputs(seed, tag, saved["input_hash"])
+        count, worst = certify_fixed(saved, data)
+        b = record.create(seed, seed-4200, saved["previous"])
         require(b["input_hash"] == tag, "Generation")
-        # Both LP certificates must be feasible on the same native matrix.
-        resources = solver.Resources(data)
-        for plan,key in zip(saved["plans"],solver.KEYS,strict=True):
-            resources.check(plan,key)
-        summary = check_inputs(seed,b["input_hash"],saved["input_hash"])
-        # Reference identity has its own raw comparison. Never rewrite the new
-        # observation or pass a hybrid record to the trial itself.
-        exclude = {"input_hash"}
-        differences = compare({k:v for k,v in b.items() if k not in exclude},
-                              {k:v for k,v in saved.items() if k not in exclude})
         env = dict(body=b, sha256=seal.stamp(b))
         require(not record.audit(env), "Native audit")
-    return env, dict(seed=seed, history=summary, changed_k=differences[0], max_k=differences[1])
+        diff = diagnose(saved, b)
+        strict = True
+        # Both hashes were already verified independently by structure/audit.
+        # Compare the actual records to avoid counting a change in the last
+        # digit of an upper bound as a change in the decision.
+        ignore = {"input_hash", "plans_hash"}
+        try:
+            compare({k:v for k,v in b.items() if k not in ignore},
+                    {k:v for k,v in saved.items() if k not in ignore})
+        except ValueError as exc:
+            if not diagnostic:
+                raise
+            strict = False
+            diff["first_mismatch"] = str(exc)
+            # Diagnostic mode is descriptive, not a certificate of equality.
+            # Repeat in this environment to detect non-determinism as well.
+            second = record.create(seed, seed-4200, saved["previous"])
+            require(seal.canonical(b) == seal.canonical(second), "Unstable rerun")
+    return env, dict(seed=seed, history=summary, fixed_changed=count, fixed_max_k=worst,
+                     solver_match=strict, detail=diff)
 
 
 def main():
+    import argparse
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--diagnose", action="store_true",
+                        help="Require fixed-ledger agreement and report native optimizer drift separately.")
+    args = parser.parse_args()
     print(NOTICE)
-    failures = []
+    failures, drift = [], []
     for seed in range(4201,4211):
         try:
-            print(run(seed)[1], flush=True)
+            _, info = run(seed, diagnostic=args.diagnose)
+            print(info, flush=True)
+            if not info["solver_match"]:
+                drift.append(seed)
         except ValueError as exc:
             failures.append(seed)
             print(seed, str(exc), flush=True)
     require(not failures, f"Development replay differs for {failures}")
+    if drift:
+        print(f"::warning::Fixed ledgers reproduced, native solver did NOT reproduce {drift}")
+    else:
+        print("All native schedules matched under the documented comparison.")
 
 
 if __name__ == "__main__":

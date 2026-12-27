@@ -58,3 +58,37 @@ def test_discrete_or_bounds(field):
         changed[field]["baseline"] = []
     with pytest.raises(ValueError):
         audit.compare(changed,ref)
+
+def test_discrete_diagnostics_preserve_all_warnings():
+    original = audit.archived()[4201]["body"]
+    native = deepcopy(original)
+    native["plans"][2]["picks"].pop()
+    native["selected"]["conditional"] = []
+    native["methods"]["conditional"]["event"] ^= 1
+    native["calibration"]["05"]["conditional"]["counts"][0] += 1
+    diff = audit.diagnose(original, native)
+    assert diff["picks"] == [original["plans"][2]["key"]]
+    assert diff["events"] == diff["selected"] == ["conditional"]
+    assert not diff["same_calibration"]
+    with pytest.raises(ValueError):
+        audit.compare(native, original)
+
+
+@pytest.mark.parametrize("change", ["money", "action", "event", "price", "calibration"])
+def test_fixed_replay_rejects(change):
+    saved = audit.archived()[4201]["body"]
+    data, _ = audit.generator.prepare(4201)
+    if change == "money":
+        saved["methods"]["keep"]["worlds"]["base"]["score"] += 1
+    if change == "action":
+        saved["selected"]["conditional"] = []
+    if change == "event":
+        saved["methods"]["conditional"]["event"] ^= 1
+    if change == "price":
+        saved["plans"][0]["prices"][0] += 0.1
+    if change == "calibration":
+        saved["calibration"]["05"]["conditional"]["counts"][0] += 1
+    saved["plans_hash"] = audit.seal.stamp(saved["plans"])
+    saved["selected_hash"] = audit.seal.stamp(saved["selected"])
+    with pytest.raises(ValueError):
+        audit.certify_fixed(saved, data)
