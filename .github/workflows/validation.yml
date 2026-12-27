@@ -56,6 +56,12 @@ jobs:
       - run: python -m publication.claims --check --replay-examples
       - run: python -m publication.portal
       - run: python -m pytest -q publication
+      - run: python -m tools.portable_catalog --out .cache/Lab-offline-v2.4.1.zip
+      - run: python -m tools.portable_catalog --out .cache/Lab-offline-v2.4.1.zip --check
+      - run: python -m pytest -q tools/portable_catalog
+      - run: node --test tools/portable_catalog/test_zip.cjs
+        env:
+          RDL_CATALOG_ZIP: .cache/Lab-offline-v2.4.1.zip
       - run: node --test publication/portal/test_directory.cjs
       - run: python -m research.uplift check-freeze
       - run: python -m quality.uplift_confirmation.forecasts

@@ -61,9 +61,11 @@ class Handler(Desk):
             payload = json.dumps(func(int(seed)), allow_nan=False, ensure_ascii=False,
                                  separators=(",", ":")).encode("utf8")
         except Exception:
-            return self.fail(500, "Không tạo được dữ liệu mô phỏng.")
+            payload = None
         finally:
             SOLVING.release()
+        if payload is None:
+            return self.fail(500, "Không tạo được dữ liệu mô phỏng.")
         return self.respond(200, payload)
 
     def do_POST(self):
