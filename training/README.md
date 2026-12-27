@@ -6,6 +6,8 @@ Mỗi tuần có một sản phẩm nộp được vào Git. Làm trên nhánh c
 
 **Tự chấm từng kỹ năng.** [Định giá, rủi ro và phân công](labs/README.md) cùng [đánh giá chính sách P10](impact/README.md) yêu cầu ít nhất 80/100 và qua các điều kiện bắt buộc của từng bài. Mốc 75/100 phía dưới dành riêng cho hồ sơ tổng kết bốn tuần.
 
+**Luyện một lượt trong 10 phút.** [Chọn một trong 12 đề](https://gaudenaq.github.io/retail-decision-lab/practice/), thử [bản in](../reports/practice/word/Defense_Workbook.docx) hoặc [bộ trình chiếu](../reports/practice/slides/Defense_Brief.pptx). Dùng [quy tắc mở phiếu và chấm lập luận](defense/README.md) khi đổi vai. Muốn bắt đầu từ sổ thu chi, làm [bài P02](labs/p02/README.md) trước.
+
 ## Tuần 1 · Chọn đúng đối chứng
 
 Đọc [đề hai kênh](starter/README.md). Với mỗi khách, ghi giá trị khi gọi, nhắn và không liên hệ. Thử hai chiến lược là gọi người có lợi ích lớn nhất và gọi người mất nhiều nhất nếu phải chuyển sang nhắn. Hãy tìm ví dụ chiến lược thứ hai cũng sai khi thiếu cả hai kênh.

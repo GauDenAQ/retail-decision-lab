@@ -79,6 +79,16 @@ jobs:
         env:
           RDL_CATALOG_ZIP: .cache/Lab-offline-v2.4.1.zip
       - run: node --test publication/portal/test_directory.cjs
+      - run: python -B -S -X utf8 -m training.defense.publish
+      - run: python -B -S -X utf8 -m quality.practice_claims --check
+      - run: python -B -S -X utf8 -m quality.p02_education --check
+      - run: node --test tests/test_practice_model.cjs tests/test_practice_dom.cjs
+      - run: python -B -S -m tools.portable_course --out .cache/Lab-offline-v2.7.0.zip
+      - run: python -B -S -m tools.portable_course --out .cache/Lab-offline-v2.7.0.zip --check
+      - run: python -m pytest -q tools/portable_course
+      - run: node --test tools/portable_course/test_zip.cjs
+        env:
+          RDL_COURSE_ZIP: .cache/Lab-offline-v2.7.0.zip
       - run: python -m research.uplift check-freeze
       - run: python -m quality.uplift_confirmation.forecasts
       - run: python -m quality.uplift_confirmation.diagnose
