@@ -31,3 +31,23 @@ def test_each_file_belongs_to_one_process(scope):
 def test_reject_partial_receipts(a, b):
     with pytest.raises(ValueError):
         compare(a, b)
+
+
+def test_ci_kernel_does_not_change_settlement_or_other_checks(monkeypatch):
+    import json
+    from .batches import environment
+    monkeypatch.setenv("RDL_KERNEL_SCOPE", json.dumps({
+        "OPENBLAS_CORETYPE": None, "NPY_DISABLE_CPU_FEATURES": "AVX512F"}))
+    monkeypatch.setenv("OPENBLAS_CORETYPE","Haswell")
+    monkeypatch.setenv("NPY_DISABLE_CPU_FEATURES","AVX512F,AVX512_SKX")
+    for scope in ISOLATE:
+        discovery, parts = split(scope)
+        for args in (discovery, parts[-1]):
+            native = environment(args)
+            assert "OPENBLAS_CORETYPE" not in native and "RDL_KERNEL_SCOPE" not in native
+            assert native["NPY_DISABLE_CPU_FEATURES"] == "AVX512F"
+        for group in parts[:-1]:
+            selected = environment(group)
+            assert selected["OPENBLAS_CORETYPE"] == "Haswell"
+            assert selected["NPY_DISABLE_CPU_FEATURES"] == "AVX512F,AVX512_SKX"
+            assert "RDL_KERNEL_SCOPE" not in selected
