@@ -1,0 +1,87 @@
+{
+  "disclaimer": "Mô phỏng độc lập • dữ liệu giả lập • chưa được VietinBank xác nhận",
+  "case": [
+    17,
+    1000,
+    250
+  ],
+  "old": {
+    "consent": true,
+    "recent": true,
+    "days": true,
+    "value": true,
+    "risk": true,
+    "eligible": true,
+    "shape": true,
+    "dtype": true,
+    "float_9e_8": true,
+    "duplicate_options": 88
+  },
+  "tests": {
+    "clean": {
+      "blocked": false,
+      "check_passed": true,
+      "g0": 4050,
+      "g1": 346,
+      "gain": 3427,
+      "meets": true
+    },
+    "infeasible": {
+      "blocked": true,
+      "reason": "unexpected solver status",
+      "variables": 2566,
+      "picks": 68
+    },
+    "lp_stopped": {
+      "blocked": true,
+      "reason": "simulated iteration limit"
+    },
+    "pooled_empty": {
+      "blocked": false,
+      "check_passed": true,
+      "variables": 2566,
+      "picks": 68,
+      "g0": 4050,
+      "g1": 181099,
+      "gain": -177326,
+      "meets": false
+    },
+    "no_prices": {
+      "blocked": false,
+      "check_passed": true,
+      "variables": 2566,
+      "picks": 68,
+      "g0": 1281507,
+      "g1": 304,
+      "gain": 3589,
+      "meets": true
+    },
+    "negative_count": {
+      "blocked": false,
+      "check_passed": true,
+      "variables": 2566,
+      "picks": 68,
+      "g0": 4050,
+      "g1": 346,
+      "gain": 3427,
+      "meets": true
+    },
+    "lp_conflict": {
+      "blocked": false,
+      "check_passed": true,
+      "g0": 4050,
+      "g1": 346,
+      "gain": 3427,
+      "meets": true
+    },
+    "lost_columns": {
+      "blocked": false,
+      "check_passed": true,
+      "g0": 4050,
+      "g1": 179319,
+      "gain": -127638,
+      "meets": false
+    }
+  },
+  "pass_gate": false
+}
