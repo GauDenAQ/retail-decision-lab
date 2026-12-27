@@ -123,9 +123,8 @@ def main(suite):
     require(sys.platform == "linux" and suite in ("research", "quality"), "Linux comparison only")
     with tempfile.TemporaryDirectory() as tmp:
         path = Path(tmp)/"pytest.xml"
-        tests = subprocess.run([sys.executable, "-m", "pytest", "-q", suite,
-                                "--junitxml", str(path)])
-        require(tests.returncode in (0,1), "test runner failed")
+        from .batches import run
+        status = run(suite, path)
         # Rebuild independently on this host, even if all archived identities match.
         evidence = subprocess.run([sys.executable, "-B", "-m", "quality.scale_equivalence"],
                                   stdout=subprocess.PIPE)
@@ -135,12 +134,12 @@ def main(suite):
         summary = {k:v for k,v in report.items() if k!="cases"}
         print("P01-summary", json.dumps(summary), flush=True)
         found = failures(path, suite)
-        require(tests.returncode == int(bool(found)), "exit status contradicts report")
+        require(status == int(bool(found)), "exit status contradicts report")
         reconcile(suite, found, report, evidence.returncode)
         if evidence.returncode:
             print("::warning::Four P01 cash ratios exceed the Windows ULP limit. Linux fixture identical.")
         text = (f"### P01 on Linux · {suite}\n\n"
-                f"Actual pytest exit code **{tests.returncode}**, archived identity failures **{len(found)}**. "
+                f"Actual pytest exit code **{status}**, archived identity failures **{len(found)}**. "
                 f"Windows numerical comparison **{report['status']}** (exit {evidence.returncode}). "
                 f"{'Linux snapshots match exactly. Four raw price coefficients exceed the Windows ULP limit. ' if evidence.returncode else ''}"
                 f"Records identical {report['exact_records']}/15, observation blocks "
