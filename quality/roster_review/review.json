@@ -1,0 +1,491 @@
+{
+  "notice": "Mô phỏng độc lập • dữ liệu giả lập • chưa được VietinBank xác nhận",
+  "scope": "P09 development review",
+  "manifest_sha256_lf": "bc9a355d9890144055361fbdd3018336edd96ca1b18ce8aebf313d198d223896",
+  "members_sha256": "b07c8eb6a86eccd875b2b63866317b476d7eafe5923da3823ae6953289fb239c",
+  "checks": {
+    "cases": 300,
+    "old_rows": 80,
+    "generated_days": 100,
+    "paired_seeds": 20
+  },
+  "assignment": {
+    "vectors": 104976,
+    "oracle_units": [
+      1961664,
+      1829472,
+      1818864,
+      1862928,
+      1609152
+    ],
+    "maxima": [
+      2594,
+      5747,
+      392,
+      369,
+      369
+    ],
+    "ties": [
+      656,
+      600,
+      84
+    ],
+    "rank": [
+      155520,
+      530064,
+      7
+    ],
+    "nominal": {
+      "n": 392,
+      "unique_coverage": 2,
+      "min_early": 17,
+      "max_early": 18,
+      "worst_regret_units": [
+        314928,
+        332928
+      ]
+    },
+    "candidates": {
+      "n": 84,
+      "unique_coverage": 1,
+      "min_early": 27,
+      "max_early": 27,
+      "worst_regret_units": [
+        155520,
+        155520
+      ]
+    },
+    "policies": {
+      "fixed": {
+        "early_counts": [
+          9,
+          8,
+          9,
+          8
+        ],
+        "coverage_units": [
+          1906992,
+          1829472,
+          1675248,
+          1581408,
+          1361088
+        ],
+        "regret_units": [
+          54672,
+          0,
+          143616,
+          281520,
+          248064
+        ],
+        "max_regret_units": 281520,
+        "sum_regret_units": 727872,
+        "changed_staff": 0
+      },
+      "roster": {
+        "early_counts": [
+          4,
+          4,
+          4,
+          5
+        ],
+        "coverage_units": [
+          1628736,
+          1702992,
+          1818864,
+          1827024,
+          1573248
+        ],
+        "regret_units": [
+          332928,
+          126480,
+          0,
+          35904,
+          35904
+        ],
+        "max_regret_units": 332928,
+        "sum_regret_units": 531216,
+        "changed_staff": 35
+      },
+      "balanced": {
+        "early_counts": [
+          3,
+          8,
+          8,
+          8
+        ],
+        "coverage_units": [
+          1808736,
+          1815216,
+          1759248,
+          1707408,
+          1461408
+        ],
+        "regret_units": [
+          152928,
+          14256,
+          59616,
+          155520,
+          147744
+        ],
+        "max_regret_units": 155520,
+        "sum_regret_units": 530064,
+        "changed_staff": 7
+      }
+    }
+  },
+  "sensitivity": {
+    "fixed": {
+      "worst_mean": 432.9,
+      "worst_deltas": [
+        2
+      ],
+      "equal_weight_mean": 566.34
+    },
+    "roster": {
+      "worst_mean": 454.15,
+      "worst_deltas": [
+        -2
+      ],
+      "equal_weight_mean": 591.9
+    },
+    "balanced": {
+      "worst_mean": 468.6,
+      "worst_deltas": [
+        2
+      ],
+      "equal_weight_mean": 609.12
+    }
+  },
+  "mixture": {
+    "weight_at_delta": -2,
+    "other_deltas": "equal",
+    "endpoint": "ties allowed",
+    "policies": {
+      "fixed": {
+        "delta_minus2": 734.1,
+        "others_mean": 524.4,
+        "interval": [
+          "5237/9073",
+          "1"
+        ],
+        "deletions": 20,
+        "lo_range": [
+          0.5678160919540229,
+          0.5903671912255604
+        ],
+        "hi_range": [
+          1.0,
+          1.0
+        ]
+      },
+      "roster": {
+        "delta_minus2": 454.15,
+        "others_mean": 626.3375,
+        "interval": [
+          "0",
+          "1459/10739"
+        ],
+        "deletions": 20,
+        "lo_range": [
+          0.0,
+          0.0
+        ],
+        "hi_range": [
+          0.13163523235465682,
+          0.14006578624380187
+        ]
+      },
+      "balanced": {
+        "delta_minus2": 686.15,
+        "others_mean": 589.8625,
+        "interval": [
+          "1459/10739",
+          "5237/9073"
+        ],
+        "deletions": 20,
+        "lo_range": [
+          0.13163523235465682,
+          0.14006578624380187
+        ],
+        "hi_range": [
+          0.5678160919540229,
+          0.5903671912255604
+        ]
+      }
+    }
+  },
+  "scenarios": {
+    "-2": {
+      "means": {
+        "fixed": {
+          "on_time": 734.1,
+          "late_completed": 15.65,
+          "backlog": 0.25,
+          "p50_wait_min": 11.4,
+          "p95_wait_min": 109.0125,
+          "long_wait_count": 21.65,
+          "repeat_required": 121.15,
+          "repeat_done": 120.9,
+          "service_min": 22044.85,
+          "min_score": 718,
+          "paired_days": 20,
+          "gap_to_best_mean": 0.0,
+          "opportunity": 12.1
+        },
+        "roster": {
+          "on_time": 454.15,
+          "late_completed": 295.35,
+          "backlog": 0.5,
+          "p50_wait_min": 79.275,
+          "p95_wait_min": 156.5625,
+          "long_wait_count": 172.55,
+          "repeat_required": 121.15,
+          "repeat_done": 120.65,
+          "service_min": 22039.95,
+          "min_score": 331,
+          "paired_days": 20,
+          "gap_to_best_mean": 279.95,
+          "opportunity": 292.05
+        },
+        "balanced": {
+          "on_time": 686.15,
+          "late_completed": 62.85,
+          "backlog": 1.0,
+          "p50_wait_min": 42.075,
+          "p95_wait_min": 130.17,
+          "long_wait_count": 62.0,
+          "repeat_required": 121.1,
+          "repeat_done": 120.4,
+          "service_min": 22022.1,
+          "min_score": 618,
+          "paired_days": 20,
+          "gap_to_best_mean": 47.95,
+          "opportunity": 60.05
+        }
+      },
+      "instant_upper": 746.2,
+      "backlog_lower": 0.0
+    },
+    "-1": {
+      "means": {
+        "fixed": {
+          "on_time": 614.95,
+          "late_completed": 63.15,
+          "backlog": 71.9,
+          "p50_wait_min": 3.5,
+          "p95_wait_min": 146.15,
+          "long_wait_count": 67.0,
+          "repeat_required": 111.15,
+          "repeat_done": 103.45,
+          "service_min": 19809.05,
+          "min_score": 574,
+          "paired_days": 20,
+          "gap_to_best_mean": 95.95,
+          "opportunity": 130.7
+        },
+        "roster": {
+          "on_time": 710.9,
+          "late_completed": 37.55,
+          "backlog": 1.55,
+          "p50_wait_min": 21.525,
+          "p95_wait_min": 100.435,
+          "long_wait_count": 17.1,
+          "repeat_required": 121.1,
+          "repeat_done": 119.6,
+          "service_min": 22016.45,
+          "min_score": 674,
+          "paired_days": 20,
+          "gap_to_best_mean": 0.0,
+          "opportunity": 34.75
+        },
+        "balanced": {
+          "on_time": 708.15,
+          "late_completed": 17.65,
+          "backlog": 24.2,
+          "p50_wait_min": 7.975,
+          "p95_wait_min": 110.98,
+          "long_wait_count": 24.7,
+          "repeat_required": 118.35,
+          "repeat_done": 112.75,
+          "service_min": 21232.85,
+          "min_score": 669,
+          "paired_days": 20,
+          "gap_to_best_mean": 2.75,
+          "opportunity": 37.5
+        }
+      },
+      "instant_upper": 745.65,
+      "backlog_lower": 0.0
+    },
+    "0": {
+      "means": {
+        "fixed": {
+          "on_time": 545.75,
+          "late_completed": 34.95,
+          "backlog": 169.3,
+          "p50_wait_min": 5.9,
+          "p95_wait_min": 136.725,
+          "long_wait_count": 58.95,
+          "repeat_required": 94.9,
+          "repeat_done": 87.25,
+          "service_min": 16887.9,
+          "min_score": 516,
+          "paired_days": 20,
+          "gap_to_best_mean": 146.95,
+          "opportunity": 177.5
+        },
+        "roster": {
+          "on_time": 692.7,
+          "late_completed": 4.95,
+          "backlog": 52.35,
+          "p50_wait_min": 5.775,
+          "p95_wait_min": 72.2625,
+          "long_wait_count": 0.6,
+          "repeat_required": 114.7,
+          "repeat_done": 104.8,
+          "service_min": 20462.35,
+          "min_score": 673,
+          "paired_days": 20,
+          "gap_to_best_mean": 0.0,
+          "opportunity": 30.55
+        },
+        "balanced": {
+          "on_time": 630.5,
+          "late_completed": 7.6,
+          "backlog": 111.9,
+          "p50_wait_min": 5.0,
+          "p95_wait_min": 107.2625,
+          "long_wait_count": 20.15,
+          "repeat_required": 104.45,
+          "repeat_done": 95.8,
+          "service_min": 18471.0,
+          "min_score": 612,
+          "paired_days": 20,
+          "gap_to_best_mean": 62.2,
+          "opportunity": 92.75
+        }
+      },
+      "instant_upper": 723.25,
+      "backlog_lower": 19.7
+    },
+    "1": {
+      "means": {
+        "fixed": {
+          "on_time": 504.0,
+          "late_completed": 4.15,
+          "backlog": 241.85,
+          "p50_wait_min": 4.7,
+          "p95_wait_min": 93.48,
+          "long_wait_count": 4.9,
+          "repeat_required": 84.65,
+          "repeat_done": 75.8,
+          "service_min": 14785.05,
+          "min_score": 487,
+          "paired_days": 20,
+          "gap_to_best_mean": 96.9,
+          "opportunity": 166.35
+        },
+        "roster": {
+          "on_time": 600.9,
+          "late_completed": 3.6,
+          "backlog": 145.5,
+          "p50_wait_min": 2.2,
+          "p95_wait_min": 47.6425,
+          "long_wait_count": 0.0,
+          "repeat_required": 99.3,
+          "repeat_done": 88.15,
+          "service_min": 17533.8,
+          "min_score": 579,
+          "paired_days": 20,
+          "gap_to_best_mean": 0.0,
+          "opportunity": 69.45
+        },
+        "balanced": {
+          "on_time": 552.2,
+          "late_completed": 3.2,
+          "backlog": 194.6,
+          "p50_wait_min": 2.4,
+          "p95_wait_min": 69.2975,
+          "long_wait_count": 0.05,
+          "repeat_required": 92.45,
+          "repeat_done": 81.4,
+          "service_min": 16042.1,
+          "min_score": 533,
+          "paired_days": 20,
+          "gap_to_best_mean": 48.7,
+          "opportunity": 118.15
+        }
+      },
+      "instant_upper": 670.35,
+      "backlog_lower": 65.85
+    },
+    "2": {
+      "means": {
+        "fixed": {
+          "on_time": 432.9,
+          "late_completed": 1.95,
+          "backlog": 315.15,
+          "p50_wait_min": 10.525,
+          "p95_wait_min": 56.865,
+          "long_wait_count": 0.0,
+          "repeat_required": 72.0,
+          "repeat_done": 62.3,
+          "service_min": 12620.9,
+          "min_score": 418,
+          "paired_days": 20,
+          "gap_to_best_mean": 67.95,
+          "opportunity": 164.0
+        },
+        "roster": {
+          "on_time": 500.85,
+          "late_completed": 2.1,
+          "backlog": 247.05,
+          "p50_wait_min": 2.1,
+          "p95_wait_min": 42.06,
+          "long_wait_count": 0.0,
+          "repeat_required": 84.45,
+          "repeat_done": 71.3,
+          "service_min": 14524.55,
+          "min_score": 478,
+          "paired_days": 20,
+          "gap_to_best_mean": 0.0,
+          "opportunity": 96.05
+        },
+        "balanced": {
+          "on_time": 468.6,
+          "late_completed": 1.9,
+          "backlog": 279.5,
+          "p50_wait_min": 5.05,
+          "p95_wait_min": 48.61,
+          "long_wait_count": 0.0,
+          "repeat_required": 78.75,
+          "repeat_done": 67.2,
+          "service_min": 13579.5,
+          "min_score": 450,
+          "paired_days": 20,
+          "gap_to_best_mean": 32.25,
+          "opportunity": 128.3
+        }
+      },
+      "instant_upper": 596.9,
+      "backlog_lower": 130.95
+    }
+  },
+  "posthoc": {
+    "fixed": {
+      "worst_gap_within_three": 146.95,
+      "mean_worst_paired": 432.9,
+      "median_worst_paired": 429.0
+    },
+    "roster": {
+      "worst_gap_within_three": 279.95,
+      "mean_worst_paired": 443.15,
+      "median_worst_paired": 460.0
+    },
+    "balanced": {
+      "worst_gap_within_three": 62.2,
+      "mean_worst_paired": 468.6,
+      "median_worst_paired": 467.0
+    }
+  }
+}
