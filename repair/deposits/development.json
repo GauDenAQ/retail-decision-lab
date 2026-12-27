@@ -1,0 +1,135 @@
+{
+  "disclaimer": "Mô phỏng độc lập • dữ liệu giả lập • chưa được VietinBank xác nhận",
+  "stage": "development",
+  "seeds": 30,
+  "records": 90,
+  "methods": 6,
+  "scores_checked": 540,
+  "scores_changed": 0,
+  "decision_rows_changed": 0,
+  "objectives_changed": 0,
+  "failed_original_audits": 0,
+  "different_certificate_hashes": 30,
+  "decisions": [
+    {
+      "seed": 4501,
+      "decisions_hash": "ac1d27befee54ab86452730f091a66154ceb962ecec8e42161dcb54f7fd25d61"
+    },
+    {
+      "seed": 4502,
+      "decisions_hash": "e3efaefd45abcb66984bcdc09df322221aed8077656bb8cb4799ad75d1c23a18"
+    },
+    {
+      "seed": 4503,
+      "decisions_hash": "aa230d1dcd338ffbfa163d740515741dca62ae4716774a13582b149e97ec9411"
+    },
+    {
+      "seed": 4504,
+      "decisions_hash": "5ddd41b8357c7eb7ef5b80819568f5ad44868b8a6b2e091a5db491ebfcddcaf9"
+    },
+    {
+      "seed": 4505,
+      "decisions_hash": "01f6134ff2d9e5050498e58c3b469641fd1ced1322b9ba6236f9480893ac4f44"
+    },
+    {
+      "seed": 4506,
+      "decisions_hash": "0bdc0de463946cfcc0575dae6e7d5d0f4d3b259097a5c82e5a600b87ca744f1e"
+    },
+    {
+      "seed": 4507,
+      "decisions_hash": "97294aaeda88f74ef89347b24659091382920a0c7e2a7d9e28bd72e2ffbee55c"
+    },
+    {
+      "seed": 4508,
+      "decisions_hash": "206a8536afb97e8da9fc8d67ee77575d1ae4c86a2e80d9bc34d572fd981c901c"
+    },
+    {
+      "seed": 4509,
+      "decisions_hash": "b2056d0e26a4af179115e890cc43fe8748ccaebbd299953d62e8ce550b031cab"
+    },
+    {
+      "seed": 4510,
+      "decisions_hash": "0b3f05969fa0b489941c373bea0ed48880f938877d6fe33e87df660ab0a2d7de"
+    },
+    {
+      "seed": 4511,
+      "decisions_hash": "3f25a6f5203ccc330dde6f329049bb6c26bc2f6d6e8bee3fb4375a6aee9dd6ab"
+    },
+    {
+      "seed": 4512,
+      "decisions_hash": "527a3bfb8050e294ebaad7a4faad7fdd066a872e80ee56d2ebf801d63f0ff925"
+    },
+    {
+      "seed": 4513,
+      "decisions_hash": "b337a71928b3324601a5e1ff0ded42507ce0be84acc3868a32ffa97d55f1f6bd"
+    },
+    {
+      "seed": 4514,
+      "decisions_hash": "7de3ff088849092989b3b195a8581dd7ac19b28a216e8d1015a1893826068cdf"
+    },
+    {
+      "seed": 4515,
+      "decisions_hash": "a1d495248852d231214984b77eca822be3b7660332ecebe1ca2ca36ad7b336fd"
+    },
+    {
+      "seed": 4516,
+      "decisions_hash": "dd0728762352f77fa82bfaac32e3323f7e69e58f34b7f6b0e627a2ae099e7591"
+    },
+    {
+      "seed": 4517,
+      "decisions_hash": "7efa70ca9a99c190f8c68b7c89976d1cc6a9188683ddeb12d81f66033d6d0252"
+    },
+    {
+      "seed": 4518,
+      "decisions_hash": "135190be7a3bfd0282e6c53ead5a118c5f2385b44433c33beaf3e2df1d068180"
+    },
+    {
+      "seed": 4519,
+      "decisions_hash": "f1e4847160aa1e27c3ced80bcfd056517c69021187d3a896dd0f005e02e5789d"
+    },
+    {
+      "seed": 4520,
+      "decisions_hash": "688c81005236505f18310a6818f67f31680a1a846441b40456600f8b02fdc732"
+    },
+    {
+      "seed": 4521,
+      "decisions_hash": "3a2fd35f4781afc63aa8abb93649d127e4260efd606a8b9a5fe90d90fd8cd2f7"
+    },
+    {
+      "seed": 4522,
+      "decisions_hash": "1fcef40ce7acb5b86f7bf55bd02b11230c93746c7214d393f129f3e331cd271c"
+    },
+    {
+      "seed": 4523,
+      "decisions_hash": "5e37d77e9d0830fc2ca2a251411172015174fccff678158e5a7ac5ae36dad8ca"
+    },
+    {
+      "seed": 4524,
+      "decisions_hash": "1bcda1da1a8f901eb3c5cdaaf3aac05259f0edb071c49d82fc6582adab2df2d0"
+    },
+    {
+      "seed": 4525,
+      "decisions_hash": "dc64230f4e5c724b7920aa5527f7287f7fc44034cbc0e8d83a9d05755205b12c"
+    },
+    {
+      "seed": 4526,
+      "decisions_hash": "ccbc21e9410a9209e1b397548b0835067102f2090013f5018cb6fb0fe9ab94ec"
+    },
+    {
+      "seed": 4527,
+      "decisions_hash": "ea42ce8e37cc75a19a09aa41d655a40e105de6c1da63e487d5abc2593a85287a"
+    },
+    {
+      "seed": 4528,
+      "decisions_hash": "42d6fd794368399e86fe2eb16289ad6cda8338a9485cfdd628faf7f4714e7207"
+    },
+    {
+      "seed": 4529,
+      "decisions_hash": "c77dc3ec5cdd41aa63aab359fb28f3c1ea1799a4ae02ed2581e0d3b352d02bc6"
+    },
+    {
+      "seed": 4530,
+      "decisions_hash": "54eabe497ca402557bf11b107112de91fbbbb56250bd4341ab553018832f6df6"
+    }
+  ]
+}

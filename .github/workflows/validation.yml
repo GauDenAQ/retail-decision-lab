@@ -29,7 +29,8 @@ jobs:
           cache-dependency-path: requirements.lock
       - run: python -m pip install -r requirements.lock
       - run: python lab.py doctor
-      - run: python -m pytest -q tests projects research studies quality pilots training tools/offline
+      - run: python -m pytest -q tests projects research studies quality pilots repair training tools/offline
+      - run: python -m workbench.revision run deposits --seed 135912259 --scenario base --out runs/regression-deposits
       - run: python -m tools.offline.build --out .cache/Studio-offline.zip
       - run: python -m tools.offline.build --out .cache/Studio-offline.zip --check
       - run: python studies/verification/review_api.py --check-latest
