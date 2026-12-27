@@ -30,6 +30,9 @@ jobs:
       - run: python -m pip install -r requirements.lock
       - run: python lab.py doctor
       - run: python -m pytest -q dispatch
+      - run: python -m dispatch.publication verify
+      - run: python -m dispatch.report
+      - run: python -m pytest -q commercial/operations
       - run: python -m dispatch.trial run --profile small --seed 3701 --scenario combined --out runs/dispatch-smoke
       - run: python -m pytest -q tests projects research studies quality pilots repair training tools/offline
       - run: python -m workbench.revision run deposits --seed 135912259 --scenario base --out runs/regression-deposits
