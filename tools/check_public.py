@@ -92,5 +92,7 @@ if __name__ == "__main__":
     for name in ("docx", "pptx"):
         check_package(ROOT / ("reports/Retail_Decision_Lab." + name))
         check_package(ROOT / ("reports/studio/Decision_Studio." + name))
+    check_package(ROOT / "reports/adaptive/word/Adaptive_Review.docx")
+    check_package(ROOT / "reports/adaptive/slides/Adaptive_Brief.pptx")
     site()
     links()

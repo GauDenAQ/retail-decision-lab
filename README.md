@@ -27,6 +27,8 @@ Trên Linux chạy `python3.10 -m venv .venv`, `source .venv/bin/activate`, `pyt
 
 ## Khi dự báo đổi chiều
 
+[Báo cáo Word 10 trang](reports/adaptive/word/Adaptive_Review.docx) · [15 slide có ghi chú thuyết trình](reports/adaptive/slides/Adaptive_Brief.pptx) · [Thực nghiệm bổ sung về thời điểm mở gói](research/menu_option/README.md)
+
 [Thử thay đổi tỷ trọng của ba tình huống](https://gaudenaq.github.io/retail-decision-lab/adaptive/?study=reserves&scenario=shift) và xem phương án nào dễ vượt vốn. Trong 100 nhóm hồ sơ tín dụng mô phỏng, phương án dự phòng theo vùng đạt điểm bình quân cao hơn đệm 5% nhưng **thua cả 100 lần** khi so điểm thấp nhất của mỗi bên. Chọn **Hai cực tiểu** để thấy chênh lệch. Khi dịch chuyển nhu cầu, có 43 lần vượt vốn sau quyết định, so với 76 lần ở đệm 5% và 13 lần ở đệm 10%.
 
 Đợt này có 1.500 lượt thuộc năm bài P02, P03, P04, P09 và P13. Bốn hiệu chính dương, riêng P02 âm. Mọi ước lượng đều phụ thuộc kịch bản mô phỏng. Đọc [báo cáo](adaptive/REPORT.md), [thử ba phản ví dụ](adaptive/README.md), [kiểm lại 8.700 điểm](quality/crosscheck/README.md) hoặc xem [vì sao loại cả đợt P03 đầu tiên](pilots/round1/README.md). Các kết quả này dùng chính sách, mẫu và đơn vị riêng, tách khỏi sáu nghiên cứu dưới đây.

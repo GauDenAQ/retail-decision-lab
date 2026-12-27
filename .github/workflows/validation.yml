@@ -55,4 +55,5 @@ jobs:
       - run: git diff --exit-code -- FINAL.md runs/summary.csv reports/extended/README.md reports/extended/summary.csv
       - run: python reports/source/slides/verify.py
       - run: python reports/studio/slides/verify.py
+      - run: python reports/adaptive/slides/verify.py
       - run: python lab.py integrated --profile small --seed 42

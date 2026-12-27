@@ -51,3 +51,7 @@ Bộ kiểm đã chặn P03 ở hạt thứ 63 vì nghiệm tham chiếu mâu th
 - Thử lại ca phát hiện lỗi, ngoài mẫu xác nhận, bằng `python -m workbench.revision run deposits --seed 135912259 --scenario base --out runs/diagnose-deposits`.
 
 Kết quả chỉ mô tả bộ sinh và ràng buộc đã nêu trong từng giao thức. Năm hiệu chính đo các đơn vị và kỳ khác nhau. Không cộng thành doanh thu, lợi nhuận hoặc dự báo tác động cho một ngân hàng.
+
+## Hai ngưỡng riêng của P09
+
+Trang 9 của [Word](../reports/adaptive/word/Adaptive_Review.docx) thay tỷ trọng **đảo chiều** và chia đều cho hai tình huống còn lại. Điểm trung bình chuyển từ âm sang dương ở khoảng 10,39%. Trang 13 của [PowerPoint](../reports/adaptive/slides/Adaptive_Brief.pptx) thay tỷ trọng **dịch chuyển**. Điểm chuyển từ dương sang âm ở khoảng 67,56%. Hai phép thử đi theo hai hướng khác nhau. Có thể đặt một thanh ở 0% hoặc 100% và lấy trung bình hai đầu theo tỷ lệ để tự tính điểm hòa.
