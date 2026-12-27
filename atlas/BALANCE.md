@@ -60,7 +60,7 @@ Ba đồng hồ dẫn tới ba quyết định riêng. Ủy ban Basel (BCBS) nê
 
 ## 6. Danh mục và tập trung tín dụng
 
-[BCBS, khung kiểm soát khoản cấp tín dụng lớn tháng 4/2014, phần phạm vi](https://www.bis.org/publications/201404-standards-supervisory-framework-measuring-and-controlling-large-exposures) xét cả đối tác riêng và nhóm liên quan. [Deutsche Bank, Form 20-F năm 2024, mục Industry risk management](https://investorrelations.db.com/files/documents/sec-filings-for-financial-results/2024/Form-20-F-2024.pdf#page=190) công bố cách quản lý tổng mức rủi ro theo ngành. P08 dùng các ô sản phẩm, kỳ hạn và vùng giả lập. Hai cách nhóm này trả lời những câu hỏi tập trung khác nhau.
+[BCBS, khung kiểm soát khoản cấp tín dụng lớn tháng 4/2014, phần phạm vi](https://www.bis.org/publications/201404-standards-supervisory-framework-measuring-and-controlling-large-exposures) xét cả đối tác riêng và nhóm liên quan. [Deutsche Bank, Form 20-F năm 2024, mục Industry risk management](https://investor-relations.db.com/files/documents/sec-filings-for-financial-results/2024/Form-20-F-2024.pdf#page=190) công bố cách quản lý tổng mức rủi ro theo ngành. P08 dùng các ô sản phẩm, kỳ hạn và vùng giả lập. Hai cách nhóm này trả lời những câu hỏi tập trung khác nhau.
 
 | Mã và phạm vi | Câu hỏi | Dữ liệu tại lúc chốt | Phương pháp và đối chứng | Thước đo và điểm dừng |
 |---|---|---|---|---|
