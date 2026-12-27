@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Sổ trình diễn · Retail Decision Lab</title>
+<style>
+:root{color-scheme:light;--ink:#102f33;--navy:#10393e;--paper:#f9f8f3;--dim:#405d60;--teal:#006a58;--line:#ccd7d2;--mint:#8fe2c8;--peach:#ffbd88}
+*{box-sizing:border-box}
+body{margin:0;font:1rem/1.53 system-ui,"Segoe UI",sans-serif;background:var(--paper);color:var(--ink)}
+a{color:var(--teal);text-underline-offset:.24em;text-decoration-thickness:1px}
+a:hover{text-decoration-thickness:2px}
+a:focus-visible{outline:3px solid #dc640e;outline-offset:4px}
+.wrap{width:min(90%,1140px);margin:auto}
+.skip{position:absolute;top:-10rem;background:white;padding:12px}
+.skip:focus{top:5px}
+header{border-bottom:1px solid var(--line)}
+header .wrap,.brand,nav,.strap,.links,.section-heading,.summary,.bar,.legend,.item,footer .wrap{display:flex;align-items:center}
+header .wrap,.strap,.section-heading,.summary,footer .wrap{justify-content:space-between}
+header .wrap,nav,.links,.section-heading,footer .wrap{flex-wrap:wrap;gap:12px 24px}
+header .wrap{padding:22px 0}
+.brand{gap:11px;font-size:1.08rem;font-weight:740;letter-spacing:-.03em}
+.logo{display:flex;align-items:end;gap:3px;width:34px;height:34px;padding:8px 7px;background:var(--navy);border-radius:8px}
+.logo i{display:block;background:var(--mint);width:5px;height:44%}.logo i+i{height:70%}.logo i:last-child{height:100%;background:var(--peach)}
+nav a{font-weight:650;font-size:.92rem;color:var(--ink);text-decoration:none}nav a:hover,.links a:hover{text-decoration:underline}
+.notice{font-size:.82rem;margin:12px 0 0;color:var(--dim)}
+.hero{display:grid;grid-template-columns:1.03fr 1fr;gap:clamp(24px,5vw,72px);align-items:center;padding:clamp(36px,5vw,72px) 0}
+.tag{font-size:.78rem;text-transform:uppercase;letter-spacing:.11em;font-weight:730;color:var(--teal);margin:0}
+h1,h2,h3,p,figure{margin:0}
+h1{font-size:clamp(2.3rem,4.4vw,3.7rem);line-height:1.11;letter-spacing:-.045em;margin:16px 0 21px;text-wrap:balance}
+.lead{max-width:48ch;line-height:1.68;font-size:1.08rem;color:var(--dim)}
+.links{margin-top:25px;gap:10px 22px}
+.links a{display:inline-block;padding:11px 0;font-weight:680}
+.links .btn{color:white;background:var(--teal);text-decoration:none;padding:12px 19px;border-radius:7px}
+.links .btn:hover{background:#094841}
+figure{padding:clamp(21px,2.6vw,36px);border-radius:16px;color:white;background:var(--navy);font-variant-numeric:tabular-nums}
+figure h2{font-size:1.28rem;line-height:1.3}figure .small{color:#c4ded9;font-size:.9rem;margin-top:6px}
+.bar{height:17px;border-radius:4px;overflow:hidden;gap:2px;margin:9px 0 8px}
+.bar span{height:100%;background:var(--mint)}
+.bar span+span{background:#7e9ea1}
+.bar span:last-child{background:var(--peach)}
+.stats{margin:24px 0}
+.stats h3{font-size:.92rem;line-height:1.35;font-weight:580}
+.legend{display:grid;grid-template-columns:1fr 1fr 1fr;text-align:center;gap:6px;font-size:.85rem}
+.legend span:first-child{color:var(--mint);text-align:left}
+.legend span:last-child{color:var(--peach);text-align:right}
+figcaption{border-top:1px solid #496e71;padding-top:17px;font-size:.94rem;line-height:1.6;color:#e4f2ef}
+figcaption b{color:var(--peach)}
+.routes{display:grid;grid-template-columns:repeat(3,1fr);border-block:1px solid var(--line);padding:28px 0;gap:26px}
+.routes p{font-size:.96rem;margin:7px 0 0;color:var(--dim)}
+.routes a{font-size:1.03rem;font-weight:675}
+.section-heading{align-items:end;padding:55px 0 23px;gap:12px}
+.section-heading h2{font-size:clamp(1.7rem,3vw,2.5rem);letter-spacing:-.04em;line-height:1.15;margin:8px 0 0}
+.section-heading a{font-weight:650}
+.item{border-top:1px solid var(--line);padding:18px 6px;gap:18px}
+.item:last-child{border-bottom:1px solid var(--line)}
+.no{color:var(--teal);font-weight:720;font-size:.93rem;align-self:start;line-height:1.85}
+.item h3{font-size:1.04rem}
+.item p{color:var(--dim);font-size:.95rem;margin:3px 0 0}
+.item .actions{margin-left:auto;display:flex;gap:10px}
+.actions a{font-weight:640;font-size:.92rem;padding:9px 14px;border:1px solid #b5c9c3;background:white;color:var(--teal);text-decoration:none;border-radius:6px}
+.actions a:hover{background:#e3f2ec;border-color:var(--teal)}
+.post{color:var(--dim);margin:22px 0 44px;max-width:89ch;font-size:.93rem}
+footer{background:#e7eee9;color:var(--dim);font-size:.89rem}footer .wrap{padding-block:23px}
+@media(max-width:860px){
+.hero{grid-template-columns:1fr;gap:30px}
+.lead{max-width:60ch}h1{max-width:19ch}
+.routes{grid-template-columns:1fr;gap:21px}
+.item{display:grid;grid-template-columns:auto 1fr;gap:12px}
+.item .actions{grid-column:2;margin:2px 0 0}
+}
+@media(max-width:480px){
+.wrap{width:91%}
+nav{gap:14px}nav a{font-size:.86rem}h1{font-size:2.21rem}
+.links{gap:6px 16px}.links a{font-size:.94rem}
+.lead{font-size:1rem}
+.legend{font-size:.78rem;gap:2px}
+.hero{padding-top:29px}
+.item .actions{flex-wrap:wrap}
+.actions a{font-size:.86rem}
+figure{padding:20px 15px}
+}
+</style>
+</head>
+<body>
+<a href="#thu-vien" class="skip">Đến thư viện</a>
+<header id="dau"><div class="wrap">
+  <div class="brand"><span aria-hidden="true" class="logo"><i></i><i></i><i></i></span>Retail Decision Lab</div>
+  <nav aria-label="Điều hướng chính"><a href="hoc/index.html">Thực hành</a><a href="doi-chieu.html">Điểm hòa</a><a href="#thu-vien">Tài liệu</a></nav>
+</div></header>
+<main class="wrap">
+<p class="notice">Mô phỏng độc lập • dữ liệu giả lập • chưa được VietinBank xác nhận</p>
+<section class="hero" aria-labelledby="start">
+  <div>
+    <p class="tag">P07 &nbsp; / &nbsp; Bài trình diễn 10 phút</p>
+    <h1 id="start">Có nên đổi lịch khi thiếu người?</h1>
+    <p class="lead">Quy tắc mới giúp giảm 221 cuộc hẹn bị hủy hoặc trễ hơn 30 phút. Nhưng trong 155 ca, số cuộc hẹn bị ảnh hưởng lại tăng. Nếu phụ trách một ca như vậy, bạn sẽ giữ lịch nào?</p>
+    <div class="links"><a class="btn" href="tai-lieu/01/Portfolio_Brief.pptx">Mở 12 slide</a><a href="tai-lieu/01/Portfolio_Review.docx">Đọc báo cáo 8 trang</a></div>
+  </div>
+  <figure>
+    <h2>Hai cách đánh giá cùng một lịch</h2>
+    <p class="small">1.024 ca mô phỏng · R30 so với lịch theo hạn</p>
+    <div class="stats">
+      <h3>Điểm sau khi trừ chi phí lỡ hẹn</h3>
+      <div class="bar" aria-hidden="true"><span style="flex:313"></span><span style="flex:546"></span><span style="flex:165"></span></div>
+      <div class="legend"><span>313 cao hơn</span><span>546 bằng</span><span>165 thấp hơn</span></div>
+    </div>
+    <div class="stats">
+      <h3>Số cuộc hẹn bị ảnh hưởng</h3>
+      <div class="bar" aria-hidden="true"><span style="flex:240"></span><span style="flex:629"></span><span style="flex:155"></span></div>
+      <div class="legend"><span>240 ít hơn</span><span>629 bằng</span><span>155 nhiều hơn</span></div>
+    </div>
+    <figcaption>Có <b>54 ca</b> tăng điểm dù số hẹn bị ảnh hưởng cũng tăng. Trong hồ sơ 06, xem ca 824 để biết vì sao.</figcaption>
+  </figure>
+</section>
+<section class="routes" aria-label="Bài thực hành">
+  <div><a href="hoc/appointments/index.html">P07 · Thử đổi mức phạt →</a><p>Chốt lịch trên mẫu phát triển 30 hạt rồi xem quyết định đổi khi nào. Lô 1.024 ca được chấm riêng.</p></div>
+  <div><a href="hoc/scale/index.html">P01 · Đọc đúng hai tỷ lệ →</a><p>Ở mốc 10 triệu hồ sơ, phân biệt mức tăng giá trị và mức thu hẹp khoảng cận của nghiệm.</p></div>
+  <div><a href="doi-chieu.html#P13/9001">P13 · Tìm điểm hòa →</a><p>Với hạt 9001, nếu bỏ phạt tồn cuối kỳ, lịch đề xuất còn đắt hơn lịch có dự trữ bao nhiêu?</p></div>
+</section>
+<section id="thu-vien" aria-labelledby="lib">
+  <div class="section-heading">
+    <div><p class="tag">Thư viện ngoại tuyến</p><h2 id="lib">14 bộ báo cáo và slide</h2></div>
+    <a href="bang-diem.csv">Bảng điểm 16 dự án (CSV)</a>
+  </div>
+  <article class="item">
+    <span class="no">01</span>
+    <div><h3>Tổng kết điều hành</h3><p>Chuẩn bị buổi trình diễn P07, P01 và P13 với lời dẫn theo từng slide.</p></div>
+    <div class="actions"><a href="tai-lieu/01/Portfolio_Review.docx" aria-label="Word · Tổng kết điều hành">Word</a><a href="tai-lieu/01/Portfolio_Brief.pptx" aria-label="PowerPoint · Tổng kết điều hành">PowerPoint</a></div>
+  </article>
+  <article class="item">
+    <span class="no">02</span>
+    <div><h3>Danh mục gốc</h3><p>Kiểm 100 cặp bài–hạt của 16 dự án. Đổi đối chứng có làm đảo kết luận?</p></div>
+    <div class="actions"><a href="tai-lieu/02/Retail_Decision_Lab.docx" aria-label="Word · Danh mục gốc">Word</a><a href="tai-lieu/02/Retail_Decision_Lab.pptx" aria-label="PowerPoint · Danh mục gốc">PowerPoint</a></div>
+  </article>
+  <article class="item">
+    <span class="no">03</span>
+    <div><h3>Decision Studio</h3><p>Xem người vận hành chọn lịch và đọc bằng chứng qua 1.200 lượt.</p></div>
+    <div class="actions"><a href="tai-lieu/03/Decision_Studio.docx" aria-label="Word · Decision Studio">Word</a><a href="tai-lieu/03/Decision_Studio.pptx" aria-label="PowerPoint · Decision Studio">PowerPoint</a></div>
+  </article>
+  <article class="item">
+    <span class="no">04</span>
+    <div><h3>Độ bền khi dự báo sai</h3><p>So sánh phương án khi dự báo lệch trên 1.500 lượt mô phỏng.</p></div>
+    <div class="actions"><a href="tai-lieu/04/Adaptive_Review.docx" aria-label="Word · Độ bền khi dự báo sai">Word</a><a href="tai-lieu/04/Adaptive_Brief.pptx" aria-label="PowerPoint · Độ bền khi dự báo sai">PowerPoint</a></div>
+  </article>
+  <article class="item">
+    <span class="no">05</span>
+    <div><h3>Điều phối lại</h3><p>Xem 400 tình huống để đánh giá khi nào cần sửa lịch đã chốt.</p></div>
+    <div class="actions"><a href="tai-lieu/05/Dispatch_Review.docx" aria-label="Word · Điều phối lại">Word</a><a href="tai-lieu/05/Dispatch_Brief.pptx" aria-label="PowerPoint · Điều phối lại">PowerPoint</a></div>
+  </article>
+  <article class="item">
+    <span class="no">06</span>
+    <div><h3>Kiểm định giữ hẹn</h3><p>Đọc kết quả của 1.024 ca mới và tìm trường hợp điểm tăng nhưng khách phải chờ.</p></div>
+    <div class="actions"><a href="tai-lieu/06/Appointment_Review.docx" aria-label="Word · Kiểm định giữ hẹn">Word</a><a href="tai-lieu/06/Appointment_Brief.pptx" aria-label="PowerPoint · Kiểm định giữ hẹn">PowerPoint</a></div>
+  </article>
+  <article class="item">
+    <span class="no">07</span>
+    <div><h3>10 triệu hồ sơ</h3><p>Phân biệt 30 ca ở quy mô 100.000 hồ sơ và 4 lượt thử tải lớn có dùng lại mẫu.</p></div>
+    <div class="actions"><a href="tai-lieu/07/Scale_Review.docx" aria-label="Word · 10 triệu hồ sơ">Word</a><a href="tai-lieu/07/Scale_Brief.pptx" aria-label="PowerPoint · 10 triệu hồ sơ">PowerPoint</a></div>
+  </article>
+  <article class="item">
+    <span class="no">08</span>
+    <div><h3>Đổi lịch tại quầy</h3><p>Xem lịch thay đổi thế nào trong 30 ca thiếu người.</p></div>
+    <div class="actions"><a href="tai-lieu/08/Shift_Review.docx" aria-label="Word · Đổi lịch tại quầy">Word</a><a href="tai-lieu/08/Shift_Brief.pptx" aria-label="PowerPoint · Đổi lịch tại quầy">PowerPoint</a></div>
+  </article>
+  <article class="item">
+    <span class="no">09</span>
+    <div><h3>Đổi lịch tiếp quỹ ATM</h3><p>Tìm máy ATM mà chỉ tiêu toàn mạng có thể che khuất.</p></div>
+    <div class="actions"><a href="tai-lieu/09/Refill_Review.docx" aria-label="Word · Đổi lịch tiếp quỹ ATM">Word</a><a href="tai-lieu/09/Refill_Brief.pptx" aria-label="PowerPoint · Đổi lịch tiếp quỹ ATM">PowerPoint</a></div>
+  </article>
+  <article class="item">
+    <span class="no">10</span>
+    <div><h3>Dự phòng vốn theo vùng</h3><p>Kiểm tra thu nhập và nhu cầu vốn phát sinh trên 1.000 danh mục.</p></div>
+    <div class="actions"><a href="tai-lieu/10/Reserve_Review.docx" aria-label="Word · Dự phòng vốn theo vùng">Word</a><a href="tai-lieu/10/Reserve_Brief.pptx" aria-label="PowerPoint · Dự phòng vốn theo vùng">PowerPoint</a></div>
+  </article>
+  <article class="item">
+    <span class="no">11</span>
+    <div><h3>Tập bảo vệ quyết định</h3><p>Luyện trả lời câu hỏi về bằng chứng, điều kiện dừng và cách chọn đối chứng.</p></div>
+    <div class="actions"><a href="tai-lieu/11/Defense_Workbook.docx" aria-label="Word · Tập bảo vệ quyết định">Word</a><a href="tai-lieu/11/Defense_Brief.pptx" aria-label="PowerPoint · Tập bảo vệ quyết định">PowerPoint</a></div>
+  </article>
+  <article class="item">
+    <span class="no">12</span>
+    <div><h3>Khi giả định thay đổi</h3><p>Thử thay đổi giả định về gói dịch vụ, tiền gửi và tiếp quỹ.</p></div>
+    <div class="actions"><a href="tai-lieu/12/Stress_Review.docx" aria-label="Word · Khi giả định thay đổi">Word</a><a href="tai-lieu/12/Stress_Brief.pptx" aria-label="PowerPoint · Khi giả định thay đổi">PowerPoint</a></div>
+  </article>
+  <article class="item">
+    <span class="no">13</span>
+    <div><h3>Lập lại lịch P01</h3><p>Xem cách phân bổ lại lượt liên hệ dưới giới hạn ngân sách và nhân sự.</p></div>
+    <div class="actions"><a href="tai-lieu/13/Scheduling_Review.docx" aria-label="Word · Lập lại lịch P01">Word</a><a href="tai-lieu/13/Scheduling_Brief.pptx" aria-label="PowerPoint · Lập lại lịch P01">PowerPoint</a></div>
+  </article>
+  <article class="item">
+    <span class="no">14</span>
+    <div><h3>Giữ chân khách hàng</h3><p>So sánh cách chọn người nhận hỗ trợ trên 100 danh mục mới.</p></div>
+    <div class="actions"><a href="tai-lieu/14/Impact_Review.docx" aria-label="Word · Giữ chân khách hàng">Word</a><a href="tai-lieu/14/Impact_Brief.pptx" aria-label="PowerPoint · Giữ chân khách hàng">PowerPoint</a></div>
+  </article>
+  <p class="post">Giải nén toàn bộ trước khi dùng. Trình duyệt có thể tải tài liệu xuống thay vì mở trực tiếp. Bạn cũng có thể mở tệp trong thư mục <strong>tai-lieu</strong> theo số thứ tự ở trên. Hướng dẫn trong <strong>hoc</strong> chỉ mô tả từng bộ học. Bạn có thể đọc ngay tài liệu đã giải nén. Khi mở trang web bên ngoài hoặc tải thêm dữ liệu, bạn cần kết nối Internet.</p>
+</section>
+</main>
+<footer><div class="wrap"><span>Retail Decision Lab &nbsp; / &nbsp; 3.0.0</span><a href="SHA256SUMS.txt">Dấu kiểm tra tệp</a><a href="#dau">Về đầu trang ↑</a></div></footer>
+</body>
+</html>

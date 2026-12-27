@@ -40,7 +40,7 @@ STATIC = {
 # Keep the general server policy for every other workspace.
 SCRIPT_PINS = {
     "replay": ("sha256-/F4tPdbhGrGW5ezPoLS5Rmpmue8Frnf49IDdf0NPGCQ=",
-               "sha256-pCaMP3AP7K4tKXCXdPJqDiPdatkhRP4VTnMJIfELYNY="),
+               "sha256-qedUtNjs+HEyd6rSpdKJvrlBxwaNs3ImA58lAzZF5b4="),
     "roster": ("sha256-/HrPrEYxLq0Z7Vo54xiCRBZkAYnrhbSx2g1qKSpzdiM=",),
 }
 

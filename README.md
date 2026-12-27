@@ -8,7 +8,7 @@ Mở [P13](https://gaudenaq.github.io/retail-decision-lab/#evidence/P13/9001/bas
 
 [![So với lịch định kỳ, phương án tăng trung bình 4.383,4 nghìn đồng mỗi kỳ. So với lịch dự phòng, giảm 1.822,8 nghìn đồng.](publication/portal/atm.svg)](https://gaudenaq.github.io/retail-decision-lab/#evidence/P13/9001/buffered)
 
-Điểm bằng số đối của tổng chi phí. Ở cỡ chuẩn 180 máy, hạt 9001, chi phí của ba lịch định kỳ, đề xuất và dự phòng lần lượt là 53.611, 48.557 và 47.668 nghìn đồng. So với lịch dự phòng, đề xuất tốn thêm **889 nghìn đồng**. Trong đó 888 nghìn đến từ phạt tồn cuối kỳ, 1 nghìn từ vận hành. [Thử tắt phần phạt](https://gaudenaq.github.io/retail-decision-lab/replay/) ở P13, hạt 9001 hoặc [kiểm lại từ lựa chọn gốc](quality/decision_replay/README.md).
+Điểm bằng số đối của tổng chi phí. Ở cỡ chuẩn 180 máy, hạt 9001, chi phí của ba lịch định kỳ, đề xuất và dự phòng lần lượt là 53.611, 48.557 và 47.668 nghìn đồng. So với lịch dự phòng, đề xuất tốn thêm **889 nghìn đồng**. Trong đó 888 nghìn đến từ phạt tồn cuối kỳ, 1 nghìn từ vận hành. [Thử tắt phần phạt ở P13, hạt 9001](https://gaudenaq.github.io/retail-decision-lab/replay/#P13/9001) hoặc [kiểm lại từ lựa chọn gốc](quality/decision_replay/README.md).
 
 **Mô phỏng độc lập • dữ liệu giả lập • chưa được VietinBank xác nhận**
 
@@ -16,6 +16,7 @@ Mở [P13](https://gaudenaq.github.io/retail-decision-lab/#evidence/P13/9001/bas
 
 | Bạn muốn | Mở ở đâu | Cách kiểm |
 |---|---|---|
+| Trình diễn trong mười phút | [Tải bộ trình diễn · 6,83 MB](https://github.com/GauDenAQ/retail-decision-lab/releases/download/v3.0.0/Retail_Decision_Kit_v3.0.0.zip) | Giải nén toàn bộ, mở `index.html`. Thử P07, P01, P13 và mở 14 cặp Word–PowerPoint trong [một thư viện](tools/briefcase/README.md). |
 | Xem trong ba phút | [Máy 65 và 180 máy ATM](https://gaudenaq.github.io/retail-decision-lab/refill/) | So 57/77 bó tại máy 65 với 11.453/11.683 bó toàn mạng. Tải CSV và cộng lại. |
 | Sáu chuyên đề ngoại tuyến | [Tải gói học 4,58 MB](https://github.com/GauDenAQ/retail-decision-lab/releases/download/v2.11.0/Chuyen-de-01.zip) | Giải nén toàn bộ, mở `index.html` và chọn một trong [sáu chuyên đề](tools/portable_studies/README.md). Có cả bộ học 2.7 bên trong. [Công cụ điểm hòa](docs/replay/index.html) là một tệp riêng. |
 | Tự học, có thể ngắt mạng | [Tải bộ học ngoại tuyến 2.7.0 · 1,92 MB](https://github.com/GauDenAQ/retail-decision-lab/releases/download/v2.7.0/Lab-offline-v2.7.0.zip) | Giải nén cả thư mục rồi mở `index.html`. Gói này dừng ở 12 bài bảo vệ, chưa có các trang về dự phòng vốn, máy ATM và đổi lịch tại quầy. [Phạm vi](tools/portable_course/README.md) |
@@ -33,6 +34,8 @@ Trong 16 bài, có bao nhiêu bài có điểm trung bình cao hơn đối chứ
 | So với đối chứng tốt nhất chọn lại từng lượt | 10 | 3 | 3 |
 
 Hai hàng dưới sử dụng kết quả sau chấm. Chúng cho thấy kết luận nhạy với lựa chọn đối chứng. Ví dụ ở P09, từ hơn 164,2 hồ sơ đúng hạn mỗi ngày so với quy tắc gốc thành kém 15,4 so với lịch dự báo. [Tự kiểm cách tính](quality/acceptance/README.md) rồi [thử ba lịch mới và cũ](https://gaudenaq.github.io/retail-decision-lab/roster/) trên [20 ngày phát triển](research/roster_balance/README.md). Mẫu thăm dò này được lưu riêng với sổ nghiệm thu.
+
+**Nếu phải chọn đối chứng trước khi biết điểm của hạt đang chấm thì sao?** [Phân tích 100 lượt giữ lại một hạt và 1.248 cách chia gần nửa](quality/comparator_selection/README.md) vẫn cho 11 bài cao hơn, 2 hòa và 3 thấp hơn. Riêng P16 đổi đối chứng ở 3 trong 5 lượt giữ lại một hạt. Các phép chia dùng lại cùng dữ liệu nên chưa xác nhận hiệu quả trên mẫu mới.
 
 ```sh
 python -B -S -X utf8 -m quality.acceptance

@@ -118,7 +118,7 @@ test("Đủ 20 cặp và 60 quyết định, đúng hạt, đơn vị và nguồ
 });
 
 // Every test gets a clean page. Links and object URLs exist only inside this fixture.
-function loadPage() {
+function loadPage(hash = "") {
   const el = Object.create(null);
   let download;
   class Element {
@@ -177,7 +177,7 @@ function loadPage() {
     },
     revokeObjectURL(url) { assert.equal(url, download.url); download.revoked = true; },
   };
-  const context = vm.createContext({ document, Blob, URL, setTimeout: callback => callback() });
+  const context = vm.createContext({ document, Blob, URL, location: {hash}, setTimeout: callback => callback() });
   for (const source of embedded) new vm.Script(source).runInContext(context);
   assert.equal(el.notice.textContent, notice);
   assert.deepEqual(pages.map(page => page.dataset.page), ["P07", "P01", "P13"]);
@@ -427,4 +427,20 @@ test("P01 dùng đúng số lượt liên hệ kể cả khi phí ban đầu b�
   shown(el.delta.textContent, 2502.580286194847 - (2899 - 1839) * 3);
   el.reset.click();
   verifyView(el, "P01", "reference", 0, true, 0);
+});
+
+test("Mở đúng 20 cặp đã lưu và bỏ qua đường dẫn trỏ sai hạt hoặc dự án", () => {
+  for (const p of Object.keys(config)) {
+    for (const row of cases(p)) {
+      const {el,pages}=loadPage("#"+p+"/"+row.seed);
+      assert.equal(el.seed.value, String(row.seed));
+      assert.equal(pages.find(b=>b.dataset.page===p).attributes["aria-pressed"],"true");
+      shown(el.delta.textContent, row.methods.solve.published_k-row.methods[config[p].comparator].published_k);
+    }
+  }
+  for (const key of ["#P13/0","#P13/09001","#P07/661","#P16/9001","#P01/42/x","#P13/9001/0"]) {
+    const {el,pages}=loadPage(key);
+    assert.equal(el.seed.value,"");
+    assert.equal(pages.find(b=>b.dataset.page==="P07").attributes["aria-pressed"], "true");
+  }
 });

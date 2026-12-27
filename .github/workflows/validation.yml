@@ -101,7 +101,7 @@ jobs:
       matrix:
         os: [ubuntu-latest, windows-latest]
     runs-on: ${{ matrix.os }}
-    timeout-minutes: 20
+    timeout-minutes: 30
     env:
       PYTHONUTF8: '1'
       OMP_NUM_THREADS: '1'
@@ -120,6 +120,7 @@ jobs:
         run: python -B -X utf8 -c "from quality.scale_portability.batches import check_checkout; check_checkout()"
       - run: python lab.py doctor
       - run: python -B -S -X utf8 -m quality.acceptance
+      - run: python -B -S -X utf8 -m quality.comparator_selection --check
       - run: python -B -X utf8 -m tools.verify_reports
       - run: python -B -X utf8 -m tools.verify_reports --extensions
       - run: python -B -X utf8 -m quality.settlement_review --diagnose
@@ -186,6 +187,9 @@ jobs:
       - run: python -B -S -X utf8 -m tools.portable_studies --with-scale --out .cache/Chuyen-de-01.zip
       - run: python -B -S -X utf8 -m tools.portable_studies --with-scale --out .cache/Chuyen-de-01.zip --check
       - run: python -B -S -m unittest tools.portable_studies.test_studies
+      - run: python -B -S -X utf8 -m tools.briefcase --out .cache/Retail_Decision_Kit_v3.0.0.zip
+      - run: python -B -S -X utf8 -m tools.briefcase --out .cache/Retail_Decision_Kit_v3.0.0.zip --check
+      - run: python -B -S -X utf8 -m unittest tools.briefcase.test_briefcase
       - run: node --test tools/portable_studies/test_zip.cjs
         env:
           RDL_STUDIES_SCALE: '1'
@@ -197,6 +201,7 @@ jobs:
       - run: python -B -X utf8 -m quality.stress_release check
       - run: python -B -X utf8 -m quality.stress_claims --check
       - run: node --check docs/stress/app.js
+      - run: node --test tests/test_stress_pages.cjs quality/adaptive_ui/test_model.cjs
       - run: python -m schedule_web.publish
       - run: python -B -S -X utf8 -m quality.scheduling_claims --check
       - run: python -B -S -X utf8 -m quality.scheduling_cli_review --check

@@ -137,5 +137,14 @@
     link.click();
     setTimeout(()=>URL.revokeObjectURL(link.href),3000);
   };
-  choose(current);
+  // A link specifies the starting case only. All costs begin at published values.
+  const anchor=typeof location==="undefined" ? "" : location.hash;
+  const entry=/^#(P01|P07|P13)\/(\d{1,10})$/.exec(anchor);
+  if (entry && book[entry[1]].some(r=>String(r.seed)===entry[2])) {
+    choose(entry[1]);
+    get("seed").value=entry[2];
+    draw();
+  } else {
+    choose(current);
+  }
 })();

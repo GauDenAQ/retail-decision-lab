@@ -4,6 +4,8 @@ Mô phỏng độc lập • dữ liệu giả lập • chưa được VietinBa
 
 **[Mở công cụ](https://gaudenaq.github.io/retail-decision-lab/replay/)** hoặc mở [tệp HTML](../docs/replay/index.html) sau khi tải kho về. Nếu đang chạy `Open_Lab.cmd`, chọn **Điểm hòa chi phí** ở trang chủ. Không cần kết nối để chấm các lịch đã có. Muốn kiểm từng quyết định, xem [hướng dẫn và sổ gốc](../quality/decision_replay/README.md).
 
+Có thể mở thẳng [P13, hạt 9001](https://gaudenaq.github.io/retail-decision-lab/replay/#P13/9001). Phần cuối đường dẫn chỉ chọn bài và hạt ban đầu. Mức phí luôn bắt đầu từ giá trị đã công bố. Với địa chỉ không thuộc 20 cặp, trang trở về trung bình P07. Khi gửi cho người khác, đính kèm CSV nếu muốn lưu các giả định đã đổi.
+
 ## Ba phép thử
 
 | Cách thử | Điều quan sát được | Câu hỏi nên hỏi |

@@ -1,0 +1,174 @@
+{
+  "schema": "retail-briefcase/1",
+  "notice": "Mô phỏng độc lập • dữ liệu giả lập • chưa được VietinBank xác nhận",
+  "pairs": [
+    {
+      "number": "01",
+      "title": "Tổng kết điều hành",
+      "word": {
+        "path": "reports/portfolio/word/Portfolio_Review.docx",
+        "sha256": "e51699f7a9f0962c90ccc9f5bbe6aace3825c1818fd2923506cd603b6ff859c6"
+      },
+      "slides": {
+        "path": "reports/portfolio/slides/Portfolio_Brief.pptx",
+        "sha256": "ae49dc94695ad731aeaba7463ddb3ab4c986319e2dbf1fc32fadc2e860d2b2da"
+      }
+    },
+    {
+      "number": "02",
+      "title": "Danh mục gốc",
+      "word": {
+        "path": "reports/Retail_Decision_Lab.docx",
+        "sha256": "01f1a37fb98ca72f7e94714f4e206e43f5500706235719cc41257e6fb7a41208"
+      },
+      "slides": {
+        "path": "reports/Retail_Decision_Lab.pptx",
+        "sha256": "c93b889112edd78ec61152d7ad15325686ab37d7f453eb3cbd2fee2f3bca18b5"
+      }
+    },
+    {
+      "number": "03",
+      "title": "Decision Studio",
+      "word": {
+        "path": "reports/studio/Decision_Studio.docx",
+        "sha256": "5016aebd7677b7d48bb908f69d1f656f6fe00fd5bf81e21122f175de85c077e9"
+      },
+      "slides": {
+        "path": "reports/studio/Decision_Studio.pptx",
+        "sha256": "09a74f6511461c1028c4b59080a4581923ab8cc0d86e735ba0ff89be9d2f4df1"
+      }
+    },
+    {
+      "number": "04",
+      "title": "Độ bền khi dự báo sai",
+      "word": {
+        "path": "reports/adaptive/word/Adaptive_Review.docx",
+        "sha256": "a002b242524fa0476b8947db76e9d4de6c96d56558efde931e8567921924b0be"
+      },
+      "slides": {
+        "path": "reports/adaptive/slides/Adaptive_Brief.pptx",
+        "sha256": "41d3c104709751ba4994e51366cbfd61a4e2614c81dfdc0ff64716b91df3fb79"
+      }
+    },
+    {
+      "number": "05",
+      "title": "Điều phối lại",
+      "word": {
+        "path": "reports/dispatch/word/Dispatch_Review.docx",
+        "sha256": "daa2f7b5c2a7cfabe4d66f09d619e40d37c56a1c49f5ba50b9e43f0cf7d5f4c0"
+      },
+      "slides": {
+        "path": "reports/dispatch/slides/Dispatch_Brief.pptx",
+        "sha256": "9b3e3af82706ebcfe94fde23089392867c09b8918842cdd47e02a3ce2ea20bef"
+      }
+    },
+    {
+      "number": "06",
+      "title": "Kiểm định giữ hẹn",
+      "word": {
+        "path": "reports/appointment/word/Appointment_Review.docx",
+        "sha256": "98a3e0c66835cfc9a4f58d558724263879e3622fe426b9468ff8cf76992a0b59"
+      },
+      "slides": {
+        "path": "reports/appointment/slides/Appointment_Brief.pptx",
+        "sha256": "8be0e56683299db64a6b09b36237b4d184cb739b4269bfc2debc1950d317fc60"
+      }
+    },
+    {
+      "number": "07",
+      "title": "10 triệu hồ sơ",
+      "word": {
+        "path": "reports/scale_study/word/Scale_Review.docx",
+        "sha256": "bc9f1e17e170a25baf18a7fa42dfe3980ddef53c79303acd9f1ff6dd2d78f030"
+      },
+      "slides": {
+        "path": "reports/scale_study/slides/Scale_Brief.pptx",
+        "sha256": "36f4a47d7b83950e03e0a43bdc5fb5934b19258d5bfff816c33a1fc3bde9a2e3"
+      }
+    },
+    {
+      "number": "08",
+      "title": "Đổi lịch tại quầy",
+      "word": {
+        "path": "reports/shift/word/Shift_Review.docx",
+        "sha256": "b2996e65ef61cda9957d4a88edfae09a4d9a88bbbf3224a4cddfcee5c15c374c"
+      },
+      "slides": {
+        "path": "reports/shift/slides/Shift_Brief.pptx",
+        "sha256": "a36a5cf32f1a2b61c4bddbd5356714b98a0df33fd80f307df439bd3acbeea456"
+      }
+    },
+    {
+      "number": "09",
+      "title": "Đổi lịch tiếp quỹ ATM",
+      "word": {
+        "path": "reports/refill/word/Refill_Review.docx",
+        "sha256": "04d0b22f25b1f965baa0125649fc64e4da1b50f7cd2e37f46c91ac0614b1c71c"
+      },
+      "slides": {
+        "path": "reports/refill/slides/Refill_Brief.pptx",
+        "sha256": "944e37ea4ddcd28458b11fd917504cf1bbab020a1a3a0bf7fe63cfbfac31ef69"
+      }
+    },
+    {
+      "number": "10",
+      "title": "Dự phòng vốn theo vùng",
+      "word": {
+        "path": "reports/reserve/word/Reserve_Review.docx",
+        "sha256": "3e250a9f17abc97545010e080de204a883b609e477cae2009699c064099ede4a"
+      },
+      "slides": {
+        "path": "reports/reserve/slides/Reserve_Brief.pptx",
+        "sha256": "3fcc402069a4a8d9aebf400bbda8e0186c26ac2a9b8165c7d6f476d8c89a6cee"
+      }
+    },
+    {
+      "number": "11",
+      "title": "Tập bảo vệ quyết định",
+      "word": {
+        "path": "reports/practice/word/Defense_Workbook.docx",
+        "sha256": "7738305f7cc376697e7f3be3dcb73829bc48b94e05550ae7a39870b0fa3d69a6"
+      },
+      "slides": {
+        "path": "reports/practice/slides/Defense_Brief.pptx",
+        "sha256": "53155e5d2588c105933c6981a8bf93bc9dd06ad2ee691e431a947f526f1ea1f6"
+      }
+    },
+    {
+      "number": "12",
+      "title": "Khi giả định thay đổi",
+      "word": {
+        "path": "reports/stress/word/Stress_Review.docx",
+        "sha256": "3f12695dca88427705266d8b5e4c9742ee41cb19a7078db4a84b22f33a0a4350"
+      },
+      "slides": {
+        "path": "reports/stress/slides/Stress_Brief.pptx",
+        "sha256": "39f9fd0a44a7b84425a134a7661463043d8b55698653cc1fdd036d906709b58e"
+      }
+    },
+    {
+      "number": "13",
+      "title": "Lập lại lịch P01",
+      "word": {
+        "path": "reports/scheduling/word/Scheduling_Review.docx",
+        "sha256": "0bd835b01d12ce42f9d4d108e1b239e7598480f888f33be0e41b0cf89fac861c"
+      },
+      "slides": {
+        "path": "reports/scheduling/slides/Scheduling_Brief.pptx",
+        "sha256": "be6b7bae4db4d18694c0834899a28c5a5a121a91348ac3c2b3fab32e07b59671"
+      }
+    },
+    {
+      "number": "14",
+      "title": "Giữ chân khách hàng",
+      "word": {
+        "path": "reports/impact/word/Impact_Review.docx",
+        "sha256": "54f99ee7c6dc9402b5813af9fc45042691c0718b391e81fd2118fa41734f23af"
+      },
+      "slides": {
+        "path": "reports/impact/slides/Impact_Brief.pptx",
+        "sha256": "a0ec702a292c100b485e7b9d11503aa7d0abb288ab44a7eabed8dec37fb547a6"
+      }
+    }
+  ]
+}
