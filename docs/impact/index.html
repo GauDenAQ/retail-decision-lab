@@ -40,6 +40,16 @@
 <input type="range" min="0" max="6144000" step="4000" value="3072000" id="budget">
 <div class="line limits"><span>0 đ</span><button class="plain" type="button" id="initial">Về quỹ gốc</button><span>6.144.000 đ</span></div>
 </div>
+<div class="pin-tools">
+<button id="pin" type="button">Ghim mốc so sánh</button>
+<button id="less" aria-label="Giảm quỹ 4.000 đồng" type="button">−4.000</button>
+<button id="extra" aria-label="Tăng quỹ 4.000 đồng" type="button">+4.000</button>
+</div>
+<div id="compare" class="compare" hidden>
+<div class="line"><b id="pinned"></b><button id="clearPin" type="button" class="plain">Bỏ ghim</button></div>
+<p id="move"></p><p id="estimate"></p>
+<button id="inspect" type="button" class="plain">Xem hồ sơ thay đổi ↓</button>
+</div>
 <div class="line"><h2 id="select-title">Chọn chính sách</h2><span class="hint">Dự báo sau phí</span></div>
 <div id="choices" role="radiogroup" aria-labelledby="select-title"></div>
 <p class="hint" id="model"></p>
@@ -65,6 +75,7 @@
 <button type="button" data-mode="future">Cơ sở</button><button type="button" data-mode="shock">Hiệu quả giảm</button><button type="button" data-mode="null">Không tác động</button>
 </div>
 <p id="worldText"></p>
+<p id="observed" class="notice" role="status" hidden></p>
 <div class="work scored">
 <div><p class="label">Giá trị kỳ vọng sau phí</p>
 <div id="ranking"></div>
@@ -85,6 +96,7 @@
 <select id="filter">
 <option value="change">Khác nhau giữa T và R</option>
 <option value="risk">Nguy cơ cao, T bỏ qua</option>
+<option value="diff" id="diff" disabled>Khác mốc đã ghim</option>
 <option value="yes">Được hỗ trợ</option>
 <option value="no">Không được hỗ trợ</option>
 <option value="all">Tất cả</option>
@@ -104,6 +116,7 @@
 <p>T và R dùng quy hoạch động trên giá trị dự báo làm tròn từng hành động tới đồng. T dùng ba hồi quy riêng. R học đồng thời hai chênh lệch sau khi trừ phần giải thích được từ đặc trưng đầu kỳ. Các chính sách khác dùng dự báo của T. Hai mô hình có thể cho điểm khác nhau trên cùng một danh sách.</p>
 <h3>Phạm vi</h3>
 <p id="scope"></p>
+<p>Để thử tác động của một khoản nhỏ, chọn 8801, T và quỹ gốc. Ghim mốc, tăng quỹ 4.000 đồng, xem danh sách thay đổi rồi chốt. Dự báo có thể tăng dù giá trị khi chấm giảm. Khi bạn đổi mô hình, phép so áp dụng mô hình đang chọn cho cả hai lịch. Đổi danh mục sẽ bỏ ghim.</p>
 <p>Ưu tiên theo nguy cơ luôn chọn hướng dẫn số. Quy tắc theo tỷ suất xét từng đề xuất từ lợi ích trên phí cao nhất, bỏ qua đề xuất không dương, vượt quỹ còn lại hoặc trùng khách. Biểu đồ cho thấy lợi ích tốt hơn giữa hai cách hỗ trợ, kể cả khi cả hai cùng âm. Trục ngang là xác suất không duy trì hoạt động nếu không hỗ trợ.</p>
 <p>Trong 100 danh mục xác nhận khác với bài tập, R kém T trung bình 66.854 đồng mỗi danh mục 90 ngày theo xác suất ẩn. Nhật ký thử nghiệm riêng lẻ chưa đủ phân biệt chắc chắn hai phương pháp. <a href="https://github.com/GauDenAQ/retail-decision-lab/tree/main/quality/uplift_confirmation">Đọc phương pháp và giới hạn ↗</a></p>
 </details>

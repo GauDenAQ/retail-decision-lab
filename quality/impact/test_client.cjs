@@ -475,10 +475,89 @@ test("Chọn điểm và hồ sơ kế tiếp, đổi cỡ không cần tải th
   assert.equal(painter.arcs.length,rows.length+2);
   assert.equal(ui.requests.length,1);
 });
+async function comparePin(ui) {
+  const {$}=ui;
+  assert.ok($("diff").disabled);
+  $("pin").click();
+  assert.ok($("inspect").disabled && !$("compare").hidden);
+  $("extra").click();
+  assert.equal($("amount").textContent,amount(3076000));
+  assert.match($("move").textContent,/thêm 1, bỏ 0, đổi kênh 0.*\+4\.000/);
+  assert.match($("estimate").textContent,/T là \+1\.621 đ/);
+  assert.ok(!$("inspect").disabled && $("observed").hidden);
+  $("inspect").click();
+  assert.equal($("filter").value,"diff");
+  assert.equal($("clients").children.length,1);
+  assert.match($("person").textContent,/^#41030 /);
+  assert.equal($("columns").firstChild.children.length,8);
+  const csv=await exportCSV(ui);
+  assert.equal(csv.rows.length,1);
+  assert.deepEqual(csv.fields.slice(17),["pin_policy","pin_budget_vnd","pin_action"]);
+  assert.deepEqual(csv.rows[0].slice(17),["T","3072000","0"]);
+  assert.equal(ui.requests.length,0);
+  await $("lock").click();
+  assert.ok(!$("observed").hidden && $("pin").disabled && $("clearPin").disabled);
+  assert.ok($("extra").disabled && $("less").disabled);
+  assert.match($("observed").textContent,/kỳ vọng -11\.417 đ.*-4\.000 đ/);
+  const post=await exportCSV(ui);
+  assert.equal(post.fields[20],"pin_expected_net_vnd");
+  assert.equal(post.rows[0][20],"0");
+  assert.ok(Math.abs(+post.rows[0].at(-1)+11417.18)<.01);
+  ui.scene("null");
+  assert.match($("observed").textContent,/kỳ vọng -4\.000 đ.*-4\.000 đ/);
+  $("reset").click();
+  assert.equal($("observed").textContent,"");
+  assert.ok($("observed").hidden && !$("compare").hidden);
+  assert.deepEqual(await exportCSV(ui),csv);
+  $("less").click();
+  assert.ok($("inspect").disabled && $("csv").disabled);
+  $("clearPin").click();
+  assert.ok($("compare").hidden && $("diff").disabled);
+  assert.equal($("filter").value,"change");
+}
+test("Ghim lịch 8801 rồi tăng quỹ 4.000 đồng, một thay đổi làm giảm kỳ vọng",async()=>{
+  const ui=boot("offline");
+  await turn();
+  await comparePin(ui);
+  assert.deepEqual(ui.reads,["8801","8801-outcomes"]);
+});
+
+test("Đổi mô hình, cả hai lịch cùng dự báo theo R, không dùng kết quả trước khi chốt",async()=>{
+  const ui=await first(),{$}=ui, rows=example(8801).rows;
+  $("pin").click();
+  ui.choose("R");
+  const baseline=Array.from(plan(8801).actions,Number)
+    .reduce((s,a,i)=>s+(a?rows[i].r[a-1]:0),0);
+  const gap=plan(8801,"R").projection-baseline;
+  assert.ok($("estimate").textContent.endsWith("R là "+net(gap)+"."));
+  assert.equal(ui.requests.length,1);
+  $("inspect").click();
+  const files=await exportCSV(ui);
+  assert.ok(files.rows.length>8 && files.rows.every(r=>r[12]!==r[19]));
+  $("lock").click();
+  ui.change("sample",8802);
+  assert.equal($("pinned").textContent,"");
+  await answer(ui,1,example(8801,true));
+  await answer(ui,2,example(8802));
+  assert.ok($("compare").hidden && $("observed").hidden && $("diff").disabled);
+  assert.equal($("filter").value,"change");
+  ui.change("budget",0);
+  $("less").click();
+  assert.ok($("less").disabled && !$("extra").disabled);
+  ui.change("budget",6144000);
+  $("extra").click();
+  assert.ok(!$("less").disabled && $("extra").disabled);
+});
+
 if (process.argv.includes("--verified-bundle")) {
   const html=readFileSync(0,"utf8");
   const embedded=Array.from(html.matchAll(/<script>([\s\S]*?)<\/script>/g), m=>new vm.Script(m[1]));
   assert.equal(embedded.length,3);
+  test("Ghim và đối chiếu CSV từ bản đóng gói",async()=>{
+    const ui=boot("bundle",html,embedded);
+    await turn();
+    await comparePin(ui);
+  });
   test("Bản phát hành v2.3 chạy tại chỗ cho cả 3 danh mục và 5 phương pháp",async()=>{
     const ui=boot("bundle",html,embedded), {$}=ui;
     await turn();

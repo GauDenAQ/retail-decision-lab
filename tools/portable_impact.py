@@ -14,15 +14,15 @@ from tools.offline.build import need, once, section
 VERSION = "v2.3 · Thử nghiệm giữ chân"
 PREVIOUS = "57660e454d85957030a117b98b1215674d61559bab7150a526de159951dc682d"
 LOCK = {
-    "app.js": "9bc8bb764bc618931ea671baf64b11d6d4a687bd3b7458c84f12bbf1320c2471",
+    "app.js": "1f5c0888e6754aff97a290ad825c5093a0ae39bb8624be8ec399751259d184e8",
     "examples/8801-outcomes.json": "b1fd17f2b53629c1247ac200a6c1ea63514b3c4c7aa8082b6872aa8b5ff854c7",
     "examples/8801.json": "891b0e079e0d4a8660627a6c1d1f0db8934697fb2be150009713e9baf7d6fd19",
     "examples/8802-outcomes.json": "867c025699fa34e30b12ffff568376470d647b416a239d1e89b834c451d7b6a0",
     "examples/8802.json": "560edabcd4c5b2ebfc33c2fe61127686eeadc640846835704ab9d5cee60ffc63",
     "examples/8803-outcomes.json": "b2aeba945cc61bc6ba5a471f02018e0b33553e5a5a3f34cfc82243345052d6b4",
     "examples/8803.json": "05f9c4baaf26d1b83439a1c7d9f423ca42461258c582870be9b0912608d98b92",
-    "impact.css": "c52deb94a9d9ed1b7ed072daa9c3c1657785d78d1df6655365f96b0c117648e2",
-    "index.html": "783e9e767a062987f4f0065a0a4ded156ccac222497ed9a5a8f74df4114efb27",
+    "impact.css": "cd696c0bcc1a6cfe2fcf388c3c84ca4268fb0528b123d6c32478378259014026",
+    "index.html": "aaf7a30afcc0005361bce5d081d33356955bab97f4e305eaf00837349c523338",
     "solver.js": "acf59b92271df427d2b9ec5a16e811a9be8b154532061b76f389a3018b96b82d"
 }
 PAGE = "impact/index.html"

@@ -151,3 +151,15 @@ footer { padding:24px 0 40px; font-size:.9rem }
   .work { display:block }
   .card { break-inside:avoid }
 }
+
+.pin-tools { display:flex; gap:6px; font-size:.86rem }
+.pin-tools button { padding:9px 6px; min-width:0; flex:1; color:var(--sea) }
+.pin-tools #pin { flex:2.1 }
+.compare { padding:10px 14px; background:#f5f8f6; border-left:3px solid var(--sea); font-size:.9rem }
+.compare p { margin-block:5px }
+.compare span { font-weight:700 }
+#observed { margin-top:12px; font-size:.95rem; background:var(--tint); color:var(--ink) }
+@media(max-width:420px) {
+  .pin-tools button { padding:9px 3px; font-size:.79rem }
+  .compare { padding:8px 10px }
+}

@@ -43,8 +43,92 @@
   const action = (i, k = method) => Number(plans[k].actions[i]);
   const benefits = row => row[slug(method).toLowerCase()];
   const risk = row => 1 - row[slug(method)][0];
+  // A reference is a frozen allocation, never a future response.
+  let reference = null, settledReference = null;
+  const different = i => reference && reference.actions[i] !== choice().actions[i];
+  function unpin() {
+    reference = settledReference = null;
+    $("compare").hidden = $("observed").hidden = true;
+    for (const key of ["pinned","move","estimate","observed"]) $(key).replaceChildren();
+    if ($("filter").value === "diff") $("filter").value = "change";
+    $("diff").disabled = true;
+    $("pin").textContent = "Ghim mốc so sánh";
+  }
+  function refreshPin() {
+    const current = choice(), locked = busy || !!scores;
+    $("pin").disabled = $("clearPin").disabled = locked;
+    $("less").disabled = locked || !current.budget;
+    $("extra").disabled = locked || current.budget >= 6144000;
+    $("diff").disabled = !reference;
+    if (!reference) return;
+    $("compare").hidden = false;
+    $("pinned").textContent = labels[reference.method] + " · " + cash(reference.budget);
+    let enters = 0, exits = 0, switched = 0, base = 0;
+    for (let i = 0; i < data.rows.length; ++i) {
+      const before = +reference.actions[i], after = action(i);
+      if (before) base += benefits(data.rows[i])[before-1];
+      if (before === after) continue;
+      if (!before) ++enters;
+      else if (!after) ++exits;
+      else ++switched;
+    }
+    $("pin").textContent = "Ghim mốc mới";
+    $("inspect").disabled = !(enters + exits + switched);
+    $("move").textContent = "So với mốc ghim, thêm " + number(enters) + ", bỏ " + number(exits)
+      + ", đổi kênh " + number(switched) + ". Chi phí " + net(current.spend - reference.spend) + ".";
+    $("estimate").textContent = "Chênh lệch ròng khi chấm cả hai theo "
+      + slug(method) + " là " + net(current.projection - base) + ".";
+  }
+  function step(delta) {
+    if (!plans || busy || scores) return;
+    const next = choice().budget + delta;
+    if (next >= 0 && next <= 6144000) {
+      $("budget").value = next;
+      recalculate();
+    }
+  }
+  function compareRevealed() {
+    if (!settledReference) return;
+    const prior = settledReference[mode], current = scores[method][mode];
+    $("observed").textContent = "Lịch mới so với mốc ghim “" + labels[reference.method]
+      + "” ở quỹ " + cash(reference.budget) + ". Chênh lệch kỳ vọng "
+      + net(current.score - prior.score) + ", chênh lệch trong một lượt "
+      + net(current.realized - prior.realized) + ". Tính chênh lệch trước khi làm tròn.";
+    $("observed").hidden = false;
+  }
+  $("less").onclick = () => step(-4000);
+  $("extra").onclick = () => step(4000);
+  $("pin").onclick = () => {
+    if (!plans || busy || scores) return;
+    reference = choice();
+    refreshPin();
+    page = 0;
+    renderTable();
+  };
+  $("clearPin").onclick = () => {
+    if (!plans || busy || scores) return;
+    unpin();
+    refreshPin();
+    renderTable();
+    $("pin").focus();
+  };
+  $("inspect").onclick = () => {
+    if (!reference) return;
+    $("filter").value = "diff";
+    page = 0;
+    renderTable();
+    if (filtered.length) {
+      index = filtered[0];
+      person();
+      renderTable();
+    }
+    $("filter").focus();
+    $("tableTitle").scrollIntoView?.({block:"start"});
+  };
+
   function setLoading(on) {
     busy = on;
+    if (plans) refreshPin();
     $("lock").disabled = on || !!scores;
     $("initial").disabled = $("budget").disabled = on || !!scores;
     for (const input of Object.values(inputs)) input.disabled = on || !!scores;
@@ -65,7 +149,9 @@
     return reply.json();
   }
   function clearResults() {
-    scores = outcomes = null;
+    scores = outcomes = settledReference = null;
+    $("observed").textContent = "";
+    $("observed").hidden = true;
     $("reveal").hidden = true;
     for (const id of ["ranking","summary","why","cost","chosen","worldText"]) $(id).replaceChildren();
     for (const button of $("world").children) button.setAttribute("aria-pressed", "false");
@@ -77,6 +163,7 @@
     $("population").textContent = "Đang chuẩn bị…";
     clearResults();
     data = plans = null;
+    unpin();
     for (const id of ["columns","clients","detail","person","explain","listinfo","count","amount",
         "model","breakdown","scale"]) $(id).replaceChildren();
     for (const field of Object.values(stats)) field.replaceChildren();
@@ -117,6 +204,7 @@
       const after = await get(data.seed, true);
       if (request !== epoch || plans !== committed) return;
       const result = Object.fromEntries(methods.map(k => [k,score(data,after,committed[k])]));
+      settledReference = reference ? score(data,after,reference) : null;
       outcomes = after;
       scores = result;
       mode = "future";
@@ -144,6 +232,7 @@
     $("work").scrollIntoView?.({block:"start"});
   }
   function renderResult() {
+    compareRevealed();
     const current = scores[method][mode];
     const k = choice();
     $("chosen").textContent = labels[method] + " · " + number(k.counts[1]+k.counts[2])
@@ -200,6 +289,7 @@
     update();
   }
   function update() {
+    refreshPin();
     const p = choice();
     inputs[method].checked = true;
     $("scale").textContent = "Theo " + slug(method);
@@ -306,6 +396,7 @@
   }
   function matches(i) {
     switch ($("filter").value) {
+      case "diff": return !!different(i);
       case "risk": return !!action(i,"risk") && !action(i,"T");
       case "change": return action(i,"T") !== action(i,"R");
       case "yes": return !!action(i);
@@ -331,6 +422,7 @@
     $("csv").disabled = !n;
     const head = make("tr");
     const labels = ["Hồ sơ","Nguy cơ","Hướng dẫn số","Hẹn hỗ trợ","T","R","Đang chọn"];
+    if (reference) labels.push("Mốc ghim");
     if (scores) labels.push("Kỳ vọng");
     labels.forEach(v => {
       const th = make("th",v);
@@ -356,6 +448,7 @@
       tr.append(id,make("td",percent(risk(row))));
       for (const v of benefits(row)) tr.append(make("td",net(v),color(v)));
       for (const key of ["T","R",method]) tr.append(make("td", actions[action(i,key)]));
+      if (reference) tr.append(make("td", actions[Number(reference.actions[i])]));
       if (scores) tr.append(make("td",net(expected(i)),color(expected(i))));
       $("clients").append(tr);
     }
@@ -365,12 +458,19 @@
       "margin_vnd","guidance_net_vnd","appointment_net_vnd","T_action","R_action",
       "chosen_action","fee_vnd","p_stay_0","p_stay_1","p_stay_2"];
 
+    if (reference) head.push("pin_policy","pin_budget_vnd","pin_action");
+    if (settledReference) head.push("pin_expected_net_vnd");
     if (scores) head.push("world","sim_p0","sim_chosen","sim_expected_net_vnd");
     const rows = [head];
     for (const i of filtered) {
       const r = data.rows[i], a = action(i);
       const record = [notice,data.seed,method,choice().budget,r.id,slug(method),risk(r),
         r.margin,...benefits(r),action(i,"T"),action(i,"R"),a,fees[a],...r[slug(method)]];
+      if (reference) record.push(reference.method,reference.budget,+reference.actions[i]);
+      if (settledReference) {
+        const base = +reference.actions[i], p = outcomes.rows[i][mode];
+        record.push((p[base]-p[0])*r.margin-fees[base]);
+      }
       if (scores) {
         const p = outcomes.rows[i][mode];
         record.push(mode,p[0],p[a],expected(i));
