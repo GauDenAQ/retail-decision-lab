@@ -54,6 +54,7 @@ jobs:
       - run: python lab.py doctor
       - run: python -m research.uplift check-freeze
       - run: python -m quality.uplift_confirmation.forecasts
+      - run: python -m quality.uplift_confirmation.diagnose
       - run: python -m quality.uplift_confirmation.review --check
       - run: python -m impact.examples --check
       - run: node --test quality/impact/test_solver.cjs
