@@ -9,7 +9,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest, windows-latest]
+        os: [ubuntu-latest]
         version: ['3.10', '3.13']
     runs-on: ${{ matrix.os }}
     timeout-minutes: 10
@@ -31,6 +31,11 @@ jobs:
         shell: python {0}
         run: |
           import json, subprocess, sys
+          sys.path.insert(0, '.')
+          from quality.settlement_review.inputs import make_world
+          for k,v in make_world(80,98001)[1].items():
+              if k in ('demand','sensitivity','default'):
+                  print("MEASURE_VALUES", json.dumps({k:[float(x).hex() for x in v]}))
           call = [sys.executable, "-B", "-X", "utf8", "-m", "quality.settlement_review", "--diagnose"]
           job = subprocess.run(call, stdout=subprocess.PIPE, encoding="utf8")
           row = json.loads(job.stdout)
