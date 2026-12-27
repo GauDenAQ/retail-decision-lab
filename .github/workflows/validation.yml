@@ -45,6 +45,9 @@ jobs:
               print("P02", json.dumps(d), r["comparisons"]["primary"])
               p = verify()
               print("P03", json.dumps({k: p[k] for k in ("platform", "native_check_all", "drifts", "plans_checked")}))
+      - name: Check that research and independent tests can be collected together
+        if: matrix.suite == 'quality'
+        run: python -m pytest --collect-only -qq research quality
       - run: python -m pytest -q ${{ matrix.suite }}
       - if: matrix.suite == 'research'
         name: Compare native and reference BLAS on six development LPs
