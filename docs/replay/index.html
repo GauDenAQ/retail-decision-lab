@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Điểm hòa chi phí · Retail Decision Lab</title>
+<style>*{box-sizing:border-box}
+:root{--txt:#112e3a;--green:#006754;--mute:#4a6268;--line:#cbdad6;--red:#a0391d;--paper:#f2f6f5;font:16px/1.5 "Segoe UI",Arial,sans-serif;color:var(--txt);background:var(--paper);font-variant-numeric:tabular-nums}
+body{margin:0} .wrap{width:min(1120px,92%);margin:auto}
+header{background:white;border-bottom:1px solid var(--line);padding:14px 0}header strong{display:flex;align-items:center;gap:10px;letter-spacing:-.3px}.row{display:flex;justify-content:space-between;align-items:center;gap:8px 12px;flex-wrap:wrap}
+.brand{display:grid;place-content:center;height:31px;width:31px;background:#073743;border-radius:10px;color:#81f6ce;font-size:21px;border-bottom:3px solid #f6b963}
+a{color:var(--green);text-underline-offset:3px;font-weight:600}
+#notice,.lead,#context,#totals,#note,caption,.sources,#selection{color:var(--mute)}
+#notice{margin:22px 0 16px;font-size:.9rem}
+nav{display:flex;gap:6px}
+button,select,input{font:inherit;accent-color:var(--green)}
+button,select{cursor:pointer;border-radius:8px;border:1px solid var(--line);color:var(--txt);background:white;padding:9px 13px;font-weight:600;min-height:42px}
+button:hover,select:hover{background:#edf9f3;border-color:var(--green)}
+:focus-visible{outline:3px solid #196eae;outline-offset:3px}
+nav button[aria-pressed=true]{background:var(--green);color:white;border-color:var(--green)}
+h1,h2{line-height:1.23;letter-spacing:-.035em}
+h1{font-size:clamp(1.8rem,3.7vw,2.85rem);margin:20px 0 9px}
+h2{font-size:1.28rem;margin:0}
+.lead{margin:0 0 24px;max-width:820px;font-size:1.08rem}
+.grid{display:grid;grid-template-columns:340px 1fr;gap:18px}
+.card{min-width:0;border:1px solid var(--line);background:white;border-radius:15px;padding:22px}
+.choices{background:#073743;color:white;border-color:#073743}
+.choices label{font-weight:600;font-size:.95rem;color:#deefec;margin:15px 0 4px}
+label:not([hidden]){display:block}
+.light{font-size:.92rem;color:var(--green);padding:5px 11px}
+.choices .light{color:white;border-color:#467077;background:transparent}
+.choices .light:hover{background:#23535d}
+select,input[type=range]{width:100%}
+input[type=range]{cursor:pointer;accent-color:#ffc468;min-height:32px;margin:4px 0}
+#terminal{width:17px;height:17px;vertical-align:middle}
+.adjust{justify-content:flex-start;gap:6px}
+.adjust button{background:#174b56;border-color:#558186;color:#fff;font-size:.85rem;padding:7px}
+.adjust button:hover{background:#326575}
+output{color:#ffce7d;font-size:1.7rem;font-weight:700}
+#delta{display:block;font-size:clamp(2.1rem,4vw,3.4rem);font-weight:700;line-height:1.25;letter-spacing:-.03em;margin-top:14px}
+#selection,#unit,.term,#verdict,#breakeven,.detail p,.sources,#totals{font-size:.95rem}
+#verdict{margin:12px 0 18px}
+.high{color:var(--green)}.low{color:var(--red)}
+.term{display:grid;grid-template-columns:minmax(96px,25%) 1fr 110px;align-items:center;gap:8px;min-height:32px}
+.term span{color:var(--txt)}
+.term b{text-align:right}
+.track{position:relative;background:var(--paper);height:12px;border-radius:2px}
+.track:after{position:absolute;left:50%;top:-5px;bottom:-5px;width:1px;background:#789193;content:""}
+.track i{position:absolute;height:100%;background:#00816d}.low i{background:#d25e36}
+#breakeven{border-left:4px solid #e6a23e;padding:10px 14px;background:#fffaee;margin:20px 0 0}
+.bycase,.detail{margin-top:18px}
+#seeds{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}
+#seeds button{font-size:.94rem;padding:9px 3px}#seeds span{font-size:.86rem;display:block;color:var(--mute)}
+#seeds [aria-pressed=true]{box-shadow:inset 0 0 0 2px var(--green);background:#effaf5}
+table{width:100%;border-collapse:collapse}
+caption{text-align:left;margin:0 0 10px;font-size:.92rem}
+td,th{text-align:right;padding:11px;border-bottom:1px solid var(--line)}
+th:first-child{text-align:left}
+thead{background:#e8f1ee}
+tbody th{font-weight:500}
+.sum,.sum th{font-weight:700;background:#f2f9f7}
+.quantity td{color:var(--txt)}
+.sources{padding:28px 0 42px}
+code{overflow-wrap:anywhere}
+@media(max-width:880px){
+.grid{grid-template-columns:300px 1fr}.card{padding:15px}.term{grid-template-columns:1fr auto}.term .track{grid-area:2 / 1 / 3 / 3}.term{margin:14px 0}
+#seeds{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:720px){
+.grid{grid-template-columns:1fr}header{font-size:.94rem}nav button{font-size:.93rem;flex:1;padding:8px 2px}nav span{display:block}
+td,th{padding:8px 2px}
+table{font-size:.87rem}
+}
+@media(max-width:540px){
+#seeds{grid-template-columns:repeat(2,1fr)}
+table,caption,tbody,tr,th,td{display:block}
+thead{position:absolute;clip-path:inset(100%);width:1px;height:1px;overflow:hidden;white-space:nowrap}
+tr{display:grid;grid-template-columns:1fr 1fr;gap:2px 12px;border-bottom:1px solid var(--line);padding:12px 6px}
+td,th{border:0;padding:0;font-size:.95rem;overflow-wrap:anywhere}
+tbody th{grid-column:1/-1;font-weight:700;margin-bottom:5px}
+td{text-align:left}
+td:before{display:block;font-size:.82rem;color:var(--mute);content:attr(data-title)}
+td:last-child{grid-column:1/-1;font-weight:600}
+td:last-child:before{display:inline;margin-right:7px}
+}
+@media print{body{background:white}header,.adjust,input[type=range],.light,#download,nav{display:none}.grid{display:block}.choices{background:white;color:var(--txt)}.choices label,output{color:var(--txt)}.summary,.bycase,tr{break-inside:avoid}select{width:auto}}
+</style>
+</head>
+<body>
+<header><div class="wrap row">
+  <strong><span class="brand" aria-hidden="true">R</span> Retail Decision Lab</strong>
+  <a href="#nguon">Nguồn và cách tính ↓</a>
+</div></header>
+<main class="wrap">
+  <div id="notice">Mô phỏng độc lập • dữ liệu giả lập • chưa được VietinBank xác nhận</div>
+  <nav aria-label="Ba bài toán">
+    <button data-page="P07">P07 <span>Đổi người</span></button>
+    <button data-page="P01">P01 <span>Liên hệ</span></button>
+    <button data-page="P13">P13 <span>Tiếp quỹ</span></button>
+  </nav>
+  <noscript>Cần bật JavaScript để xem số liệu. Có thể ngắt mạng.</noscript>
+  <h1 id="title">Điểm hòa chi phí</h1>
+  <p class="lead" id="description"></p>
+  <div class="grid">
+    <section class="choices card">
+      <div class="row"><h2>Giả định</h2><button id="reset" class="light">Đặt lại</button></div>
+      <label for="ref">So đề xuất với</label>
+      <select id="ref"><option value="reference" id="primary">Tham lam</option>
+        <option value="base">Quy tắc gốc</option></select>
+      <label for="seed">Cặp kết quả</label><select id="seed"></select>
+      <label for="fee" id="price"></label>
+      <div class="row"><output for="fee" id="shown"></output><span>đồng</span></div>
+      <input type="range" id="fee" min="0" step="1" value="18000" max="36000">
+      <div class="row adjust"><button id="zero">0</button><button id="near"></button><button id="normal"></button></div>
+      <label id="penalty" hidden><input type="checkbox" id="terminal" checked> Phạt 12.000 đồng mỗi bó hụt cuối kỳ</label>
+    </section>
+    <section class="summary card">
+      <div class="row"><h2>Đề xuất trừ đối chứng</h2><span id="selection"></span></div>
+      <div role="status"><strong id="delta"></strong><span id="unit"></span>
+        <p id="verdict"></p>
+      </div>
+      <div id="bars" aria-label="Từng khoản góp vào chênh lệch"></div>
+      <p id="breakeven"></p>
+    </section>
+  </div>
+  <section class="bycase card">
+    <h2>So từng hạt với cùng mức phí</h2>
+    <p id="totals"></p>
+    <div id="seeds"></div>
+  </section>
+  <section class="detail card">
+    <div class="row"><h2>Bảng đối chiếu</h2><button id="download" class="light">Tải CSV tất cả hạt</button></div>
+    <p id="context"></p>
+    <table><caption id="caption"></caption>
+      <thead><tr><th scope="col">Khoản mục</th><th scope="col">Đề xuất</th><th id="labelRef" scope="col"></th><th scope="col">Hiệu</th></tr></thead>
+      <tbody id="details"></tbody>
+    </table>
+    <p id="note"></p>
+  </section>
+  <section class="sources" id="nguon">
+    <h2>Cách kiểm lại</h2>
+    <p>Giữ nguyên 60 lịch của 20 cặp trong sổ chuẩn. Với mỗi lịch, cộng các khoản có dấu và trừ số đơn vị chịu phí nhân mức phí đang chọn.
+      Điểm hòa là mức phí mà hai lịch bằng điểm. Chênh lệch dương có lợi cho đề xuất.
+      Mỗi hạt có cùng trọng số. Đổi phí chỉ chấm lại các lịch, không tối ưu lại.</p>
+    <p>Gói CSV có hai dòng cho mỗi hạt, dấu chấm thập phân và đơn vị nghìn đồng cho các cột đuôi <code>_k</code>.
+      Thứ tự <code>term</code> trùng các khoản có dấu ở đầu bảng. Cột hiệu lặp trên cả hai dòng, chỉ lấy một lần mỗi hạt.
+      Số hiển thị được làm tròn sau khi tính. Nếu gần 0, xem thêm chữ số trong CSV.</p>
+    <p>Ngoài quy tắc gốc, mỗi bài có một đối chứng cố định được chọn theo điểm bình quân ở giá gốc. Có thể xem bộ
+      <a href="https://github.com/GauDenAQ/retail-decision-lab/tree/main/quality/decision_replay">kiểm lại quyết định</a>
+      và <a href="https://github.com/GauDenAQ/retail-decision-lab/releases/download/v2.4.0/portfolio-100.zip">sổ 100 cặp</a>
+      khi có mạng. Chỉ sử dụng cho thực hành với dữ liệu giả lập.</p>
+    <p>SHA-256 của <code>results.json</code> theo dòng LF<br><code>10182112c915f72c324cef19df84c7e7ccb295319f221113e6e55c38127e0d22</code></p>
+  </section>
+</main>
+<script id="data" type="application/json">{"P07":[{"seed":3127,"choice":{"parts":[109650.49976150108],"units":435,"signals":[1434,41,366],"original":101820.49976150096},"base":{"parts":[97013.86107676562],"units":728,"signals":[1343,33,457],"original":83909.86107676559},"reference":{"parts":[109565.21005106882],"units":551,"signals":[1421,53,379],"original":99647.21005106879}},{"seed":9001,"choice":{"parts":[96002.80271188247],"units":402,"signals":[1483,62,317],"original":88766.80271188225},"base":{"parts":[87117.3958884304],"units":741,"signals":[1405,64,395],"original":73779.39588843023},"reference":{"parts":[95634.3914286135],"units":524,"signals":[1459,54,341],"original":86202.3914286133}},{"seed":62,"choice":{"parts":[124358.48184443524],"units":355,"signals":[1455,39,345],"original":117968.48184443518},"base":{"parts":[113085.48096232412],"units":730,"signals":[1400,40,400],"original":99945.48096232384},"reference":{"parts":[125365.39578692701],"units":491,"signals":[1459,46,341],"original":116527.39578692689}},{"seed":207,"choice":{"parts":[125367.86105608588],"units":426,"signals":[1446,55,354],"original":117699.8610560859},"base":{"parts":[114943.0204850109],"units":761,"signals":[1385,58,415],"original":101245.02048501081},"reference":{"parts":[126167.09470156663],"units":536,"signals":[1455,72,345],"original":116519.0947015666}},{"seed":954,"choice":{"parts":[127479.66763384157],"units":401,"signals":[1459,46,341],"original":120261.6676338416},"base":{"parts":[114847.2691154174],"units":756,"signals":[1409,51,391],"original":101239.26911541754},"reference":{"parts":[127504.86055365305],"units":521,"signals":[1456,50,344],"original":118126.86055365302}}],"P01":[{"seed":3127,"choice":{"parts":[27879.80324440287,-1758.25,-4908.544600800619,-3345.9845436593814,-790.8441936299168],"units":2899,"signals":[4,38],"original":17076.179906312955},"base":{"parts":[21751.577187401414,-3522.0,-5233.6828961452375,-2610.579556136558,-551.3501711333603],"units":2320,"signals":[5,187],"original":9833.964563986257},"reference":{"parts":[26588.965655235294,-3297.6,-4790.865462472252,-3190.949505396887,-735.9510672480435],"units":1839,"signals":[2,29],"original":14573.599620118108}},{"seed":9001,"choice":{"parts":[28551.12378212964,-1755.45,-4295.753905623405,-3426.5118679446773,-731.038885611588],"units":2870,"signals":[5,31],"original":18342.36912294997},"base":{"parts":[22464.03581977669,-3494.55,-4590.19528263007,-2696.927062802625,-518.267966654794],"units":2287,"signals":[11,154],"original":11164.095507689202},"reference":{"parts":[28221.992455500207,-3303.3,-4289.8994849161645,-3386.65461161515,-712.5845015845443],"units":1837,"signals":[1,20],"original":16529.553857384348}},{"seed":62,"choice":{"parts":[28788.669160294765,-1833.2,-5306.230311794562,-3455.110428652461,-845.3493064624315],"units":2882,"signals":[5,34],"original":17348.77911338531},"base":{"parts":[21842.277847491576,-3509.55,-5669.645224066387,-2621.1572976801535,-553.3337975036366],"units":2297,"signals":[3,184],"original":9488.591528241397},"reference":{"parts":[27013.28733520147,-3294.75,-5137.782493282,-3241.97312318196,-778.7507234988446],"units":1845,"signals":[3,31],"original":14560.030995238663}},{"seed":207,"choice":{"parts":[27928.362067895174,-1874.95,-5311.569154697561,-3351.527270678261,-840.8136880858872],"units":2869,"signals":[3,27],"original":16549.501954433465},"base":{"parts":[21513.58973771773,-3517.05,-5696.389805195561,-2581.8016715670656,-597.6769640057519],"units":2322,"signals":[4,198],"original":9120.671296949353},"reference":{"parts":[26036.172447103214,-3313.5,-5137.465796139724,-3124.3406936523857,-767.0320891849187],"units":1845,"signals":[0,32],"original":13693.833868126187}},{"seed":954,"choice":{"parts":[28004.107740248244,-1822.7,-5370.134716790914,-3360.67290991703,-853.2830539524186],"units":2892,"signals":[3,32],"original":16597.317059587876},"base":{"parts":[21888.331839192386,-3508.2,-5757.17311325992,-2627.068479074135,-587.2471882694545],"units":2353,"signals":[6,185],"original":9408.643058588874},"reference":{"parts":[26288.50333565098,-3295.2,-5215.732609531218,-3154.655949806579,-795.0944129741496],"units":1848,"signals":[1,35],"original":13827.820363339033}},{"seed":7401,"choice":{"parts":[28388.01743605668,-1831.85,-4921.646623060063,-3406.891547270199,-797.3306528950981],"units":2875,"signals":[3,29],"original":17430.29861283132},"base":{"parts":[21735.699955511463,-3518.25,-5244.378828869537,-2608.42423821221,-547.1414512277759],"units":2335,"signals":[6,181],"original":9817.505437201939},"reference":{"parts":[26985.853859789466,-3298.95,-4819.619906651717,-3238.479066124534,-751.104309623891],"units":1838,"signals":[1,19],"original":14877.700577389322}},{"seed":102,"choice":{"parts":[27924.032518354477,-1782.85,-4885.3471348354415,-3351.4539936095566,-810.7575743574971],"units":2879,"signals":[7,43],"original":17093.623815551982},"base":{"parts":[21824.850342370144,-3511.2,-5215.774649141336,-2619.5103218362456,-567.0948273029857],"units":2308,"signals":[9,167],"original":9911.270544089577},"reference":{"parts":[26426.027212967852,-3279.6,-4787.813440593409,-3171.3640633321543,-747.033345953156],"units":1819,"signals":[3,33],"original":14440.216363089135}},{"seed":811,"choice":{"parts":[28137.746547967494,-1822.5,-5356.354342058733,-3376.7725750210543,-837.4569226402518],"units":2882,"signals":[4,31],"original":16744.66270824745},"base":{"parts":[21853.571818557743,-3516.6,-5732.524544862356,-2622.720696055164,-586.1898079682776],"units":2299,"signals":[5,183],"original":9395.536769671946},"reference":{"parts":[26476.915457882107,-3327.6,-5208.004404854242,-3177.3196441288374,-791.4590503072377],"units":1834,"signals":[2,29],"original":13972.532358591789}},{"seed":9037,"choice":{"parts":[28111.580191056168,-1866.65,-5357.741691397222,-3373.4616812709914,-853.1482136634323],"units":2896,"signals":[2,29],"original":16660.57860472452},"base":{"parts":[21387.23907303505,-3514.2,-5661.877649058289,-2566.862395923761,-586.0205272140544],"units":2318,"signals":[7,201],"original":9058.278500838946},"reference":{"parts":[26391.761325285323,-3304.95,-5217.846367449983,-3167.0447290700076,-799.3397182781981],"units":1843,"signals":[1,26],"original":13902.580510487136}},{"seed":661,"choice":{"parts":[28517.93105089875,-1859.7,-5064.814666927533,-3422.6043595596234,-844.4347074563697],"units":2857,"signals":[5,36],"original":17326.377316955226},"base":{"parts":[21963.955178969336,-3519.6,-5424.181800510049,-2635.8816094892077,-585.7222568972335],"units":2344,"signals":[10,197],"original":9798.569512072847},"reference":{"parts":[27324.78035153539,-3300.0,-4987.41323927604,-3279.0300963634845,-792.4130522544597],"units":1830,"signals":[2,30],"original":14965.923963641404}}],"P13":[{"seed":3127,"choice":{"parts":[-18855,-15100,-1800],"units":1488,"signals":[10682,83,150],"original":-53611},"base":{"parts":[-28926,-12800,-1152],"units":1203,"signals":[10967,68,96],"original":-57314},"reference":{"parts":[-21832,-15100,-864],"units":1131,"signals":[11039,63,72],"original":-51368}},{"seed":9001,"choice":{"parts":[-21625,-15100,-2220],"units":801,"signals":[10388,49,185],"original":-48557},"base":{"parts":[-32718,-12925,-1152],"units":568,"signals":[10621,29,96],"original":-53611},"reference":{"parts":[-24780,-15100,-1332],"units":538,"signals":[10651,26,111],"original":-47668}},{"seed":62,"choice":{"parts":[-18499,-15100,-4176],"units":1252,"signals":[11376,61,348],"original":-52799},"base":{"parts":[-30051,-12775,-2148],"units":960,"signals":[11668,48,179],"original":-56494},"reference":{"parts":[-21582,-15100,-2628],"units":914,"signals":[11714,44,219],"original":-50278}},{"seed":207,"choice":{"parts":[-19013,-15100,-2604],"units":1218,"signals":[10391,77,217],"original":-51333},"base":{"parts":[-30856,-12050,-1224],"units":919,"signals":[10690,58,102],"original":-55158},"reference":{"parts":[-22116,-15100,-1440],"units":866,"signals":[10743,45,120],"original":-49048}},{"seed":954,"choice":{"parts":[-20390,-15100,-2880],"units":813,"signals":[10333,50,240],"original":-48126},"base":{"parts":[-31978,-12500,-1272],"units":668,"signals":[10478,43,106],"original":-53766},"reference":{"parts":[-23474,-15100,-1716],"units":555,"signals":[10591,29,143],"original":-46950}}]}</script>
+<script>"use strict";
+const plans = {
+  P07: {
+    label: "Đổi người phụ trách", unit: "ca", ref: "Tham lam", count: "lần đổi người",
+    question: "Giảm phí đổi người có làm đảo kết quả?",
+    detail: "Mỗi ca có 1.800 việc và 120 người. Giữ nguyên lịch, chỉ đổi phí khi giao việc cho người khác.",
+    price: "Phí cho một lần đổi người", max: 36000, default: 18000,
+    parts: ["Giá trị phục vụ", "Phí đổi người"],
+    signals: ["Hồ sơ đã phục vụ", "Đã phục vụ trễ", "Còn chờ cuối ca"],
+    note: "Số hồ sơ trễ của mô hình gồm cả những hồ sơ còn chờ. Đọc riêng hai nhóm để thấy đánh đổi. Đây là năm ca chuẩn của sổ gốc, tách khỏi thử nghiệm 1.024 ca thiếu người."
+  },
+  P01: {
+    label: "Chi phí liên hệ", unit: "kỳ", ref: "Tham lam", count: "lượt liên hệ",
+    question: "Mỗi liên hệ có thể tốn thêm bao nhiêu?",
+    detail: "Mỗi kỳ có 10.000 khách trong 30 ngày. Tính thêm chi phí cơ hội cho mọi liên hệ ở cả hai lịch. Ngân sách cam kết giữ nguyên.",
+    price: "Chi phí cơ hội thêm mỗi lượt", max: 6000, default: 0,
+    parts: ["Lợi ích gộp", "Phí liên hệ", "Quà kỳ vọng", "Chuyển dịch", "Tổn thất", "Chi phí thêm"],
+    signals: ["Lượt có xác suất mua giảm", "Lượt có giá trị ròng âm ban đầu"],
+    note: "Các nhóm có thể trùng và lịch có thể chọn những người khác nhau. Chi phí cơ hội là giả định hậu kiểm. Muốn tính thêm khoản phải chi bằng tiền trong hạn mức thì cần lập và kiểm lại lịch. Mẫu này tách khỏi thử tải 10 triệu hồ sơ."
+  },
+  P13: {
+    label: "Thiếu tiền tại ATM", unit: "kỳ", ref: "Có dự phòng", count: "bó thiếu khi rút",
+    question: "Chấp nhận thiếu tiền để giảm chi phí tồn?",
+    detail: "Mỗi kỳ có 180 máy trong 14 ngày. Đổi chi phí khi không đủ tiền phục vụ. Có thể bỏ riêng phần phạt tồn cuối kỳ để đối chiếu.",
+    price: "Chi phí mỗi bó thiếu khi rút", max: 24000, default: 12000,
+    parts: ["Tiền giữ tồn", "Vận chuyển", "Phạt tồn cuối kỳ", "Thiếu khi rút"],
+    signals: ["Bó đã giao", "Máy phục vụ dưới 90%", "Bó hụt mục tiêu cuối kỳ"],
+    note: "Điểm bằng số đối của chi phí. Một bó tương ứng 5 triệu đồng mô phỏng. Lịch dự phòng tăng mức tồn mục tiêu tối đa hai bó mỗi lần tiếp quỹ. Đây là sổ gốc, tách khỏi nghiên cứu cho phép đổi lịch giữa kỳ."
+  }
+};
+function replay(rows, project, ref, fee, terminal) {
+  const plan = plans[project];
+  if (!plan || !rows.length || !["base", "reference"].includes(ref)
+      || !Number.isInteger(fee) || fee < 0 || fee > plan.max || typeof terminal !== "boolean") {
+    throw new RangeError("Kiểm lại lựa chọn");
+  }
+  const mean = values => values.reduce((a, b) => a+b, 0) / values.length;
+  function sample(method) {
+    const read = key => mean(rows.map(r => r[method][key]));
+    const units = read("units");
+    const terms = key => rows[0][method][key].map((_, i) => mean(rows.map(r => r[method][key][i])));
+    const items = terms("parts");
+    if (project === "P13" && !terminal) items[2] = 0;
+    items.push(-fee*units/1000);
+    const total = items.reduce((a,b) => a+b, 0);
+    return {items, units, signals: terms("signals"), total, original:read("original")};
+  }
+  const a=sample("choice"), b=sample(ref);
+  const delta = a.items.map((n, i) => n - b.items[i]);
+  const fixed = delta.slice(0,-1).reduce((s,v) => s+v, 0);
+  const slope = b.units - a.units;
+  const difference = fixed + slope*fee/1000;
+  const equal = Math.abs(slope) < 1e-9 ? null : -fixed*1000/slope;
+  return {a, b, delta, fixed, difference, slope, equal, original: a.original - b.original};
+}
+function exportRows(rows, project, ref, fee, terminal, notice) {
+  const table=[["project","seed","method","charge_vnd","terminal_vnd","units",
+    ...plans[project].parts.map((_,i) => "term_"+(i+1)+"_k"),
+    "score_k","original_k","solve_minus_comparator_k","notice"]];
+  for (const r of rows) {
+    const q = replay([r], project, ref, fee, terminal);
+    for (const [name, data] of [["solve",q.a],[ref==="base"?"baseline":project==="P13"?"buffered":"greedy",q.b]]) {
+      table.push([project,r.seed,name,fee,project==="P13" && terminal?12000:0,data.units,
+        ...data.items,data.total,data.original,q.difference,notice]);
+    }
+  }
+  return "\uFEFF"+table.map(row=>row.map(x=>'"'+String(x).replaceAll('"','""')+'"').join(",")).join("\r\n")+"\r\n";
+}
+if (typeof module!=="undefined") module.exports = {plans,replay,exportRows};
+</script>
+<script>"use strict";
+(() => {
+  const get = id => document.getElementById(id);
+  const book = JSON.parse(get("data").textContent);
+  const number = (x, precision=3) => (Math.abs(x)<1e-8 ? 0 : x).toLocaleString("vi-VN",{maximumFractionDigits:precision});
+  const sign = x => Math.abs(x)<1e-8?0:Math.sign(x);
+  const signed = x => (sign(x)>0?"+":"")+number(x, Math.abs(x)<0.01 ? 6 : 3);
+  const pages = document.querySelectorAll("[data-page]");
+  let current = "P07";
+  function text(id, value) {get(id).textContent=value;}
+  function elem(tag, value, name) {
+    const el = document.createElement(tag);
+    if (value != null) el.textContent=value;
+    if (name) el.className=name;
+    return el;
+  }
+  function label(value) {return sign(value)<0 ? "low" : sign(value)>0 ? "high" : "flat";}
+  function draw() {
+    const data = book[current], plan = plans[current], fee=+get("fee").value;
+    const seed = get("seed").value, ref = get("ref").value, terminal=get("terminal").checked;
+    const selected = seed ? data.filter(r => String(r.seed)===seed) : data;
+    const result = rows => replay(rows,current,ref,fee,terminal);
+    const q=result(selected);
+    const group = seed ? "Hạt "+seed : "Trung bình "+data.length+" hạt";
+    const base = ref === "reference" ? plan.ref : "Quy tắc gốc";
+    const message = sign(q.difference)>0 ? "Đề xuất có điểm cao hơn" : sign(q.difference)<0 ? "Đối chứng có điểm cao hơn" : "Hai lịch bằng điểm";
+    text("unit","nghìn đồng / "+plan.unit);
+    text("verdict",message+". Ở giả định gốc, hiệu là "+signed(q.original)+" nghìn đồng.");
+    text("shown",number(fee));
+    get("fee").setAttribute("aria-valuetext", number(fee)+" đồng");
+    text("delta",signed(q.difference));
+    get("delta").className=label(q.difference);
+    text("selection",group);
+    const inside = q.equal !== null && q.equal>=0 && q.equal<=plan.max;
+    let insight = q.equal===null
+      ? (sign(q.fixed)===0?"Hai lịch luôn hòa.":"Đổi phí không làm thay đổi hiệu điểm.")
+      : inside ? "Hai lịch hòa ở khoảng "+number(q.equal,2)+" đồng."
+               : "Không có mức hòa trong dải 0 đến "+number(plan.max)+" đồng.";
+    if (q.equal!==null) insight += " Tăng phí 1.000 đồng làm hiệu "+(q.slope>0?"tăng ":"giảm ")+number(Math.abs(q.slope))+" nghìn đồng.";
+    text("breakeven",insight);
+    get("near").hidden=!inside;
+    if (inside) {
+      get("near").value=String(Math.round(q.equal));
+      text("near","Gần hòa · "+number(Math.round(q.equal)));
+    }
+    const bars=get("bars");
+    bars.replaceChildren();
+    const max=Math.max(...q.delta.map(Math.abs),0.001);
+    q.delta.forEach((v,i) => {
+      const line=elem("div",null,"term "+label(v));
+      const span=elem("span",null,"track");
+      const rect=elem("i");
+      const size=50*Math.abs(v)/max;
+      rect.style.width=size+"%";
+      rect.style.left=(sign(v)<0?50-size:50)+"%";
+      span.append(rect);
+      line.append(elem("span",plan.parts[i]),span,elem("b",signed(v)));
+      bars.append(line);
+    });
+    const siblings=get("seeds"), all=data.map(r=>result([r]));
+    const up=all.filter(r=>sign(r.difference)>0).length;
+    const down=all.filter(r=>sign(r.difference)<0).length;
+    text("totals",up+" hạt có điểm cao hơn, "+(data.length-up-down)+" hòa, "+down+" thấp hơn. Chọn một hạt để xem chi tiết. Đơn vị nghìn đồng.");
+    const list=[result(data),...all];
+    list.forEach((r,i)=>{
+      const button=siblings.children[i];
+      button.className=label(r.difference);
+      button.setAttribute("aria-pressed",String(button.value===seed));
+      button.lastChild.textContent=signed(r.difference);
+    });
+    text("labelRef",base);
+    text("context",plan.label+" · "+group+" · "+number(fee)+" đồng mỗi đơn vị."+
+      (current==="P13" ? " Phạt tồn cuối kỳ "+(terminal?"12.000":"0")+" đồng mỗi bó hụt." : ""));
+    text("caption","Các khoản đã tính dấu, đơn vị nghìn đồng. Các dòng sau điểm số là số lượng.");
+    const body=get("details");
+    body.replaceChildren();
+    function line(title,x,y,cls="") {
+      const row=elem("tr",null,cls);
+      const head=elem("th",title);
+      head.scope="row";
+      row.append(head,elem("td",number(x)),elem("td",number(y)),elem("td",signed(x-y),label(x-y)));
+      ["Đề xuất",base,"Hiệu"].forEach((s,i)=>row.children[i+1].dataset.title=s);
+      body.append(row);
+    }
+    plan.parts.forEach((part,i)=>line(part,q.a.items[i],q.b.items[i]));
+    line("Điểm số",q.a.total,q.b.total,"sum");
+    line("Số "+plan.count,q.a.units,q.b.units,"quantity");
+    plan.signals.forEach((s,i)=>line(s,q.a.signals[i],q.b.signals[i],"quantity"));
+  }
+
+  function choose(page) {
+    current=page;
+    const plan=plans[page], all=book[page];
+    for(const el of pages) el.setAttribute("aria-pressed",String(el.dataset.page===page));
+    text("title",plan.question);
+    text("description",plan.detail);
+    text("price",plan.price);
+    text("note",plan.note);
+    text("primary",plan.ref);
+    get("ref").value="reference";
+    get("terminal").checked=true;
+    get("penalty").hidden=current!=="P13";
+    get("fee").max=plan.max;
+    get("fee").value=plan.default;
+    text("normal","Gốc · "+number(plan.default));
+    get("zero").hidden=plan.default===0;
+    get("seed").replaceChildren();
+    get("seeds").replaceChildren();
+    for (const seed of ["",...all.map(r=>String(r.seed))]) {
+      const name=seed?"Hạt "+seed:"Trung bình";
+      const opt=elem("option",name);
+      opt.value=seed;
+      get("seed").append(opt);
+      const button=elem("button");
+      button.value=seed;
+      button.append(elem("span",name),elem("b"));
+      button.onclick=()=>{get("seed").value=seed;draw();};
+      get("seeds").append(button);
+    }
+    draw();
+  }
+  for(const el of pages) el.onclick=()=>choose(el.dataset.page);
+  get("reset").onclick=()=>choose(current);
+  for(const id of ["ref","terminal","seed"]) get(id).onchange=draw;
+  get("fee").oninput=draw;
+  for(const id of ["zero","near","normal"]) get(id).onclick=()=>{
+    get("fee").value=id==="near"?get("near").value:id==="zero"?0:plans[current].default;
+    draw();
+  };
+  get("download").onclick=()=>{
+    const csv=exportRows(book[current],current,get("ref").value,+get("fee").value,
+                        get("terminal").checked,get("notice").textContent);
+    const link=elem("a");
+    link.href=URL.createObjectURL(new Blob([csv],{type:"text/csv;charset=utf-8"}));
+    link.download="RDL-"+current+"-"+get("ref").value+"-"+get("fee").value+"-VND"+
+      (current==="P13"?"-terminal-"+(get("terminal").checked?"12000":"0"):"")+".csv";
+    link.click();
+    setTimeout(()=>URL.revokeObjectURL(link.href),3000);
+  };
+  choose(current);
+})();
+</script>
+</body>
+</html>

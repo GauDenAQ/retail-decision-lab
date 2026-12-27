@@ -261,9 +261,11 @@ const directory = (() => {
     ['refill/','09','Tiếp quỹ ATM','Mạng đạt 98%, máy nào cạn tiền?', 'Theo dõi từng ngày tại 180 máy. Đổi lịch tiếp quỹ, xem số bó thiếu và chi phí trong 32 kỳ.'],
     ['shift/','10','Điều phối tại quầy','Đổi lịch giữa ca có đáng không?', 'Giữ các việc đã bắt đầu, thử hai kiểu chậm trên cùng lịch và đo chi phí hủy hoặc lùi hẹn.'],
     ['roster/','11','Xếp ca sớm','Nên bố trí bao nhiêu người khi hồ sơ dồn sớm?', 'Thử ba lịch cho 68 người. Thay trọng số rồi xem 750 hồ sơ mỗi ngày được xử lý ra sao.'],
-    ['scale/','12','Liên hệ theo khối','Quỹ được cấp dần thì lịch thay đổi ra sao?', 'So lịch tại 100 nghìn, một triệu và 10 triệu hồ sơ. Đọc mức tăng giá trị riêng với mức thu hẹp khoảng cận.']
+    ['scale/','12','Liên hệ theo khối','Quỹ được cấp dần thì lịch thay đổi ra sao?', 'So lịch tại 100 nghìn, một triệu và 10 triệu hồ sơ. Đọc mức tăng giá trị riêng với mức thu hẹp khoảng cận.'],
+    ['replay/','13','Điểm hòa chi phí','Đổi phí đến đâu thì đổi kết luận?', 'Giữ nguyên 60 lịch và so từng hạt. Tách giá trị phục vụ khỏi phí đổi người, liên hệ hoặc thiếu tiền tại ATM.']
   )
   files.unshift(
+    ['Tổng kết 16 bài','portfolio/word/Portfolio_Review','portfolio/slides/Portfolio_Brief','Ba quyết định nên diễn thử và các trường hợp cần dừng'],
     ['Giữ hẹn P07','appointment/word/Appointment_Review','appointment/slides/Appointment_Brief','Vì sao 54 ca tăng điểm vẫn có thêm hẹn bất lợi?'],
     ['Lịch liên hệ P01','scale_study/word/Scale_Review','scale_study/slides/Scale_Brief','Khi nào một lịch đủ quỹ cuối kỳ vẫn vượt trần chi giữa kỳ?'],
     ['Đổi lịch giữa ca P07','shift/word/Shift_Review','shift/slides/Shift_Brief','Điểm tiền tăng có thể đi cùng nhiều hẹn bị hủy hoặc lùi giờ hơn'],

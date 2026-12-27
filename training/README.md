@@ -34,7 +34,7 @@ if ($LASTEXITCODE -notin 0,1) { throw "Cần kiểm lại đường dẫn và d�
 & $py -B -X utf8 lab.py run P01 --profile small --seed 42
 ```
 
-Giữ `$r.seal` riêng với bản chụp, kể cả lần chưa đạt. Chép lại đúng thư mục `runs/…` lệnh cuối vừa in. Trong thư mục con `P01`, đối chiếu một quyết định được chọn và một đề nghị bị loại trong `metrics.json` với dữ liệu đầu vào. Nộp bản chụp sáu tệp cùng một trang giải thích khác biệt giữa dự báo và kết quả chấm. Giữ trang giải thích ở bên cạnh thư mục sáu tệp.
+Giữ `$r.seal` riêng với bản chụp, kể cả lần chưa đạt. Chép lại đúng thư mục `runs/…` lệnh cuối vừa in. Trong thư mục con `P01`, đối chiếu một đề xuất được chọn và lý do một hồ sơ bị loại trong `metrics.json` với dữ liệu đầu vào. Ở cỡ small, hạt 42, hồ sơ 4 bị lọc trước khi chấm do thiếu đồng ý tiếp thị. Nộp bản chụp sáu tệp cùng một trang giải thích khác biệt giữa dự báo và kết quả chấm. Giữ trang giải thích ở bên cạnh thư mục sáu tệp.
 
 Lệnh cũ `python lab.py exercise P01 --new` vẫn tạo bản nháp trong `runs/`, nơi Git bỏ qua. Nếu đã làm tại đó, chuyển phần hàm tự viết sang thư mục mới và thêm ca thử của mình. `tests/test_training.py` chỉ kiểm bản trắng với đáp án mẫu.
 

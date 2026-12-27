@@ -52,7 +52,7 @@ def read(docs):
             need(data.count(begin) == data.count(end) == 1, "Unexpected source " + name)
             start, stop = data.find(begin), data.find(end) + len(end)
             panel = data[start:stop]
-            pin = "bf4bb0d705b993d0695f7337d36dc5b1d2234ab4ee9e4b4719d7f5b9a439060d"
+            pin = "b98e329037a2b06bfd9d83cf6e0276b632f63733ab500fc6248a121f4ad28fcf"
             need(sha256(panel).hexdigest() == pin, "Unexpected source " + name)
             live = b"""${safeStudio(path)+path}${path==='scheduling/' && local && workspaces.includes('scheduling') ? '?local=1' : ''}"""
             need(data.count(live) == 1, "Unexpected source " + name)

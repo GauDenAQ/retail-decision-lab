@@ -2,13 +2,13 @@
 
 [![Validation](https://github.com/GauDenAQ/retail-decision-lab/actions/workflows/validation.yml/badge.svg)](https://github.com/GauDenAQ/retail-decision-lab/actions/workflows/validation.yml)
 
-**[Mở phòng thực hành](https://gaudenaq.github.io/retail-decision-lab/) · [Tập bảo vệ](https://gaudenaq.github.io/retail-decision-lab/practice/) · [Đổi giả định](https://gaudenaq.github.io/retail-decision-lab/stress/) · [Lập lại lịch P01](https://gaudenaq.github.io/retail-decision-lab/scheduling/) · [Tra cứu 16 dự án](https://gaudenaq.github.io/retail-decision-lab/#projects) · [Tải dữ liệu](https://github.com/GauDenAQ/retail-decision-lab/releases/download/v2.4.0/portfolio-100.zip) · [Đọc sổ tay](GUIDE.md) · [English](#english)**
+**[Mở phòng thực hành](https://gaudenaq.github.io/retail-decision-lab/) · [Thử điểm hòa](https://gaudenaq.github.io/retail-decision-lab/replay/) · [Tập bảo vệ](https://gaudenaq.github.io/retail-decision-lab/practice/) · [Đổi giả định](https://gaudenaq.github.io/retail-decision-lab/stress/) · [Lập lại lịch P01](https://gaudenaq.github.io/retail-decision-lab/scheduling/) · [Tra cứu 16 dự án](https://gaudenaq.github.io/retail-decision-lab/#projects) · [Tải dữ liệu](https://github.com/GauDenAQ/retail-decision-lab/releases/download/v2.4.0/portfolio-100.zip) · [Đọc sổ tay](GUIDE.md) · [English](#english)**
 
 Mở [P13](https://gaudenaq.github.io/retail-decision-lab/#evidence/P13/9001/baseline) và đổi lịch định kỳ sang lịch nạp có dự phòng. Cùng 180 máy ATM, cùng nhu cầu, cùng phương án đề xuất. Vì sao từ thắng cả năm lượt lại thành thua cả năm?
 
 [![So với lịch định kỳ, phương án tăng trung bình 4.383,4 nghìn đồng mỗi kỳ. So với lịch dự phòng, giảm 1.822,8 nghìn đồng.](publication/portal/atm.svg)](https://gaudenaq.github.io/retail-decision-lab/#evidence/P13/9001/buffered)
 
-Điểm bằng số đối của tổng chi phí. Ở hạt 9001, chi phí của ba lịch định kỳ, đề xuất và dự phòng lần lượt là 53.611, 48.557 và 47.668 nghìn đồng. So với lịch dự phòng, đề xuất tốn thêm **889 nghìn đồng**. [Đối chiếu từng lượt](reports/extended/P13.json) hoặc xem [mô hình tồn quỹ](projects/P13/README.md).
+Điểm bằng số đối của tổng chi phí. Ở cỡ chuẩn 180 máy, hạt 9001, chi phí của ba lịch định kỳ, đề xuất và dự phòng lần lượt là 53.611, 48.557 và 47.668 nghìn đồng. So với lịch dự phòng, đề xuất tốn thêm **889 nghìn đồng**. Trong đó 888 nghìn đến từ phạt tồn cuối kỳ, 1 nghìn từ vận hành. [Thử tắt phần phạt](https://gaudenaq.github.io/retail-decision-lab/replay/) ở P13, hạt 9001 hoặc [kiểm lại từ lựa chọn gốc](quality/decision_replay/README.md).
 
 **Mô phỏng độc lập • dữ liệu giả lập • chưa được VietinBank xác nhận**
 
@@ -17,6 +17,7 @@ Mở [P13](https://gaudenaq.github.io/retail-decision-lab/#evidence/P13/9001/bas
 | Bạn muốn | Mở ở đâu | Cách kiểm |
 |---|---|---|
 | Xem trong ba phút | [Máy 65 và 180 máy ATM](https://gaudenaq.github.io/retail-decision-lab/refill/) | So 57/77 bó tại máy 65 với 11.453/11.683 bó toàn mạng. Tải CSV và cộng lại. |
+| Sáu chuyên đề ngoại tuyến | [Tải gói học 4,58 MB](https://github.com/GauDenAQ/retail-decision-lab/releases/download/v2.11.0/Chuyen-de-01.zip) | Giải nén toàn bộ, mở `index.html` và chọn một trong [sáu chuyên đề](tools/portable_studies/README.md). Có cả bộ học 2.7 bên trong. [Công cụ điểm hòa](docs/replay/index.html) là một tệp riêng. |
 | Tự học, có thể ngắt mạng | [Tải bộ học ngoại tuyến 2.7.0 · 1,92 MB](https://github.com/GauDenAQ/retail-decision-lab/releases/download/v2.7.0/Lab-offline-v2.7.0.zip) | Giải nén cả thư mục rồi mở `index.html`. Gói này dừng ở 12 bài bảo vệ, chưa có các trang về dự phòng vốn, máy ATM và đổi lịch tại quầy. [Phạm vi](tools/portable_course/README.md) |
 | Giải bài mới | [Cài trên Windows](tools/windows/README.md) hoặc dùng Python như dưới đây | Vào phòng lập lại lịch. Thay ngân sách và kiểm số vi phạm. |
 | Kiểm số đã báo cáo | [Sổ 100 cặp](publication/evidence/README.md) · [Căn cứ P13](reports/refill/README.md) | Đọc đúng hạt, đơn vị, đối chứng và giới hạn của từng nghiên cứu. [Đính chính](research/ERRATA.md) |
@@ -108,6 +109,7 @@ python -m publication.portal
 
 | Bộ hồ sơ | Báo cáo | Trình bày | Bằng chứng |
 |---|---|---|---|
+| Tổng kết điều hành | [Word](reports/portfolio/word/Portfolio_Review.docx) | [PowerPoint](reports/portfolio/slides/Portfolio_Brief.pptx) | [Ba tình huống nên trình diễn](reports/portfolio/README.md) |
 | Danh mục gốc | [Word](reports/Retail_Decision_Lab.docx) | [PowerPoint](reports/Retail_Decision_Lab.pptx) | [100 lượt](FINAL.md) |
 | Decision Studio | [Word](reports/studio/Decision_Studio.docx) | [PowerPoint](reports/studio/Decision_Studio.pptx) | [1.200 lượt](evidence/REPORT.md) |
 | Độ bền khi dự báo sai | [Word](reports/adaptive/word/Adaptive_Review.docx) | [PowerPoint](reports/adaptive/slides/Adaptive_Brief.pptx) | [1.500 lượt](adaptive/REPORT.md) |

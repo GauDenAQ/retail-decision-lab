@@ -39,6 +39,8 @@ STATIC = {
 # Standalone, checked-in HTML must run without script-src 'unsafe-inline'.
 # Keep the general server policy for every other workspace.
 SCRIPT_PINS = {
+    "replay": ("sha256-/F4tPdbhGrGW5ezPoLS5Rmpmue8Frnf49IDdf0NPGCQ=",
+               "sha256-pCaMP3AP7K4tKXCXdPJqDiPdatkhRP4VTnMJIfELYNY="),
     "roster": ("sha256-/HrPrEYxLq0Z7Vo54xiCRBZkAYnrhbSx2g1qKSpzdiM=",),
 }
 

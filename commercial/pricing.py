@@ -55,7 +55,12 @@ def estimates() -> list[dict]:
         for days, (label, hosting, licenses, testing, warranty, reserve, margin) in zip(cases, PLANS):
             labor = sum(day*rate for day, rate in zip(days, RATES))
             cost = labor + hosting + licenses + testing + warranty
-            reserved = Decimal(cost)*(1+Decimal(reserve))
+            with localcontext() as context:
+                context.prec = 64
+                reserved = Decimal(cost)*(1+_decimal(reserve, "contingency"))
+            # Preserve fractional intermediate costs. Only the sale price is rounded up.
+            if reserved == reserved.to_integral_value():
+                reserved = int(reserved)
             row = dict(project=code, scenario=label)
             for role, day, rate in zip(ROLES, days, RATES):
                 row[role+"_days"] = day
@@ -63,7 +68,7 @@ def estimates() -> list[dict]:
             row.update(person_days=sum(days), labor_vnd=labor, hosting_vnd=hosting,
                        licenses_vnd=licenses, extra_testing_vnd=testing, warranty_vnd=warranty,
                        base_cost_vnd=cost, contingency=Decimal(reserve),
-                       reserved_cost_vnd=int(reserved), margin=Decimal(margin),
+                       reserved_cost_vnd=reserved, margin=Decimal(margin),
                        pretax_vnd=int(price(cost,reserve,margin)), note=NOTICE)
             entries.append(row)
     return entries

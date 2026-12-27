@@ -116,6 +116,8 @@ jobs:
           cache: pip
           cache-dependency-path: requirements.lock
       - run: python -m pip install -r requirements.lock
+      - name: Match every tracked pytest file to a single test suite
+        run: python -B -X utf8 -c "from quality.scale_portability.batches import check_checkout; check_checkout()"
       - run: python lab.py doctor
       - run: python -B -S -X utf8 -m quality.acceptance
       - run: python -B -X utf8 -m tools.verify_reports
@@ -125,6 +127,14 @@ jobs:
       - run: python -B -S -X utf8 -m roster_view.build --check
       - run: python -B -m pytest -q roster_view
       - run: node --test roster_view/test_model.cjs
+      - run: python -B -S -X utf8 -m replay_view.build --check
+      - run: node --test replay_view/test_replay.cjs replay_view/test_dom.cjs
+      - run: python -B -S -X utf8 -m commercial.atm_review --check
+      - run: python -B -S -X utf8 -m reports.portfolio.word.check
+      - run: python -B -S -X utf8 reports/portfolio/slides/evidence.py
+      - run: python -B -S -X utf8 reports/portfolio/slides/verify.py
+      - run: python -B -S -X utf8 reports/portfolio/slides/probe.py
+      - run: python -B -m pytest -q replay_view commercial/atm_review reports/portfolio/word
       - run: python -B -S -X utf8 -m reports.scale_study.check
       - run: python -B -S -X utf8 -m reports.scale_study.word.evidence
       - run: node reports/scale_study/slides/evidence.mjs

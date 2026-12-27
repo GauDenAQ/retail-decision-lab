@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Điểm hòa chi phí · Retail Decision Lab</title>
+<style>{{STYLE}}</style>
+</head>
+<body>
+<header><div class="wrap row">
+  <strong><span class="brand" aria-hidden="true">R</span> Retail Decision Lab</strong>
+  <a href="#nguon">Nguồn và cách tính ↓</a>
+</div></header>
+<main class="wrap">
+  <div id="notice">{{NOTICE}}</div>
+  <nav aria-label="Ba bài toán">
+    <button data-page="P07">P07 <span>Đổi người</span></button>
+    <button data-page="P01">P01 <span>Liên hệ</span></button>
+    <button data-page="P13">P13 <span>Tiếp quỹ</span></button>
+  </nav>
+  <noscript>Cần bật JavaScript để xem số liệu. Có thể ngắt mạng.</noscript>
+  <h1 id="title">Điểm hòa chi phí</h1>
+  <p class="lead" id="description"></p>
+  <div class="grid">
+    <section class="choices card">
+      <div class="row"><h2>Giả định</h2><button id="reset" class="light">Đặt lại</button></div>
+      <label for="ref">So đề xuất với</label>
+      <select id="ref"><option value="reference" id="primary">Tham lam</option>
+        <option value="base">Quy tắc gốc</option></select>
+      <label for="seed">Cặp kết quả</label><select id="seed"></select>
+      <label for="fee" id="price"></label>
+      <div class="row"><output for="fee" id="shown"></output><span>đồng</span></div>
+      <input type="range" id="fee" min="0" step="1" value="18000" max="36000">
+      <div class="row adjust"><button id="zero">0</button><button id="near"></button><button id="normal"></button></div>
+      <label id="penalty" hidden><input type="checkbox" id="terminal" checked> Phạt 12.000 đồng mỗi bó hụt cuối kỳ</label>
+    </section>
+    <section class="summary card">
+      <div class="row"><h2>Đề xuất trừ đối chứng</h2><span id="selection"></span></div>
+      <div role="status"><strong id="delta"></strong><span id="unit"></span>
+        <p id="verdict"></p>
+      </div>
+      <div id="bars" aria-label="Từng khoản góp vào chênh lệch"></div>
+      <p id="breakeven"></p>
+    </section>
+  </div>
+  <section class="bycase card">
+    <h2>So từng hạt với cùng mức phí</h2>
+    <p id="totals"></p>
+    <div id="seeds"></div>
+  </section>
+  <section class="detail card">
+    <div class="row"><h2>Bảng đối chiếu</h2><button id="download" class="light">Tải CSV tất cả hạt</button></div>
+    <p id="context"></p>
+    <table><caption id="caption"></caption>
+      <thead><tr><th scope="col">Khoản mục</th><th scope="col">Đề xuất</th><th id="labelRef" scope="col"></th><th scope="col">Hiệu</th></tr></thead>
+      <tbody id="details"></tbody>
+    </table>
+    <p id="note"></p>
+  </section>
+  <section class="sources" id="nguon">
+    <h2>Cách kiểm lại</h2>
+    <p>Giữ nguyên 60 lịch của 20 cặp trong sổ chuẩn. Với mỗi lịch, cộng các khoản có dấu và trừ số đơn vị chịu phí nhân mức phí đang chọn.
+      Điểm hòa là mức phí mà hai lịch bằng điểm. Chênh lệch dương có lợi cho đề xuất.
+      Mỗi hạt có cùng trọng số. Đổi phí chỉ chấm lại các lịch, không tối ưu lại.</p>
+    <p>Gói CSV có hai dòng cho mỗi hạt, dấu chấm thập phân và đơn vị nghìn đồng cho các cột đuôi <code>_k</code>.
+      Thứ tự <code>term</code> trùng các khoản có dấu ở đầu bảng. Cột hiệu lặp trên cả hai dòng, chỉ lấy một lần mỗi hạt.
+      Số hiển thị được làm tròn sau khi tính. Nếu gần 0, xem thêm chữ số trong CSV.</p>
+    <p>Ngoài quy tắc gốc, mỗi bài có một đối chứng cố định được chọn theo điểm bình quân ở giá gốc. Có thể xem bộ
+      <a href="https://github.com/GauDenAQ/retail-decision-lab/tree/main/quality/decision_replay">kiểm lại quyết định</a>
+      và <a href="https://github.com/GauDenAQ/retail-decision-lab/releases/download/v2.4.0/portfolio-100.zip">sổ 100 cặp</a>
+      khi có mạng. Chỉ sử dụng cho thực hành với dữ liệu giả lập.</p>
+    <p>SHA-256 của <code>results.json</code> theo dòng LF<br><code>{{SOURCE}}</code></p>
+  </section>
+</main>
+<script id="data" type="application/json">{{SERIES}}</script>
+<script>{{CALC}}</script>
+<script>{{APP}}</script>
+</body>
+</html>

@@ -1,0 +1,42 @@
+{
+  "content_lf": {
+    "atm_view/sample.json": "231bcf3a4229aaf250b7cbc6b2341bc105ce7d8baa1932567be6ea41450cf116",
+    "quality/appointment_cost/README.md": "0cf04d9d328ea338496c1ee18ba7b6d20d95e01073c035bde7b9ccbf03c411ce",
+    "quality/contingent_review/findings.json": "fb9c24b6ec0a19d3a64021a0b3b3f4f9aeacb00d2833f1bfaea8e90b2bd35199",
+    "quality/reserve_results/README.md": "52496da6b1876f2c6cc047519514dd42e8c67db7286ec0c9c0aa8c68c13cb695",
+    "quality/reserve_results/inference.py": "44430d03b1682780bce6b107123736c0c592bb817ee103acbca1d0d248eb8cc1",
+    "quality/scale_claims/extended_cases.csv": "666d81404b61c05deb9d3b124efe9a64076053224695870a399b426cd9bc0f8f",
+    "reports/appointment/README.md": "a4053ec8bd9ab54bb4c171d96658dc6be96cb2a00314a3c75a4ef670af60a01c",
+    "reports/appointment/incident/README.md": "7104a6cedb5e143a47a68ad46917b11b3dbbb852988bace5cba495fa8753b179",
+    "reports/appointment/trial/independent.json": "64d8ccef9500cc6c62811b1ac5a47cff37e7168273148b348758268dbaf0d3b8",
+    "reports/appointment/trial/observations.csv": "a99cac1b2aaf6f62a94bd1b38f6c8fad1c6d280d0bb70241eb838d15438f8758",
+    "reports/appointment/trial/summary.json": "f61910cad794f412449ea787e587aab4870dab0136700d3522ea535bb0dac910",
+    "reports/evaluation.json": "cbfa004f9fb1d0c1e5865893d62739d301b78c4695c7556f88561940ae283352",
+    "reports/extended/P13.json": "2e101a38f4c8b96341b0a8aa42e243256b3f4df90cfece0afd61389e4b176b68",
+    "reports/extended/P14.json": "d15b25a604a5ff6ccd62559bb3acd5a727b3e7f11377f0662df92e60944efd36",
+    "reports/extended/P15.json": "81752e08c2741ef28a185adec69a1c618da970784dcf91aac956e070456912d1",
+    "reports/extended/P16.json": "1861bb51dc0547ae25c668599ed7e553b8001fa256a8cf93a30278224e548b17",
+    "reports/refill/README.md": "e0f55cb3a5118b76fed49a8380dffcc8167fa0381672695ee3131d2b7430911c",
+    "reports/reserve/README.md": "ae6ff2a653b606d91fdde65eedaa15fe3bf2be242fdbdd4482130d5737085481",
+    "reports/reserve/evidence/scores.csv": "0c6ffc988470507cb1d8f599c0c6a903d2b2c750b67d17ad79d5714915fb05af",
+    "reports/reserve/evidence/summary.json": "8388e8c60439ee0d6ee81ac4119fd5a3a0b4410f1d79c49e68cb956df33ba04f",
+    "reports/scale_study/10m-independent.json": "35ef77d721f72ee8596269e5fc30b59ca73ce48a4041b8be73edc0ffdb45a342",
+    "reports/scale_study/README.md": "0a34bbc3ab1e5a9bd22bd867abfd84dbd362748e99420ae9b57660f7a239266f",
+    "reports/scale_study/scale-10m.json": "abadc411bbc13c654f6dfeed64e2ef51fc13e47fb17cf98e60aa65e2df0a24a0",
+    "research/appointment_trial/PROTOCOL.md": "e5db91fcf38d474724badb3b2275503a5e293c7615738085527c02a2c0bd6d11",
+    "research/contingent_refill/PILOT.md": "356aed4a5cd352e0344b150dc908199e07f9b91fb9aca4c2d992bec624e0c28f",
+    "runs/summary.csv": "a0f093947002220f4aa9ecdeec9743017e75285064ba20693a4bcd3a4d46e470"
+  },
+  "document": "Portfolio_Review.docx",
+  "docx_sha256": "e51699f7a9f0962c90ccc9f5bbe6aace3825c1818fd2923506cd603b6ff859c6",
+  "generator_lf": {
+    "quality/reserve_results/__init__.py": "fdd647d9cfabd56b06948d9e8fc64e27d79e3e5d9e40c59ad928e94ce2704686",
+    "reports/dispatch/word/layout.py": "b7b3e0ca1c9dc363ea3a3c6b4cdaa5c51647056b5ae37cb4021297e2bc90c316",
+    "reports/portfolio/word/build.py": "12b3ea303a454ccef27385ffd801dbd3174df9e7aca937dd2705b7b68263520f",
+    "reports/portfolio/word/check.py": "f084b89bf476a44ec1761ec4019d87d8ebfd8d155abc74575239f3ede8a73a02",
+    "reports/portfolio/word/content.py": "654bac0742d4a85bcc5f6769ccaf3459b3af3df7db81453f46fe02df2a589394",
+    "reports/portfolio/word/evidence.py": "8f42980f98ccb99c299f0746d9b2c0f0707d0d69f0c70cf1ff1eb2999d37e148"
+  },
+  "notice": "Mô phỏng độc lập • dữ liệu giả lập • chưa được VietinBank xác nhận",
+  "schema": "portfolio-word/1"
+}
