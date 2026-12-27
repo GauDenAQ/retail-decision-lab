@@ -19,3 +19,17 @@ Với mỗi danh mục, lệnh kiểm 43 phương án trên ma trận bản đ�
 Trên Windows, CI bắt buộc qua cả hai câu hỏi. Trên Ubuntu, CI chạy `python -m quality.reserve_portability.compare --diagnose`. Cờ này chỉ phục vụ đo độ lệch khi giải mới. Mọi trường hợp khác bản lưu phải giải lại thêm một lần trên cùng máy, kiểm khớp nguyên bản ghi giữa hai lần và nêu cảnh báo công khai. Nhật ký nêu tên phương án khác, danh sách chốt khác, biến cố và sai lệch điểm lớn nhất. Lỗi trên phép kiểm cố định hoặc kiểm nội tại của lịch mới vẫn chặn CI. **Qua kiểm cố định trên Ubuntu không chứng minh bộ giải cho cùng danh sách trên hai hệ điều hành.**
 
 Chạy `python -m pytest -q quality/reserve_portability research/reserve_trial` để thử các trường hợp sửa dữ liệu, lập lại dấu sau khi sửa danh sách, giá, tiền, biến cố, số đếm. Các kiểm thử nguồn gốc và thứ tự thời gian sử dụng danh mục 4201 đã đối chiếu ở chế độ mặc định.
+
+## Kết quả đo trên hai hệ điều hành
+
+Cùng [mã nguồn d673812](https://github.com/GauDenAQ/retail-decision-lab/commit/d673812ef890f1b9f859836d50492bea8d8659c6). [Từng dòng đối chiếu](observed.json) được trích từ nhật ký hai công việc bên dưới, gồm cả trường hợp sai khác. Đây là kết quả diễn tập.
+
+| Kiểm tra | [Windows](https://github.com/GauDenAQ/retail-decision-lab/actions/runs/52080190276/job/161034844582) | [Ubuntu](https://github.com/GauDenAQ/retail-decision-lab/actions/runs/52080190276/job/161034844601) |
+|---|---:|---:|
+| Lô khớp khi chấm lại lịch đã lưu | 10/10 | 10/10 |
+| Lệch tiền lớn nhất khi giữ lịch, nghìn đồng | 0 | 2,91 × 10⁻¹¹ |
+| Danh mục khớp mọi phương án khi giải lại theo phép so trên | 10/10 | 8/10 |
+| Danh mục có cùng toàn bộ lựa chọn cuối | 10/10 | 9/10 |
+| Danh mục có cùng toàn bộ biến cố | 10/10 | 10/10 |
+
+Trên Ubuntu, tại 4206 và 4209 mỗi danh mục có ba lịch ứng viên khác bản gốc. Riêng 4209 có thay đổi lựa chọn cuối ở nhánh conditional, làm điểm một kịch bản chênh tới **59,106 nghìn đồng**. Không thể quy chênh lệch điểm này cho làm tròn lúc trình bày. Tại 4209, dấu đầu vào và giá đối ngẫu khớp. Nguyên nhân cụ thể cần một thử nghiệm riêng. Không thay môi trường hay điều chỉnh lô xác nhận bằng những quan sát này.
