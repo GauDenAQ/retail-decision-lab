@@ -17,7 +17,7 @@ NOTICE = replay.NOTICE
 UBUNTU_JOB = "https://github.com/GauDenAQ/retail-decision-lab/actions/runs/52076492195/job/161022989954"
 PINS = {
     "quality/uplift_confirmation/lesson.py": "c8971e8360d866f7f7bda113101037f672172a60b742deb0502518f46af07d86",
-    "reports/dispatch/word/Dispatch_Review.docx": "1248cb5b7048bcb670f7355f268e30fb7ba6546a780483a93847535d0292673d",
+    "reports/dispatch/word/Dispatch_Review.docx": "daa2f7b5c2a7cfabe4d66f09d619e40d37c56a1c49f5ba50b9e43f0cf7d5f4c0",
     "reports/dispatch/word/layout.py": "b7b3e0ca1c9dc363ea3a3c6b4cdaa5c51647056b5ae37cb4021297e2bc90c316",
     "quality/uplift_confirmation/results.json": "1e98613df0d289cc65afdb43fa0149ff5c83ccc0df2a5a4b87655298c1b17807",
     "impact/golden.json": "da8b21b90e9985deda2ddb4c82f6f7b918c975d968af2063c2bbe70c0a242ca5",

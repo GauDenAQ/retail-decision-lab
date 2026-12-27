@@ -31,13 +31,34 @@ def evidence():
     assert s['notice']==summary['notice']==NOTICE and s['code']==summary['code']
     old = {r[0]:r for r in s['original']['rows']}
     blocked = set(s['change']['blocked'])
-    assert len(old)==335 and len(blocked)==60 and len(old.keys() & blocked)==16
+    # Regenerate consent from the same synthetic population. The block list
+    # samples the full population independently of consent and of the old plan.
+    sys.path.insert(0, str(ROOT))
+    try:
+        from dispatch.market import change_set, eligible
+    finally:
+        sys.path.pop(0)
+    _, source = eligible(3701)
+    consent = {i for i, value in enumerate(source['consent']) if value}
+    changes = [change_set(phase,s['n'],3701) for phase in PHASES]
+    assert changes[-1] == s['change']
+    assert [len(c['blocked']) for c in changes] == [0,100,0,60]
+    assert [c['pct'] for c in changes] == [100,100,75,80]
+    assert changes[0]['absent'] == changes[-1]['absent'] and blocked <= set(changes[1]['blocked'])
+    assert len(old) == len(s['original']['rows']) == 335 and old.keys() <= consent
+    assert len(source['consent']) == s['n'] and all(0 <= i < s['n'] for i in blocked)
+    counts = dict(total=len(blocked), consent=len(blocked & consent),
+                  no_consent=len(blocked-consent), scheduled=len(old.keys() & blocked),
+                  outside=len(blocked-old.keys()), outside_consent=len((blocked-old.keys()) & consent))
+    assert counts == dict(total=60, consent=52, no_consent=8, scheduled=16,
+                          outside=44, outside_consent=36)
+    assert len(old.keys()-blocked) == 319 and s['original']['loads'][6] == 40
     assert s['change']['absent']==[6] and s['n']==1000 and s['original_budget']==1650000
     assert s['budget']==1320000 and s['penalties']==[600,200,50]
     assert old[6][3:6]==[0,1,16] and old[91][3:6]==[0,6,20]
     for key,p in s['plans'].items():
         cur = {r[0]:r for r in p['rows']}
-        assert len(cur)==len(p['rows'])==p['contacts'] and not cur.keys() & blocked
+        assert len(cur)==len(p['rows'])==p['contacts'] and cur.keys() <= consent - blocked
         c=Counter()
         loads=[0]*8
         usage=[0]*3
@@ -149,7 +170,7 @@ def evidence():
                        ('dispatch/evidence/REPORT.md',['6.995,57','3.274,73','10.716,41','138/400'])]:
         txt=(ROOT/doc).read_text(encoding='utf8')
         assert all(x in txt for x in tokens),doc
-    return dict(notice=NOTICE,primary=p,scenarios=results,hist=hist,free=free,saved=saved,
+    return dict(notice=NOTICE,blocked=counts,primary=p,scenarios=results,hist=hist,free=free,saved=saved,
                 double=mean(r['double'] for r in results),plans={k:{f:z for f,z in v.items() if f!='rows'}
                 for k,v in s['plans'].items()},final=final)
 
@@ -157,6 +178,13 @@ def evidence():
 
 def vi(n,d=0,sign=False):
     return format(n, ('+' if sign else '')+',.'+str(d)+'f').translate(str.maketrans('.,-',',.−'))
+
+
+def check_wording(s, where):
+    # A generated block is not evidence of a change of mind by a customer.
+    lowered = " ".join(s.lower().split())
+    for term in ("rút đồng ý", "rút quyền", "rút lại", "rút sự đồng ý", "thu hồi quyền"):
+        assert term not in lowered, (where, term)
 
 
 def audit_file(path,data,manifest=None):
@@ -189,6 +217,15 @@ def audit_file(path,data,manifest=None):
                 assert paras[h].find('.//{*}buChar') is not None and lines[h]
             cues+=j-3
             assert '3.13' not in str(lines)
+            check_wording(texts[i]+' '+' '.join(lines), f'slide/notes {i}')
+            if i == 2:
+                b = data['blocked']
+                assert f"{b['total']} mã bị chặn, {b['consent']} khách từng đồng ý liên hệ và {b['no_consent']} khách chưa đồng ý" in texts[i]
+                assert f"Chỉ {b['scheduled']} người trong nhóm đầu có lịch" in texts[i]
+                assert f"{b['outside']} mã ngoài lịch, {b['outside_consent']} khách từng đồng ý" in ' '.join(lines)
+                assert '319 việc' in ' '.join(lines) and 'dispatch/market.py' in ' '.join(lines)
+            if i == 10:
+                assert 'Tỷ lệ chặn tính trên toàn bộ 1.000 mã khách' in texts[i]
             if manifest:
                 spec=manifest['content'][i-1]
                 assert lines==['Notes',*spec['cues'],'','','Sources',*spec['sources']],i
@@ -205,6 +242,9 @@ def audit_file(path,data,manifest=None):
         assert list(tables)==[2,3,4,5,6,7,10,12,13,14,15]
         if manifest:
             assert tables=={q['page']:q['values'] for q in manifest['checks']}
+        assert tables[2][-1]==['Mã trong danh sách chặn','0',str(data['blocked']['total'])]
+        assert [row[-1] for row in tables[10]]==['Tỷ lệ chặn','0%','10%','0%','6%']
+        assert tables[10][2][0]==tables[12][2][0]=='Chặn liên hệ'
         assert [r[1] for r in tables[3][1:]]==['310','6','2','1','16','335']
         assert [r[3] for r in tables[3][1:]]==['0','1.200','100','600','0','1.900']
         for r,key in enumerate(('contacts','reserve','gain','friction','score'),1):
@@ -218,10 +258,10 @@ def audit_file(path,data,manifest=None):
         assert [r[-1] for r in tables[13][1:]]==[vi(x,2,True) for x in (data['free'],data['primary']['mean'],data['double'])]
         assert [r[1:] for r in tables[14][1:]]==[[vi(a,0,True),vi(b,0,True)] for a,b in
              [(30518,15784),(-63797,92020),(200989,-71601),(-53900,-26400),(-210886,190021)]]
-        for i,words in {2:['16 việc','1.320.000'],3:['322 lượt'],4:['+8.422'],5:['−7.277'],
+        for i,words in {2:['16 việc','1.320.000'],3:['310 trong 335 việc','322 lượt'],4:['+8.422'],5:['−7.277'],
                         6:['7.900','3.700'],9:['1.417.870','1.417.822','48 đồng'],
                         11:['6.995,57','3.274,73','10.716,41','−11.773,60'],
-                        12:['138','400'],13:['33,73%','10.556,88'],15:['3.360,61','10.666,45']}.items():
+                        12:['138','400'],13:['33,73%','10.556,88'],15:['3.360,61','10.666,45'],16:['16 việc phải hủy']}.items():
             assert all(w in texts[i] for w in words),i
         expected=[[208,48,48],data['hist'],[s['reversals'] for s in data['scenarios']]]
         assert len([n for n in z.namelist() if n.endswith('.xlsx')])==3
@@ -229,6 +269,9 @@ def audit_file(path,data,manifest=None):
             chart=ET.fromstring(z.read(f'ppt/slides/charts/chart{i}.xml'))
             assert [float(v.text) for v in chart.findall('.//{*}val/{*}numRef/{*}numCache/{*}pt/{*}v')]==series
             cats=[p.text for p in chart.findall('.//{*}cat/{*}strRef/{*}strCache/{*}pt/{*}v')]
+            check_wording(' '.join(chart.itertext()), f'chart {i}')
+            if i==3:
+                assert cats==[r[0] for r in tables[12][1:]]
             book='ppt/slides/charts/embeddings/package'+('' if i==1 else str(i))+'.xlsx'
             with ZipFile(BytesIO(z.read(book))) as pkg:
                 ss=strings(ET.fromstring(pkg.read('xl/sharedStrings.xml')))
@@ -240,9 +283,10 @@ def audit_file(path,data,manifest=None):
                         cells[cell.get('r')]=ss[int(value)] if cell.get('t')=='s' else value
                 assert [float(cells['B'+str(k+2)]) for k in range(len(series))]==series
                 assert [cells['A'+str(k+2)] for k in range(len(series))]==cats
+                check_wording(' '.join(ss), f'workbook {i}')
                 assert NOTICE in cells['A'+str(len(series)+3)]
     return dict(notice=NOTICE,sha256=slug,slides=16,tables=len(tables),charts=len(expected),
-                notes=16,cues=cues,rows=2400,precommit_no_reveal=True,verified=True)
+                notes=16,cues=cues,rows=2400,blocked=data['blocked'],precommit_no_reveal=True,verified=True)
 
 
 if __name__=='__main__':

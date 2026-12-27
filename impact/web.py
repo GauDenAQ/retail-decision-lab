@@ -29,6 +29,8 @@ def asset(name):
 
 
 class Handler(Desk):
+    workspaces = Desk.workspaces + ("impact",)
+
     def do_GET(self):
         if not self.path.startswith(("/api/impact", "/impact")):
             return super().do_GET()

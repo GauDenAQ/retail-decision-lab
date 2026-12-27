@@ -1,0 +1,790 @@
+{
+  "tables": {
+    "notice": "Mô phỏng độc lập • dữ liệu giả lập • chưa được VietinBank xác nhận",
+    "inputs_sha256_lf": {
+      "reports/scale/ten-million/P01/blocks.jsonl": "c44ea7517a7bae999769bf3aed1168776e52a7083266cdd7641398839bed67ee",
+      "reports/scale/million/P01/blocks.jsonl": "b9683f43fac8740d2b2b25fe5503f60fa3b7604e96b465f651f3a5e012fa4abb",
+      "evidence/paired.csv": "5c0c730f6f777f2589d5d0b1adaabf50ec520e8fe5613d36ad1038fe9afaa55a",
+      "quality/decisions/replay.json": "2e6b6592c7f6ea54b57c2730896f4a6973000d5d0d0339d030fce6d6383a5271",
+      "adaptive/observations.csv": "005b50e456dbaa75ed14d23b07611a8075ad1afdb71295f1d725dd3018356441",
+      "quality/crosscheck/verified.json": "cd9c4fe99272d6ad68bbb67f212937d39908f8d55aad7b8dacb850723e49351a",
+      "dispatch/evidence/observations.csv": "f365a626ca657dd97f73e74cc9595f5c85073f6903c8eb61604286c2a2baea99",
+      "docs/desk/examples/3701-combined.json": "e571680655e133cf552d53413538fc142551e294c28e6e905a8ad5542c674d44",
+      "docs/desk/examples/3701-combined-outcomes.json": "5ba11e8343a611167485030f9b3570a35cea8098fabb484812302009736cdbdb",
+      "research/customer_revision/reused.json": "f90ad80c8810f073704bf2ccd2a78b3caae7df4c96c066671d25a06b170530ed",
+      "research/cashback_revision/development/pairs.json": "7f7250aa8478ce5a7ad81326225df916e7182bb08632af8d3aaf3901de2b5537",
+      "research/sequential/development.json": "a8955cb28f105fef58ee2358bfa0b94de37458954ac4675f02991f6cf7d31c97",
+      "research/trial_revision/corrected.json": "7b6fe706e1c36a3cb830bd615921b241b58d11c3163e5a7c600ee920b6c30801",
+      "research/trial_revision/drift.json": "8069a8662f33abd0ad714317c59f016e2a108fb437417556316848c19273b209",
+      "commercial/operations/CHECKS.json": "e1b7305b884a49386cf90539db6e0e5cd23e05557fd091869d2bf52089cc0717"
+    },
+    "v1_1_scale": {
+      "single": {
+        "n": 1000,
+        "blocks": 1,
+        "edges": 17712,
+        "positive": 9933,
+        "contacts": 278,
+        "reserved_vnd": 2499950,
+        "forecast_k": 1763.19997,
+        "score_k": 1703.19091,
+        "upper_k": 1763.19997,
+        "forecast_gap_pct": 0.0,
+        "seconds_recorded": 0.33217,
+        "peak_mib_recorded": 87.2,
+        "blocks_replayed_originally": [
+          0
+        ]
+      },
+      "split": {
+        "n": 1000,
+        "blocks": 4,
+        "edges": 17712,
+        "positive": 9933,
+        "contacts": 281,
+        "reserved_vnd": 2499900,
+        "forecast_k": 1756.44449,
+        "score_k": 1677.85399,
+        "upper_k": 2998.74986,
+        "forecast_gap_pct": 70.72841665,
+        "seconds_recorded": 0.32726,
+        "peak_mib_recorded": 73.76,
+        "blocks_replayed_originally": [
+          0,
+          1,
+          3
+        ]
+      },
+      "million": {
+        "n": 1000000,
+        "blocks": 100,
+        "edges": 17863986,
+        "positive": 9941840,
+        "contacts": 279529,
+        "reserved_vnd": 2499996250,
+        "forecast_k": 1715579.23186,
+        "score_k": 1724204.67703,
+        "upper_k": 1715752.3421,
+        "forecast_gap_pct": 0.01009048,
+        "seconds_recorded": 32.28181,
+        "peak_mib_recorded": 185.57,
+        "blocks_replayed_originally": [
+          0,
+          49,
+          99
+        ]
+      },
+      "ten-million": {
+        "n": 10000000,
+        "blocks": 1000,
+        "edges": 178689244,
+        "positive": 99453222,
+        "contacts": 2795762,
+        "reserved_vnd": 24999997200,
+        "forecast_k": 17160752.39573,
+        "score_k": 17267557.71332,
+        "upper_k": 17162512.47278,
+        "forecast_gap_pct": 0.01025641,
+        "seconds_recorded": 333.7763,
+        "peak_mib_recorded": 197.08,
+        "blocks_replayed_originally": [
+          0,
+          499,
+          999
+        ]
+      },
+      "shared_blocks": 100,
+      "small_split_loss_pct": 0.38314
+    },
+    "v2_studio": {
+      "seeds": 600,
+      "cases": 1200,
+      "scores_in_csv": 3600,
+      "archived_qa_scores": 5200,
+      "discarded_coordination": 173,
+      "studies": {
+        "capital": {
+          "different_input_hash": 0,
+          "base": {
+            "n": 100,
+            "mean": 55.927156,
+            "wins": 82,
+            "ties": 0,
+            "losses": 18,
+            "ci95": [
+              5.112294,
+              106.742017
+            ],
+            "vs_baseline": 1225.046534,
+            "negative": 0,
+            "unit": "nghìn đồng / 12 tháng",
+            "breaches_aggregate": {
+              "candidate": 12,
+              "reference": 11
+            }
+          },
+          "shift": {
+            "n": 100,
+            "mean": -187.539942,
+            "wins": 51,
+            "ties": 0,
+            "losses": 49,
+            "ci95": [
+              -266.998431,
+              -108.081453
+            ],
+            "vs_baseline": 3448.046474,
+            "negative": 0,
+            "unit": "nghìn đồng / 12 tháng",
+            "breaches_aggregate": {
+              "candidate": 46,
+              "reference": 40
+            }
+          }
+        },
+        "portfolio": {
+          "different_input_hash": 0,
+          "base": {
+            "n": 100,
+            "mean": 2.665077,
+            "wins": 91,
+            "ties": 0,
+            "losses": 9,
+            "ci95": [
+              2.242311,
+              3.087844
+            ],
+            "vs_baseline": 1.324832,
+            "negative": 0,
+            "unit": "triệu đồng quy đổi / năm",
+            "profit_delta_aggregate": -6.892471,
+            "cvar_delta_aggregate": -21.238997
+          },
+          "shift": {
+            "n": 100,
+            "mean": 3.170804,
+            "wins": 98,
+            "ties": 0,
+            "losses": 2,
+            "ci95": [
+              2.799535,
+              3.542074
+            ],
+            "vs_baseline": 0.383527,
+            "negative": 0,
+            "unit": "triệu đồng quy đổi / năm",
+            "profit_delta_aggregate": -6.909541,
+            "cvar_delta_aggregate": -22.400767
+          }
+        },
+        "queueing": {
+          "different_input_hash": 100,
+          "base": {
+            "n": 100,
+            "mean": -1.8,
+            "wins": 29,
+            "ties": 8,
+            "losses": 63,
+            "ci95": [
+              -2.540817,
+              -1.059183
+            ],
+            "vs_baseline": 140.86,
+            "negative": 0,
+            "unit": "hồ sơ đúng hạn/ngày"
+          },
+          "shift": {
+            "n": 100,
+            "mean": 310.48,
+            "wins": 100,
+            "ties": 0,
+            "losses": 0,
+            "ci95": [
+              296.318967,
+              324.641033
+            ],
+            "vs_baseline": 5.42,
+            "negative": 0,
+            "unit": "hồ sơ đúng hạn/ngày",
+            "on_time_aggregate": {
+              "baseline": 735.29,
+              "candidate": 740.71,
+              "reference": 430.23,
+              "adaptive_edf": 741.84
+            },
+            "vs_edf_aggregate": -1.13,
+            "long_wait_delta_aggregate": -2.37
+          }
+        },
+        "retention": {
+          "different_input_hash": 0,
+          "base": {
+            "n": 100,
+            "mean": 120.674809,
+            "wins": 73,
+            "ties": 0,
+            "losses": 27,
+            "ci95": [
+              78.039809,
+              163.309808
+            ],
+            "vs_baseline": 16666.777194,
+            "negative": 0,
+            "unit": "nghìn đồng/90 ngày"
+          },
+          "shift": {
+            "n": 100,
+            "mean": 31.75347,
+            "wins": 52,
+            "ties": 0,
+            "losses": 48,
+            "ci95": [
+              -38.224696,
+              101.731635
+            ],
+            "vs_baseline": 9038.38288,
+            "negative": 99,
+            "unit": "nghìn đồng/90 ngày"
+          }
+        },
+        "inventory": {
+          "different_input_hash": 0,
+          "base": {
+            "n": 100,
+            "mean": 1128.62,
+            "wins": 97,
+            "ties": 0,
+            "losses": 3,
+            "ci95": [
+              1009.666935,
+              1247.573065
+            ],
+            "vs_baseline": 2963.68,
+            "negative": 100,
+            "unit": "nghìn đồng / 14 ngày"
+          },
+          "shift": {
+            "n": 100,
+            "mean": -899.77,
+            "wins": 1,
+            "ties": 0,
+            "losses": 99,
+            "ci95": [
+              -957.536077,
+              -842.003923
+            ],
+            "vs_baseline": -3867.12,
+            "negative": 100,
+            "unit": "nghìn đồng / 14 ngày"
+          }
+        },
+        "coordination": {
+          "different_input_hash": 100,
+          "base": {
+            "n": 100,
+            "mean": 0.031777,
+            "wins": 60,
+            "ties": 1,
+            "losses": 39,
+            "ci95": [
+              -2.709175,
+              2.77273
+            ],
+            "vs_baseline": 413.756915,
+            "negative": 0,
+            "unit": "nghìn đồng / 30 ngày"
+          },
+          "shift": {
+            "n": 100,
+            "mean": 7.202411,
+            "wins": 68,
+            "ties": 0,
+            "losses": 32,
+            "ci95": [
+              4.057752,
+              10.34707
+            ],
+            "vs_baseline": 727.295941,
+            "negative": 0,
+            "unit": "nghìn đồng / 30 ngày"
+          }
+        },
+        "holm_p": {
+          "inventory": 1.04825577e-33,
+          "portfolio": 2.125314e-21,
+          "retention": 7.16718627e-07,
+          "queueing": 1.5493669e-05,
+          "capital": 0.0626713047,
+          "coordination": 0.981693326
+        }
+      }
+    },
+    "v2_1_adaptive": {
+      "seeds": 500,
+      "cases": 1500,
+      "scores_in_csv": 8700,
+      "old_deposits": {
+        "discarded": 186,
+        "reported_gap": 0,
+        "feasible_improvement_k": 4058.182699,
+        "diagnostic_improvement_k": 5666.699079
+      },
+      "studies": {
+        "pricing": {
+          "unit": "nghìn đồng / 12 tháng",
+          "primary": {
+            "n": 100,
+            "mean": -594.382868,
+            "wins": 34,
+            "ties": 1,
+            "losses": 65,
+            "ci95": [
+              -1110.630141,
+              -78.135596
+            ]
+          },
+          "worst": {
+            "n": 100,
+            "mean": 1857.37366,
+            "wins": 79,
+            "ties": 1,
+            "losses": 20,
+            "ci95": [
+              1169.813476,
+              2544.933843
+            ]
+          },
+          "smallest_seed": 383948725,
+          "base": {
+            "mean": -454.344258,
+            "negative": [
+              0,
+              0
+            ]
+          },
+          "shift": {
+            "mean": 1857.37366,
+            "negative": [
+              100,
+              99
+            ]
+          },
+          "reversal": {
+            "mean": -3186.178006,
+            "negative": [
+              0,
+              0
+            ]
+          }
+        },
+        "deposits": {
+          "unit": "nghìn đồng / toàn kỳ hạn",
+          "primary": {
+            "n": 100,
+            "mean": 6625.055112,
+            "wins": 98,
+            "ties": 0,
+            "losses": 2,
+            "ci95": [
+              5942.444345,
+              7307.665878
+            ]
+          },
+          "worst": {
+            "n": 100,
+            "mean": 15040.289547,
+            "wins": 100,
+            "ties": 0,
+            "losses": 0,
+            "ci95": [
+              14010.206291,
+              16070.372802
+            ]
+          },
+          "smallest_seed": 776786867,
+          "base": {
+            "mean": 3247.880753,
+            "negative": [
+              0,
+              0
+            ]
+          },
+          "shift": {
+            "mean": 1586.995035,
+            "negative": [
+              13,
+              12
+            ]
+          },
+          "reversal": {
+            "mean": 15040.289547,
+            "negative": [
+              35,
+              96
+            ]
+          }
+        },
+        "reserves": {
+          "unit": "nghìn đồng / 12 tháng",
+          "primary": {
+            "n": 100,
+            "mean": 257.348158,
+            "wins": 65,
+            "ties": 0,
+            "losses": 35,
+            "ci95": [
+              140.601374,
+              374.094941
+            ]
+          },
+          "worst": {
+            "n": 100,
+            "mean": -376.719556,
+            "wins": 0,
+            "ties": 0,
+            "losses": 100,
+            "ci95": [
+              -411.460045,
+              -341.979067
+            ]
+          },
+          "smallest_seed": 810547523,
+          "base": {
+            "mean": -556.279021,
+            "negative": [
+              0,
+              0
+            ]
+          },
+          "shift": {
+            "mean": 1705.043049,
+            "negative": [
+              0,
+              0
+            ],
+            "candidate_breaches_aggregate": 43,
+            "reference_breaches_aggregate": 76,
+            "fixed_10_breaches_aggregate": 13
+          },
+          "reversal": {
+            "mean": -376.719556,
+            "negative": [
+              0,
+              0
+            ]
+          }
+        },
+        "shifts": {
+          "unit": "hồ sơ đúng hạn tương đương/ngày",
+          "primary": {
+            "n": 100,
+            "mean": 27.502267,
+            "wins": 98,
+            "ties": 0,
+            "losses": 2,
+            "ci95": [
+              23.733737,
+              31.270796
+            ]
+          },
+          "worst": {
+            "n": 100,
+            "mean": 107.3476,
+            "wins": 99,
+            "ties": 0,
+            "losses": 1,
+            "ci95": [
+              98.27204,
+              116.42316
+            ]
+          },
+          "smallest_seed": 365627449,
+          "base": {
+            "mean": 1.1731,
+            "negative": [
+              0,
+              0
+            ]
+          },
+          "shift": {
+            "mean": -26.0701,
+            "negative": [
+              0,
+              0
+            ]
+          },
+          "reversal": {
+            "mean": 107.4038,
+            "negative": [
+              0,
+              0
+            ]
+          }
+        },
+        "refill": {
+          "unit": "nghìn đồng / 14 ngày",
+          "primary": {
+            "n": 100,
+            "mean": 9075.77,
+            "wins": 100,
+            "ties": 0,
+            "losses": 0,
+            "ci95": [
+              8862.039229,
+              9289.500771
+            ]
+          },
+          "worst": {
+            "n": 100,
+            "mean": 7744.77,
+            "wins": 98,
+            "ties": 0,
+            "losses": 2,
+            "ci95": [
+              7065.302357,
+              8424.237643
+            ]
+          },
+          "smallest_seed": 1237201044,
+          "base": {
+            "mean": 2448.15,
+            "negative": [
+              100,
+              100
+            ]
+          },
+          "shift": {
+            "mean": 17034.39,
+            "negative": [
+              100,
+              100
+            ]
+          },
+          "reversal": {
+            "mean": 7744.77,
+            "negative": [
+              100,
+              100
+            ]
+          }
+        },
+        "holm_p": {
+          "refill": 2.85901175e-93,
+          "deposits": 1.19340093e-34,
+          "shifts": 1.03489709e-25,
+          "reserves": 6.04478798e-05,
+          "pricing": 0.024474845
+        }
+      }
+    },
+    "v2_2_dispatch": {
+      "seeds": 100,
+      "cases": 400,
+      "scores_in_csv": 2400,
+      "unit": "đồng / danh mục 1.000 khách trong 30 ngày",
+      "primary": {
+        "n": 100,
+        "mean": 6995.5675,
+        "wins": 70,
+        "ties": 0,
+        "losses": 30,
+        "ci95": [
+          3274.725178,
+          10716.409822
+        ]
+      },
+      "p": 0.000318762236,
+      "fee_saved": 10556.875,
+      "median": 6853.375,
+      "p10": -11773.6,
+      "references": {
+        "protect": 43,
+        "rebuild": 357
+      },
+      "initial_loss": -3561.3075,
+      "double": 17552.4425,
+      "break_even_pct": 33.73448582,
+      "reversals": 138,
+      "scenarios": {
+        "absence": {
+          "delta": 1516.04,
+          "forecast": 1416.69,
+          "reversals": 27,
+          "p10": -7463.1,
+          "reached_bound": 4,
+          "free": -107.96,
+          "double": 3140.04
+        },
+        "withdrawals": {
+          "delta": -762.4,
+          "forecast": 1480.81,
+          "reversals": 47,
+          "p10": -10577.1,
+          "reached_bound": 0,
+          "free": -2562.4,
+          "double": 1037.6
+        },
+        "contraction": {
+          "delta": 16685.4,
+          "forecast": 16044.25,
+          "reversals": 29,
+          "p10": -27302.1,
+          "reached_bound": 0,
+          "free": -7711.6,
+          "double": 41082.4
+        },
+        "combined": {
+          "delta": 10543.23,
+          "forecast": 10160.69,
+          "reversals": 35,
+          "p10": -30683.9,
+          "reached_bound": 1,
+          "free": -3863.27,
+          "double": 24949.73
+        }
+      }
+    },
+    "development_example": {
+      "seed": 3701,
+      "blocked": 60,
+      "prior": 335,
+      "removed": 16,
+      "forecast_delta_vnd": 8422,
+      "realized_delta_vnd": -7277,
+      "reference": "rebuild",
+      "distance_to_bound": 48
+    },
+    "retrospective": {
+      "P05": {
+        "base_vs_rolling": {
+          "n": 100,
+          "mean": 0.09,
+          "wins": 27,
+          "ties": 51,
+          "losses": 22,
+          "ci95": [
+            -0.072244,
+            0.252244
+          ]
+        },
+        "regular_counts_checked": 400
+      },
+      "P11": {
+        "filtered_cells": 18162,
+        "filtered_k": 40837750,
+        "old_gap": {
+          "n": 100,
+          "mean": -281.850555,
+          "wins": 25,
+          "ties": 0,
+          "losses": 75,
+          "ci95": [
+            -351.460875,
+            -212.240235
+          ]
+        },
+        "new_gap": {
+          "n": 100,
+          "mean": -289.598174,
+          "wins": 19,
+          "ties": 0,
+          "losses": 81,
+          "ci95": [
+            -359.966087,
+            -219.230262
+          ]
+        }
+      },
+      "P06": {
+        "legacy": {
+          "mean_vnd": -4773157.133333,
+          "worst3_loss_vnd": 16478959.666667,
+          "wins": 2,
+          "ties": 3,
+          "losses": 25
+        },
+        "candidate": {
+          "mean_vnd": -199274.466667,
+          "worst3_loss_vnd": 497914.666667,
+          "wins": 1,
+          "ties": 3,
+          "losses": 26
+        }
+      },
+      "P12": {
+        "cells": 1482,
+        "corrected": 27,
+        "fixed_benefit_sd_across_seeds": 85.43936,
+        "seeds": 30,
+        "repeats_per_seed": 10000,
+        "edge": {
+          "bands": {
+            "false_alarms": 12208,
+            "pct": 4.06933333
+          },
+          "guard": {
+            "false_alarms": 45591,
+            "pct": 15.197
+          }
+        }
+      }
+    },
+    "operations": {
+      "archived_checks": 360,
+      "source": "commercial/operations/REPORT.md"
+    },
+    "office": {
+      "word": 4,
+      "powerpoint": 4,
+      "notices_in_slides": 63
+    },
+    "text_checks": [
+      "FINAL.md",
+      "evidence/REPORT.md",
+      "adaptive/REPORT.md",
+      "dispatch/evidence/REPORT.md",
+      "research/ERRATA.md",
+      "README.md",
+      "desk/README.md"
+    ]
+  },
+  "examples": {
+    "consent_3701": {
+      "already_without_consent": 8,
+      "previously_consented": 52,
+      "previously_consented_unscheduled": 36
+    },
+    "deposits_rejected": {
+      "reference_k": 56190.620826,
+      "challenger_k": 60248.803525,
+      "nominal_gain_k": 4058.182699,
+      "eligible": 1544
+    },
+    "journey_6101": {
+      "before": 0,
+      "after": 1
+    },
+    "operations_3401": {
+      "clean": {
+        "status": "READY",
+        "visits": 850,
+        "demand_minutes": 20270,
+        "capacity_minutes": 23460,
+        "started": 662,
+        "missing_start": 188
+      },
+      "dirty": {
+        "status": "BLOCK_DATA",
+        "visits": 850
+      },
+      "overload": {
+        "status": "BLOCK_LOAD",
+        "visits": 811,
+        "demand_minutes": 20270,
+        "capacity_minutes": 11730,
+        "started": 434,
+        "missing_start": 377
+      }
+    }
+  }
+}

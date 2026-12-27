@@ -8,7 +8,7 @@ Mô phỏng độc lập • dữ liệu giả lập • chưa được VietinBa
 
 Dừng ở trang 4. Mời người nghe chọn một trong hai lịch hoặc tạm dừng và ghi lý do trước khi sang trang 5. Nếu dùng [Bàn điều phối](../../../desk/README.md), chọn danh mục 3701 và biến động **Kết hợp**. Bản trình chiếu có sẵn các trang sau nên thao tác dừng chỉ phục vụ giảng dạy. Chính ứng dụng mới tách việc xem kết quả khỏi thao tác lựa chọn.
 
-- Trang 2–5 phân biệt chi phí đổi lịch, khoản giữ chỗ và tiền thực chi. Ca 3701 dùng để diễn tập và nằm ngoài tập 100 danh mục.
+- Trang 2–5 phân biệt chi phí đổi lịch, khoản giữ chỗ và tiền thực chi. Ca 3701 dùng để diễn tập và nằm ngoài tập 100 danh mục. Danh sách chặn gồm 60 mã chọn từ toàn bộ 1.000 khách. Có 52 khách từng đồng ý liên hệ và 8 khách chưa đồng ý. Trong 52 khách từng đồng ý, 16 người có lịch nên buộc hủy, 36 người ngoài lịch. Tổng số mã ngoài lịch là 44. Xem [quy tắc chọn](../../../dispatch/PROTOCOL.md) và [bộ sinh](../../../dispatch/market.py).
 - Trang 6–9 dùng ví dụ hai khách để chứng minh tối ưu rồi quay về ca lớn. Cận trên giới hạn điểm dự báo. Lịch còn cách cận 48 đồng chưa có chứng minh tối ưu tuyệt đối.
 - Trang 10–14 giải thích đơn vị mẫu, trường hợp thua và độ nhạy khi đổi phí trên lịch giữ nguyên. Trung bình dương không bảo đảm từng lịch có lợi.
 - Trang 15–16 phục vụ phản biện và trình bày năng lực cá nhân. Nêu rõ phần mình thực hiện, sự phụ thuộc vào mô hình chi phí và lý do có thể tạm dừng.
@@ -24,7 +24,7 @@ $env:OPENBLAS_NUM_THREADS = $env:OMP_NUM_THREADS = $env:MKL_NUM_THREADS = "1"
 .venv/Scripts/python.exe -B -X utf8 reports/dispatch/slides/verify.py
 ```
 
-Chương trình đọc lại hai tệp ví dụ của bàn điều phối, đếm thay đổi của sáu lịch, soát giới hạn và tính lại các khoản tiền. Với [bảng quan sát](../../../dispatch/evidence/observations.csv), chương trình kiểm SHA-256 sau khi chuẩn hóa CRLF về LF, kiểm đủ 2.400 dòng, chọn lại đối chứng từ điểm dự báo, gộp bốn tình huống mỗi danh mục rồi tính khoảng t. Chương trình mở lại PPTX để đối chiếu các số chính, cấu trúc ghi chú, bảng, biểu đồ và dữ liệu trong từng XLSX nhúng. Khi cung cấp thêm `content.json`, chương trình so cả văn bản ghi chú và mọi ô bảng với nội dung dự kiến.
+Chương trình tạo lại quyền liên hệ ban đầu từ danh mục 3701 và bốn danh sách chặn, kiểm các giao với lịch gốc, đọc lại hai tệp ví dụ của bàn điều phối, đếm thay đổi của sáu lịch, soát giới hạn và tính lại các khoản tiền. Với [bảng quan sát](../../../dispatch/evidence/observations.csv), chương trình kiểm SHA-256 sau khi chuẩn hóa CRLF về LF, kiểm đủ 2.400 dòng, chọn lại đối chứng từ điểm dự báo, gộp bốn tình huống mỗi danh mục rồi tính khoảng t. Chương trình mở lại PPTX để đối chiếu các số chính, cấu trúc ghi chú, bảng, biểu đồ và dữ liệu trong từng XLSX nhúng. Khi cung cấp thêm `content.json`, chương trình so cả văn bản ghi chú và mọi ô bảng với nội dung dự kiến.
 
 ## Dựng lại từ nguồn
 
@@ -45,6 +45,8 @@ New-Item -ItemType Junction -Path $link -Target $env:RUNTIME_NODE_MODULES -Error
 try {
     $entry = Join-Path $env:TMP_DIR 'build.mjs'
     Copy-Item -LiteralPath 'reports/dispatch/slides/build.mjs' -Destination $entry
+    & $env:RUNTIME_NODE --check $entry
+    if ($LASTEXITCODE) { throw 'Lỗi cú pháp' }
     & $env:RUNTIME_NODE $entry run01
     if ($LASTEXITCODE) { throw 'Lỗi dựng hoặc kiểm bố cục' }
     $qa = Join-Path $env:TMP_DIR 'run01'
@@ -59,7 +61,7 @@ try {
 }
 ```
 
-Xem lại `validation.json` và từng ảnh `slide-01.png` đến `slide-16.png` của lần dựng mới. Lần xuất lại có thể khác từng byte do metadata. So sánh số liệu, ghi chú và ảnh hiển thị. Bản đã giao có SHA-256 `2a3c570ed14626cbeb98dd21bd511938a107d8509c1438cfd3f403de01f548de`.
+Xem lại `validation.json` và từng ảnh `slide-01.png` đến `slide-16.png` của lần dựng mới. Lần xuất lại có thể khác từng byte do metadata. So sánh số liệu, ghi chú và ảnh hiển thị. Bản đã giao có SHA-256 `9b3e3af82706ebcfe94fde23089392867c09b8918842cdd47e02a3ce2ea20bef`.
 
 ## Phạm vi bằng chứng
 
@@ -69,4 +71,6 @@ Xem lại `validation.json` và từng ảnh `slide-01.png` đến `slide-16.png
 
 ## Kiểm tra trên Microsoft PowerPoint
 
-Bản có SHA-256 `2a3c570ed14626cbeb98dd21bd511938a107d8509c1438cfd3f403de01f548de` được mở và xuất 16 ảnh 1.600 × 900 trên PowerPoint 16.0. Kiểm trực quan cả 16 trang, đối chiếu 11 bảng và 3 biểu đồ gốc bằng giao diện Office. Không khung văn bản nào cao hơn khung chứa quá 3 điểm. Phép kiểm này không bảo đảm bố cục trên máy thiếu phông hoặc phần mềm khác.
+Đã mở lại bản giao bằng Microsoft PowerPoint 16.0 trên Windows và xem đủ 16 ảnh 1.280 × 720. So với bản trước, nội dung hiển thị thay đổi ở các trang 1, 2, 3, 8, 10, 12 và 16. Chín ảnh còn lại khớp từng byte. Ghi chú trang 15 làm rõ chi phí do hủy việc. Đã đối chiếu 11 bảng, 3 biểu đồ và các bảng tính nhúng. Trên bản sao, đã sửa ô đầu và ô cuối phần dữ liệu của cả 11 bảng, lưu rồi mở lại. Cả 22 ô giữ thay đổi. Bản giao không chứa dữ liệu thử.
+
+Mã kiểm trả 0 cho bản mới và loại bản cũ do diễn giải sai quyền liên hệ. Không phát hiện khung chữ có nội dung cao hơn khung quá 3 điểm hoặc nhãn bị cắt. Trình xem khác và máy thiếu phông có thể hiển thị khác.

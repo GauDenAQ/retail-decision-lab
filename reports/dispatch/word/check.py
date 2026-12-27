@@ -92,10 +92,15 @@ def check_text(doc):
     require(rows[1][-1] == ["Tính phí khi xếp","322","1.319.946","1.419.722","1.900",
                            "1.417.822"], "Selected plan")
     require(rows[2][1] == ["Đổi đề xuất","KH0007","P03, gọi NV02","P03, SMS","200"], "Channel")
+    require(rows[2][3] == ["Hủy bắt buộc","KH0156","P04, gọi NV01","Không có","0"], "Blocked example")
     require([r[-1] for r in rows[3]] == ["−3.378","−11.800","+8.422","+26.797","+45.874",
                                         "−7.277"], "Rehearsal arithmetic")
     require(rows[4][1][-1] == "2.900" and rows[4][2][-1] == "5.000", "Toy")
     require(rows[5][3][1:] == ["80%","1","6%","100"], "Combined change")
+    require(doc.tables[5].rows[0].cells[3].text == "Bị chặn" and
+            rows[5][1][1:] == ["100%","0","10%","100"], "Blocked denominator")
+    require(all(rows[page][row][0] == "Chặn liên hệ" for page,row in ((5,1),(6,1),(7,0))),
+            "Scenario label")
     require([int(r[-1]) for r in rows[6]] == [27,47,29,35], "Reversals")
     require(rows[7][0][1:] == ["−2.562,40","−762,40","+1.037,60"], "Zero crossing")
     for t in doc.tables:
@@ -103,6 +108,13 @@ def check_text(doc):
         require(all(row._tr.xpath("./w:trPr/w:cantSplit") for row in t.rows), "Split row")
         require(abs(sum(c.width.inches for c in t.columns)-6.5) < .002, "Width mismatch")
     text = " ".join(p.text for p in doc.paragraphs)
+    for token in ("60 mã bị chặn liên hệ. Trong số này, 52 khách đã đồng ý từ đầu và 8 khách chưa đồng ý",
+                  "Trong 60 mã bị chặn, chỉ 16 mã có lịch phải hủy",
+                  "44 mã không có lịch cũ, gồm 36 khách đã đồng ý từ đầu và 8 khách chưa đồng ý",
+                  "Tỷ lệ bị chặn tính trên cả danh mục, kể cả khách chưa đồng ý từ đầu"):
+        require(token in text, "Consent text")
+    full = text + " " + " ".join(c.text for t in doc.tables for row in t.rows for c in row.cells)
+    require(not re.search(r"rút (?:quyền|đồng ý)", full, re.I), "Misleading withdrawal claim")
     for token in ("+3.274,73", "+10.716,41", "0,0003188", "138/400", "33,73%",
                   "100 danh mục", "Python 3.10", "FEASIBLE", "5/400", "48 đồng", "NV07",
                   "6.141,67", "7.641,02", "Tạm dừng", "Bàn điều phối", "−210.886"):
@@ -137,7 +149,7 @@ def check_render(path, doc, digest):
         for row in t.rows:
             for cell in row.cells:
                 require(normalize(cell.text) in cells[i], ("Cell",i+1,cell.text))
-    for token in ("33","53","71","65","40","27","47","29","35","Thắng","Hòa","Thua"):
+    for token in ("33","53","71","65","40","27","47","29","35","Thắng","Hòa","Thua","Chặn liên hệ"):
         require(token in pages[6], ("Chart 1",token))
     for token in ("-3561","1717","6996","12274","17552"):
         require(token in pages[7], ("Chart 2",token))
