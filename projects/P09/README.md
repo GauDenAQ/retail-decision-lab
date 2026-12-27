@@ -2,6 +2,8 @@
 
 Mô phỏng độc lập • dữ liệu giả lập • chưa được VietinBank xác nhận
 
+**[Tự phản biện · Giải phóng nhân viên có đồng nghĩa đã xử lý xong?](../../training/defense/questions.md#p09)**
+
 Chạy `.\.venv\Scripts\python.exe lab.py run P09 --profile small --seed 42`.
 
 ## Kiến thức cần biết

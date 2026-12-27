@@ -67,12 +67,14 @@ Node đọc thành viên từ chính tệp nén đã qua kiểm dấu. Bộ th�
 
 ## Đối chiếu gói đã dựng
 
-Bảng dưới ghi nhận kết quả kiểm cục bộ trên nguồn dữ liệu phiên bản `56557ef` với ghi chú kiểm định riêng P07, Python 3.10.7, zlib 1.2.12 và Node 24.11.1. Cả hai lệnh tạo, kiểm lại và hai lượt kiểm Node đều trả mã 0. Python chạy 10 phép thử. Bản sáu chuyên đề có 7 kiểm thử Node, bản năm chuyên đề có 6.
+Bảng dưới ghi nhận kết quả kiểm cục bộ sau khi phân biệt tiền khách rút được với tiền nạp vào máy trên P13, kèm ghi chú kiểm định riêng P07, Python 3.10.7, zlib 1.2.12 và Node 24.11.1. Cả hai lệnh tạo, kiểm lại và hai lượt kiểm Node đều trả mã 0. Python chạy 10 phép thử. Bản sáu chuyên đề có 7 kiểm thử Node, bản năm chuyên đề có 6.
 
 | Bản | Tệp | Trang HTML | Số byte | SHA-256 của ZIP |
 |---|---:|---:|---:|---|
-| 6 chuyên đề | 93 | 19 | 4.583.371 | `1e2aa1e7164135522ea0aca5e394f813253983be887c832df25bdfa8ea96337b` |
-| 5 chuyên đề | 91 | 18 | 4.531.700 | `ead5888bae9424d4f07b7d1bfc0482cbf0409eeab062316ecc32558b786b3557` |
+| 6 chuyên đề | 93 | 19 | 4.583.401 | `3b2964fc67b5c72282ec9a6c5a6a33d1bbf1bfe3e070df2eff9dab923b67ee6f` |
+| 5 chuyên đề | 91 | 18 | 4.531.731 | `4725bc952b337ce15223ad468a659107e1abfa26c09e8fec8ddc87cd0d314862` |
+
+Để kiểm bản gốc của đợt phát hành trước, dùng [nguồn và bảng dấu tại v2.11.0](https://github.com/GauDenAQ/retail-decision-lab/tree/v2.11.0/tools/portable_studies). Hai bản giữ nguyên số liệu P13, cách ghi nhãn khác nhau.
 
 Để đối chiếu trước khi mở trên Windows, dùng `Get-FileHash -Algorithm SHA256 -LiteralPath .cache/Chuyen-de-01.zip`. Trên macOS dùng `shasum -a 256 .cache/Chuyen-de-01.zip`. So với dấu được chuyển qua kênh tin cậy. Danh sách dấu nằm trong chính ZIP giúp phát hiện lỗi sao chép, chưa chứng minh nguồn phát hành.
 
@@ -80,8 +82,8 @@ Bộ dựng dùng thứ tự tệp cố định, thời điểm 1980-01-01 và n
 
 | Bản có ghi chú P07 | SHA-256 của `SHA256SUMS.txt` |
 |---|---|
-| 6 chuyên đề | `1d73119fa2da3353908da1b37f4f964a550027e475e9618b4eabeaa2ba59baaa` |
-| 5 chuyên đề | `72e2a195006dbf7323c3060da7f46f927d762f9ebd4be55713ba37db147a980a` |
+| 6 chuyên đề | `efae1d78b26d7a0eab3233e3d41348a2acdcb8730f0ffa15a280a580da3b432c` |
+| 5 chuyên đề | `4f190c89a90cce1bdf3d73f007f72cc4a53d3bb4106b3ce0df2e91ffbf47bd32` |
 
 
 ## Cấu trúc và cập nhật

@@ -7,6 +7,8 @@
 
 Mô phỏng độc lập • dữ liệu giả lập • chưa được VietinBank xác nhận
 
+**[Bài tự chấm · Gói mới và phí gói cũ](../../training/labs/p02/README.md)**
+
 ## Kiến thức cần biết
 
 Nhóm sản phẩm chốt danh mục ngay trước tháng đầu. Khách chọn đúng một phương án cho cả kỳ 12 tháng, có thể giữ gói hiện tại, dùng dịch vụ lẻ hoặc ngừng dùng. Nhà thiết kế chào hai bậc gói đầu và có thể thêm bậc thứ ba. Mỗi bậc chỉ có một mức phí, một ngưỡng số dư để miễn phí và một mức quyền lợi, áp dụng chung. Mục tiêu là lãi đóng góp tăng thêm, đơn vị nghìn đồng trong 12 tháng. Các phương án đối chứng dùng biểu cố định và tối ưu riêng từng gói rồi ghép. Mọi tham số là giả định. Tham khảo [bản đồ nguồn, P02](../../RESEARCH.md) và các mã PACK, JOB26, MNL, COST.

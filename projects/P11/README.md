@@ -7,6 +7,8 @@
 
 Mô phỏng độc lập • dữ liệu giả lập • chưa được VietinBank xác nhận
 
+**[Tự phản biện · Giá phụ của quỹ có đo được lợi ích khi cấp thêm tiền?](../../training/defense/questions.md#p11)**
+
 ## Kiến thức cần biết
 
 Nhóm thanh toán cam kết quỹ ngay đầu chương trình 90 ngày. Mỗi hộ có một người đại diện đã đồng ý và chưa bị liên hệ hai lần trong kỳ gần nhất. Có thể không hỗ trợ hoặc chọn gói QR, gói QR kèm đối soát hóa đơn, trong một, hai hoặc ba kỳ 15 ngày. Quỹ giới hạn toàn bộ chi phí đã cam kết, kể cả hỗ trợ không tạo thêm hoạt động. Mục tiêu là lãi dự kiến từ dòng tiền ngoài ngân hàng cộng giá trị nguồn vốn theo số dư cuối ngày, trừ hỗ trợ. Đơn vị nghìn đồng. So sánh ưu đãi QR đại trà và xếp theo lãi trên mỗi đơn vị chi phí. Không biến tiền chuyển nội bộ thành số dư mới. Xem [AR25, UP và COST](../../RESEARCH.md).

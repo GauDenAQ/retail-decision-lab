@@ -4,7 +4,7 @@ Mô phỏng độc lập • dữ liệu giả lập • chưa được VietinBa
 
 Mỗi tuần có một sản phẩm nộp được vào Git. Làm trên nhánh cá nhân, ghi phiên bản Python, lệnh, hạt, cấu hình và cách phát hiện một kết luận sai. Chạy từ gốc kho tin cậy sau [bước cài đặt](../README.md). Lệnh `grade --own-code` chạy Python của chính bạn trên máy. Khi nhận bài từ người khác, chỉ dùng `check` trong kho của mình và đọc mã dưới dạng văn bản.
 
-**Tự chấm từng kỹ năng.** [Định giá, rủi ro và phân công](labs/README.md) cùng [đánh giá chính sách P10](impact/README.md) yêu cầu ít nhất 80/100 và qua các điều kiện bắt buộc của từng bài. Mốc 75/100 phía dưới dành riêng cho hồ sơ tổng kết bốn tuần.
+**Tự chấm từng kỹ năng.** Chọn [P02 biểu phí](labs/p02/README.md), [P03 tiền gửi](labs/p03/README.md), [P04 hạn mức](labs/p04/README.md), [P07 phân công](labs/p07/README.md) hoặc [P10 đánh giá chính sách](impact/README.md). Các bài này yêu cầu ít nhất 80/100 và qua các điều kiện bắt buộc của từng bài. Xem [cách nộp một tệp quyết định](labs/README.md) cho bốn bài đầu. Mốc 75/100 phía dưới dành riêng cho hồ sơ tổng kết bốn tuần.
 
 **Luyện một lượt trong 10 phút.** [Chọn một trong 12 đề](https://gaudenaq.github.io/retail-decision-lab/practice/), thử [bản in](../reports/practice/word/Defense_Workbook.docx) hoặc [bộ trình chiếu](../reports/practice/slides/Defense_Brief.pptx). Dùng [quy tắc mở phiếu và chấm lập luận](defense/README.md) khi đổi vai. Muốn bắt đầu từ sổ thu chi, làm [bài P02](labs/p02/README.md) trước.
 
@@ -12,13 +12,22 @@ Mỗi tuần có một sản phẩm nộp được vào Git. Làm trên nhánh c
 
 Đọc [đề hai kênh](starter/README.md). Với mỗi khách, ghi giá trị khi gọi, nhắn và không liên hệ. Thử hai chiến lược là gọi người có lợi ích lớn nhất và gọi người mất nhiều nhất nếu phải chuyển sang nhắn. Hãy tìm ví dụ chiến lược thứ hai cũng sai khi thiếu cả hai kênh.
 
-Tạo [bài làm riêng và biên nhận](submission/README.md) ở ngoài `runs/`. Dùng tên thư mục mới. Ví dụ dưới đây dùng PowerShell. Nếu dùng bộ cài Windows, thay dòng đầu bằng `$py = ".\.local\win313\python.exe"`.
+Tạo [bài làm riêng và biên nhận](submission/README.md) ở ngoài `runs/`. Dùng tên thư mục mới. Nếu dùng bộ cài Windows, thay dòng đầu bằng `$py = ".\.local\win313\python.exe"`. Chạy trọn từng khối PowerShell để đọc đúng đường dẫn tiếng Việt. Khối `finally` khôi phục bảng mã cũ sau khi đọc JSON.
 
 ```powershell
 $py = ".\.venv\Scripts\python.exe"
 $work = "Bài tự làm/P01"
-$job = & $py -B -X utf8 -m training.submission new $work | ConvertFrom-Json
-if ($LASTEXITCODE -ne 0) { throw "Chưa tạo được bài mới" }
+$prior = [Console]::OutputEncoding
+try {
+    [Console]::OutputEncoding = [Text.UTF8Encoding]::new($false)
+    $job = & $py -B -X utf8 -m training.submission new $work | ConvertFrom-Json -ErrorAction Stop
+    if ($LASTEXITCODE -ne 0) { throw "Chưa tạo được bài mới" }
+    if (!(Test-Path -LiteralPath $job.edit) -or !(Test-Path -LiteralPath $job.tests)) {
+        throw "Không tìm thấy hai tệp của bài vừa tạo"
+    }
+} finally {
+    [Console]::OutputEncoding = $prior
+}
 $job | Format-List
 ```
 
@@ -26,15 +35,25 @@ Giữ riêng mã `$job.id`. Kiểm đường dẫn `edit`, tự viết `assign` 
 
 ```powershell
 $proof = "Hồ sơ nộp/P01 lần 1"
-$r = & $py -B -X utf8 -m training.submission grade $work --id $job.id --own-code --out $proof | ConvertFrom-Json
-if ($LASTEXITCODE -notin 0,1) { throw "Chưa tạo được biên nhận" }
+$prior = [Console]::OutputEncoding
+try {
+    [Console]::OutputEncoding = [Text.UTF8Encoding]::new($false)
+    $r = & $py -B -X utf8 -m training.submission grade $work --id $job.id --own-code --out $proof | ConvertFrom-Json -ErrorAction Stop
+    $code = $LASTEXITCODE
+    if ($code -notin 0,1) { throw "Chưa tạo được biên nhận" }
+    if ($r.graded -ne $job.edit -or !(Test-Path -LiteralPath $r.packet -PathType Container)) {
+        throw "Kiểm lại bài đã chấm và thư mục biên nhận"
+    }
+} finally {
+    [Console]::OutputEncoding = $prior
+}
 $r | Format-List
 & $py -B -X utf8 -m training.submission check $proof --id $job.id --seal $r.seal --source $work
 if ($LASTEXITCODE -notin 0,1) { throw "Cần kiểm lại đường dẫn và dấu của bài" }
 & $py -B -X utf8 lab.py run P01 --profile small --seed 42
 ```
 
-Giữ `$r.seal` riêng với bản chụp, kể cả lần chưa đạt. Chép lại đúng thư mục `runs/…` lệnh cuối vừa in. Trong thư mục con `P01`, đối chiếu một quyết định được chọn và một đề nghị bị loại trong `metrics.json` với dữ liệu đầu vào. Nộp bản chụp sáu tệp cùng một trang giải thích khác biệt giữa dự báo và kết quả chấm. Giữ trang giải thích ở bên cạnh thư mục sáu tệp.
+Giữ `$r.seal` riêng với bản chụp, kể cả lần chưa đạt. Chép lại đúng thư mục `runs/…` lệnh cuối vừa in. Trong thư mục con `P01`, đối chiếu một đề xuất được chọn và lý do một hồ sơ bị loại trong `metrics.json` với dữ liệu đầu vào. Ở cỡ small, hạt 42, hồ sơ 4 bị lọc trước khi chấm do thiếu đồng ý tiếp thị. Nộp bản chụp sáu tệp cùng một trang giải thích khác biệt giữa dự báo và kết quả chấm. Giữ trang giải thích ở bên cạnh thư mục sáu tệp.
 
 Lệnh cũ `python lab.py exercise P01 --new` vẫn tạo bản nháp trong `runs/`, nơi Git bỏ qua. Nếu đã làm tại đó, chuyển phần hàm tự viết sang thư mục mới và thêm ca thử của mình. `tests/test_training.py` chỉ kiểm bản trắng với đáp án mẫu.
 
@@ -66,18 +85,25 @@ python lab.py run P10 --profile small --seed 42 --set shock=-0.8
 python lab.py benchmark P01 --profile standard --seed 42
 ```
 
-Kiểm khóa ghép và mốc biết thông tin theo [từ điển](../docs/DATA.md). Tự tính Brier trên ba ví dụ, giải thích tại sao giảm Brier chưa đảm bảo hiệu chỉnh từng nhóm tốt hơn. Lập bảng chênh lệch theo cặp, so cả đối chứng tham lam của P01 và ghi trường hợp nhỏ nhất. Vẽ thời gian theo quy mô từ [phép đo](../reports/loads.json), ghi rõ phần khởi động và giới hạn RAM. Không nhân một seed lên quy mô ngân hàng.
+Kiểm khóa ghép và mốc biết thông tin theo [từ điển](../docs/DATA.md). Cho ba xác suất dự báo 0,2, 0,5 và 0,9 với nhãn quan sát lần lượt là 0, 1 và 1. Tự tính điểm Brier bằng trung bình bình phương sai số. Vì sao điểm Brier thấp hơn chưa bảo đảm xác suất dự báo sát tỷ lệ quan sát hơn trong từng nhóm? So với các chỉ số trong tệp `P10/calibration.json` mà lệnh `learn` vừa in đường dẫn.
+
+Ở P01, lệnh `benchmark` in chênh lệch với quy tắc ban đầu. Mở `series.json` của lượt vừa chạy, lấy `runs[*].scores`, lập thêm cột `solve − greedy` cho từng hạt. Ghi hạt có chênh lệch nhỏ nhất và đối chiếu với `paired.greedy.worst`. Vẽ thời gian theo quy mô từ [phép đo](../reports/loads.json), ghi rõ phần khởi động và giới hạn RAM. Không suy rộng từ một hạt sang quy mô ngân hàng.
 
 ## Tuần 4 · Liên thông và bảo vệ
 
+Với [bài P12](../projects/P12/README.md), hãy ghi riêng chi phí bình quân và số tiền cần dành sẵn nếu thử đủ cả hai đợt. Sau đó tự trả lời [Chi bình quân có đủ để quyết định mở thử?](defense/questions.md#p12) trước khi đọc lời giải.
+
 ```sh
 python lab.py integrated --profile small --seed 42
+python lab.py integrated --profile small --seed 43
 python lab.py integrated --profile small --seed 43 --set budget_each=0.95
 python lab.py integrated --profile small --seed 42 --set staff_pct=0
 python -m pytest -q tests/test_integrated_campaign.py
 ```
 
-Tách tác động ngân sách bằng lần thứ tư với seed 43 và ngân sách mặc định. Theo dõi một khách từ điều kiện hợp lệ đến lịch phục vụ. Giải thích cách xử lý một đề xuất bị từ chối, phí liên hệ và giới hạn số vòng. Bảo vệ trong 10 phút theo [kịch bản](../commercial/DEMO.md) rồi trình bày một trường hợp nên dừng. Nộp bản ghi kiểm thử, sơ đồ dòng dữ liệu, một đề xuất thử nghiệm giới hạn và bảng giá ba kịch bản.
+So hai lượt cùng hạt 43 để đo thay đổi khi giảm quỹ. So hai lượt cùng hạt 42 để xem tác động khi mất toàn bộ chuyên viên. So hai lượt mặc định để thấy biến động giữa các quần thể giả lập. Theo dõi một khách từ điều kiện hợp lệ đến lịch phục vụ. Giải thích cách xử lý một đề xuất bị từ chối, phí liên hệ và giới hạn số vòng.
+
+Bảo vệ trong 10 phút theo [kịch bản](../commercial/DEMO.md) rồi trình bày một trường hợp nên dừng. Nộp bản ghi kiểm thử, sơ đồ dòng dữ liệu, [đề xuất thử nghiệm giới hạn](../commercial/README.md) và [bảng giá ba kịch bản](../commercial/COSTS.md).
 
 ## Chấm trên 100 điểm
 

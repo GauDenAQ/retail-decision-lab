@@ -7,6 +7,8 @@ python -m pytest projects/P14 -q
 
 Mô phỏng độc lập • dữ liệu giả lập • chưa được VietinBank xác nhận
 
+**[Tự phản biện · Bốn ghế cho bốn người có chắc đủ?](../../training/defense/questions.md#p14)**
+
 ## Kiến thức cần biết
 
 Trước một ngày phục vụ, nhóm vận hành chọn đúng số điểm được duyệt và quyết định đặt trước chỗ cho ai. Có thể để khách chưa có chỗ. Không vượt số suất của bất cứ điểm nào, quãng đường một chiều không vượt giới hạn và ít nhất một tỷ lệ đã chốt của khách vùng xa phải có chỗ. Mục tiêu kế hoạch là bố trí nhiều chỗ nhất, rồi rút ngắn tổng đường đi. Khi chấm, đo số khách có nhu cầu được phục vụ trong ngày. So với ưu tiên nơi đông khách và ưu tiên phủ nhiều khách khác nhau.

@@ -2,13 +2,13 @@
 
 [![Validation](https://github.com/GauDenAQ/retail-decision-lab/actions/workflows/validation.yml/badge.svg)](https://github.com/GauDenAQ/retail-decision-lab/actions/workflows/validation.yml)
 
-**[Mở phòng thực hành](https://gaudenaq.github.io/retail-decision-lab/) · [Tập bảo vệ](https://gaudenaq.github.io/retail-decision-lab/practice/) · [Đổi giả định](https://gaudenaq.github.io/retail-decision-lab/stress/) · [Lập lại lịch P01](https://gaudenaq.github.io/retail-decision-lab/scheduling/) · [Tra cứu 16 dự án](https://gaudenaq.github.io/retail-decision-lab/#projects) · [Tải dữ liệu](https://github.com/GauDenAQ/retail-decision-lab/releases/download/v2.4.0/portfolio-100.zip) · [Đọc sổ tay](GUIDE.md) · [English](#english)**
+**[Mở phòng thực hành](https://gaudenaq.github.io/retail-decision-lab/) · [Thử điểm hòa](https://gaudenaq.github.io/retail-decision-lab/replay/) · [Tập bảo vệ](https://gaudenaq.github.io/retail-decision-lab/practice/) · [Đổi giả định](https://gaudenaq.github.io/retail-decision-lab/stress/) · [Lập lại lịch P01](https://gaudenaq.github.io/retail-decision-lab/scheduling/) · [Tra cứu 16 dự án](https://gaudenaq.github.io/retail-decision-lab/#projects) · [Tải dữ liệu](https://github.com/GauDenAQ/retail-decision-lab/releases/download/v2.4.0/portfolio-100.zip) · [Đọc sổ tay](GUIDE.md) · [English](#english)**
 
 Mở [P13](https://gaudenaq.github.io/retail-decision-lab/#evidence/P13/9001/baseline) và đổi lịch định kỳ sang lịch nạp có dự phòng. Cùng 180 máy ATM, cùng nhu cầu, cùng phương án đề xuất. Vì sao từ thắng cả năm lượt lại thành thua cả năm?
 
 [![So với lịch định kỳ, phương án tăng trung bình 4.383,4 nghìn đồng mỗi kỳ. So với lịch dự phòng, giảm 1.822,8 nghìn đồng.](publication/portal/atm.svg)](https://gaudenaq.github.io/retail-decision-lab/#evidence/P13/9001/buffered)
 
-Điểm bằng số đối của tổng chi phí. Ở hạt 9001, chi phí của ba lịch định kỳ, đề xuất và dự phòng lần lượt là 53.611, 48.557 và 47.668 nghìn đồng. So với lịch dự phòng, đề xuất tốn thêm **889 nghìn đồng**. [Đối chiếu từng lượt](reports/extended/P13.json) hoặc xem [mô hình tồn quỹ](projects/P13/README.md).
+Điểm bằng số đối của tổng chi phí. Ở cỡ chuẩn 180 máy, hạt 9001, chi phí của ba lịch định kỳ, đề xuất và dự phòng lần lượt là 53.611, 48.557 và 47.668 nghìn đồng. So với lịch dự phòng, đề xuất tốn thêm **889 nghìn đồng**. Trong đó 888 nghìn đến từ phạt tồn cuối kỳ, 1 nghìn từ vận hành. [Thử tắt phần phạt ở P13, hạt 9001](https://gaudenaq.github.io/retail-decision-lab/replay/#P13/9001) hoặc [kiểm lại từ lựa chọn gốc](quality/decision_replay/README.md).
 
 **Mô phỏng độc lập • dữ liệu giả lập • chưa được VietinBank xác nhận**
 
@@ -16,7 +16,9 @@ Mở [P13](https://gaudenaq.github.io/retail-decision-lab/#evidence/P13/9001/bas
 
 | Bạn muốn | Mở ở đâu | Cách kiểm |
 |---|---|---|
+| Trình diễn trong mười phút | [Tải bộ trình diễn · 6,83 MB](https://github.com/GauDenAQ/retail-decision-lab/releases/download/v3.0.0/Retail_Decision_Kit_v3.0.0.zip) | Giải nén toàn bộ, mở `index.html`. Thử P07, P01, P13 và mở 14 cặp Word–PowerPoint trong [một thư viện](tools/briefcase/README.md). |
 | Xem trong ba phút | [Máy 65 và 180 máy ATM](https://gaudenaq.github.io/retail-decision-lab/refill/) | So 57/77 bó tại máy 65 với 11.453/11.683 bó toàn mạng. Tải CSV và cộng lại. |
+| Sáu chuyên đề ngoại tuyến | [Tải gói học 4,58 MB](https://github.com/GauDenAQ/retail-decision-lab/releases/download/v2.11.0/Chuyen-de-01.zip) | Giải nén toàn bộ, mở `index.html` và chọn một trong [sáu chuyên đề](tools/portable_studies/README.md). Có cả bộ học 2.7 bên trong. [Công cụ điểm hòa](docs/replay/index.html) là một tệp riêng. |
 | Tự học, có thể ngắt mạng | [Tải bộ học ngoại tuyến 2.7.0 · 1,92 MB](https://github.com/GauDenAQ/retail-decision-lab/releases/download/v2.7.0/Lab-offline-v2.7.0.zip) | Giải nén cả thư mục rồi mở `index.html`. Gói này dừng ở 12 bài bảo vệ, chưa có các trang về dự phòng vốn, máy ATM và đổi lịch tại quầy. [Phạm vi](tools/portable_course/README.md) |
 | Giải bài mới | [Cài trên Windows](tools/windows/README.md) hoặc dùng Python như dưới đây | Vào phòng lập lại lịch. Thay ngân sách và kiểm số vi phạm. |
 | Kiểm số đã báo cáo | [Sổ 100 cặp](publication/evidence/README.md) · [Căn cứ P13](reports/refill/README.md) | Đọc đúng hạt, đơn vị, đối chứng và giới hạn của từng nghiên cứu. [Đính chính](research/ERRATA.md) |
@@ -32,6 +34,10 @@ Trong 16 bài, có bao nhiêu bài có điểm trung bình cao hơn đối chứ
 | So với đối chứng tốt nhất chọn lại từng lượt | 10 | 3 | 3 |
 
 Hai hàng dưới sử dụng kết quả sau chấm. Chúng cho thấy kết luận nhạy với lựa chọn đối chứng. Ví dụ ở P09, từ hơn 164,2 hồ sơ đúng hạn mỗi ngày so với quy tắc gốc thành kém 15,4 so với lịch dự báo. [Tự kiểm cách tính](quality/acceptance/README.md) rồi [thử ba lịch mới và cũ](https://gaudenaq.github.io/retail-decision-lab/roster/) trên [20 ngày phát triển](research/roster_balance/README.md). Mẫu thăm dò này được lưu riêng với sổ nghiệm thu.
+
+**Nếu phải chọn đối chứng trước khi biết điểm của hạt đang chấm thì sao?** [Phân tích 100 lượt giữ lại một hạt và 1.248 cách chia gần nửa](quality/comparator_selection/README.md) vẫn cho 11 bài cao hơn, 2 hòa và 3 thấp hơn. Riêng P16 đổi đối chứng ở 3 trong 5 lượt giữ lại một hạt. Các phép chia dùng lại cùng dữ liệu nên chưa xác nhận hiệu quả trên mẫu mới.
+
+Sau khi cài bằng [Setup_Lab.cmd](Setup_Lab.cmd) trên Windows, thay `python` ở đầu hai lệnh dưới và lệnh kiểm phiếu in ra cuối buổi bằng `.\.local\win313\python.exe`. Chạy tại thư mục chứa `Open_Lab.cmd`.
 
 ```sh
 python -B -S -X utf8 -m quality.acceptance
@@ -58,7 +64,7 @@ Bản kiểm thử dùng Python 3.10. Nhấn Ctrl+C để dừng. [Sổ tay](GUI
 
 | Tình huống | Thao tác | Kết quả để kiểm |
 |---|---|---|
-| [Thử tải P01](https://gaudenaq.github.io/retail-decision-lab/scale/) | So hai lịch, kiểm quỹ ở khối 990 trong 1.000 khối | Ca 10 triệu hồ sơ tăng 0,005273% giá trị dự báo, khoảng cận hẹp hơn 94,0803%. [Đọc đúng hai tỷ lệ](reports/scale_study/README.md) |
+| [Thử tải P01](https://gaudenaq.github.io/retail-decision-lab/scale/) | Chọn ca 10 triệu, đọc trần chi lũy kế cuối khối 990 trong 1.000 khối | Ca 10 triệu hồ sơ tăng 0,005273% giá trị dự báo, khoảng cận hẹp hơn 94,0803%. [Đọc đúng hai tỷ lệ](reports/scale_study/README.md) |
 | [Đổi lịch P07](https://gaudenaq.github.io/retail-decision-lab/shift/) | Ca 19727 thiếu người. So theo thời lượng với theo hạn hẹn | Hồ sơ 26 làm mất 71.727 đồng trong mô phỏng. [Kiểm cả ca](reports/shift/README.md) |
 | [Kiểm định P07](reports/appointment/README.md) | Đối chiếu chỉ số 824 của R30 trong [bảng kết quả](reports/appointment/trial/observations.csv) | Tăng 102.153 đồng trước quy đổi nhưng trễ thêm 4 hẹn. Sau khi trừ 14.000 đồng mỗi hẹn, vẫn tăng 46.153 đồng. [Đăng ký](https://github.com/GauDenAQ/retail-decision-lab/issues/32) |
 | [Chi phí giữ hẹn](https://gaudenaq.github.io/retail-decision-lab/appointments/) | Ca 19710, thử 4.548 rồi 4.549 đồng. Chọn lịch trước khi xem kết quả | Quy tắc thận trọng đổi quyết định khi mức trừ tăng một đồng. [Cách tính](quality/appointment_cost/README.md) |
@@ -108,6 +114,7 @@ python -m publication.portal
 
 | Bộ hồ sơ | Báo cáo | Trình bày | Bằng chứng |
 |---|---|---|---|
+| Tổng kết điều hành | [Word](reports/portfolio/word/Portfolio_Review.docx) | [PowerPoint](reports/portfolio/slides/Portfolio_Brief.pptx) | [Ba tình huống nên trình diễn](reports/portfolio/README.md) |
 | Danh mục gốc | [Word](reports/Retail_Decision_Lab.docx) | [PowerPoint](reports/Retail_Decision_Lab.pptx) | [100 lượt](FINAL.md) |
 | Decision Studio | [Word](reports/studio/Decision_Studio.docx) | [PowerPoint](reports/studio/Decision_Studio.pptx) | [1.200 lượt](evidence/REPORT.md) |
 | Độ bền khi dự báo sai | [Word](reports/adaptive/word/Adaptive_Review.docx) | [PowerPoint](reports/adaptive/slides/Adaptive_Brief.pptx) | [1.500 lượt](adaptive/REPORT.md) |

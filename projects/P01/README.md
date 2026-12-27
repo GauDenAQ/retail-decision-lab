@@ -6,6 +6,8 @@ Chạy tại thư mục gốc bằng `.\.venv\Scripts\python.exe lab.py run P01 
 
 **[Bài tự chấm · Phân bổ hai kênh](../../training/starter/README.md)**
 
+**[Chấm và lưu đúng bản đã làm](../../training/submission/README.md)**
+
 ## Kiến thức cần biết
 
 Trước chiến dịch 30 ngày, người phụ trách tiếp thị chọn tối đa một đề xuất cho mỗi khách. Im lặng là một lựa chọn có giá trị tăng thêm bằng 0. Mục tiêu là **nghìn đồng ròng tăng thêm trong kỳ**, trong giới hạn liên hệ và ngân sách. Đối chứng xếp theo xác suất phản hồi và theo giá trị ròng ở cùng điều kiện. Tất cả con số là giả định đào tạo.

@@ -38,7 +38,7 @@ python -B -X utf8 -m commercial.demo_run --seed 17 --budget 0
 ~~~
 
 - `--seed` mặc định 42, nhận số nguyên từ 0 đến 2⁶⁴ − 1.
-- `--budget` chỉ đặt `cash_per_client` của [P01](../../projects/P01/model.py), từ 0 đến 20 **nghìn đồng trên mỗi hồ sơ**, mặc định 2,5. Nhập phần lẻ với dấu chấm. Quỹ 1.75 nhân 1.000 hồ sơ bằng 1.750 nghìn đồng. Giao diện dòng lệnh P01 dùng số tiền, không có tham số phần trăm quỹ. Quỹ P03 và hai lượt liên thông giữ nguyên cấu hình riêng.
+- `--budget` chỉ đặt `cash_per_client` của [P01](../../projects/P01/model.py), từ 0 đến 20 **nghìn đồng trên mỗi hồ sơ**, mặc định 2,5. Đây là hệ số nhân tổng số hồ sơ để tính ngân sách chung. Mỗi lượt có thể dự phòng nhiều hơn hệ số này. Nhập phần lẻ với dấu chấm. Quỹ 1.75 nhân 1.000 hồ sơ bằng 1.750 nghìn đồng. Giao diện dòng lệnh P01 dùng số tiền, không có tham số phần trăm quỹ. Quỹ P03 và hai lượt liên thông giữ nguyên cấu hình riêng.
 - Nếu muốn phân tích chênh lệch do thay quỹ, giữ nguyên hạt và so cùng một phương án của P01. Mỗi lệnh trên tạo một phiên thí nghiệm riêng.
 
 ## Biên nhận và kiểm lại

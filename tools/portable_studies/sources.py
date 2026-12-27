@@ -20,7 +20,7 @@ PERIODS = tuple(f"data/p{i:02}.js" for i in range(1, 33))
 # Hash of a sorted inventory of path and SHA-256 values per module, after LF conversion.
 PIN = {
     "reserve": "13ee7d2e5fc336d9ddd2b4d8f00a11a11e9e51ceff0cbee698217d29ab408f4f",
-    "refill": "f6692df16d08271f3bc1d8b7459b8495eb9ff6f135ae8ae849f59cfe14d28517",
+    "refill": "87a56474de22827fa9e36133c9df0f02a4cc9a6d991b64ea066423ab42a35b50",
     "shift": "a7321ea5c83f98e062fb6f4f32555105fd173695944a3a804b6620590b5e9eec",
     "appointments": "c5f9a58791b5edbe223a922cc8f94459ac5ab4aa9cb343bec01748b956704955",
     "roster": "5607f1d8f2b04a16e206b128955c49dce6c8ad57123f3ec86d375c53ade6137f",

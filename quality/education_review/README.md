@@ -2,7 +2,7 @@
 
 Mô phỏng độc lập • dữ liệu giả lập • chưa được VietinBank xác nhận
 
-**Kết quả chính.** Cả 16 bài có lệnh đầu tiên chạy được, ví dụ tính tay kiểm lại được và liên kết trực tiếp tới mã, trình kiểm và kiểm thử. Có hai sai khác do làm tròn ở bảng phát triển P01, P03. Cả hai đã được đối chiếu với bản đính chính riêng. Khoảng trống đáng ưu tiên là đưa bài tự chấm tới đúng chỗ người học bắt đầu và phân biệt điểm phát triển với điểm đánh giá nhiều hạt.
+**Kết quả chính.** Cả 16 bài có lệnh chạy mẫu, ví dụ tính tay kiểm lại được và liên kết trực tiếp tới mã, trình kiểm và kiểm thử. Hai sai khác do làm tròn ở bảng phát triển P01, P03 đã được sửa và có kiểm thử hồi quy. Bắt đầu với [bài nộp hai kênh](../../training/submission/README.md) hoặc [lộ trình bốn tuần](../../training/README.md). Khi báo cáo, tách điểm trên tình huống dùng để phát triển khỏi điểm trên tập đánh giá nhiều hạt.
 
 Đây là rà soát chéo nội bộ. Tiêu chí áp dụng ở cấp tài liệu và bài thực hành, không dùng điểm số này để phê duyệt sản phẩm hay thay thế đánh giá độc lập ở môi trường triển khai.
 
@@ -21,7 +21,7 @@ python -B -m commercial.pricing
 - **Hai lệnh đầu** thích hợp cho CI. [review.py](review.py) kiểm câu hỏi mở đầu, lệnh mẫu, các phần bắt buộc, liên kết tệp cục bộ, ví dụ, bảng CSV và giá. Để kiểm một cây tài liệu khác, thêm `--root <thư-mục-gốc>` vào lệnh đầu. Bộ kiểm không thực thi nội dung lấy từ Markdown. [Chín ca pytest](test_examples.py) tính lại đáp án, kiểm tính hợp lệ và đưa trở lại từng sai số cũ để chứng minh có thể phát hiện.
 - [smoke.py](smoke.py) sao chép mã và cấu hình vào thư mục tạm, chạy 35 lệnh con trên một luồng và tự dọn bản sao. Có 16 lệnh `run --profile small --seed 42` với 16 tệp kiểm định không ghi vi phạm. Lệnh tạo đề và hai lần chấm P01 loại bài trống, nhận đáp án 30/30. Các bộ P03, P04, P07 và bài đánh giá chính sách giữ chân đều loại bài trống 0/100 và nhận lời giải 100/100. Chạy bằng mã đã rà soát, không nhập bài nộp của người lạ.
 - [replay.py](replay.py) chạy tại chỗ bộ giải và trình kiểm sẵn có trên các mẫu phát triển nhỏ. Đối chiếu những bảng đã chỉ ra bên dưới. Đây là phép tái lập riêng, có thể nhạy với phiên bản bộ giải, nghiệm hòa và giới hạn thời gian. Không ghi đè kết quả gốc.
-- Lệnh cuối đối chiếu bảng dự toán của nhóm dịch vụ. Bộ kiểm còn tính lại từ đầu ngày công, đơn giá dịch vụ theo vai trò, chi phí khác, dự phòng và biên của chín phương án.
+- Lệnh cuối đối chiếu bảng dự toán của nhóm dịch vụ. Bộ kiểm còn tính lại số ngày công, giá vốn mỗi ngày theo vai trò, chi phí khác, dự phòng và biên của chín phương án. Đơn giá bán trước thuế được tính ở bước cuối.
 
 ## Sai khác được lưu để kiểm hồi quy
 
@@ -39,7 +39,7 @@ Mỗi hàng đã kiểm câu hỏi, lệnh mẫu, ví dụ, đề bài, liên k�
 | Bài | Phép tính đối chiếu ở đầu bài | Bằng chứng thực hành | Điểm cần làm rõ khi hướng dẫn |
 |---|---|---|---|
 | [P01](../../projects/P01/README.md) | 27 lựa chọn, tốt nhất 225, không gọi đạt 135 | [Bộ riêng](../../training/starter/README.md), 5 hàng hạt 42 | Bài hai kênh chưa có quỹ và 50 bậc. Đừng dùng kết quả của bài nhỏ để chứng nhận nghiệm chia khối. |
-| [P02](../../projects/P02/README.md) | (12 + 10 + 14)/5 − 12/3 = 3,2 | 5 hàng trung bình ba hạt | Tách phí vận hành khỏi phí liên hệ. Cần tự viết ca chống đếm trùng. |
+| [P02](../../projects/P02/README.md) | (12 + 10 + 14)/5 − 12/3 = 3,2 | [Bộ riêng](../../training/labs/p02/README.md), 5 hàng trung bình ba hạt | Tách phí vận hành khỏi phí liên hệ. Cần tự viết ca chống đếm trùng. |
 | [P03](../../projects/P03/README.md) | 39,45 − 14,79 ≈ 24,66 nghìn | [Bộ riêng](../../training/labs/p03/README.md), 4 hàng hạt 17 | Nhóm A của bộ riêng dùng xác suất 65%, ví dụ chính dùng 60%. Không thể chép cùng đáp số. |
 | [P04](../../projects/P04/README.md) | 40 − 7,2 − 5 − 6 = 21,8 | [Bộ riêng](../../training/labs/p04/README.md), [39 hàng phát triển](../../projects/P04/study.csv) | Bảng phát triển được dẫn trực tiếp từ đề. Cần đặt bên cạnh [vốn sau biến động](../../research/p04_audit/README.md). |
 | [P05](../../projects/P05/README.md) | (0,7 − 0,4) × 0,6 = 0,18 | Tái lập 3 điểm hạt 473 | Tối ưu dự báo cho 29,566, thấp hơn tham lam 29,595 khi chấm. Kiểm ràng buộc riêng hai ngày cần ca mới. |
@@ -58,8 +58,8 @@ Mỗi hàng đã kiểm câu hỏi, lệnh mẫu, ví dụ, đề bài, liên k�
 ## Cách dùng bản rà soát
 
 1. **Đã sửa ở bản 2.4.1.** Hai ô đã được làm tròn lại, có kiểm thử cả hai giá trị cũ. P04 đã đặt liên kết đến [39 dòng đối chứng](../../projects/P04/study.csv) cạnh kết luận. Dự báo thỏa trần tại thời điểm lập kế hoạch vẫn có thể dẫn tới vượt vốn sau biến động. Tách hẳn phép đo 6/10 ở hồ sơ chuẩn khỏi thí nghiệm độ nhạy.
-2. **Trước buổi tự học.** Từ P01, P03, P04, P07, P10 có liên kết trực tiếp đến bộ bài tự chấm. [Lộ trình bốn tuần](../../training/README.md) có lối vào [bài thực hành](../../training/labs/README.md) và [đánh giá chính sách](../../training/impact/README.md). Nêu rõ ngưỡng đạt theo từng bộ. Điểm 75/100 ở lộ trình và ngưỡng 80/100 ở bài riêng có thể gây nhầm nếu bỏ tên thang.
-3. **Trước buổi bảo vệ.** [Bộ phản biện](../../research/CHALLENGE.md) đã tập hợp bốn góc nhìn cho P01–P04. Nên thêm cho từng bài còn lại một phản ví dụ, một cảnh báo về dữ liệu và một tình huống dừng có thể diễn tập. Chưa thấy bộ hỏi đáp tập trung tương tự cho P05–P12.
+2. **Trước buổi tự học.** Với [bài P01](../../training/submission/README.md), giữ riêng mã bài và dấu biên nhận. Mốc 30/30 đếm số ca cố định đạt. [Bốn bài P02, P03, P04, P07](../../training/labs/README.md) và [đánh giá chính sách P10](../../training/impact/README.md) chấm riêng theo thang 100, cần ít nhất 80 điểm và không mắc lỗi loại. Mức 75/100 trong [lộ trình bốn tuần](../../training/README.md) dành cho hồ sơ tổng kết.
+3. **Trước buổi bảo vệ.** [Bộ phản biện](../../research/CHALLENGE.md) tập hợp bốn góc nhìn cho P01–P04. Sau đợt rà soát ban đầu, kho đã bổ sung [12 phiếu P05–P16](../../training/defense/README.md). Chọn [một đề](../../training/defense/questions.md), ghi quyết định trước khi mở dữ kiện bổ sung rồi so với [đáp án](../../training/defense/answers.md). Giải thích bẫy dữ liệu và điều kiện dừng. Lệnh `python -B -m training.defense` đối chiếu 62 kết quả tính tay.
 4. **Trước thử nghiệm ở đơn vị sử dụng.** [Ba đề xuất P07, P01, P03](../../commercial/README.md) có [kịch bản trình bày 10 phút](../../commercial/DEMO.md) và [ba mức dự toán](../../commercial/COSTS.md). Đối chiếu được số học theo giả định. Vẫn cần xác nhận phạm vi, nhân lực, chi phí và tiêu chí dừng cùng bên triển khai.
 
 Phạm vi kiểm tự động gồm các phép tính và bảng nêu trên. Việc có tiêu đề hay liên kết đúng chỉ xác nhận cấu trúc. Chưa kiểm mọi con số trong phần diễn giải, chưa quan sát người học làm bài và chưa đo hiệu quả đào tạo. Không chạy lại thí nghiệm lớn, không kiểm liên kết ra ngoài hay thử trên dữ liệu vận hành.

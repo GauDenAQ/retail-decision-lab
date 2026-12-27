@@ -1,0 +1,869 @@
+{
+  "notice": "Mô phỏng độc lập • dữ liệu giả lập • chưa được VietinBank xác nhận",
+  "scope": "16 đề tài ban đầu và ba nghiên cứu riêng. Chỉ đọc dữ liệu đã lưu.",
+  "deck_sha256": "ae49dc94695ad731aeaba7463ddb3ab4c986319e2dbf1fc32fadc2e860d2b2da",
+  "duration_seconds": 585,
+  "evidence": {
+    "notice": "Mô phỏng độc lập • dữ liệu giả lập • chưa được VietinBank xác nhận",
+    "paths": {
+      "index": "publication/evidence/index.json",
+      "record": "reports/extended/P13.json",
+      "atmcode": "projects/P13/model.py",
+      "incident": "reports/appointment/incident/README.md",
+      "exclude": "reports/appointment/incident/PLAN.json",
+      "protocol": "research/appointment_trial/PROTOCOL.md",
+      "plan": "reports/appointment/trial/plan.json",
+      "manifest": "reports/appointment/trial/manifest.json",
+      "summary": "reports/appointment/trial/summary.json",
+      "check": "reports/appointment/trial/independent.json",
+      "shifts": "reports/appointment/trial/observations.csv",
+      "scalerule": "research/scale_trial/PROTOCOL.md",
+      "scale": "reports/scale_study/scale-10m.json",
+      "claims": "quality/scale_claims/extended_claims.json",
+      "rows": "quality/scale_claims/extended_cases.csv",
+      "scalecheck": "reports/scale_study/10m-independent.json",
+      "atm": "docs/refill/data/catalog.js",
+      "pilot": "research/contingent_refill/PILOT.md",
+      "pilotcheck": "quality/contingent_review/README.md",
+      "p01": "docs/refill/data/p01.js",
+      "p02": "docs/refill/data/p02.js",
+      "p03": "docs/refill/data/p03.js",
+      "p04": "docs/refill/data/p04.js",
+      "p05": "docs/refill/data/p05.js",
+      "p06": "docs/refill/data/p06.js",
+      "p07": "docs/refill/data/p07.js",
+      "p08": "docs/refill/data/p08.js",
+      "p09": "docs/refill/data/p09.js",
+      "p10": "docs/refill/data/p10.js",
+      "p11": "docs/refill/data/p11.js",
+      "p12": "docs/refill/data/p12.js",
+      "p13": "docs/refill/data/p13.js",
+      "p14": "docs/refill/data/p14.js",
+      "p15": "docs/refill/data/p15.js",
+      "p16": "docs/refill/data/p16.js",
+      "p17": "docs/refill/data/p17.js",
+      "p18": "docs/refill/data/p18.js",
+      "p19": "docs/refill/data/p19.js",
+      "p20": "docs/refill/data/p20.js",
+      "p21": "docs/refill/data/p21.js",
+      "p22": "docs/refill/data/p22.js",
+      "p23": "docs/refill/data/p23.js",
+      "p24": "docs/refill/data/p24.js",
+      "p25": "docs/refill/data/p25.js",
+      "p26": "docs/refill/data/p26.js",
+      "p27": "docs/refill/data/p27.js",
+      "p28": "docs/refill/data/p28.js",
+      "p29": "docs/refill/data/p29.js",
+      "p30": "docs/refill/data/p30.js",
+      "p31": "docs/refill/data/p31.js",
+      "p32": "docs/refill/data/p32.js"
+    },
+    "normalized_sha256_lf": {
+      "publication/evidence/index.json": "7321935648a9fb7c985d43b4be5b488f517afedba021b752ff20daf7a025f4a5",
+      "reports/extended/P13.json": "2e101a38f4c8b96341b0a8aa42e243256b3f4df90cfece0afd61389e4b176b68",
+      "projects/P13/model.py": "e9b8d26decf9b219ef86ec07a5a74997537e8ab1f1fa73661ac6a50fbe02c59c",
+      "reports/appointment/incident/README.md": "7104a6cedb5e143a47a68ad46917b11b3dbbb852988bace5cba495fa8753b179",
+      "reports/appointment/incident/PLAN.json": "a6db2d7df2b83af560deab0921b21e8c2178ab330326171d2da3f2cc15555a4e",
+      "research/appointment_trial/PROTOCOL.md": "e5db91fcf38d474724badb3b2275503a5e293c7615738085527c02a2c0bd6d11",
+      "reports/appointment/trial/plan.json": "18e2cb823da39c10a0e1e51bdd45d179829b18c2375054a8a240504a7c4f7fa5",
+      "reports/appointment/trial/manifest.json": "501074b6ba5c69fd78609b26eef060beee39092f9ebc3b09a9b79ad7d3983d6f",
+      "reports/appointment/trial/summary.json": "f61910cad794f412449ea787e587aab4870dab0136700d3522ea535bb0dac910",
+      "reports/appointment/trial/independent.json": "64d8ccef9500cc6c62811b1ac5a47cff37e7168273148b348758268dbaf0d3b8",
+      "reports/appointment/trial/observations.csv": "a99cac1b2aaf6f62a94bd1b38f6c8fad1c6d280d0bb70241eb838d15438f8758",
+      "research/scale_trial/PROTOCOL.md": "2806054698e42f41a96964d533bd61d2aafdd2ed6721b1971fa6fa6d2f38165a",
+      "reports/scale_study/scale-10m.json": "abadc411bbc13c654f6dfeed64e2ef51fc13e47fb17cf98e60aa65e2df0a24a0",
+      "quality/scale_claims/extended_claims.json": "9f9926e0589e29c2e463d86e6e6adae2732f3ed8e33dcb2085efaa5b0aef7e85",
+      "quality/scale_claims/extended_cases.csv": "666d81404b61c05deb9d3b124efe9a64076053224695870a399b426cd9bc0f8f",
+      "reports/scale_study/10m-independent.json": "35ef77d721f72ee8596269e5fc30b59ca73ce48a4041b8be73edc0ffdb45a342",
+      "docs/refill/data/catalog.js": "5c272fcad0ff97ee994d3fbc3da15b75508d647d04b6e7c64e5efb60a7d47044",
+      "research/contingent_refill/PILOT.md": "356aed4a5cd352e0344b150dc908199e07f9b91fb9aca4c2d992bec624e0c28f",
+      "quality/contingent_review/README.md": "232b6c52e1cb080a1aa9baf5aea4d73e18c563155f3477be45697f64fcb29515",
+      "docs/refill/data/p01.js": "db424d293eb9d182e103858d03f941dba53ef5eadb235c4811c9842a85b9a0fe",
+      "docs/refill/data/p02.js": "8823aa513f0c782edc82e04793c295bc2ba07e58d2fe2ee0b54917f1bccbbe8d",
+      "docs/refill/data/p03.js": "406065fe565c468167cb70112995fca6772a5103fbdcaa777a05547c09577ae3",
+      "docs/refill/data/p04.js": "a31aec02d704c1277073e9a924930d3fcac831af7eb72a3fb93ea74f1816ad94",
+      "docs/refill/data/p05.js": "f38887cd6b9ff49ac9c7ad9419fd45dde99dd9aa7da99a614b6c678256ddec47",
+      "docs/refill/data/p06.js": "e75eaf627d30d899d7e89a2b2ad81077ed1249b17d86bd13d79b214f46dfd731",
+      "docs/refill/data/p07.js": "7724e387cadb2b81eb9b0d7899b050534f43b865360f0f47c0a2f76d5dd528ff",
+      "docs/refill/data/p08.js": "d5e4e0481ebc6584f9d1a423955fb37b146dfc5bad75e7729912221365a8b713",
+      "docs/refill/data/p09.js": "ba11b7312c8e263265d1309df364fa86574c0c1feb64c2e7e61c62cdb31c93e6",
+      "docs/refill/data/p10.js": "dd99c7ecc06e1eccacf9e27b0334519abe2748097eed5a6c5d4dd6610857a1e4",
+      "docs/refill/data/p11.js": "38ba69a72fe0f202bc859b2f47ba08eb5e94fc3699df7a83d50baaf269caba24",
+      "docs/refill/data/p12.js": "d3e78a379bd3433d51483fe9fa40bc661eb34b1a185f058171781ffc536e2e44",
+      "docs/refill/data/p13.js": "c24d30731cc33c7c94cf3b14880ebc9b67525083cdd835e1d2ec85506597b57d",
+      "docs/refill/data/p14.js": "a4e2db218b9f7f11ebbbc2a69d6cb2c5f2e9f76ed51c7323a553ad0039640740",
+      "docs/refill/data/p15.js": "f3b8d7770362ab0995f9f11c6abedb4f814aae98521c33d05777754fddc2d4d0",
+      "docs/refill/data/p16.js": "7eed38d533a9d8b880cc7fd374273c10af9918d22cbfe7b895f10fdac28bc76d",
+      "docs/refill/data/p17.js": "2613877ab4a661a5a7f98ebd3181d922d70b1543fa2fb072f30a26236b382e35",
+      "docs/refill/data/p18.js": "a900531a390b8ec43108a445f026f758c4bd1fda73915657bb878aa70260d928",
+      "docs/refill/data/p19.js": "dfb9e5ff693ca7048f7e02113aaa0e32e948604376a863ace5f1ffa306ea7989",
+      "docs/refill/data/p20.js": "add36481216c3516748a98112aa96684e420f4132289681d00cf4f37a91a8d3a",
+      "docs/refill/data/p21.js": "29df3effb0ac88c03e22513d70a60e64908a81b088320cd703984f8a32907f9f",
+      "docs/refill/data/p22.js": "811caf964c6bb9dabbda28c252d01ae00cb052bcef1f4ae1310ce0c9ff102a6c",
+      "docs/refill/data/p23.js": "c72ff5d4839442aae2483737b5fa9a53aa6d837c7b7ee92813f16a7ee88ddd29",
+      "docs/refill/data/p24.js": "222cce9308d37085fb390e17d6c9043f52dae70fdc4993529460cd3463d8d8d2",
+      "docs/refill/data/p25.js": "8abf312b7a298c7228f3d9800361793330a6f15c50fcbad8727b9953f8379c2d",
+      "docs/refill/data/p26.js": "d33da71d54c40b68f3370361a8758b5aa5e1011c3885cedb9a4931e06dc1585a",
+      "docs/refill/data/p27.js": "650f23411efb0ccc3ebfa173ae657dbde54a139ef27e9003117b080367a6cd09",
+      "docs/refill/data/p28.js": "e4ef4ee2effa074e7835518db611f8d1f5c59a24a810a148d4a921c5de7de70c",
+      "docs/refill/data/p29.js": "41029c81ec26cb249029e7a0b9f0b2541e5b3ce93db5fa8f519e8b6ff9266d7f",
+      "docs/refill/data/p30.js": "4ee52816c571c60f95cab9dfbca8662f57b8a485276a508f3923a51f5394f417",
+      "docs/refill/data/p31.js": "2400137be001777ba78b073fe46dbe1bf134093b48be15486c413a1f4e982cb7",
+      "docs/refill/data/p32.js": "42f1a1438de8405e26bde9e4c284fe0966ceb83faf81f00e5d04c10d1f003553"
+    },
+    "portfolio": {
+      "signs": [
+        [
+          15,
+          0,
+          1
+        ],
+        [
+          11,
+          2,
+          3
+        ],
+        [
+          10,
+          3,
+          3
+        ]
+      ],
+      "pairs": 100,
+      "choices": 335,
+      "cost": [
+        55268.6,
+        50885.2,
+        49062.4
+      ],
+      "diffs": [
+        4383.4,
+        -1822.8,
+        -1822.8
+      ],
+      "seeds": [
+        3127,
+        9001,
+        62,
+        207,
+        954
+      ]
+    },
+    "appointments": {
+      "n": 1024,
+      "totals": [
+        66070,
+        26442,
+        26221
+      ],
+      "bad": -0.2158203125,
+      "gain": 12710.408203125,
+      "lo": 10252.694972812093,
+      "hi": -0.144874522611339,
+      "chart": [
+        218,
+        41,
+        54
+      ],
+      "better": 313,
+      "example": {
+        "index": 824,
+        "seed": 1545554566,
+        "delay": 30,
+        "fee": 14000,
+        "cohort": 67,
+        "score": 7296817,
+        "cancelled": 14,
+        "delayed": 8,
+        "bad": 22,
+        "utility": 6988817,
+        "ref_score": 7194664,
+        "ref_cancelled": 14,
+        "ref_delayed": 4,
+        "ref_bad": 18,
+        "ref_utility": 6942664,
+        "d_score": 102153,
+        "d_bad": 4,
+        "d_utility": 46153,
+        "timeout": 0
+      }
+    },
+    "scale": {
+      "stages": [
+        {
+          "n": 30,
+          "size": 100000,
+          "gain": 0.0036371440069890657,
+          "gap": 93.50880669291804,
+          "hits": 30
+        },
+        {
+          "n": 3,
+          "size": 1000000,
+          "gain": 0.0049978479119584295,
+          "gap": 95.1125754211817,
+          "hits": 3
+        },
+        {
+          "n": 1,
+          "size": 10000000,
+          "gain": 0.0052732094296720974,
+          "gap": 94.08025515427192,
+          "hits": 1
+        }
+      ],
+      "l0": 17162716787,
+      "l1": 17163621813,
+      "u0": 17163706306,
+      "u1": 17163680390,
+      "g0": 989519,
+      "g1": 58577,
+      "gain": 9346,
+      "excess": 6624350,
+      "chart": [
+        608,
+        392
+      ],
+      "charged": 2992.329664600009,
+      "peak": 167.891,
+      "p": 9.313225746154784e-10
+    },
+    "atm": {
+      "attained": [
+        [
+          20,
+          26,
+          29
+        ],
+        [
+          20,
+          23,
+          12
+        ],
+        [
+          32,
+          32,
+          32
+        ]
+      ],
+      "methods": [
+        "p180-w75-c0-s0",
+        "p180-w75-c1-s1",
+        "joint-180-150"
+      ],
+      "low": 23,
+      "ledger": [
+        [
+          0,
+          28,
+          0,
+          0,
+          0,
+          28
+        ],
+        [
+          1,
+          28,
+          0,
+          1,
+          1,
+          27
+        ],
+        [
+          2,
+          27,
+          0,
+          1,
+          1,
+          26
+        ],
+        [
+          3,
+          26,
+          0,
+          1,
+          1,
+          25
+        ],
+        [
+          4,
+          25,
+          0,
+          3,
+          3,
+          22
+        ],
+        [
+          5,
+          22,
+          0,
+          3,
+          3,
+          19
+        ],
+        [
+          6,
+          19,
+          0,
+          2,
+          2,
+          17
+        ],
+        [
+          7,
+          17,
+          0,
+          5,
+          5,
+          12
+        ],
+        [
+          8,
+          12,
+          0,
+          8,
+          8,
+          4
+        ],
+        [
+          9,
+          4,
+          29,
+          4,
+          4,
+          29
+        ],
+        [
+          10,
+          29,
+          0,
+          14,
+          14,
+          15
+        ],
+        [
+          11,
+          15,
+          0,
+          13,
+          13,
+          2
+        ],
+        [
+          12,
+          2,
+          0,
+          15,
+          2,
+          0
+        ],
+        [
+          13,
+          0,
+          0,
+          7,
+          0,
+          0
+        ]
+      ],
+      "network": [
+        11683,
+        11453
+      ],
+      "machine": [
+        77,
+        57
+      ],
+      "below": 5
+    }
+  },
+  "pages": [
+    {
+      "page": 1,
+      "seconds": 25,
+      "title": "Khi nào nên thay lịch\ntrong ngân hàng bán lẻ?",
+      "subtitle": "Ba tình huống mô phỏng về lịch hẹn, ngân sách liên hệ và tiếp quỹ ATM",
+      "cues": [
+        "Đề nghị nhóm chọn một quy tắc để kiểm tra thêm mà chưa tác động đến khách hàng. Tôi ưu tiên thử giữ hẹn khi nhân viên nghỉ giữa ca.",
+        "Hai tình huống còn lại cho thấy cách nhận ra một cải thiện nhỏ hoặc rủi ro tập trung ở từng điểm phục vụ."
+      ],
+      "sources": [
+        "publication/evidence/index.json (summary, projects P01, P07, P13)",
+        "reports/appointment/trial/summary.json (primary)",
+        "reports/scale_study/scale-10m.json (stages)",
+        "docs/refill/data/catalog.js (summary)"
+      ],
+      "text": [
+        "RETAIL DECISION LAB"
+      ],
+      "tables": [],
+      "charts": []
+    },
+    {
+      "page": 2,
+      "seconds": 55,
+      "title": "11 đề xuất vượt đối chứng tốt nhất theo bài",
+      "subtitle": "Cả 16 đề tài qua kiểm tra kỹ thuật trên 100 cặp đề tài và hạt mô phỏng",
+      "cues": [
+        "Bốn đề tài đầu có 10 hạt mỗi bài, 12 bài sau có 5 hạt mỗi bài. Tổng cộng có 100 cặp đề tài và hạt, với 335 phương án, kể cả đối chứng.",
+        "Dòng giữa chọn một đối chứng cố định có điểm trung bình cao nhất sau khi xem mẫu. Dòng cuối chọn lại sau mỗi kết quả. Người lập lịch không có quyền nhìn trước như vậy.",
+        "Đọc theo cột số đề tài, không cộng điểm khác đơn vị. Ở P14, ưu thế 0,8 khách mỗi ngày chuyển thành hòa ở dòng cuối."
+      ],
+      "sources": [
+        "publication/evidence/index.json (summary, projects[].runs[].scores, means, paired, validation, technical)"
+      ],
+      "text": [
+        "Dòng giữa so điểm trung bình với một đối chứng cố định cho mỗi bài. Dòng cuối chọn lại đối chứng sau khi biết kết quả từng hạt."
+      ],
+      "tables": [
+        [
+          [
+            "Mốc so sánh",
+            "Cao hơn",
+            "Bằng nhau",
+            "Thấp hơn"
+          ],
+          [
+            "Quy tắc ban đầu",
+            "15",
+            "0",
+            "1"
+          ],
+          [
+            "Đối chứng có trung bình cao nhất từng bài",
+            "11",
+            "2",
+            "3"
+          ],
+          [
+            "Đối chứng tốt nhất trên từng hạt",
+            "10",
+            "3",
+            "3"
+          ]
+        ]
+      ],
+      "charts": []
+    },
+    {
+      "page": 3,
+      "seconds": 55,
+      "title": "P07 dùng 1.024 ca mới sau khi đợt đầu dừng",
+      "subtitle": "Đến phút 125, mỗi vùng có một người xin nghỉ. Trưởng ca chọn một trong bốn lịch cho việc còn lại",
+      "cues": [
+        "Mỗi ca dài 360 phút, có 144 hồ sơ, 12 chuyên viên và 4 vùng. Người xin nghỉ hoàn tất việc đang làm. Nhóm dùng 30 hạt phát triển để xây dựng giả thuyết ban đầu.",
+        "Đợt số 31 báo lỗi ở chỉ số 330 khi lập lịch. Chưa đủ thông tin để quy nguyên nhân cho một bộ giải cụ thể. Nhóm không chấm tiếp hoặc cứu riêng 330 lịch đầu.",
+        "Đợt số 32 dùng phiên bản 2. Khi bộ giải dừng ở giới hạn, chỉ nhận nghiệm thỏa các phép kiểm đã định. Có một vùng như vậy ở ca 528. Điều này chưa chứng minh lịch tối ưu.",
+        "R30 so lợi thế kỳ vọng của từng lịch với lịch theo hạn hoàn tất. Với mỗi lịch, lấy mức thấp hơn dưới hai giả thuyết thời lượng, rồi chọn lịch có mức này lớn nhất."
+      ],
+      "sources": [
+        "research/appointment_trial/PROTOCOL.md (Câu hỏi và tiền sử, Vì sao đăng ký lại, Đối chứng, điểm và hậu quả của lỡ hẹn)",
+        "reports/appointment/incident/README.md (Đợt thứ nhất, 330 bản ghi trước lỗi và 0 bản ghi chấm điểm)",
+        "reports/appointment/incident/PLAN.json (Toàn bộ danh sách loại trừ)",
+        "reports/appointment/trial/plan.json (Danh sách mới)",
+        "reports/appointment/trial/manifest.json (count, seal)",
+        "reports/appointment/trial/independent.json (status4)"
+      ],
+      "text": [
+        "30 hạt phát triển",
+        "Nhóm thử nhiều cách quy đổi chi phí lỡ hẹn rồi chọn một quy tắc để kiểm định trên mẫu mới.",
+        "Đợt đầu dừng",
+        "Lệnh lập lịch báo lỗi sau 330 bản ghi. Nhóm chưa chấm ca nào và loại toàn bộ danh sách của đợt này.",
+        "Đợt hai chốt lịch",
+        "Nhóm chốt quy tắc và lưu đủ 1.024 lựa chọn trước khi tính điểm. Mỗi ca dùng cùng thời lượng thực hiện để so các lịch.",
+        "R30 chọn lịch có lợi thế kỳ vọng cao nhất theo giả thuyết bất lợi hơn về thời lượng."
+      ],
+      "tables": [],
+      "charts": []
+    },
+    {
+      "page": 4,
+      "seconds": 60,
+      "title": "P07 đạt cả hai điều kiện về giữ hẹn",
+      "subtitle": "R30 trừ 14.000 đồng cho mỗi hẹn không phục vụ hoặc bắt đầu trễ hơn 30 phút so với giờ hẹn gốc",
+      "cues": [
+        "Chỉ đếm các hẹn gốc chưa bắt đầu tại lúc chốt. Đến đúng ngưỡng 30 phút không tính. Trễ giờ bắt đầu khác với trễ hạn hoàn tất.",
+        "R30 cho phép giữ lịch theo hạn. Điểm quy đổi bằng điểm toàn ca trừ 14.000 đồng nhân số hẹn bất lợi. Mức phạt có thể trùng một phần chi phí sẵn có và chưa đo lợi nhuận.",
+        "Đo hiệu R30 trừ đối chứng trên đủ 1.024 ca gồm 546 ca bằng điểm. Với từng dãy hiệu, lấy trung bình cộng hoặc trừ 1,6463444953385555 lần độ lệch chuẩn mẫu chia 32.",
+        "Mỗi cận một phía xấp xỉ 95% riêng. Không suy ra mức bao phủ đồng thời 95%. Chỉ quy tắc R30 được dùng để kết luận."
+      ],
+      "sources": [
+        "research/appointment_trial/PROTOCOL.md (Hai điều kiện chính bắt buộc)",
+        "reports/appointment/trial/observations.csv (policy=R30, d_utility, d_bad)",
+        "reports/appointment/trial/summary.json (primary, policies.R30)",
+        "reports/appointment/trial/independent.json (verified, audited)"
+      ],
+      "text": [
+        "HIỆU TRUNG BÌNH MỖI CA SO VỚI LỊCH THEO HẠN HOÀN TẤT",
+        "Trong 66.070 hẹn gốc chưa bắt đầu, số hẹn bất lợi giảm từ 26.442 xuống 26.221. Hai điều kiện chỉ xét trung bình, từng ca vẫn có thể xấu đi."
+      ],
+      "tables": [
+        [
+          [
+            "Chỉ tiêu",
+            "Chênh lệch",
+            "Cận một phía 95%",
+            "Điều kiện đạt"
+          ],
+          [
+            "Điểm quy đổi (đồng)",
+            "+12.710,41",
+            "+10.252,69",
+            "Cận dưới > 0"
+          ],
+          [
+            "Số hẹn bất lợi",
+            "−0,216",
+            "−0,145",
+            "Cận trên ≤ 0"
+          ]
+        ]
+      ],
+      "charts": []
+    },
+    {
+      "page": 5,
+      "seconds": 45,
+      "title": "Có 54 ca tăng điểm nhưng thêm hẹn bất lợi",
+      "subtitle": "Trong 1.024 ca, R30 tăng điểm quy đổi ở 313 ca, giữ nguyên ở 546 ca và giảm ở 165 ca",
+      "cues": [
+        "Biểu đồ chỉ lấy 313 ca tăng điểm sau quy đổi. Nếu lấy điểm toàn ca trước khi trừ phí bổ sung, số ca vừa tăng điểm vừa thêm hẹn bất lợi là 71.",
+        "Ví dụ chọn sau khi chấm, lấy chỉ số đầu tiên có số hẹn bất lợi tăng nhiều nhất trong nhóm tăng điểm. Đánh số từ 0. Ca 824 có thêm bốn hẹn bắt đầu trễ và số hủy không đổi.",
+        "Không chọn lại lịch sau khi biết kết quả. Nếu cần hạn chế thiệt hại từng ca, phải đặt điều kiện mới trước đợt thử tiếp theo."
+      ],
+      "sources": [
+        "reports/appointment/trial/observations.csv (R30, d_utility > 0, phân nhóm theo d_bad, ví dụ index=824)",
+        "reports/appointment/trial/summary.json (policies.R30.gain_but_more_bad, d_utility)"
+      ],
+      "text": [
+        "SỐ CA TĂNG ĐIỂM THEO BIẾN ĐỘNG HẸN BẤT LỢI",
+        "Ca số 824",
+        "Lịch mới có 22 hẹn bất lợi, nhiều hơn lịch theo hạn 4 hẹn. Điểm gốc tăng 102.153 đồng.",
+        "+46.153 đồng",
+        "Điểm quy đổi vẫn tăng sau khi trừ thêm 56.000 đồng cho bốn hẹn trễ."
+      ],
+      "tables": [],
+      "charts": [
+        {
+          "labels": [
+            "Ít hơn",
+            "Không đổi",
+            "Nhiều hơn"
+          ],
+          "values": [
+            218,
+            41,
+            54
+          ],
+          "name": "Số ca tăng điểm quy đổi",
+          "category": "Số hẹn bất lợi so với lịch theo hạn",
+          "source": "reports/appointment/trial/observations.csv (R30, d_utility > 0, nhóm theo dấu của d_bad)."
+        }
+      ]
+    },
+    {
+      "page": 6,
+      "seconds": 50,
+      "title": "P01 chỉ kiểm định trên 30 ca ở quy mô 100.000 hồ sơ",
+      "subtitle": "Nhóm so lịch liên hệ hai lượt với lịch gốc. Hai quy mô lớn hơn dùng lại mẫu để thử tải",
+      "cues": [
+        "Mỗi hồ sơ nhận tối đa một đề xuất từ danh mục 50 sản phẩm. So lịch hai lượt với lịch ban đầu trên cùng hồ sơ và trước khi áp dụng phương án dự phòng.",
+        "Một ca đạt khi khoảng cận ban đầu dương, khoảng mới giảm ít nhất 20% và giá trị lịch khả thi không giảm. Đủ 30 ca đạt, vượt mốc 20 ca đã định.",
+        "Dưới giả thuyết nhiều nhất nửa miền hạt đạt và cách rút đều không hoàn lại, xác suất đuôi một phía xấp xỉ 9,31 nhân 10 mũ âm 10. Đây chỉ là phép kiểm tiêu chí toán học.",
+        "Mỗi dòng là trung bình tỷ lệ riêng của các ca. Một triệu dùng ba vị trí đầu. Mười triệu dùng vị trí đầu tiên. Không cộng gộp thành 34 lần độc lập."
+      ],
+      "sources": [
+        "research/scale_trial/PROTOCOL.md (Mẫu lồng và tiêu chí G0, G1)",
+        "quality/scale_claims/extended_cases.csv (stage, lower_gain_pct, gap_reduction_pct)",
+        "reports/scale_study/scale-10m.json (primary, cases)",
+        "reports/scale_study/10m-independent.json (primary, verified)"
+      ],
+      "text": [
+        "Cả 30 ca kiểm định đều thu hẹp khoảng cận ít nhất 20% và giữ hoặc tăng giá trị dự báo. Chưa đo phản hồi thực tế của khách hàng."
+      ],
+      "tables": [
+        [
+          [
+            "Hồ sơ mỗi ca",
+            "Mục đích",
+            "Giá trị dự báo tăng",
+            "Khoảng cận giảm"
+          ],
+          [
+            "100.000",
+            "30 ca kiểm định",
+            "0,0036371%",
+            "93,5088%"
+          ],
+          [
+            "1.000.000",
+            "3 ca thử tải",
+            "0,0049978%",
+            "95,1126%"
+          ],
+          [
+            "10.000.000",
+            "1 ca thử tải",
+            "0,0052732%",
+            "94,0803%"
+          ]
+        ]
+      ],
+      "charts": []
+    },
+    {
+      "page": 7,
+      "seconds": 55,
+      "title": "Giá trị dự báo chỉ tăng 0,0052732% ở ca 10 triệu hồ sơ",
+      "subtitle": "Khoảng cận bằng cận trên trừ giá trị lịch khả thi. Chưa chắc có lịch đạt cận trên",
+      "cues": [
+        "Giá trị lịch khả thi là cận dưới trong mô hình dự báo. Cận trên là mức không thể vượt theo chứng nhận, có thể chưa đạt được.",
+        "Lấy 905.026 chia cho 17.162.716.787 để đo mức tăng giá trị. Lấy 930.942 chia cho 989.519 để đo mức thu hẹp khoảng cận. Phần thu hẹp gồm 905.026 và 25.916 đồng.",
+        "Khoảng cận còn 58.577 đồng theo cách quy tròn đã khóa. Chưa chứng minh tối ưu toàn cục hay lợi ích tài chính thực tế.",
+        "Ca thử tải này ghi nhận 2.992,33 giây tính vào hạn, gồm kiểm cuối. Bộ nhớ quá trình đạt đỉnh 167,891 MiB. Đây là một lần đo trên máy tham chiếu."
+      ],
+      "sources": [
+        "quality/scale_claims/extended_cases.csv (stage=10m, L0_vnd, U0_vnd, Lpooled_vnd, Unested_vnd, G0_vnd, G1_vnd)",
+        "reports/scale_study/scale-10m.json (cases 10m, metrics, resources, charged_s)",
+        "quality/scale_claims/extended_claims.json (stages.10m)"
+      ],
+      "text": [
+        "Khoảng cận giảm 94,0803%. Trong 930.942 đồng thu hẹp, lịch mới đóng góp 905.026 đồng và cận trên giảm 25.916 đồng."
+      ],
+      "tables": [
+        [
+          [
+            "Đồng mô phỏng",
+            "Lịch gốc",
+            "Lịch hai lượt",
+            "Thay đổi"
+          ],
+          [
+            "Giá trị dự báo",
+            "17.162.716.787",
+            "17.163.621.813",
+            "+905.026"
+          ],
+          [
+            "Cận trên",
+            "17.163.706.306",
+            "17.163.680.390",
+            "−25.916"
+          ],
+          [
+            "Khoảng cận",
+            "989.519",
+            "58.577",
+            "−930.942"
+          ]
+        ]
+      ],
+      "charts": []
+    },
+    {
+      "page": 8,
+      "seconds": 40,
+      "title": "Lịch chỉ giữ trần cuối kỳ vượt quỹ ở 392 khối",
+      "subtitle": "Giá trị dự báo tăng thêm 9.346 đồng so với lịch hai lượt giữ trần sau mỗi khối 10.000 hồ sơ",
+      "cues": [
+        "Mỗi khối gồm 10.000 hồ sơ. Sau mỗi khối, so chi lũy kế với quỹ đã cấp tới thời điểm đó. Biểu đồ đếm số lần kiểm, không cộng các khoản vượt quỹ.",
+        "Cả lịch cũ và lịch hai lượt có ràng buộc lũy kế đều giữ trần tại toàn bộ 1.000 lần kiểm. Lịch chỉ giữ trần cuối kỳ vẫn hợp lệ với điều kiện riêng của nó.",
+        "Nếu nghiệp vụ không cho phép ứng trước, chỉ so các lịch giữ trần lũy kế, kể cả khi lịch còn lại cho giá trị dự báo cao hơn."
+      ],
+      "sources": [
+        "reports/scale_study/scale-10m.json (ca 10m, over_prefix_blocks, min_signed_prefix_margin, metrics.lower)",
+        "quality/scale_claims/extended_cases.csv (stage=10m, free_over_cash_blocks, free_max_cash_vnd, Lfree_vnd, Lpooled_vnd)"
+      ],
+      "text": [
+        "SỐ KHỐI THEO MỨC CHI SO VỚI TRẦN LŨY KẾ",
+        "6.624.350 đồng",
+        "Mức vượt quỹ lớn nhất tại một lần kiểm. Lịch này vẫn giữ trần tổng chi cuối kỳ.",
+        "0 lần vượt",
+        "Nếu chưa được ứng trước, hãy dùng lịch hai lượt giữ trần lũy kế."
+      ],
+      "tables": [],
+      "charts": [
+        {
+          "labels": [
+            "Trong quỹ đã cấp",
+            "Vượt quỹ đã cấp"
+          ],
+          "values": [
+            608,
+            392
+          ],
+          "name": "Số khối",
+          "category": "So với trần lũy kế",
+          "source": "reports/scale_study/scale-10m.json (10m, blocks và over_prefix_blocks.free)."
+        }
+      ]
+    },
+    {
+      "page": 9,
+      "seconds": 45,
+      "title": "P13 đắt hơn lịch tiếp quỹ có dự phòng",
+      "subtitle": "Lịch dự phòng giữ các chuyến và nâng mục tiêu tồn thêm tối đa hai bó, tùy sức chứa của máy",
+      "cues": [
+        "P13 chấm bằng âm tổng chi phí. Đổi dấu để trình bày chi phí dương. Mỗi cột chi phí trên trang này càng thấp càng tốt.",
+        "Mỗi lượt gốc gồm 180 máy. Lịch dự phòng nâng mục tiêu nạp thêm hai bó trong giới hạn sức chứa. So trên cùng nhu cầu thực hiện để tránh nhầm tác động của khác mẫu.",
+        "Mức tiết kiệm chỉ tồn tại khi so với lịch gốc. Đây là năm lượt của danh mục ban đầu, tách khỏi 32 kỳ phát triển ở hai trang kế."
+      ],
+      "sources": [
+        "publication/evidence/index.json (projects P13, paired, runs[].scores)",
+        "reports/extended/P13.json (runs[].methods, baseline, solve, buffered)",
+        "projects/P13/model.py (buffered, tăng mục tiêu tiếp quỹ thêm hai bó trong giới hạn sức chứa)"
+      ],
+      "text": [
+        "Trong cả 5 lượt đánh giá gốc, lịch đề xuất rẻ hơn lịch gốc và đắt hơn lịch dự phòng. Bảng cho biết chi phí trung bình mỗi kỳ."
+      ],
+      "tables": [
+        [
+          [
+            "Lịch đối chiếu",
+            "Chi phí (nghìn đồng/kỳ)",
+            "Đề xuất trừ lịch đối chiếu"
+          ],
+          [
+            "Lịch gốc",
+            "55.268,6",
+            "−4.383,4"
+          ],
+          [
+            "Lịch đề xuất",
+            "50.885,2",
+            "0"
+          ],
+          [
+            "Lịch có dự phòng",
+            "49.062,4",
+            "+1.822,8"
+          ]
+        ]
+      ],
+      "charts": []
+    },
+    {
+      "page": 10,
+      "seconds": 55,
+      "title": "Chưa cách lập lịch nào đạt cả ba kịch bản nhu cầu",
+      "subtitle": "23 phương án dùng lại 32 kỳ phát triển. Mỗi kịch bản cần ít nhất 29 kỳ đạt mức phục vụ 98%",
+      "cues": [
+        "Một kỳ đạt khi toàn mạng giao ít nhất 98% số bó khách cần. Cả ba kịch bản dùng lại cùng 32 kỳ phát triển, trong đó bốn kỳ đầu đã dùng để chỉnh thiết kế. Không cộng với năm lượt đánh giá gốc.",
+        "Lịch mới định giá số tiền còn lại ở ngày 4 và xét cả hai hướng cầu tại ngày 7 sau tuần thấp. Dòng thứ nhất bỏ cả hai thay đổi. Dòng cuối là lịch joint lập từ đầu cho 14 ngày, vẫn cho phép sửa tại các mốc.",
+        "Khi cầu gốc, so lịch mới với cấu hình bỏ hai thay đổi cho thêm 6 kỳ đạt. So với lịch joint lại mất 3 kỳ. Khi cầu bật tăng, lịch mới hơn joint 11 kỳ.",
+        "Chỉ tiêu 29 trên 32 là điều kiện dừng diễn tập. Đạt chỉ tiêu đó cũng chưa chứng minh xác suất phục vụ ngoài mẫu."
+      ],
+      "sources": [
+        "research/contingent_refill/PILOT.md (Mốc chốt, lịch đối chiếu và điều kiện dừng)",
+        "docs/refill/data/catalog.js (summary, p180-w75-c0-s0, p180-w75-c1-s1, joint-180-150)",
+        "quality/contingent_review/README.md (Đối chiếu kết quả trên 32 kỳ)"
+      ],
+      "text": [
+        "Ở mức cầu gốc, lịch mới có thêm 6 kỳ đạt so với phương án bỏ hai điều chỉnh, nhưng kém 3 kỳ so với lịch lập từ đầu cho 14 ngày."
+      ],
+      "tables": [
+        [
+          [
+            "Số kỳ đạt trên 32 kỳ",
+            "Cầu gốc",
+            "Giảm rồi bật tăng",
+            "Giảm kéo dài"
+          ],
+          [
+            "Bỏ hai điều chỉnh",
+            "20",
+            "20",
+            "32"
+          ],
+          [
+            "Lịch mới",
+            "26",
+            "23",
+            "32"
+          ],
+          [
+            "Lập từ đầu cho 14 ngày",
+            "29",
+            "12",
+            "32"
+          ]
+        ]
+      ],
+      "charts": []
+    },
+    {
+      "page": 11,
+      "seconds": 55,
+      "title": "Toàn mạng đạt 98,031%, máy 65 chỉ đạt 74,026%",
+      "subtitle": "Kỳ phát triển đầu tiên khi cầu giảm rồi bật tăng, lịch mới giao 11.453 trong 11.683 bó trên 180 máy",
+      "cues": [
+        "Tỷ lệ mạng lấy tổng số bó giao chia tổng số bó yêu cầu, không lấy trung bình tỷ lệ từng máy. Máy 65 phục vụ 57 trong 77 bó và nằm trong nhóm 5 máy dưới 90%.",
+        "Lịch có 604 chuyến tiếp quỹ. Ngày 9, xe nạp thêm 29 bó vào máy đang có 4 bó. Sau khi phục vụ 4 bó, máy còn 29 bó. Ngày 10 và 11 khách rút 14 và 13 bó, nên chỉ còn 2 bó cho ngày 12.",
+        "Ngày 12 cần 15 bó và ngày 13 cần 7 bó. Thiếu tổng cộng 20 bó. Sổ chấm biết nhu cầu, còn người lập lịch chỉ biết số đã giao sau mỗi ngày. Không suy ra giờ cạn máy từ số cuối ngày.",
+        "Trong cả 23 kỳ đạt trên đường cầu này, luôn có ít nhất một máy dưới mức 90%. Đây là ngưỡng chẩn đoán để xem lại từng máy."
+      ],
+      "sources": [
+        "docs/refill/data/p01.js (scenes.reversal, p180-w75-c1-s1, lịch số 56, máy 65, ngày 9 đến 13 từ 0)",
+        "docs/refill/data/catalog.js (primary, machines, days)",
+        "quality/contingent_review/README.md (Máy dưới 90% trong các kỳ đạt)"
+      ],
+      "text": [
+        "SỐ BÓ TIỀN CÒN LẠI CUỐI NGÀY Ở MÁY 65",
+        "57 trên 77 bó",
+        "Máy 65 chỉ giao được 2 trong 15 bó khách yêu cầu ngày 12. Ngày 13, máy thiếu cả 7 bó.",
+        "5 máy dưới 90%",
+        "Chỉ nhìn tỷ lệ toàn mạng sẽ bỏ qua các máy còn thiếu tiền trong kỳ này."
+      ],
+      "tables": [],
+      "charts": [
+        {
+          "labels": [
+            "Ngày 9",
+            "Ngày 10",
+            "Ngày 11",
+            "Ngày 12",
+            "Ngày 13"
+          ],
+          "values": [
+            29,
+            15,
+            2,
+            0,
+            0
+          ],
+          "name": "Số bó tiền cuối ngày",
+          "category": "Ngày trong kỳ, tính từ 0",
+          "source": "docs/refill/data/p01.js (máy 65, reversal, p180-w75-c1-s1). Tồn cuối ngày sau khi nạp và phục vụ."
+        }
+      ]
+    },
+    {
+      "page": 12,
+      "seconds": 45,
+      "title": "Đề xuất thử P07 song song với lịch hiện hành",
+      "subtitle": "Đợt diễn tập dùng dữ liệu mô phỏng mới và có người giám sát. Lịch của khách hàng giữ nguyên",
+      "cues": [
+        "Ưu tiên P07 vì quy tắc đạt cả hai điều kiện đã đăng ký. Đề xuất chỉ tính lịch đối chiếu và ghi kết quả trên dữ liệu mô phỏng mới. Quyết định thực tế giữ nguyên.",
+        "Giới hạn số hẹn bất lợi dự báo là biện pháp mới cần kiểm tra riêng. Chốt cách dự báo và mức giới hạn với trưởng ca trước khi thử. Thử thêm tình huống thời lượng các việc cùng vùng biến động đồng thời. Luật chấm cũ chỉ dùng nhiễu độc lập.",
+        "Đây là đề xuất cho vòng tiếp theo. Nếu sửa điều kiện hay quy tắc lựa chọn, cần chốt giao thức mới và đánh giá trên mẫu khác."
+      ],
+      "sources": [
+        "research/appointment_trial/PROTOCOL.md (Giới hạn của luật thực hiện)",
+        "reports/appointment/trial/summary.json (primary, policies.R30.gain_but_more_bad)",
+        "reports/scale_study/scale-10m.json (over_prefix_blocks)",
+        "research/contingent_refill/PILOT.md (Quy tắc dừng ở diễn tập)"
+      ],
+      "text": [
+        "P07 giữ hẹn",
+        "Đặt giới hạn cho số hẹn bất lợi dự báo mỗi ca. Nếu vượt, giữ lịch cũ và chuyển trưởng ca xem xét.",
+        "P01 liên hệ",
+        "Giữ trần chi sau từng khối. Chỉ xét lịch cần ứng trước\nkhi người quản lý đã cho phép dùng vốn sớm.",
+        "P13 tiếp quỹ",
+        "Rà từng máy dưới 90%. Dừng ở mức diễn tập nếu có\nkịch bản đạt dưới 29 trong 32 kỳ.",
+        "Đề nghị trưởng nhóm chỉ định người có quyền dừng thử và yêu cầu ghi lý do mỗi lần dừng."
+      ],
+      "tables": [],
+      "charts": []
+    }
+  ]
+}

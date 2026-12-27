@@ -70,7 +70,7 @@
               <h2 id="chartTitle"></h2>
               <div class="dayTools"><label><span class="sr">Chọn ngày trên biểu đồ</span><select id="dayPick"></select></label><button class="small" type="button" id="nextLoss">Đến ngày hụt</button></div>
             </div>
-            <div class="keys"><span><i class="serve"></i>Đã giao</span><span><i class="lost"></i>Thiếu</span><span><i class="stock"></i>Tồn cuối</span><span><i class="visit"></i>Ghé máy</span></div>
+            <div class="keys"><span><i class="serve"></i>Khách rút được</span><span><i class="lost"></i>Thiếu</span><span><i class="stock"></i>Tồn cuối</span><span><i class="visit"></i>Ghé máy</span></div>
             <div class="visual">
               <div class="scale" id="scale" aria-hidden="true"></div>
               <div class="diagram">
@@ -92,7 +92,7 @@
           <div class="row"><p id="capacity" class="sub"></p><button class="small export" id="csvDay" type="button">Tải CSV · Hai lịch</button></div>
           <div class="scroll" role="region" tabindex="0" aria-label="Sổ từng ngày">
             <table>
-              <thead><tr><th>Ngày</th><th>Đầu</th><th>Đích</th><th>Nạp</th><th>Khả dụng</th><th>Cầu</th><th>Giao</th><th>Thiếu</th><th>Cuối</th></tr></thead>
+              <thead><tr><th>Ngày</th><th>Đầu</th><th>Đích</th><th>Nạp</th><th>Khả dụng</th><th>Cầu</th><th>Rút</th><th>Thiếu</th><th>Cuối</th></tr></thead>
               <tbody id="daily"></tbody>
             </table>
           </div>
@@ -156,7 +156,7 @@
       <section class="sheet" id="history" aria-labelledby="histTitle">
         <span id="stageContext" class="eyebrow"></span>
         <h2 id="histTitle">Lúc chốt chuyến, ta đã biết gì?</h2>
-        <p class="sub">Từng đoạn giữ nguyên tới mốc kế. Máy cạn tiền chỉ cho biết nhu cầu ít nhất bằng số đã giao. Sổ đầy đủ dùng để chấm sau kỳ.</p>
+        <p class="sub">Từng đoạn giữ nguyên tới mốc kế. Máy cạn tiền chỉ cho biết nhu cầu ít nhất bằng số khách đã rút. Sổ đầy đủ dùng để chấm sau kỳ.</p>
         <div id="stages" class="stages"></div>
         <p class="callout" id="decision"></p>
         <h3>Cận khi biết trước phần cầu còn lại</h3>
@@ -180,7 +180,7 @@
           </table>
         </div>
         <p class="callout" id="stop"></p>
-        <p class="sub">Tỷ lệ mạng bằng tổng số bó giao chia cho tổng số bó yêu cầu. So ngưỡng trước khi làm tròn. Mốc 90% chỉ đánh dấu máy cần xem lại. Các kết quả từ tập phát triển chưa xác nhận hiệu quả ngoài mẫu.</p>
+        <p class="sub">Tỷ lệ mạng bằng tổng số bó khách rút được chia cho tổng số bó yêu cầu. So ngưỡng trước khi làm tròn. Mốc 90% chỉ đánh dấu máy cần xem lại. Các kết quả từ tập phát triển chưa xác nhận hiệu quả ngoài mẫu.</p>
       </section>
     </div>
     <p class="sr" id="spoken" aria-live="polite" aria-atomic="true"></p>

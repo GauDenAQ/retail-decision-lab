@@ -63,7 +63,13 @@ python -B -S -X utf8 -m quality.acceptance --root "ban sao can kiem"
 python -B -S -X utf8 -m quality.acceptance --runs "thu muc cua lan do/runs" --json
 ~~~
 
-`--root` chỉ đến bản sao đủ nguồn, báo cáo và `runs/summary.csv`. Mặc định kiểm chính kho chứa mã này. `--runs` chỉ nhận thư mục cha của đúng 16 mã lượt trong bảng gốc. [raw_runs.py](raw_runs.py) không dò tìm phiên mới hơn. Kiểm nội dung `series.json`, lệnh, biên nhận, dấu đầu vào, cấu hình, sổ điểm, biên bản khả thi và từng tệp quyết định. Đọc lại các trường mục tiêu dự báo, trạng thái, cận và khoảng hở từ quyết định. Thiếu bất cứ tệp bắt buộc nào khi đã dùng `--runs` đều trả 1. Bản công khai chỉ kèm tóm tắt.
+`--root` chỉ đến bản sao đủ nguồn, báo cáo và `runs/summary.csv`. Mặc định kiểm chính kho chứa mã này. `--runs` chỉ nhận thư mục cha của đúng 16 mã lượt trong bảng gốc. [raw_runs.py](raw_runs.py) không dò tìm phiên mới hơn. Kiểm nội dung `series.json`, lệnh, biên nhận, dấu đầu vào, cấu hình, sổ điểm, biên bản khả thi và từng tệp quyết định. Đọc lại các trường mục tiêu dự báo, trạng thái, cận và khoảng hở từ quyết định. Thiếu bất cứ tệp bắt buộc nào khi đã dùng `--runs` đều trả 1. Kho mã kèm bảng tổng hợp. Toàn bộ 1.151 tệp của 16 mã lượt nằm trong [gói dữ liệu riêng ở v2.4.0](https://github.com/GauDenAQ/retail-decision-lab/releases/download/v2.4.0/portfolio-100.zip).
+
+### Kiểm cả 335 quyết định từ bản tải công khai
+
+1. Tải `portfolio-100.zip` vào thư mục gốc của bản mã nguồn. SHA-256 của tệp ZIP phải là `54aa119dfcf9afbc87f5fcee0b666d1553720a3c06de2c1ed200b3eecf8daf6c`. Trên Windows kiểm bằng `Get-FileHash -Algorithm SHA256 -LiteralPath .\portfolio-100.zip`.
+2. Giải nén vào thư mục trống `portfolio-100`. Giữ nguyên thư mục con `runs`. Không trộn với các lượt bạn đã tự chạy.
+3. Từ gốc kho, chạy `python -B -S -X utf8 -m quality.acceptance --runs portfolio-100/runs --json`. Bộ kiểm đối chiếu tệp gốc và quyết định. Để tính lại từng khoản của ba tình huống điển hình, dùng [bộ chấm riêng](../decision_replay/README.md) trên chính tệp ZIP chưa giải nén.
 
 | Chế độ | Trường `scope` | `decision_files_checked` |
 |---|---|---:|

@@ -19,7 +19,7 @@ if (!(Test-Path -LiteralPath $python)) { throw 'Chưa có môi trường. Xem RE
 & $python lab.py integrated --profile smoke --seed 42 --set staff_pct=0
 ```
 
-Muốn chạy trọn kịch bản và giữ biên nhận, đặt biến `$python` như trên rồi dùng `& $python -B -X utf8 -m commercial.demo_run`. Lệnh tự tạo năm lượt, kiểm ba hồ sơ và hai sổ quyết toán, in đường dẫn tệp. Có thể [kiểm lại biên nhận](demo_run/README.md) mà không giải lại. Để thử hạt khác và ngân sách P01 bằng 1,75 nghìn đồng mỗi hồ sơ, thêm `--seed 57 --budget 1.75`. Thay cả hai tham số cùng lúc chỉ để kiểm vận hành. Khi cần đo tác động của ngân sách, giữ nguyên hạt.
+Muốn chạy trọn kịch bản và giữ biên nhận, đặt biến `$python` như trên rồi dùng `& $python -B -X utf8 -m commercial.demo_run`. Lệnh tự tạo năm lượt, kiểm ba hồ sơ và hai sổ quyết toán, in đường dẫn tệp. Có thể [kiểm lại biên nhận](demo_run/README.md) mà không giải lại. Để thử hạt khác và quỹ P01 bằng 1,75 nghìn đồng nhân tổng số hồ sơ đầu vào, thêm `--seed 57 --budget 1.75`. Thay cả hai tham số cùng lúc chỉ để kiểm vận hành. Khi cần đo tác động của ngân sách, giữ nguyên hạt.
 
 Nếu chạy riêng từng lệnh ở trên, thêm `& $python -B -X utf8 -m quality.settlement_review 'runs/<mã_lượt>/integrated' --expect-seed 42` sau mỗi lần liên thông. Thay phần trong dấu ngoặc nhọn bằng đúng mã lượt vừa in. [Giới hạn của bộ kiểm](../quality/settlement_review/README.md).
 
@@ -27,7 +27,7 @@ Nếu chạy riêng từng lệnh ở trên, thêm `& $python -B -X utf8 -m qual
 |---|---|---|
 | 0–1 | Giới thiệu nguồn giả lập và ba quyết định | Chỉ dùng điểm mô phỏng, tách giá trị theo ca, chiến dịch và kỳ hạn. |
 | 1–3 | Chạy P07, chỉ ra một người đã dùng hai kỹ năng khác nhau | Xem hàng chờ, tải cao nhất và giá trị ròng sau đổi chuyên viên. |
-| 3–5 | Chạy P01, so xếp theo phản hồi, giá trị và phân bổ chung | Đối chiếu một đề xuất được chọn và một đề xuất bị loại trong `metrics.json`. |
+| 3–5 | Chạy P01, so xếp theo phản hồi, giá trị và phân bổ chung | Đối chiếu một đề xuất được chọn và một hồ sơ bị lọc trước khi chấm trong `metrics.json` (hạt 42, cỡ small). |
 | 5–6 | Chạy P03, giải thích chi phí cho người tự tái tục | So giá trị biên với tối ưu. Nêu điểm khác nhau giữa lợi ích dự báo và quỹ phải dự phòng. |
 | 6–8 | Chạy tích hợp | Đếm khách trùng trước xử lý. Chỉ đối chiếu `repaired` với `joint` khi cả hai cùng khả thi. Tách `net` và `simulated_net`. |
 | 8–9 | Chạy mô phỏng mất toàn bộ chuyên viên | Kiểm tra tải kênh gọi bằng 0. Không dùng chênh lệch tiền giữa hai kích thước mẫu để đo tác động. |

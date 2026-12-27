@@ -1,4 +1,4 @@
-"""Optional linkage to the original (unpublished) run directories, without executing their code."""
+"""Optional linkage to the original run directories, also distributed as portfolio-100.zip, without executing their code."""
 
 from hashlib import sha256
 

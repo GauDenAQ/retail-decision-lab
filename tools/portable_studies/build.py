@@ -19,10 +19,10 @@ from . import pages, sources
 
 # Key = (include scale, source includes the P07 registered trial note)
 INVENTORIES = {
-    (False, False): "7dc8c82f7e2bb14389e13a0c386245a9b04d89156ddf51f91b2eb09102ec3e39",
-    (False, True): "72e2a195006dbf7323c3060da7f46f927d762f9ebd4be55713ba37db147a980a",
-    (True, False): "628fd61a41903ec903acbc273346e43eefedc5d6e99aa62888f7a1f76300c678",
-    (True, True): "1d73119fa2da3353908da1b37f4f964a550027e475e9618b4eabeaa2ba59baaa",
+    (False, False): "6d3636f34502fec5014deda2c309b7cbe70f0f91940e11f88bb8e4e3e520dd89",
+    (False, True): "4f190c89a90cce1bdf3d73f007f72cc4a53d3bb4106b3ce0df2e91ffbf47bd32",
+    (True, False): "c9eaa5b06a7e37e19fd67ce51730e9c6c966d108149fe1f2be09d3d7da5d7877",
+    (True, True): "efae1d78b26d7a0eab3233e3d41348a2acdcb8730f0ffa15a280a580da3b432c",
 }
 BASE_HASH = "13b9f321bce52481a8e1a1f3dfdae091d6c5fca69dfa273825ac36e394e20915"
 SVG_NS = '.createElementNS("http://www.w3.org/2000/svg",'

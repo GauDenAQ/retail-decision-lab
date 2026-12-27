@@ -127,10 +127,10 @@ test("Kỳ 1 máy 65, dòng tiền ngày 12 và phím chọn ngày",()=>{
   assert.equal($("weak").children.length,5);
   assert.ok($("plot").children.some(x=>x.attrs.class==="refilled"));
   assert.equal($("plot").children.filter(x=>x.attrs.class==="unmet").length,2);
-  assert.equal($("ledger").textContent,"Đầu2Nạp0Giao2Cuối0Thiếu13");
+  assert.equal($("ledger").textContent,"Đầu2Nạp0Rút2Cuối0Thiếu13");
   assert.equal($("days").children[12].key("ArrowRight"),true);
   assert.equal(focused(),$("days").children[13]);
-  assert.equal($("ledger").textContent,"Đầu0Nạp0Giao0Cuối0Thiếu7");
+  assert.equal($("ledger").textContent,"Đầu0Nạp0Rút0Cuối0Thiếu7");
   $("nextLoss").click();
   assert.match($("dayLine").textContent,/Ngày 12/);
   $("days").children[9].click();
@@ -146,7 +146,8 @@ test("Kỳ 1 máy 65, dòng tiền ngày 12 và phím chọn ngày",()=>{
   assert.match($("decision").textContent,/170 chuyến.+6 chuyến.+284/);
   assert.match($("costs").textContent,/55\.92652\.967\+2\.959/);
   assert.match($("costs").textContent,/57\.70254\.779\+2\.923/);
-  assert.match($("tradeoff").textContent,/giao ít hơn 5 bó.+tốn thêm 2\.959/);
+  assert.match($("metrics").textContent,/Bó khách rút được11\.45311\.458/);
+  assert.match($("tradeoff").textContent,/trả cho khách ít hơn 5 bó.+tốn thêm 2\.959/);
   assert.match($("stop").textContent,/0 \/ 23 lịch/);
   assert.match($("total").textContent,/Giảm rồi bật tăngA23 \/ 32/);
 });

@@ -3,7 +3,9 @@ from __future__ import annotations
 
 import argparse
 import csv
-from decimal import Decimal, InvalidOperation, ROUND_CEILING, localcontext
+from decimal import Context, Decimal, DivisionByZero, InvalidOperation, Overflow, ROUND_HALF_EVEN, localcontext
+from fractions import Fraction
+from math import ceil
 from io import StringIO
 from pathlib import Path
 
@@ -44,26 +46,51 @@ def price(cost, contingency, margin) -> Decimal:
         raise ValueError("margin must be in [0, 1)")
     if base != base.to_integral_value():
         raise ValueError("cost must be in whole VND")
-    with localcontext() as context:
-        context.prec = 64
-        return (base * (1+reserve) / (1-target)).to_integral_value(rounding=ROUND_CEILING)
+    # Exact integer division even if a caller changed decimal rounding, traps or exponent limits.
+    return Decimal(ceil(int(base) * (1 + Fraction(reserve)) / (1 - Fraction(target))))
 
 
 def estimates() -> list[dict]:
+    # No inherited precision, overflow limits or traps. 64 digits cover a 16-digit
+    # cost times a rate with up to 16 integral and 12 fractional digits.
+    with localcontext(Context(prec=64, rounding=ROUND_HALF_EVEN, Emin=-999999, Emax=999999,
+                              traps=[InvalidOperation, DivisionByZero, Overflow])):
+        return _estimates()
+
+
+def _whole(value, name):
+    if type(value) is not int or not 0 <= value < 10**16:
+        raise ValueError(f"{name} must be a nonnegative integer below 10**16")
+    return value
+
+
+def _estimates() -> list[dict]:
+    if ROLES != ("product","data","optimization","engineering","qa") or len(RATES) != len(ROLES):
+        raise ValueError("expected five role rates")
+    if len(PLANS) != 3 or any(len(row)!=7 for row in PLANS) or tuple(plan[0] for plan in PLANS) != ("Thấp","Cơ sở","Cao"):
+        raise ValueError("expected low, base and high cases")
+    if set(PILOTS) != {"P01","P03","P07"}:
+        raise ValueError("expected three pilots")
     entries = []
+    rates = tuple(_whole(rate,"rate") for rate in RATES)
     for code, cases in PILOTS.items():
-        for days, (label, hosting, licenses, testing, warranty, reserve, margin) in zip(cases, PLANS):
-            labor = sum(day*rate for day, rate in zip(days, RATES))
+        for days, (label, hosting, licenses, testing, warranty, reserve, margin) in zip(cases, PLANS, strict=True):
+            labor = sum(_whole(day, "days")*rate for day,rate in zip(days,rates,strict=True))
+            for amount in (hosting, licenses, testing, warranty):
+                _whole(amount, "expense")
             cost = labor + hosting + licenses + testing + warranty
-            reserved = Decimal(cost)*(1+Decimal(reserve))
+            reserved = Decimal(_whole(cost, 'cost')) * (1 + _decimal(reserve, 'contingency'))
+            # Preserve fractional intermediate costs. Only the sale price is rounded up.
+            if reserved == reserved.to_integral_value():
+                reserved = int(reserved)
             row = dict(project=code, scenario=label)
-            for role, day, rate in zip(ROLES, days, RATES):
+            for role, day, rate in zip(ROLES, days, rates, strict=True):
                 row[role+"_days"] = day
                 row[role+"_vnd_per_day"] = rate
             row.update(person_days=sum(days), labor_vnd=labor, hosting_vnd=hosting,
                        licenses_vnd=licenses, extra_testing_vnd=testing, warranty_vnd=warranty,
                        base_cost_vnd=cost, contingency=Decimal(reserve),
-                       reserved_cost_vnd=int(reserved), margin=Decimal(margin),
+                       reserved_cost_vnd=reserved, margin=Decimal(margin),
                        pretax_vnd=int(price(cost,reserve,margin)), note=NOTICE)
             entries.append(row)
     return entries

@@ -8,7 +8,7 @@ Cách quay lại
 Các chuyên đề có nút Mục lục chuyên đề ở đầu trang. Riêng bộ học v2.7.0 nằm trong course/. Từ một bài thuộc bộ học, dùng liên kết ở đầu bài để trở về từng cấp rồi chọn Mục lục chuyên đề. Hãy tải bài làm hoặc bảng cần giữ trước khi rời trang. Trạng thái lựa chọn có thể mất khi đóng trang hoặc tải lại. Trình duyệt có thể hỏi nơi lưu CSV, JSON hay bài làm.
 
 Gợi ý cho một buổi tự học
-• Mở P13, kỳ 1, đường cầu Giảm rồi bật tăng, lịch A. Đối chiếu 57 bó giao trên 77 bó yêu cầu tại máy 65 với 11.453 trên 11.683 bó của toàn mạng. Lọc máy dưới 90% để tìm bốn máy còn lại. Xem ngày bị thiếu, rồi đọc cận ở từng mốc. Cận nhìn trước dùng cả nhu cầu tương lai nên chỉ để chẩn đoán sau kỳ.
+• Mở P13, kỳ 1, đường cầu Giảm rồi bật tăng, lịch A. Tại máy 65, khách rút được 57 trong 77 bó yêu cầu. So với 11.453 trên 11.683 bó của toàn mạng. Lọc máy dưới 90% để tìm bốn máy còn lại. Xem ngày bị thiếu, rồi đọc cận ở từng mốc. Cận nhìn trước dùng cả nhu cầu tương lai nên chỉ để chẩn đoán sau kỳ.
 • Mở P07 Đổi người giữa ca. So hai ca có cùng lịch chốt trước khi xem biến động cùng vùng. Thử cộng phí mỗi hẹn bất lợi và giải thích vì sao điểm sau chấm gốc vẫn giữ nguyên trong tệp tải.
 • Sang P07 Định giá một lần lỡ hẹn. Đặt phí, viết lý do chọn lịch rồi chốt để xem kết quả. Nội dung trả lời nằm ngay trong tệp, vì vậy đây là tự học, không phải thi kín.
 • Ở P09, đặt cùng trọng số cho năm tình huống. Tìm điểm hòa giữa hai lịch và kiểm tra lại một ngày cụ thể.

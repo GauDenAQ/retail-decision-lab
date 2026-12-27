@@ -4,6 +4,8 @@
 
 Mô phỏng độc lập • dữ liệu giả lập • chưa được VietinBank xác nhận
 
+**[Tự phản biện · Cùng phân bố lỗ từng tài sản, tại sao nên đổi danh mục?](../../training/defense/questions.md#p08)**
+
 ## Kiến thức cần biết
 
 Đầu quý, ban kế hoạch giả lập chia một quỹ cố định cho ba dòng sản phẩm, hai kỳ hạn và bốn vùng trong một năm. Có thể giữ nguyên tỷ trọng. Mục tiêu là lợi nhuận sau phí chuyển vốn và sau khi trừ điểm phạt rủi ro. Lợi nhuận chưa trừ điểm phạt vẫn báo riêng. Đơn vị triệu đồng. Các ngưỡng hoàn toàn giả định.

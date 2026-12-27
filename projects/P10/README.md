@@ -7,6 +7,8 @@
 
 Mô phỏng độc lập • dữ liệu giả lập • chưa được VietinBank xác nhận
 
+**[Tự phản biện · Dự báo xác suất tốt hơn có thể chọn sai khách?](../../training/defense/questions.md#p10)**
+
 **[Bài tự chấm · Đánh giá chính sách theo lô](../../training/impact/README.md)**
 
 ## Kiến thức cần biết

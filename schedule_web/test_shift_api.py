@@ -97,7 +97,7 @@ def lab():
             runner.join(timeout=2)
 
 
-@pytest.mark.parametrize("section", ["scale", "roster"])
+@pytest.mark.parametrize("section", ["scale", "roster", "replay"])
 def test_offline_views_over_local_http(lab, section):
     status, body = lab("/api/studio/status", "GET")
     assert status == 200 and section in json.loads(body)["workspaces"]

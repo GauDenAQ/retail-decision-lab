@@ -20,7 +20,7 @@ This is an independent synthetic benchmark. Never attach personal, bank or produ
 ## Checks before requesting review
 
 ```sh
-python -m pytest -q tests projects research studies quality pilots training tools/offline
+python -B -X utf8 -m quality.scale_portability.batches
 python -m workbench.publication verify
 python -m quality.paired.verify --folder evidence
 python tools/check_public.py

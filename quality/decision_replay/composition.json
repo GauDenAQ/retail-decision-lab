@@ -1,0 +1,866 @@
+{
+  "all_mean_delta_k": 2582.5895737574947,
+  "cases": [
+    {
+      "all_delta_k": 2502.5802861948396,
+      "groups": {
+        "changed": {
+          "customers": 879,
+          "delta_k": -1505.297155115457,
+          "greedy": {
+            "contacts": 879,
+            "expected_gifts_k": 2576.488467870114,
+            "fees_k": 2055.25,
+            "harmful": 2,
+            "kpi_k": 7107.297484616566
+          },
+          "solve": {
+            "contacts": 879,
+            "expected_gifts_k": 1471.8212344668073,
+            "fees_k": 581.25,
+            "harmful": 2,
+            "kpi_k": 5602.000329501109
+          }
+        },
+        "greedy_only": {
+          "customers": 139,
+          "delta_k": -935.3999380148961,
+          "greedy": {
+            "contacts": 139,
+            "expected_gifts_k": 467.2120175426975,
+            "fees_k": 449.95,
+            "harmful": 0,
+            "kpi_k": 935.3999380148961
+          },
+          "solve": {
+            "contacts": 0,
+            "expected_gifts_k": 0.0,
+            "fees_k": 0.0,
+            "harmful": 0,
+            "kpi_k": 0.0
+          }
+        },
+        "solve_only": {
+          "customers": 1199,
+          "delta_k": 4943.277379325195,
+          "greedy": {
+            "contacts": 0,
+            "expected_gifts_k": 0.0,
+            "fees_k": 0.0,
+            "harmful": 0,
+            "kpi_k": 0.0
+          },
+          "solve": {
+            "contacts": 1199,
+            "expected_gifts_k": 1689.5583892743718,
+            "fees_k": 384.6,
+            "harmful": 2,
+            "kpi_k": 4943.277379325195
+          }
+        },
+        "unchanged": {
+          "customers": 821,
+          "delta_k": 0.0,
+          "greedy": {
+            "contacts": 821,
+            "expected_gifts_k": 1747.1649770594404,
+            "fees_k": 792.4,
+            "harmful": 0,
+            "kpi_k": 6530.902197486646
+          },
+          "solve": {
+            "contacts": 821,
+            "expected_gifts_k": 1747.1649770594404,
+            "fees_k": 792.4,
+            "harmful": 0,
+            "kpi_k": 6530.902197486646
+          }
+        }
+      },
+      "seed": 3127
+    },
+    {
+      "all_delta_k": 1812.8152655656231,
+      "groups": {
+        "changed": {
+          "customers": 867,
+          "delta_k": -2145.0617149772115,
+          "greedy": {
+            "contacts": 867,
+            "expected_gifts_k": 2334.3492669827456,
+            "fees_k": 2186.6,
+            "harmful": 0,
+            "kpi_k": 8089.644148282485
+          },
+          "solve": {
+            "contacts": 867,
+            "expected_gifts_k": 1296.1075333141378,
+            "fees_k": 675.35,
+            "harmful": 1,
+            "kpi_k": 5944.582433305273
+          }
+        },
+        "greedy_only": {
+          "customers": 127,
+          "delta_k": -1096.9842464596713,
+          "greedy": {
+            "contacts": 127,
+            "expected_gifts_k": 376.78547833012794,
+            "fees_k": 413.85,
+            "harmful": 0,
+            "kpi_k": 1096.9842464596713
+          },
+          "solve": {
+            "contacts": 0,
+            "expected_gifts_k": 0.0,
+            "fees_k": 0.0,
+            "harmful": 0,
+            "kpi_k": 0.0
+          }
+        },
+        "solve_only": {
+          "customers": 1160,
+          "delta_k": 5054.861227002506,
+          "greedy": {
+            "contacts": 0,
+            "expected_gifts_k": 0.0,
+            "fees_k": 0.0,
+            "harmful": 0,
+            "kpi_k": 0.0
+          },
+          "solve": {
+            "contacts": 1160,
+            "expected_gifts_k": 1420.881632705977,
+            "fees_k": 377.25,
+            "harmful": 3,
+            "kpi_k": 5054.861227002506
+          }
+        },
+        "unchanged": {
+          "customers": 843,
+          "delta_k": 0.0,
+          "greedy": {
+            "contacts": 843,
+            "expected_gifts_k": 1578.764739603291,
+            "fees_k": 702.85,
+            "harmful": 1,
+            "kpi_k": 7342.9254626421925
+          },
+          "solve": {
+            "contacts": 843,
+            "expected_gifts_k": 1578.764739603291,
+            "fees_k": 702.85,
+            "harmful": 1,
+            "kpi_k": 7342.9254626421925
+          }
+        }
+      },
+      "seed": 9001
+    },
+    {
+      "all_delta_k": 2788.7481181466464,
+      "groups": {
+        "changed": {
+          "customers": 855,
+          "delta_k": -1232.3585576606329,
+          "greedy": {
+            "contacts": 855,
+            "expected_gifts_k": 2706.8113181048907,
+            "fees_k": 2002.75,
+            "harmful": 1,
+            "kpi_k": 6667.327015491438
+          },
+          "solve": {
+            "contacts": 855,
+            "expected_gifts_k": 1555.0334160025543,
+            "fees_k": 580.25,
+            "harmful": 2,
+            "kpi_k": 5434.968457830805
+          }
+        },
+        "greedy_only": {
+          "customers": 121,
+          "delta_k": -805.9985640548053,
+          "greedy": {
+            "contacts": 121,
+            "expected_gifts_k": 428.5010168922451,
+            "fees_k": 397.25,
+            "harmful": 0,
+            "kpi_k": 805.9985640548053
+          },
+          "solve": {
+            "contacts": 0,
+            "expected_gifts_k": 0.0,
+            "fees_k": 0.0,
+            "harmful": 0,
+            "kpi_k": 0.0
+          }
+        },
+        "solve_only": {
+          "customers": 1158,
+          "delta_k": 4827.105239862087,
+          "greedy": {
+            "contacts": 0,
+            "expected_gifts_k": 0.0,
+            "fees_k": 0.0,
+            "harmful": 0,
+            "kpi_k": 0.0
+          },
+          "solve": {
+            "contacts": 1158,
+            "expected_gifts_k": 1748.7267375071438,
+            "fees_k": 358.2,
+            "harmful": 1,
+            "kpi_k": 4827.105239862087
+          }
+        },
+        "unchanged": {
+          "customers": 869,
+          "delta_k": 0.0,
+          "greedy": {
+            "contacts": 869,
+            "expected_gifts_k": 2002.4701582848643,
+            "fees_k": 894.75,
+            "harmful": 2,
+            "kpi_k": 7086.70541569242
+          },
+          "solve": {
+            "contacts": 869,
+            "expected_gifts_k": 2002.4701582848643,
+            "fees_k": 894.75,
+            "harmful": 2,
+            "kpi_k": 7086.70541569242
+          }
+        }
+      },
+      "seed": 62
+    },
+    {
+      "all_delta_k": 2855.6680863072797,
+      "groups": {
+        "changed": {
+          "customers": 826,
+          "delta_k": -1040.085178710914,
+          "greedy": {
+            "contacts": 826,
+            "expected_gifts_k": 2584.129182269212,
+            "fees_k": 1948.8,
+            "harmful": 0,
+            "kpi_k": 6029.361442386102
+          },
+          "solve": {
+            "contacts": 826,
+            "expected_gifts_k": 1495.7569215496428,
+            "fees_k": 611.65,
+            "harmful": 1,
+            "kpi_k": 4989.276263675188
+          }
+        },
+        "greedy_only": {
+          "customers": 151,
+          "delta_k": -1002.1720625970801,
+          "greedy": {
+            "contacts": 151,
+            "expected_gifts_k": 545.6720906044694,
+            "fees_k": 474.15,
+            "harmful": 0,
+            "kpi_k": 1002.1720625970801
+          },
+          "solve": {
+            "contacts": 0,
+            "expected_gifts_k": 0.0,
+            "fees_k": 0.0,
+            "harmful": 0,
+            "kpi_k": 0.0
+          }
+        },
+        "solve_only": {
+          "customers": 1175,
+          "delta_k": 4897.925327615271,
+          "greedy": {
+            "contacts": 0,
+            "expected_gifts_k": 0.0,
+            "fees_k": 0.0,
+            "harmful": 0,
+            "kpi_k": 0.0
+          },
+          "solve": {
+            "contacts": 1175,
+            "expected_gifts_k": 1808.1477098818764,
+            "fees_k": 372.75,
+            "harmful": 2,
+            "kpi_k": 4897.925327615271
+          }
+        },
+        "unchanged": {
+          "customers": 868,
+          "delta_k": 0.0,
+          "greedy": {
+            "contacts": 868,
+            "expected_gifts_k": 2007.6645232660426,
+            "fees_k": 890.55,
+            "harmful": 0,
+            "kpi_k": 6662.300363143005
+          },
+          "solve": {
+            "contacts": 868,
+            "expected_gifts_k": 2007.6645232660426,
+            "fees_k": 890.55,
+            "harmful": 0,
+            "kpi_k": 6662.300363143005
+          }
+        }
+      },
+      "seed": 207
+    },
+    {
+      "all_delta_k": 2769.496696248845,
+      "groups": {
+        "changed": {
+          "customers": 852,
+          "delta_k": -1106.4252095481634,
+          "greedy": {
+            "contacts": 852,
+            "expected_gifts_k": 2733.866332561553,
+            "fees_k": 1988.5,
+            "harmful": 1,
+            "kpi_k": 6367.196402723309
+          },
+          "solve": {
+            "contacts": 852,
+            "expected_gifts_k": 1578.9484271421884,
+            "fees_k": 595.45,
+            "harmful": 1,
+            "kpi_k": 5260.7711931751455
+          }
+        },
+        "greedy_only": {
+          "customers": 132,
+          "delta_k": -869.6330390333547,
+          "greedy": {
+            "contacts": 132,
+            "expected_gifts_k": 486.5025966663048,
+            "fees_k": 434.35,
+            "harmful": 0,
+            "kpi_k": 869.6330390333547
+          },
+          "solve": {
+            "contacts": 0,
+            "expected_gifts_k": 0.0,
+            "fees_k": 0.0,
+            "harmful": 0,
+            "kpi_k": 0.0
+          }
+        },
+        "solve_only": {
+          "customers": 1176,
+          "delta_k": 4745.554944830365,
+          "greedy": {
+            "contacts": 0,
+            "expected_gifts_k": 0.0,
+            "fees_k": 0.0,
+            "harmful": 0,
+            "kpi_k": 0.0
+          },
+          "solve": {
+            "contacts": 1176,
+            "expected_gifts_k": 1795.8226093453657,
+            "fees_k": 354.9,
+            "harmful": 2,
+            "kpi_k": 4745.554944830365
+          }
+        },
+        "unchanged": {
+          "customers": 864,
+          "delta_k": 0.0,
+          "greedy": {
+            "contacts": 864,
+            "expected_gifts_k": 1995.36368030336,
+            "fees_k": 872.35,
+            "harmful": 0,
+            "kpi_k": 6590.990921582369
+          },
+          "solve": {
+            "contacts": 864,
+            "expected_gifts_k": 1995.36368030336,
+            "fees_k": 872.35,
+            "harmful": 0,
+            "kpi_k": 6590.990921582369
+          }
+        }
+      },
+      "seed": 954
+    },
+    {
+      "all_delta_k": 2552.598035441997,
+      "groups": {
+        "changed": {
+          "customers": 859,
+          "delta_k": -1404.891641742377,
+          "greedy": {
+            "contacts": 859,
+            "expected_gifts_k": 2570.127987052414,
+            "fees_k": 2032.1,
+            "harmful": 1,
+            "kpi_k": 6876.459799249897
+          },
+          "solve": {
+            "contacts": 859,
+            "expected_gifts_k": 1465.3145160133254,
+            "fees_k": 609.95,
+            "harmful": 3,
+            "kpi_k": 5471.56815750752
+          }
+        },
+        "greedy_only": {
+          "customers": 129,
+          "delta_k": -918.5539641355892,
+          "greedy": {
+            "contacts": 129,
+            "expected_gifts_k": 427.47262555313984,
+            "fees_k": 420.85,
+            "harmful": 0,
+            "kpi_k": 918.5539641355892
+          },
+          "solve": {
+            "contacts": 0,
+            "expected_gifts_k": 0.0,
+            "fees_k": 0.0,
+            "harmful": 0,
+            "kpi_k": 0.0
+          }
+        },
+        "solve_only": {
+          "customers": 1166,
+          "delta_k": 4876.043641319965,
+          "greedy": {
+            "contacts": 0,
+            "expected_gifts_k": 0.0,
+            "fees_k": 0.0,
+            "harmful": 0,
+            "kpi_k": 0.0
+          },
+          "solve": {
+            "contacts": 1166,
+            "expected_gifts_k": 1634.3128130005732,
+            "fees_k": 375.9,
+            "harmful": 0,
+            "kpi_k": 4876.043641319965
+          }
+        },
+        "unchanged": {
+          "customers": 850,
+          "delta_k": 0.0,
+          "greedy": {
+            "contacts": 850,
+            "expected_gifts_k": 1822.0192940461638,
+            "fees_k": 846.0,
+            "harmful": 0,
+            "kpi_k": 7082.686814003837
+          },
+          "solve": {
+            "contacts": 850,
+            "expected_gifts_k": 1822.0192940461638,
+            "fees_k": 846.0,
+            "harmful": 0,
+            "kpi_k": 7082.686814003837
+          }
+        }
+      },
+      "seed": 7401
+    },
+    {
+      "all_delta_k": 2653.4074524628486,
+      "groups": {
+        "changed": {
+          "customers": 847,
+          "delta_k": -1436.150569568119,
+          "greedy": {
+            "contacts": 847,
+            "expected_gifts_k": 2556.5122867533887,
+            "fees_k": 2059.35,
+            "harmful": 1,
+            "kpi_k": 6700.564905615301
+          },
+          "solve": {
+            "contacts": 847,
+            "expected_gifts_k": 1429.6235478979922,
+            "fees_k": 615.55,
+            "harmful": 4,
+            "kpi_k": 5264.414336047182
+          }
+        },
+        "greedy_only": {
+          "customers": 131,
+          "delta_k": -878.8170512385841,
+          "greedy": {
+            "contacts": 131,
+            "expected_gifts_k": 446.0455711509716,
+            "fees_k": 447.6,
+            "harmful": 1,
+            "kpi_k": 878.8170512385841
+          },
+          "solve": {
+            "contacts": 0,
+            "expected_gifts_k": 0.0,
+            "fees_k": 0.0,
+            "harmful": 0,
+            "kpi_k": 0.0
+          }
+        },
+        "solve_only": {
+          "customers": 1191,
+          "delta_k": 4968.375073269552,
+          "greedy": {
+            "contacts": 0,
+            "expected_gifts_k": 0.0,
+            "fees_k": 0.0,
+            "harmful": 0,
+            "kpi_k": 0.0
+          },
+          "solve": {
+            "contacts": 1191,
+            "expected_gifts_k": 1670.4680042484006,
+            "fees_k": 394.65,
+            "harmful": 2,
+            "kpi_k": 4968.375073269552
+          }
+        },
+        "unchanged": {
+          "customers": 841,
+          "delta_k": 0.0,
+          "greedy": {
+            "contacts": 841,
+            "expected_gifts_k": 1785.2555826890482,
+            "fees_k": 772.65,
+            "harmful": 1,
+            "kpi_k": 6860.83440623525
+          },
+          "solve": {
+            "contacts": 841,
+            "expected_gifts_k": 1785.2555826890482,
+            "fees_k": 772.65,
+            "harmful": 1,
+            "kpi_k": 6860.83440623525
+          }
+        }
+      },
+      "seed": 102
+    },
+    {
+      "all_delta_k": 2772.1303496556648,
+      "groups": {
+        "changed": {
+          "customers": 875,
+          "delta_k": -1157.4881122573506,
+          "greedy": {
+            "contacts": 875,
+            "expected_gifts_k": 2813.4040073443393,
+            "fees_k": 2087.15,
+            "harmful": 1,
+            "kpi_k": 6537.627709959197
+          },
+          "solve": {
+            "contacts": 875,
+            "expected_gifts_k": 1618.2006612092416,
+            "fees_k": 592.3,
+            "harmful": 0,
+            "kpi_k": 5380.1395977018465
+          }
+        },
+        "greedy_only": {
+          "customers": 121,
+          "delta_k": -772.7677379605072,
+          "greedy": {
+            "contacts": 121,
+            "expected_gifts_k": 429.7394171484901,
+            "fees_k": 361.85,
+            "harmful": 0,
+            "kpi_k": 772.7677379605072
+          },
+          "solve": {
+            "contacts": 0,
+            "expected_gifts_k": 0.0,
+            "fees_k": 0.0,
+            "harmful": 0,
+            "kpi_k": 0.0
+          }
+        },
+        "solve_only": {
+          "customers": 1169,
+          "delta_k": 4702.386199873523,
+          "greedy": {
+            "contacts": 0,
+            "expected_gifts_k": 0.0,
+            "fees_k": 0.0,
+            "harmful": 0,
+            "kpi_k": 0.0
+          },
+          "solve": {
+            "contacts": 1169,
+            "expected_gifts_k": 1773.2927004880785,
+            "fees_k": 351.6,
+            "harmful": 3,
+            "kpi_k": 4702.386199873523
+          }
+        },
+        "unchanged": {
+          "customers": 838,
+          "delta_k": 0.0,
+          "greedy": {
+            "contacts": 838,
+            "expected_gifts_k": 1964.8609803614127,
+            "fees_k": 878.6,
+            "harmful": 1,
+            "kpi_k": 6662.136910672085
+          },
+          "solve": {
+            "contacts": 838,
+            "expected_gifts_k": 1964.8609803614127,
+            "fees_k": 878.6,
+            "harmful": 1,
+            "kpi_k": 6662.136910672085
+          }
+        }
+      },
+      "seed": 811
+    },
+    {
+      "all_delta_k": 2757.998094237386,
+      "groups": {
+        "changed": {
+          "customers": 832,
+          "delta_k": -1084.8065325936223,
+          "greedy": {
+            "contacts": 832,
+            "expected_gifts_k": 2740.202963359098,
+            "fees_k": 1953.4,
+            "harmful": 1,
+            "kpi_k": 6225.227669463832
+          },
+          "solve": {
+            "contacts": 832,
+            "expected_gifts_k": 1561.9433312023893,
+            "fees_k": 599.1,
+            "harmful": 1,
+            "kpi_k": 5140.42113687021
+          }
+        },
+        "greedy_only": {
+          "customers": 143,
+          "delta_k": -892.4439279030511,
+          "greedy": {
+            "contacts": 143,
+            "expected_gifts_k": 493.03311011525324,
+            "fees_k": 457.65,
+            "harmful": 0,
+            "kpi_k": 892.4439279030511
+          },
+          "solve": {
+            "contacts": 0,
+            "expected_gifts_k": 0.0,
+            "fees_k": 0.0,
+            "harmful": 0,
+            "kpi_k": 0.0
+          }
+        },
+        "solve_only": {
+          "customers": 1196,
+          "delta_k": 4735.24855473406,
+          "greedy": {
+            "contacts": 0,
+            "expected_gifts_k": 0.0,
+            "fees_k": 0.0,
+            "harmful": 0,
+            "kpi_k": 0.0
+          },
+          "solve": {
+            "contacts": 1196,
+            "expected_gifts_k": 1811.1880662192007,
+            "fees_k": 373.65,
+            "harmful": 1,
+            "kpi_k": 4735.24855473406
+          }
+        },
+        "unchanged": {
+          "customers": 868,
+          "delta_k": 0.0,
+          "greedy": {
+            "contacts": 868,
+            "expected_gifts_k": 1984.6102939756315,
+            "fees_k": 893.9,
+            "harmful": 0,
+            "kpi_k": 6784.908913120251
+          },
+          "solve": {
+            "contacts": 868,
+            "expected_gifts_k": 1984.6102939756315,
+            "fees_k": 893.9,
+            "harmful": 0,
+            "kpi_k": 6784.908913120251
+          }
+        }
+      },
+      "seed": 9037
+    },
+    {
+      "all_delta_k": 2360.4533533138183,
+      "groups": {
+        "changed": {
+          "customers": 823,
+          "delta_k": -1410.3756081164402,
+          "greedy": {
+            "contacts": 823,
+            "expected_gifts_k": 2557.176857543557,
+            "fees_k": 1941.65,
+            "harmful": 1,
+            "kpi_k": 6885.111908613397
+          },
+          "solve": {
+            "contacts": 823,
+            "expected_gifts_k": 1450.739315621346,
+            "fees_k": 589.2,
+            "harmful": 1,
+            "kpi_k": 5474.736300496957
+          }
+        },
+        "greedy_only": {
+          "customers": 141,
+          "delta_k": -1018.5620351192788,
+          "greedy": {
+            "contacts": 141,
+            "expected_gifts_k": 496.67920746762235,
+            "fees_k": 461.8,
+            "harmful": 0,
+            "kpi_k": 1018.5620351192788
+          },
+          "solve": {
+            "contacts": 0,
+            "expected_gifts_k": 0.0,
+            "fees_k": 0.0,
+            "harmful": 0,
+            "kpi_k": 0.0
+          }
+        },
+        "solve_only": {
+          "customers": 1168,
+          "delta_k": 4789.3909965495395,
+          "greedy": {
+            "contacts": 0,
+            "expected_gifts_k": 0.0,
+            "fees_k": 0.0,
+            "harmful": 0,
+            "kpi_k": 0.0
+          },
+          "solve": {
+            "contacts": 1168,
+            "expected_gifts_k": 1680.518177041326,
+            "fees_k": 373.95,
+            "harmful": 3,
+            "kpi_k": 4789.3909965495395
+          }
+        },
+        "unchanged": {
+          "customers": 866,
+          "delta_k": 0.0,
+          "greedy": {
+            "contacts": 866,
+            "expected_gifts_k": 1933.557174264861,
+            "fees_k": 896.55,
+            "harmful": 1,
+            "kpi_k": 7062.250019908731
+          },
+          "solve": {
+            "contacts": 866,
+            "expected_gifts_k": 1933.557174264861,
+            "fees_k": 896.55,
+            "harmful": 1,
+            "kpi_k": 7062.250019908731
+          }
+        }
+      },
+      "seed": 661
+    }
+  ],
+  "common_mean_delta_k": -1352.2940280290288,
+  "common_negative_pairs": 10,
+  "different_reach_mean_delta_k": 3934.8836017865247,
+  "groups": {
+    "changed": {
+      "customers": 8515,
+      "greedy": {
+        "contacts": 8515,
+        "harmful": 9,
+        "mean_expected_gifts_k": 2617.3068669841314,
+        "mean_fees_k": 2025.5549999999998,
+        "mean_kpi_k": 6748.581848640152
+      },
+      "mean_delta_k": -1352.2940280290288,
+      "solve": {
+        "contacts": 8515,
+        "harmful": 16,
+        "mean_expected_gifts_k": 1492.3488904419623,
+        "mean_fees_k": 605.005,
+        "mean_kpi_k": 5396.287820611124
+      }
+    },
+    "greedy_only": {
+      "customers": 1335,
+      "greedy": {
+        "contacts": 1335,
+        "harmful": 1,
+        "mean_expected_gifts_k": 459.76431314713216,
+        "mean_fees_k": 431.93,
+        "mean_kpi_k": 919.1332566516818
+      },
+      "mean_delta_k": -919.1332566516818,
+      "solve": {
+        "contacts": 0,
+        "harmful": 0,
+        "mean_expected_gifts_k": 0.0,
+        "mean_fees_k": 0.0,
+        "mean_kpi_k": 0.0
+      }
+    },
+    "solve_only": {
+      "customers": 11758,
+      "greedy": {
+        "contacts": 0,
+        "harmful": 0,
+        "mean_expected_gifts_k": 0.0,
+        "mean_fees_k": 0.0,
+        "mean_kpi_k": 0.0
+      },
+      "mean_delta_k": 4854.016858438206,
+      "solve": {
+        "contacts": 11758,
+        "harmful": 19,
+        "mean_expected_gifts_k": 1703.2916839712314,
+        "mean_fees_k": 371.745,
+        "mean_kpi_k": 4854.016858438206
+      }
+    },
+    "unchanged": {
+      "customers": 8528,
+      "greedy": {
+        "contacts": 8528,
+        "harmful": 6,
+        "mean_expected_gifts_k": 1882.1731403854114,
+        "mean_fees_k": 844.0600000000001,
+        "mean_kpi_k": 6866.664142448679
+      },
+      "mean_delta_k": 0.0,
+      "solve": {
+        "contacts": 8528,
+        "harmful": 6,
+        "mean_expected_gifts_k": 1882.1731403854114,
+        "mean_fees_k": 844.0600000000001,
+        "mean_kpi_k": 6866.664142448679
+      }
+    }
+  },
+  "interpretation": "post_hoc_fixed_schedules",
+  "notice": "Mô phỏng độc lập • dữ liệu giả lập • chưa được VietinBank xác nhận",
+  "project": "P01",
+  "source_commit": "15849839de755358d8cf63e4adfa9b82614b163a"
+}

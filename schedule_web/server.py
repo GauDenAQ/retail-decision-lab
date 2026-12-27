@@ -30,6 +30,7 @@ STATIC = {
     "reserve": ("index.html", "app.css", "data.js", "model.js", "app.js"),
     "shift": ASSETS,
     "roster": ("index.html",),
+    "replay": ("index.html",),
     "scale": ASSETS,
     "appointments": ("index.html", "app.css", "signals.js", "model.js", "outcomes.js", "app.js"),
 }
@@ -38,6 +39,8 @@ STATIC = {
 # Standalone, checked-in HTML must run without script-src 'unsafe-inline'.
 # Keep the general server policy for every other workspace.
 SCRIPT_PINS = {
+    "replay": ("sha256-q1k2xiW+juBfE9irTN1kNoXiotVP30AxdOhd42hfrNc=",
+               "sha256-qedUtNjs+HEyd6rSpdKJvrlBxwaNs3ImA58lAzZF5b4="),
     "roster": ("sha256-/HrPrEYxLq0Z7Vo54xiCRBZkAYnrhbSx2g1qKSpzdiM=",),
 }
 

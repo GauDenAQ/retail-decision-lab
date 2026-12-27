@@ -7,6 +7,8 @@ python -m pytest projects/P15 -q
 
 Mô phỏng độc lập • dữ liệu giả lập • chưa được VietinBank xác nhận
 
+**[Tự phản biện · Sắp riêng từng ngày làm đổi quyết định thế nào?](../../training/defense/questions.md#p15)**
+
 ## Kiến thức cần biết
 
 Nhóm vận hành dịch vụ cảnh báo chốt quy tắc vào cuối ngày 0. Với mỗi tài khoản có thể ghi một cảnh báo giả định lúc chốt hoặc không ghi gì. Chỉ xét tài khoản đã đồng ý và nhận dưới hai thông báo gần đây. Mục tiêu là điểm cảnh báo tăng thêm trong bảy ngày so với im lặng. So với quy tắc dựa trên số dư hiện tại và dự báo chỉ dùng lịch thu chi. Không gửi tin, thay đổi số dư hoặc dịch chuyển tiền.
