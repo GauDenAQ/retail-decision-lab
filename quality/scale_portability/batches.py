@@ -41,6 +41,24 @@ def compare(discovered, executed):
             f"unmatched test IDs · missing={list(delta)[:5]}, extra={list(extra)[:5]}")
 
 
+def environment(paths):
+    """Limit a CI reference kernel to the resource-isolated P01 groups."""
+    env = os.environ.copy()
+    captured = env.pop("RDL_KERNEL_SCOPE", None)
+    if captured is not None:
+        names = ("OPENBLAS_CORETYPE", "NPY_DISABLE_CPU_FEATURES")
+        prior = json.loads(captured)
+        require(set(prior) == set(names), "unknown kernel selection")
+        if not any(paths == [f"{s}/{d}"] for s, dirs in ISOLATE.items() for d in dirs):
+            for name in names:
+                if prior[name] is None:
+                    env.pop(name, None)
+                else:
+                    env[name] = prior[name]
+            print("Using native job settings outside P01", flush=True)
+    return env
+
+
 def receipt(paths, tmp, stem, collect=False):
     target = tmp/(stem + ".json")
     xml = tmp/(stem + ".xml")
@@ -49,7 +67,7 @@ def receipt(paths, tmp, stem, collect=False):
     command = [sys.executable, "-B", "-m", "pytest", "-p", "no:cacheprovider",
                "-p", "quality.scale_portability.receipt", *args, *paths]
     done = subprocess.run(command, cwd=ROOT,
-                          env=dict(os.environ, RDL_DISCOVERY_RECEIPT=str(target)),
+                          env=dict(environment(paths), RDL_DISCOVERY_RECEIPT=str(target)),
                           stdout=subprocess.PIPE if collect else None)
     if collect and done.returncode:
         sys.stdout.buffer.write(done.stdout)
