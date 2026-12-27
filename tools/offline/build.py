@@ -69,6 +69,9 @@ def historical_source(name, text):
     elif name == "style.css":
         text = without("/* PUBLIC DIRECTORY */", "/* END DIRECTORY */\n")
     elif name == "app.js" and "// PUBLIC DIRECTORY" in text:
+        if "function alternative(v)" in text:
+            from tools.offline.lab_variants import transform
+            text = transform(text, modern=False)
         text = without("// PUBLIC DIRECTORY", "// END DIRECTORY\n")
         text = without(" // CHECK DIRECTORY", " // END CHECK\n")
         text = without(" // VERIFY DIRECTORY", " // END VERIFY\n")

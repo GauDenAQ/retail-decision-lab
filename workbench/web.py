@@ -160,23 +160,18 @@ class StudioHandler(Handler):
             )
         try:
             answer = one(**params) if studio else solve_request(params)
-            body = canonical(answer)
+            status, body = 200, canonical(answer)
         except (KeyError, TypeError, ValueError, OverflowError) as exc:
-            if not studio:
-                return self.respond(400, canonical(dict(error=str(exc)[:150])))
-            return self.respond(
-                500, canonical(dict(error="Lượt chạy chưa qua kiểm tra. Xem thư mục runs."))
-            )
+            if studio:
+                status, body = 500, canonical(dict(error="Lượt chạy chưa qua kiểm tra. Xem thư mục runs."))
+            else:
+                status, body = 400, canonical(dict(error=str(exc)[:150]))
         except Exception:
-            return self.respond(
-                500,
-                canonical(
-                    dict(error="Không tính được. Kiểm tra môi trường và nhật ký trong runs.")
-                ),
-            )
+            status = 500
+            body = canonical(dict(error="Không tính được. Kiểm tra môi trường và nhật ký trong runs."))
         finally:
             SOLVING.release()
-        self.respond(200, body)
+        self.respond(status, body)
 
 
 def serve(port=8766, open_page=True):

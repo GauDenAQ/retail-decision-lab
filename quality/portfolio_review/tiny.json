@@ -1,0 +1,110 @@
+{
+  "disclaimer": "Mô phỏng độc lập • dữ liệu giả lập • chưa được VietinBank xác nhận",
+  "unit": "đồng dự báo trong 30 ngày",
+  "counts": {
+    "cases": 720,
+    "schedules": 85143,
+    "v0_optimal": 720,
+    "v1_optimal": 720,
+    "guard_optimal": 720,
+    "guard_proved": 712,
+    "guard_v0": 9,
+    "guard_different_tie": 82,
+    "compare_optimal": 720,
+    "compare_proved": 712,
+    "compare_v0": 720,
+    "compare_different_tie": 0,
+    "sparse": 153,
+    "grid": 229,
+    "pair": 155
+  },
+  "digest": "91ca98929ce87b1b635fbe944444fc026c3891a29bbbd9a848f76b9de8b47aaa",
+  "failures": [
+    [
+      "remote",
+      237,
+      "guard",
+      [
+        "v1"
+      ],
+      "v0_greedy_mip__lp_fail_mip_done",
+      2000000212,
+      2000000212
+    ],
+    [
+      "remote",
+      237,
+      "compare",
+      [
+        "v1"
+      ],
+      "v0_greedy_mip__lp_fail_mip_done",
+      2000000212,
+      2000000212
+    ]
+  ],
+  "challenge": [
+    {
+      "phone": false,
+      "n": 601,
+      "optimum": 10074999,
+      "v0": 5200000,
+      "v1": 5200000,
+      "guard": {
+        "points": 10074999,
+        "ids": [
+          1,
+          600
+        ],
+        "winner": "grid",
+        "price": "v1",
+        "basis": "optimal",
+        "upper": 10074999,
+        "v0_called": false
+      },
+      "compare": {
+        "points": 10074999,
+        "ids": [
+          1,
+          600
+        ],
+        "winner": "grid",
+        "price": "v0",
+        "basis": "optimal",
+        "upper": 10074999,
+        "v0_called": true
+      }
+    },
+    {
+      "phone": true,
+      "n": 602,
+      "optimum": 10075000,
+      "v0": 5200001,
+      "v1": 5200001,
+      "guard": {
+        "points": 5200001,
+        "ids": [
+          0,
+          601
+        ],
+        "winner": "v0",
+        "price": "v0",
+        "basis": "compared",
+        "upper": 10100001,
+        "v0_called": true
+      },
+      "compare": {
+        "points": 5200001,
+        "ids": [
+          0,
+          601
+        ],
+        "winner": "v0",
+        "price": "v0",
+        "basis": "compared",
+        "upper": 10100001,
+        "v0_called": true
+      }
+    }
+  ]
+}

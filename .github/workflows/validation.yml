@@ -29,6 +29,25 @@ jobs:
           cache: pip
           cache-dependency-path: requirements.lock
       - run: python -m pip install -r requirements.lock
+      - name: Verify P02 and P03 numerical differences against the registered evidence
+        if: matrix.suite == 'quality'
+        shell: python
+        run: |
+          import sys, json, numpy
+          from threadpoolctl import threadpool_info, threadpool_limits
+          sys.path.insert(0, ".")
+          from quality.menu_review.review import check
+          from quality.funding_review.equivalence import verify
+          print(numpy.__version__, [(m.get("architecture"), m.get("version")) for m in threadpool_info()])
+          with threadpool_limits(limits=1):
+              d = {}
+              r = check(diagnostics=d)
+              print("P02", json.dumps(d), r["comparisons"]["primary"])
+              p = verify()
+              print("P03", json.dumps({k: p[k] for k in ("platform", "native_check_all", "drifts", "plans_checked")}))
+      - name: Check that research and independent tests can be collected together
+        if: matrix.suite == 'quality'
+        run: python -m pytest --collect-only -qq research quality
       - if: matrix.suite == 'research'
         name: Rebuild nine small P01 cases with the default numerical libraries
         run: python -B -m quality.scale_portability
@@ -54,6 +73,26 @@ jobs:
               subprocess.run([sys.executable, "-B", "-m", "quality.scale_portability", "--reference"],
                              env=env, check=True)
           subprocess.run([sys.executable, "-m", "pytest", "-q", suite], env=env, check=True)
+      - if: matrix.suite == 'research'
+        name: Compare native and reference BLAS on six development LPs
+        shell: python {0}
+        run: |
+          import os, subprocess, sys
+          from numpy._core._multiarray_umath import __cpu_features__ as caps
+          args = [sys.executable, "-B", "-m", "quality.reserve_diagnosis", "--full"]
+          subprocess.run(args, check=True)
+          if not all(caps.get(f) for f in ("AVX2","FMA3")):
+              sys.exit("Reference BLAS kernel unavailable on this runner")
+          env = dict(os.environ, OPENBLAS_CORETYPE="Haswell")
+          subprocess.run(args, env=env, check=True)
+      - if: matrix.suite == 'research'
+        name: Check fixed dry decisions and measure default kernel drift
+        run: python -m quality.reserve_portability.compare --diagnose
+      - if: matrix.suite == 'research'
+        name: Re-solve all ten dry portfolios with the reference kernel
+        env:
+          OPENBLAS_CORETYPE: Haswell
+        run: python -m quality.reserve_portability.compare
   verify:
     strategy:
       fail-fast: false
@@ -80,11 +119,47 @@ jobs:
       - run: python -m publication.claims --check --replay-examples
       - run: python -m publication.portal
       - run: python -m pytest -q publication
+      - run: python -m tools.portable_catalog --out .cache/Lab-offline-v2.4.1.zip
+      - run: python -m tools.portable_catalog --out .cache/Lab-offline-v2.4.1.zip --check
+      - run: python -m pytest -q tools/portable_catalog
+      - run: node --test tools/portable_catalog/test_zip.cjs
+        env:
+          RDL_CATALOG_ZIP: .cache/Lab-offline-v2.4.1.zip
       - run: node --test publication/portal/test_directory.cjs
+      - run: python -B -S -X utf8 -m training.defense.publish
+      - run: python -B -S -X utf8 -m quality.practice_claims --check
+      - run: python -B -S -X utf8 -m quality.reserve_results --check
+      - run: python -B -S -X utf8 -m quality.reserve_claims --check
+      - run: python -B -S -X utf8 -m reserve_view.publish
+      - run: python -B -m pytest -q reserve_view
+      - run: node --test reserve_view/test_model.cjs reserve_view/test_dom.cjs
+      - run: python -B -S -X utf8 -m quality.refill_claims --check
+      - run: python -B -X utf8 -m atm_view.build --check
+      - run: python -B -m pytest -q atm_view
+      - run: node --test --test-concurrency=1 atm_view/test_data.cjs atm_view/test_model.cjs atm_view/test_client.cjs
+        env:
+          ATM_VIEW_DIR: docs/refill/data
+      - run: python -B -S -X utf8 -m quality.p02_education --check
+      - run: node --test tests/test_practice_model.cjs tests/test_practice_dom.cjs
+      - run: python -B -S -m tools.portable_course --out .cache/Lab-offline-v2.7.0.zip
+      - run: python -B -S -m tools.portable_course --out .cache/Lab-offline-v2.7.0.zip --check
+      - run: python -m pytest -q tools/portable_course
+      - run: node --test tools/portable_course/test_zip.cjs
+        env:
+          RDL_COURSE_ZIP: .cache/Lab-offline-v2.7.0.zip
       - run: python -m research.uplift check-freeze
       - run: python -m quality.uplift_confirmation.forecasts
       - run: python -m quality.uplift_confirmation.diagnose
       - run: python -m quality.uplift_confirmation.review --check
+      - run: python -B -X utf8 -m quality.stress_release check
+      - run: python -B -X utf8 -m quality.stress_claims --check
+      - run: node --check docs/stress/app.js
+      - run: python -m schedule_web.publish
+      - run: python -B -S -X utf8 -m quality.scheduling_claims --check
+      - run: python -B -S -X utf8 -m quality.scheduling_cli_review --check
+      - run: node --check docs/scheduling/app.js
+      - run: node --test scheduling_app/web/test_model.cjs scheduling_app/web/test_dom.cjs
+      - run: python -m pytest -q schedule_web scheduling_app
       - run: python -m impact.examples --check
       - run: python -m quality.impact_frontier --check
       - run: python reports/impact/slides/verify.py

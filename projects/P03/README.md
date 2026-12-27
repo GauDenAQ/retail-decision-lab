@@ -4,6 +4,8 @@ Mô phỏng độc lập • dữ liệu giả lập • chưa được VietinBa
 
 Chạy `.\.venv\Scripts\python.exe lab.py run P03 --profile small --seed 42` tại thư mục gốc.
 
+**[Bài tự chấm · Định giá tái tục](../../training/labs/p03/README.md)**
+
 ## Kiến thức cần biết
 
 Nhóm quản trị nguồn vốn chọn chính sách trước khi sổ đáo hạn trong 30 ngày tới. Mỗi nhóm có thể giữ nguyên hoặc nhận một đề xuất về kỳ hạn và số điểm cơ bản cộng thêm. Một điểm cơ bản bằng 0,01 điểm phần trăm mỗi năm. Tối đa hóa giá trị nguồn vốn tăng thêm sau chi phí, đơn vị nghìn đồng trong toàn kỳ hạn của từng đề xuất. Quỹ cam kết và lượng gốc có thể nhận theo kỳ hạn là giới hạn cứng. So sánh với ưu đãi đồng loạt trong phạm vi quỹ, ưu tiên nhóm số dư lớn và ưu tiên giá trị biên trên quỹ.
@@ -39,7 +41,7 @@ Phân tối đa 12 nhóm theo ba phân khúc, hai mức hoạt động và hai n
 |---|---:|---:|---:|
 | Quỹ 2,5 điểm | 4.974,91 | 3.498,46 | 2.787,11 |
 | Quỹ 5 điểm | 8.178,81 | 5.082,34 | 2.787,11 |
-| Quỹ 10 điểm | 12.678,30 | 8.359,93 | 2.787,11 |
+| Quỹ 10 điểm | 12.678,30 | 8.359,92 | 2.787,11 |
 | Biên vốn kỳ giữa 65 điểm | 159,75 | −371,23 | 0,00 |
 
 Ở biên vốn thấp, điểm dự báo dương vẫn có thể gây lỗ. Bỏ chi phí cho người vốn đã tái tục đôi khi thay đổi phương án và cải thiện điểm ẩn dù giảm dự báo đã định giá lại. Bỏ dịch chuyển không làm thay đổi quyết định trên ba seed này. Khi kiểm thử, cần phân biệt một lựa chọn giữ nguyên hợp lệ với lỗi thiếu đầu ra. Các ca cố tình lặp nhóm và thay đổi tiền được dùng để kiểm bộ kiểm định.

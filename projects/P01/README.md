@@ -4,6 +4,8 @@ Mô phỏng độc lập • dữ liệu giả lập • chưa được VietinBa
 
 Chạy tại thư mục gốc bằng `.\.venv\Scripts\python.exe lab.py run P01 --profile small --seed 42`.
 
+**[Bài tự chấm · Phân bổ hai kênh](../../training/starter/README.md)**
+
 ## Kiến thức cần biết
 
 Trước chiến dịch 30 ngày, người phụ trách tiếp thị chọn tối đa một đề xuất cho mỗi khách. Im lặng là một lựa chọn có giá trị tăng thêm bằng 0. Mục tiêu là **nghìn đồng ròng tăng thêm trong kỳ**, trong giới hạn liên hệ và ngân sách. Đối chứng xếp theo xác suất phản hồi và theo giá trị ròng ở cùng điều kiện. Tất cả con số là giả định đào tạo.
@@ -57,7 +59,7 @@ $env:PYTHONPATH = "src"
 
 | Phương án | Biến | Giây | Dự báo | Chấm ẩn |
 |---|---:|---:|---:|---:|
-| MILP đầy đủ | 2.493 | 0,423 | 428,72 | 431,03 |
+| MILP đầy đủ | 2.493 | 0,422 | 428,72 | 431,03 |
 | Chỉ giữ 1 | 168 | 0,094 | 390,02 | 407,01 |
 | Giữ 3 | 500 | 0,024 | 425,79 | 420,84 |
 | Định giá và sửa | 2.493 | 0,008 | 428,45 | 432,20 |

@@ -2,6 +2,8 @@
 
 Chạy `python lab.py run P04 --profile small --seed 42`. Mô phỏng độc lập • dữ liệu giả lập • chưa được VietinBank xác nhận
 
+**[Bài tự chấm · Kiểm tra vốn và tổn thất](../../training/labs/p04/README.md)**
+
 ## Kiến thức cần biết
 
 Hội đồng chính sách giả lập chốt một lần ở cuối tháng, đánh giá dòng tiền 12 tháng tiếp theo. Chỉ xét khách đã có hạn mức, có dòng tiền còn dư và xác suất vỡ nợ dự báo (PD) không quá ngưỡng tự đặt. Không gán kết quả trả nợ cho người chưa từng được cấp. Mặc định giữ nguyên. Hai phương án tăng theo bậc và một phương án chuyển người xem xét loại trừ nhau. Mọi con số chỉ là giả định, không đủ để phê duyệt hay tư vấn cho người thật.
@@ -23,6 +25,10 @@ Cho bảng đề xuất có mã hồ sơ, vùng, lợi ích, vốn, tổn thất
 - Thử bỏ EL hoặc trừ hai lần rồi xác nhận bộ kiểm tra từ chối. Chạy `python -m pytest projects/P04`.
 - Chạy `python lab.py benchmark P04 --profile standard --seed 42`, sau đó đổi `--set pd_shock=2` và đối chiếu chênh lệch dự báo với giá trị chấm. Tăng tải theo n, ghi cận, thời gian, rủi ro và số lượt xem xét.
 - Bảo vệ cách tính EAD và lý do không thể lấy tỷ lệ trả nợ ở nhóm đã duyệt để suy rộng. Đạt khi mọi giới hạn giữ nguyên, điểm tính lại khớp và giải thích được ít nhất một tình huống đối chứng thắng.
+
+### Hai bộ bằng chứng cần đọc riêng
+
+[Bảng phát triển](study.csv) có 39 dòng dùng để so phương pháp và thử độ nhạy. Trong [10 danh mục đánh giá riêng](../../research/p04_audit/README.md), có **6 lần** vốn sau biến động vượt dự toán. Đạt giới hạn vốn lúc ra quyết định chưa đủ để khẳng định chịu được cú sốc. Hãy đối chiếu vốn dự báo với vốn được tính lại trước khi xếp hạng phương án.
 
 ## Triển khai thực tế
 

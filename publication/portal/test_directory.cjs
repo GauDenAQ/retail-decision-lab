@@ -376,12 +376,12 @@ test("Landing page, 16 cards, four spotlights, reports and local source links", 
     assert.equal(text(one(".pd-value small",el)),p.unit);
     assert.equal(text(one(".pd-"+p.outcome,el)),outcomes[p.outcome]);
   }
-  assert.deepEqual(all(".pd-shelves a").map(a=>a.href),["impact","desk","studio","adaptive"].map(s=>pages+s+"/"));
+  assert.deepEqual(all(".pd-shelves a").map(a=>a.href),["impact","desk","studio","adaptive","scheduling","stress","practice","reserve","refill"].map(s=>pages+s+"/"));
   for (const a of all(".pd-shelves a")) {
     assert.ok(existsSync(path.join(root,"docs",a.href.slice(pages.length),"index.html")));
   }
   const papers=all(".pd-papers a");
-  assert.equal(new Set(papers.map(href)).size,10);
+  assert.equal(new Set(papers.map(href)).size,20);
   for (const a of papers) {
     assert.match(a.getAttribute("aria-label"),/\S+ · .+/);
     assert.ok(href(a).endsWith(text(a).startsWith("Word")?".docx":".pptx"));
@@ -705,6 +705,20 @@ test("Legacy lab links and all 44 small snapshots are separate from the 100 stan
       assert.equal(text(one("#results h2")),r.kpi);
       assert.equal(text(one("#results .line p")),r.unit);
       assert.equal(text(all("#results .big")[0]),(r.delta>0?"+":"")+fmt(r.delta,2));
+      const best=Math.max(...Object.keys(r.methods).filter(k=>k!=="solve").map(k=>raw.methods[k].kpi));
+      const gap=raw.methods.solve.kpi-best;
+      assert.equal(text(all("#results .big")[1]),(gap>0?"+":"")+fmt(gap,2));
+      assert.match(text(one("#results")),/So với gốc · .+/);
+      assert.match(text(one("#results")),/Vi phạm khi chốt · /);
+      if(p.pid==="P04"){
+        const extra=raw.methods.solve;
+        assert.ok(text(one("#results")).includes("vượt trần tổn thất "+fmt(extra.excess_loss,2)+
+          " và vượt trần vốn "+fmt(extra.excess_capital,2)));
+        if(link==="evidence/P048.json"){
+          assert.equal(r.violations,0);
+          assert.equal(fmt(extra.excess_loss,2),"12.272,41");
+        }
+      }
       const cmd=text(one("#results code"));
       assert.ok(cmd.startsWith("python lab.py run "+p.pid+" --profile small --seed 42"));
       for (const [key,v] of Object.entries(s.params)) assert.ok(cmd.includes("--set "+key+"="+v));
@@ -799,7 +813,7 @@ test("The local legacy runner cannot replace a newer screen when its request res
   assert.equal(text(newer),before);
   assert.equal(text(one("#alert")),"");
   go("#home");
-  assert.deepEqual(all(".pd-shelves a").map(a=>a.href),["impact","desk","studio","adaptive"].map(s=>pages+s+"/"));
+  assert.deepEqual(all(".pd-shelves a").map(a=>a.href),["impact","desk","studio","adaptive","scheduling","stress","practice","reserve","refill"].map(s=>pages+s+"/"));
   assert.deepEqual(requests.map(r=>r.name),["catalog.json","api/status","api/studio/status","api/run"]);
 });
 
@@ -810,7 +824,7 @@ test("Dispatch server keeps supported tools local and directs Impact to the publ
     if(name==="api/studio/status") return json({studio:true,workspaces:["studio","adaptive","desk"]});
   }});
   await wait();
-  assert.deepEqual(ui.all(".pd-shelves a").map(a=>a.href),[pages+"impact/",base+"desk/",base+"studio/",base+"adaptive/"]);
+  assert.deepEqual(ui.all(".pd-shelves a").map(a=>a.href),[pages+"impact/",base+"desk/",base+"studio/",base+"adaptive/",pages+"scheduling/",pages+"stress/",pages+"practice/",pages+"reserve/",pages+"refill/"]);
   assert.equal(ui.all(".pd-actions a")[0].href,pages+"impact/");
 });
 
@@ -829,7 +843,7 @@ test("Local full launcher, API error and successful retry are distinct from save
   }});
   const {one,all,go}=ui;
   await wait();
-  assert.deepEqual(all(".pd-shelves a").map(a=>a.href),["impact","desk","studio","adaptive"].map(s=>base+s+"/"));
+  assert.deepEqual(all(".pd-shelves a").map(a=>a.href),["impact","desk","studio","adaptive"].map(s=>base+s+"/").concat([pages+"scheduling/",pages+"stress/",pages+"practice/",pages+"reserve/",pages+"refill/"]));
   go("#P01");
   const f=one("#controls");
   const before=text(one("#results"));
@@ -867,4 +881,15 @@ test("An easier comparator can reverse the sign without changing the published c
     assert.match(text(one(".pd-caption")),/đã đổi đối chứng/);
     assert.match(text(one(".pd-profile aside")),/Xếp loại gốc/);
   }
+});
+
+test("New launcher keeps both replanning and sensitivity checks on this computer", async () => {
+  const base="http://127.0.0.1:8022/";
+  const ui=boot("#home",{base,respond:name=>{
+    if(name==="api/status") return json({local:true});
+    if(name==="api/studio/status") return json({studio:true,workspaces:["studio","adaptive","desk","impact","scheduling","stress","practice","reserve","refill"]});
+  }});
+  await wait();
+  assert.deepEqual(ui.all(".pd-shelves a").map(a=>a.href),
+      ["impact/","desk/","studio/","adaptive/","scheduling/?local=1","stress/","practice/","reserve/","refill/"].map(s=>base+s));
 });

@@ -1,0 +1,544 @@
+{
+  "notice": "Mô phỏng độc lập • dữ liệu giả lập • chưa được VietinBank xác nhận",
+  "commit": "d673812ef890f1b9f859836d50492bea8d8659c6",
+  "workflow_run": 52080190276,
+  "datasets": "dry 4201–4210 only",
+  "jobs": {
+    "Windows": {
+      "url": "https://github.com/GauDenAQ/retail-decision-lab/actions/runs/52080190276/job/161034844582",
+      "records": [
+        {
+          "seed": 4201,
+          "history": {
+            "activity": [
+              0,
+              0.0
+            ],
+            "risk": [
+              0,
+              0.0
+            ]
+          },
+          "fixed_changed": 0,
+          "fixed_max_k": 0.0,
+          "solver_match": true,
+          "detail": {
+            "picks": [],
+            "prices": [],
+            "upper": [],
+            "same_calibration": true,
+            "selected": [],
+            "events": [],
+            "max_score_diff_k": 0.0
+          }
+        },
+        {
+          "seed": 4202,
+          "history": {
+            "activity": [
+              0,
+              0.0
+            ],
+            "risk": [
+              0,
+              0.0
+            ]
+          },
+          "fixed_changed": 0,
+          "fixed_max_k": 0.0,
+          "solver_match": true,
+          "detail": {
+            "picks": [],
+            "prices": [],
+            "upper": [],
+            "same_calibration": true,
+            "selected": [],
+            "events": [],
+            "max_score_diff_k": 0.0
+          }
+        },
+        {
+          "seed": 4203,
+          "history": {
+            "activity": [
+              0,
+              0.0
+            ],
+            "risk": [
+              0,
+              0.0
+            ]
+          },
+          "fixed_changed": 0,
+          "fixed_max_k": 0.0,
+          "solver_match": true,
+          "detail": {
+            "picks": [],
+            "prices": [],
+            "upper": [],
+            "same_calibration": true,
+            "selected": [],
+            "events": [],
+            "max_score_diff_k": 0.0
+          }
+        },
+        {
+          "seed": 4204,
+          "history": {
+            "activity": [
+              0,
+              0.0
+            ],
+            "risk": [
+              0,
+              0.0
+            ]
+          },
+          "fixed_changed": 0,
+          "fixed_max_k": 0.0,
+          "solver_match": true,
+          "detail": {
+            "picks": [],
+            "prices": [],
+            "upper": [],
+            "same_calibration": true,
+            "selected": [],
+            "events": [],
+            "max_score_diff_k": 0.0
+          }
+        },
+        {
+          "seed": 4205,
+          "history": {
+            "activity": [
+              0,
+              0.0
+            ],
+            "risk": [
+              0,
+              0.0
+            ]
+          },
+          "fixed_changed": 0,
+          "fixed_max_k": 0.0,
+          "solver_match": true,
+          "detail": {
+            "picks": [],
+            "prices": [],
+            "upper": [],
+            "same_calibration": true,
+            "selected": [],
+            "events": [],
+            "max_score_diff_k": 0.0
+          }
+        },
+        {
+          "seed": 4206,
+          "history": {
+            "activity": [
+              0,
+              0.0
+            ],
+            "risk": [
+              0,
+              0.0
+            ]
+          },
+          "fixed_changed": 0,
+          "fixed_max_k": 0.0,
+          "solver_match": true,
+          "detail": {
+            "picks": [],
+            "prices": [],
+            "upper": [],
+            "same_calibration": true,
+            "selected": [],
+            "events": [],
+            "max_score_diff_k": 0.0
+          }
+        },
+        {
+          "seed": 4207,
+          "history": {
+            "activity": [
+              0,
+              0.0
+            ],
+            "risk": [
+              0,
+              0.0
+            ]
+          },
+          "fixed_changed": 0,
+          "fixed_max_k": 0.0,
+          "solver_match": true,
+          "detail": {
+            "picks": [],
+            "prices": [],
+            "upper": [],
+            "same_calibration": true,
+            "selected": [],
+            "events": [],
+            "max_score_diff_k": 0.0
+          }
+        },
+        {
+          "seed": 4208,
+          "history": {
+            "activity": [
+              0,
+              0.0
+            ],
+            "risk": [
+              0,
+              0.0
+            ]
+          },
+          "fixed_changed": 0,
+          "fixed_max_k": 0.0,
+          "solver_match": true,
+          "detail": {
+            "picks": [],
+            "prices": [],
+            "upper": [],
+            "same_calibration": true,
+            "selected": [],
+            "events": [],
+            "max_score_diff_k": 0.0
+          }
+        },
+        {
+          "seed": 4209,
+          "history": {
+            "activity": [
+              0,
+              0.0
+            ],
+            "risk": [
+              0,
+              0.0
+            ]
+          },
+          "fixed_changed": 0,
+          "fixed_max_k": 0.0,
+          "solver_match": true,
+          "detail": {
+            "picks": [],
+            "prices": [],
+            "upper": [],
+            "same_calibration": true,
+            "selected": [],
+            "events": [],
+            "max_score_diff_k": 0.0
+          }
+        },
+        {
+          "seed": 4210,
+          "history": {
+            "activity": [
+              0,
+              0.0
+            ],
+            "risk": [
+              0,
+              0.0
+            ]
+          },
+          "fixed_changed": 0,
+          "fixed_max_k": 0.0,
+          "solver_match": true,
+          "detail": {
+            "picks": [],
+            "prices": [],
+            "upper": [],
+            "same_calibration": true,
+            "selected": [],
+            "events": [],
+            "max_score_diff_k": 0.0
+          }
+        }
+      ]
+    },
+    "Ubuntu": {
+      "url": "https://github.com/GauDenAQ/retail-decision-lab/actions/runs/52080190276/job/161034844601",
+      "records": [
+        {
+          "seed": 4201,
+          "history": {
+            "activity": [
+              0,
+              0.0
+            ],
+            "risk": [
+              0,
+              0.0
+            ]
+          },
+          "fixed_changed": 57,
+          "fixed_max_k": 1.0913936421275139e-11,
+          "solver_match": true,
+          "detail": {
+            "picks": [],
+            "prices": [],
+            "upper": [],
+            "same_calibration": true,
+            "selected": [],
+            "events": [],
+            "max_score_diff_k": 7.275957614183426e-12
+          }
+        },
+        {
+          "seed": 4202,
+          "history": {
+            "activity": [
+              0,
+              0.0
+            ],
+            "risk": [
+              1,
+              6.938893903907228e-18
+            ]
+          },
+          "fixed_changed": 67,
+          "fixed_max_k": 2.546585164964199e-11,
+          "solver_match": true,
+          "detail": {
+            "picks": [],
+            "prices": [],
+            "upper": [
+              "d=0.17"
+            ],
+            "same_calibration": true,
+            "selected": [],
+            "events": [],
+            "max_score_diff_k": 1.4551915228366852e-11
+          }
+        },
+        {
+          "seed": 4203,
+          "history": {
+            "activity": [
+              0,
+              0.0
+            ],
+            "risk": [
+              0,
+              0.0
+            ]
+          },
+          "fixed_changed": 49,
+          "fixed_max_k": 1.0913936421275139e-11,
+          "solver_match": true,
+          "detail": {
+            "picks": [],
+            "prices": [],
+            "upper": [],
+            "same_calibration": true,
+            "selected": [],
+            "events": [],
+            "max_score_diff_k": 0.0
+          }
+        },
+        {
+          "seed": 4204,
+          "history": {
+            "activity": [
+              0,
+              0.0
+            ],
+            "risk": [
+              1,
+              6.938893903907228e-18
+            ]
+          },
+          "fixed_changed": 47,
+          "fixed_max_k": 2.000888343900442e-11,
+          "solver_match": true,
+          "detail": {
+            "picks": [],
+            "prices": [],
+            "upper": [],
+            "same_calibration": true,
+            "selected": [],
+            "events": [],
+            "max_score_diff_k": 0.0
+          }
+        },
+        {
+          "seed": 4205,
+          "history": {
+            "activity": [
+              0,
+              0.0
+            ],
+            "risk": [
+              0,
+              0.0
+            ]
+          },
+          "fixed_changed": 63,
+          "fixed_max_k": 1.4551915228366852e-11,
+          "solver_match": true,
+          "detail": {
+            "picks": [],
+            "prices": [],
+            "upper": [],
+            "same_calibration": true,
+            "selected": [],
+            "events": [],
+            "max_score_diff_k": 3.637978807091713e-12
+          }
+        },
+        {
+          "seed": 4206,
+          "history": {
+            "activity": [
+              0,
+              0.0
+            ],
+            "risk": [
+              1,
+              6.938893903907228e-18
+            ]
+          },
+          "fixed_changed": 66,
+          "fixed_max_k": 2.1827872842550278e-11,
+          "solver_match": false,
+          "detail": {
+            "picks": [
+              "d=0.24",
+              "d=0.21",
+              "d=0.18"
+            ],
+            "prices": [],
+            "upper": [
+              "d=0.23"
+            ],
+            "same_calibration": true,
+            "selected": [],
+            "events": [],
+            "max_score_diff_k": 3.637978807091713e-12,
+            "first_mismatch": "Length differs at ('plans', 28, 'picks')"
+          }
+        },
+        {
+          "seed": 4207,
+          "history": {
+            "activity": [
+              0,
+              0.0
+            ],
+            "risk": [
+              0,
+              0.0
+            ]
+          },
+          "fixed_changed": 62,
+          "fixed_max_k": 2.9103830456733704e-11,
+          "solver_match": true,
+          "detail": {
+            "picks": [],
+            "prices": [],
+            "upper": [],
+            "same_calibration": true,
+            "selected": [],
+            "events": [],
+            "max_score_diff_k": 1.8189894035458565e-12
+          }
+        },
+        {
+          "seed": 4208,
+          "history": {
+            "activity": [
+              0,
+              0.0
+            ],
+            "risk": [
+              0,
+              0.0
+            ]
+          },
+          "fixed_changed": 43,
+          "fixed_max_k": 1.8189894035458565e-11,
+          "solver_match": true,
+          "detail": {
+            "picks": [],
+            "prices": [],
+            "upper": [
+              "d=0.27",
+              "d=0.25",
+              "d=0.24",
+              "d=0.16",
+              "d=0.14"
+            ],
+            "same_calibration": true,
+            "selected": [],
+            "events": [],
+            "max_score_diff_k": 0.0
+          }
+        },
+        {
+          "seed": 4209,
+          "history": {
+            "activity": [
+              0,
+              0.0
+            ],
+            "risk": [
+              0,
+              0.0
+            ]
+          },
+          "fixed_changed": 33,
+          "fixed_max_k": 2.9103830456733704e-11,
+          "solver_match": false,
+          "detail": {
+            "picks": [
+              "d=0.27",
+              "d=0.12",
+              "d=0.10"
+            ],
+            "prices": [],
+            "upper": [
+              "d=0.20"
+            ],
+            "same_calibration": false,
+            "selected": [
+              "conditional"
+            ],
+            "events": [],
+            "max_score_diff_k": 59.10574181017,
+            "first_mismatch": "Exact field differs at ('calibration', '05', 'conditional', 'counts', 3): 36 vs 37"
+          }
+        },
+        {
+          "seed": 4210,
+          "history": {
+            "activity": [
+              0,
+              0.0
+            ],
+            "risk": [
+              1,
+              6.938893903907228e-18
+            ]
+          },
+          "fixed_changed": 45,
+          "fixed_max_k": 2.546585164964199e-11,
+          "solver_match": true,
+          "detail": {
+            "picks": [],
+            "prices": [],
+            "upper": [
+              "d=0.19"
+            ],
+            "same_calibration": true,
+            "selected": [],
+            "events": [],
+            "max_score_diff_k": 7.275957614183426e-12
+          }
+        }
+      ]
+    }
+  }
+}

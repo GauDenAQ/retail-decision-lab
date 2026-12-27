@@ -2,9 +2,49 @@
 
 [![Validation](https://github.com/GauDenAQ/retail-decision-lab/actions/workflows/validation.yml/badge.svg)](https://github.com/GauDenAQ/retail-decision-lab/actions/workflows/validation.yml)
 
-**[Giữ chân khách hàng](https://gaudenaq.github.io/retail-decision-lab/impact/) · [Điều phối lại](https://gaudenaq.github.io/retail-decision-lab/desk/) · [Mở Decision Studio](https://gaudenaq.github.io/retail-decision-lab/studio/) · [Thử độ bền](https://gaudenaq.github.io/retail-decision-lab/adaptive/) · [Tự xếp lịch](https://gaudenaq.github.io/retail-decision-lab/studio/sandbox/) · [16 bài toán](https://gaudenaq.github.io/retail-decision-lab/#results) · [Tải bản phát hành](https://github.com/GauDenAQ/retail-decision-lab/releases)**
+**[Bảo vệ quyết định](https://gaudenaq.github.io/retail-decision-lab/practice/) · [Khi giả định thay đổi](https://gaudenaq.github.io/retail-decision-lab/stress/) · [Lập lại lịch P01](https://gaudenaq.github.io/retail-decision-lab/scheduling/) · [Giữ chân khách hàng](https://gaudenaq.github.io/retail-decision-lab/impact/) · [Điều phối lại](https://gaudenaq.github.io/retail-decision-lab/desk/) · [Mở Decision Studio](https://gaudenaq.github.io/retail-decision-lab/studio/) · [Thử độ bền](https://gaudenaq.github.io/retail-decision-lab/adaptive/) · [Tự xếp lịch](https://gaudenaq.github.io/retail-decision-lab/studio/sandbox/) · [16 bài toán](https://gaudenaq.github.io/retail-decision-lab/#results) · [Tải bản phát hành](https://github.com/GauDenAQ/retail-decision-lab/releases)**
 
 **Mô phỏng độc lập • dữ liệu giả lập • chưa được VietinBank xác nhận**
+
+## Đánh đổi giữa điểm kinh tế và thiếu vốn
+
+[Mở P04](https://gaudenaq.github.io/retail-decision-lab/reserve/) và giữ **1.000 danh mục đã duyệt**. Hai số lớn ở đầu trang dùng đơn vị nghìn đồng cho 3.000 hồ sơ trong 12 tháng. Điểm cao hơn 106,14 đi cùng mức thiếu ở đuôi cao hơn 355,08. Chọn **Thử 0,30 đồng** để áp thêm một giá giả định cho mỗi đồng thiếu trong 5% lượt xấu nhất. Hiệu đổi dấu thành −0,39. Đây là câu hỏi sau khi xem kết quả, không phải phí đã dùng để chọn phương án.
+
+Kéo xuống **Hai cổng** rồi bấm **Một bên lên 39**. Với 39 thay cho 38 trường hợp vượt trần, phép kiểm điểm trong ví dụ không còn được mở. Các số công bố vẫn là 33 và 28. Đổi nguồn sang **10 danh mục diễn tập** để xem việc chọn mức đệm trong từng ca. Các lịch diễn tập chỉ dùng để giải thích. Mốc xác nhận có bằng chứng riêng trong [bộ báo cáo và hướng dẫn tái lập](reports/reserve/README.md).
+
+Đừng cộng kết quả trên với điểm [P04 cỡ nhỏ](https://gaudenaq.github.io/retail-decision-lab/#P04) hoặc lượt đánh giá trước trong phần thử độ bền. Chúng dùng những danh mục, cách so sánh và câu hỏi khác nhau.
+
+## Bảo vệ một quyết định trong 10 phút
+
+Mở [P10 trong phòng tự học](https://gaudenaq.github.io/retail-decision-lab/practice/#P10). Hãy chọn một danh sách cho từng mô hình khi tiền hỗ trợ chỉ đủ cho một người. Ghi tên phương án, ngày và phép tính lãi tăng thêm. Chốt rồi mới xem xác suất sinh nhãn.
+
+- Nếu A và B có xác suất ở lại khác nhau, vì sao người có xác suất cao hơn chưa chắc nên được liên hệ?
+- Tách sai số dự báo khỏi giá trị của lựa chọn. Sau khi mở phiếu, ô số chấm theo **danh sách chuẩn**. Nếu bạn chọn khác, tính thêm hiệu quả của danh sách của bạn vào ghi chú cuối bài.
+- Đối chiếu lý do từ bốn góc nhìn, ghi điều kiện khiến bạn đổi ý và tải tệp văn bản trước khi đóng trang. Có thể dùng phân số như `1/1875` khi một số thập phân vô hạn không thể ghi đúng. Không dùng dấu tách hàng nghìn.
+
+[Tập phiếu 30 trang](reports/practice/word/Defense_Workbook.docx) tách đề, dữ kiện mở sau và lời giải để hai người đổi vai. [Bộ trình chiếu](reports/practice/slides/Defense_Brief.pptx) có bốn tình huống minh họa. Toàn bộ [12 bài P05–P16](training/defense/README.md) có 62 ô tự đối chiếu. Mã trang chứa sẵn đáp án. Đánh giá lập luận và khả năng phản biện vẫn cần người đọc.
+
+Muốn thử tình huống khác, dùng [bài P02](training/labs/p02/README.md). Chọn gói trong hai kịch bản, giữ quyết định hợp lệ dưới các mức quỹ, lần theo phí và quyền lợi trên từng nhóm. [Bộ tính độc lập](quality/p02_education/README.md) đối chiếu 6.120 sổ trên 102 đề. Kết quả kiểm chương trình không phải kết quả học tập của người dùng.
+
+## Khi giả định thay đổi
+
+Mở [ba phép thử độ nhạy](https://gaudenaq.github.io/retail-decision-lab/stress/). Ghi lựa chọn của bạn trước khi đổi tình huống.
+
+1. **Gói dịch vụ P02**. Cùng 70% khách cân nhắc gói và giữ xác suất trả phí trong từng phân khúc, liệu lãi có luôn dương? Ở hạt 4620, chỉ đổi thành phần của nhóm vắng mặt đã chuyển lãi mô phỏng từ +4.793,99 xuống −322,09 nghìn đồng trên 1.000 hồ sơ trong 12 tháng.
+2. **Tái tục P03**. Với mức thưởng 20 điểm cơ bản, lịch theo ngày có lợi thế +2.416,15 nghìn đồng mỗi danh mục so với lịch gộp ở kịch bản cơ sở. Chuyển sang **Cần vốn từ ngày 31** để thấy hiệu đổi thành −816,36 nghìn đồng. Hãy kiểm xem hai lịch có còn hơn giữ nguyên hay không.
+3. **Tiếp quỹ P13**. Chọn **Cầu còn 40%** và ngưỡng 98%. Trong 150 kỳ đánh giá, lịch đơn giản hụt ngưỡng ở 39 kỳ. Premium đạt cả 150 nhưng chi thêm bình quân 1.320,67 nghìn đồng mỗi kỳ cho cả mạng, chưa tính phạt cuối kỳ. Đổi về cầu gốc để tìm lịch đủ bằng chứng. Còn bao nhiêu lịch?
+
+P02 và P03 dùng dữ liệu phát triển. P13 có 150 kỳ đánh giá riêng cho từng tình huống. Các kịch bản dùng chung hạt trong mỗi nghiên cứu. Đọc [giả định và khoảng ước lượng](quality/stress_release/README.md), [kiểm tra các con số](quality/stress_claims/README.md) hoặc tải [Word](reports/stress/word/Stress_Review.docx) và [PowerPoint](reports/stress/slides/Stress_Brief.pptx).
+
+## Lập lại lịch khi ngân sách bị cắt
+
+Mở [phòng lập lịch P01](https://gaudenaq.github.io/retail-decision-lab/scheduling/) và chọn **Đổi một lấy hai**. Lịch v0 giữ chỗ 52 triệu cho một đề xuất. Lịch v3 dùng trọn quỹ 101 triệu cho hai đề xuất khác, nâng điểm dự báo 30 ngày từ 5.200.001 lên 10.075.000 đồng. Hãy đổi quỹ xuống 99%. Hai đề xuất đó có còn đi cùng nhau được không?
+
+Mở **Khi cận còn mở**. Điểm của lịch là 1.400.954 đồng. Cận trên cao hơn 141 đồng. Phần chênh này đo điều chưa chứng minh được. Chạy thêm quy hoạch động loại được mọi lịch tốt hơn, giữ nguyên điểm. Trên máy cá nhân, chạy `python -m schedule_web` để tạo lại đề và giải theo giới hạn thời gian tự chọn. Trang công khai cho phép thử ràng buộc trên các lịch đã lưu.
+
+[Thực hành trong 5 phút](scheduling_app/web/README.md) · [Tự sinh đề](scheduling_app/README.md) · [Chứng minh và điều kiện dừng](research/certificate_engine/THEORY.md) · [Các vòng thí nghiệm](research/scheduling/INDEX.md) · [Word](reports/scheduling/word/Scheduling_Review.docx) · [PowerPoint](reports/scheduling/slides/Scheduling_Brief.pptx)
+
+## Xếp ca khi đỉnh nhu cầu dịch chuyển
 
 Khi nào một thuật toán phức tạp thua một quy tắc đơn giản? Thử đổi ca khi hồ sơ đến sớm hai giờ. Trên 100 ngày giả lập, phương án mới xử lý đúng hạn thêm **310,48 hồ sơ/ngày** so với lịch tối ưu cũ. Thay đối chứng bằng lịch cố định, lợi thế còn **5,42**. Cho phép đối chứng đổi ca và ưu tiên hạn gần nhất, phương án mới **kém 1,13**. Đổi lại, nó giảm số hồ sơ chờ quá 120 phút. [Xem từng ngày](https://gaudenaq.github.io/retail-decision-lab/studio/#queueing/shift/reference) và [kiểm lại cách chấm](studies/queueing/PROTOCOL.md).
 
@@ -20,13 +60,13 @@ Trên 100 danh mục mới, ưu tiên nguy cơ cao làm mất trung bình 1,23 t
 
 [Tải báo cáo Word](reports/impact/word/Impact_Review.docx) · [Tải slide](reports/impact/slides/Impact_Brief.pptx) · [Từ số liệu tới mã và lệnh kiểm](reports/impact/README.md)
 
-Chạy `python -m impact.web` để huấn luyện lại và thử đủ 32 danh mục phát triển trên máy. Bản web công khai và gói [ngoại tuyến](tools/portable_impact.py) có ba danh mục với dự báo tính sẵn. [Cách thử trong 5 phút](impact/README.md) · [Mã giao diện](docs/impact) · [Kiểm tra trên hai phiên bản Python](quality/impact/REPLAY.md).
+Chạy `python -m impact.web` để huấn luyện lại và thử đủ 32 danh mục phát triển trên máy. Bản web công khai và gói [ngoại tuyến](tools/portable_catalog/README.md) có ba danh mục với dự báo tính sẵn. [Cách thử trong 5 phút](impact/README.md) · [Mã giao diện](docs/impact) · [Kiểm tra trên hai phiên bản Python](quality/impact/REPLAY.md).
 
 ## Mở và chạy
 
-- **Xem ngay** trên web hoặc tải `Lab-offline-v2.3.zip` trong [bản phát hành](https://github.com/GauDenAQ/retail-decision-lab/releases). Giải nén rồi mở `index.html`. Bạn có thể chọn và đối chiếu sáu lịch trên 12 tình huống. Các thí nghiệm lớn dùng số liệu đã lưu.
+- **Xem ngay** trên web hoặc tải [Lab-offline-v2.4.1.zip](https://github.com/GauDenAQ/retail-decision-lab/releases/download/v2.4.1/Lab-offline-v2.4.1.zip). Giải nén rồi mở `index.html`. Bạn có thể chọn và đối chiếu sáu lịch trên 12 tình huống. Các thí nghiệm lớn dùng số liệu đã lưu.
 - **Tự giải lại trên Windows x64** bằng bản mã nguồn. Giải nén vào thư mục có quyền ghi. Khi chưa có môi trường Python, chạy [Setup_Lab.cmd](Setup_Lab.cmd) một lần với kết nối mạng. Sau đó mở [Open_Lab.cmd](Open_Lab.cmd). Xem [thành phần được tải và giới hạn](tools/windows/README.md).
-- **Học và bảo vệ kết quả** với [Word 10 trang](reports/studio/Decision_Studio.docx), [15 slide có ghi chú](reports/studio/Decision_Studio.pptx), [ba bài tự chấm](training/labs/README.md) và [hướng dẫn thuyết trình](reports/studio/slides/README.md).
+- **Học và bảo vệ kết quả** với [Word 10 trang](reports/studio/Decision_Studio.docx), [15 slide có ghi chú](reports/studio/Decision_Studio.pptx), [bốn bài tự chấm](training/labs/README.md) và [hướng dẫn thuyết trình](reports/studio/slides/README.md).
 
 Dùng Python có sẵn cũng được. Từ gốc kho, tạo môi trường ảo theo phiên bản dùng để xác nhận.
 
