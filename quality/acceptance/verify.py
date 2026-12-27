@@ -2,7 +2,7 @@
 
 from pathlib import Path
 
-from . import publication, raw_runs, scores
+from . import appendix, publication, raw_runs, scores
 from .records import (NOTICE, ROOT, CORE, EXT, PROJECTS, fields, fields_model,
                       match, need, read, verify_review)
 
@@ -66,6 +66,7 @@ def verify(root=ROOT, runs=None):
     fields(public, "reports/evaluation.json", state="VERIFIED", notice=NOTICE, plan=plan)
     match(list(public["projects"]), list(CORE), "Danh mục 12 bài")
     match(list(public["freeze"]), list(CORE), "Danh mục phiên bản")
+    supporting = appendix.verify(root, public["freeze"])
     acceptance = read(root / "reports/acceptance.json")
     fields(acceptance, "reports/acceptance.json", state="VERIFIED", notice=NOTICE, freeze=public["freeze"])
     need(len(acceptance["commands"]) == 15, "Danh mục lệnh nghiệm thu")
@@ -109,5 +110,6 @@ def verify(root=ROOT, runs=None):
                 decisions_hashed_in_reports=decisions, decision_files_checked=local,
                 reviews=len(info), reviewer_checks=sum(x["checks"] for x in info.values()),
                 attachments=sum(x["attachments"] for x in info.values()), publication_hashes=pins,
+                supporting=supporting,
                 historical_reconciliation_rows=reconciliation, definitions=DEFINITIONS,
                 limits="Đối chiếu hồ sơ nội bộ. Không giải lại, không chấm lại từng khách, không xác nhận bên ngoài.")
