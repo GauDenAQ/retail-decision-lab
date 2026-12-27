@@ -72,7 +72,7 @@ jobs:
           if suite == "research":
               subprocess.run([sys.executable, "-B", "-m", "quality.scale_portability", "--reference"],
                              env=env, check=True)
-          subprocess.run([sys.executable, "-m", "pytest", "-q", suite], env=env, check=True)
+          subprocess.run([sys.executable, "-B", "-m", "quality.scale_portability.batches", suite], env=env, check=True)
       - if: matrix.suite == 'research'
         name: Compare native and reference BLAS on six development LPs
         shell: python {0}
