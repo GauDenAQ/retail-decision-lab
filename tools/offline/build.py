@@ -18,7 +18,7 @@ from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 
 DOCS = Path(__file__).resolve().parents[2] / "docs"
 NOTICE = "Mô phỏng độc lập • dữ liệu giả lập • chưa được VietinBank xác nhận"
-REVISION = "823b8c0"
+REVISION = "v2.1 · Studio"
 # SHA-256 of UTF-8/LF sources, reviewed together with the exact offline edits below.
 LOCK = {
     "app.js": "0af557f128c60a2881212f9e6e36b95b221ccbb694ae397e379ba1f3ad53dd37",
@@ -26,12 +26,12 @@ LOCK = {
     "index.html": "55739b00a2c9c53a791c9e71f47c4c67f7f46c2be31e8d609c7e69dd7171df0f",
     "mark.svg": "7c9ded4b52df42c2fc52b6c04e84d4cd594136889b781e0d5f33a829e0589404",
     "studio/data.json": "93506aa742385f1d74223ed09dd3509c72526d8be34038df4a752a169d7a5a22",
-    "studio/index.html": "b5eb0be3b634152758d3de5ce6c0591f7f404dbedee071e589fa6eacf0f8904c",
+    "studio/index.html": "8f06c3314c24b0a4b374739c63e573caad9f1b65c0eff2d7465b8c3fa3c9a74f",
     "studio/sandbox/index.html": "0965672e69617051d5f9aa6b2ea7aa1719705d90f50a5510ac7d3a1d3a129e16",
     "studio/sandbox/sandbox.css": "5128e56e275b0377d83c3ab6e34836e4b8cf210c990acceeaa3f91697db5f86b",
     "studio/sandbox/solver.js": "1725e7bc8da3627bf2efb83f0435b87386f8c80af8503153ffeea6c950161fdd",
     "studio/sandbox/ui.js": "a929ef38f174437c561b19e37e0126f247bedb7af5b6e778e5dbd0eb2a6a11c7",
-    "studio/studio.css": "763bb833b80962ba2d301a0982899213c131ad4996a1b16e6000d540f5a7d9d4",
+    "studio/studio.css": "b938f4b0b14c0e6ca0a26901b923002be7fe48b43cdb7d956e0178b851a62189",
     "studio/studio.js": "f3cd62e55b9a8f5b6b50f80126eda3f8f786add5ae8904a64dd5cc69a1357ede",
     "style.css": "74595cf3bba35b9069dfb7e3769fd0a45581e47626f639fb3b6a7c6c7f56cb1c",
 }
@@ -342,6 +342,7 @@ def labels(name, html):
             '    <a class="repo" href="studio/sandbox/index.html">Xếp ca →',
         )
     elif name == PAGES[1]:
+        html = once(html, '<a href="../adaptive/">Độ bền</a>', '')
         for old, new in [
             ('href="../"', 'href="../index.html"'),
             ('href="./"', 'href="index.html"'),
@@ -621,6 +622,10 @@ def check_zip(blob, files):
 
 
 def build(out, *, check=False, docs=DOCS):
+    return write_archive(out, payload(docs), check=check, docs=docs)
+
+
+def write_archive(out, files, *, check=False, docs=DOCS):
     out = Path(out)
     need(
         out.suffix.lower() == ".zip"
@@ -628,7 +633,6 @@ def build(out, *, check=False, docs=DOCS):
         and not out.resolve().is_relative_to(Path(docs).resolve()),
         "Choose a ZIP target outside the original pages",
     )
-    files = payload(docs)
     if not check:
         blob = archive(files)
         check_zip(blob, files)
