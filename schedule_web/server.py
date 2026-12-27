@@ -23,8 +23,8 @@ RECIPE = frozenset(("seed", "profile", "scenario", "budget_pct", "capacity_pct",
 API = "/api/scheduling/run"
 STATIC = {
     "stress": ("index.html", "stress.css", "data.js", "app.js"),
-    "reserve": ("index.html", "app.css", "data.js", "model.js", "app.js"),
     "practice": ("index.html", "practice.css", "exercises.js", "model.js", "app.js"),
+    "reserve": ("index.html", "app.css", "data.js", "model.js", "app.js"),
 }
 
 
