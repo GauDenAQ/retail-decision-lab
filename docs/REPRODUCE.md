@@ -15,6 +15,16 @@ python -B reports/source/slides/verify.py
 
 [Bộ kiểm nghiệm thu](../quality/acceptance/README.md) đọc 16 bài cùng 100 cặp. Để so byte của 335 quyết định, cần cả cây thư mục chạy gốc, dùng thêm `--runs` như hướng dẫn. [Bộ kiểm liên thông](../quality/settlement_review/README.md) nêu riêng phần phải tái dựng vì bản công khai cũ chỉ còn hai lịch và đầu vào. Lệnh `review_evidence` so 13 biên bản với vân tay mã và các tệp kiểm thử độc lập. Giữ nguyên byte tệp bằng chứng khi tải về.
 
+## Tải đúng sổ quyết định
+
+| Mẫu | Bản tải | Cách kiểm lại |
+|---|---|---|
+| 100 cặp, 335 quyết định ban đầu | [portfolio-100.zip · v2.4.0](https://github.com/GauDenAQ/retail-decision-lab/releases/download/v2.4.0/portfolio-100.zip) | [So từng tệp](../quality/acceptance/README.md#kiểm-cả-335-quyết-định-từ-bản-tải-công-khai). [Chấm lại 60 điểm ở 3 bài](../quality/decision_replay/README.md) với cùng ZIP. |
+| P01 tới 10 triệu hồ sơ | [scale-10m.zip · v2.11.0](https://github.com/GauDenAQ/retail-decision-lab/releases/download/v2.11.0/scale-10m.zip) | [Kiểm các cận và sổ xét theo khối](../reports/scale_study/README.md). |
+| P07 trên 1.024 ca thiếu người | [trial.zip · v2.11.0](https://github.com/GauDenAQ/retail-decision-lab/releases/download/v2.11.0/trial.zip) | [Kiểm bằng hai bộ đọc](../reports/appointment/README.md). Dấu ZIP bắt đầu bằng `c9bff1c0`. Tham số `--sha256` bắt đầu bằng `18e2cb82` vì dùng dấu của `plan.json` trong gói. |
+
+Ba gói phục vụ các câu hỏi khác nhau. Hãy dùng đúng mã SHA-256 đầy đủ trong hướng dẫn từng gói trước khi mở dữ liệu.
+
 ## Kiểm trước khi xuất
 
 Đứng ở gốc dự án trong môi trường đã cài theo [bản khóa](../requirements.lock). Ba lệnh dưới chỉ đọc. Các lệnh trả 0 khi đủ chứng cứ đúng phạm vi, 1 khi có lỗi dữ liệu và 2 khi sai cú pháp. Đọc cả trường `scope` và `verified` của JSON.
