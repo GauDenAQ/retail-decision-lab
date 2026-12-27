@@ -100,5 +100,7 @@ if __name__ == "__main__":
     check_package(ROOT / "reports/impact/word/Impact_Review.docx")
     check_package(ROOT / "reports/scheduling/slides/Scheduling_Brief.pptx")
     check_package(ROOT / "reports/scheduling/word/Scheduling_Review.docx")
+    check_package(ROOT / "reports/stress/slides/Stress_Brief.pptx")
+    check_package(ROOT / "reports/stress/word/Stress_Review.docx")
     site()
     links()

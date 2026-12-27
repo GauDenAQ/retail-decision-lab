@@ -240,6 +240,16 @@ const directory = (() => {
     ['Danh mục gốc','Retail_Decision_Lab','Retail_Decision_Lab','16 bài toán và kịch bản liên thông']
   ]
 
+  // EXTENDED STUDIES
+  chapters.push(
+    ['scheduling/','05','Lập lại lịch','Quỹ giảm 1% thì sao?', 'Đổi một tin lấy hai, xem ai rời lịch và kiểm lại cận trên của điểm.'],
+    ['stress/','06','Ba quyết định','Khi nào nên dừng?', 'Thử đổi người tham gia gói, ngày cần vốn và mức phục vụ của mạng ATM.']
+  )
+  files.unshift(
+    ['Ba quyết định bán lẻ','stress/word/Stress_Review','stress/slides/Stress_Brief','Gói dịch vụ, tái tục và tiếp quỹ khi giả định thay đổi'],
+    ['Lập lại lịch P01','scheduling/word/Scheduling_Review','scheduling/slides/Scheduling_Brief','63 đề, ba ví dụ và cách nhận biết lịch đã tối ưu']
+  )
+  // END EXTENDED STUDIES
   const series = (data,ref) => data.scores.map(s=>s.solve-s[ref])
   function graph(data, ref, key) {
     const values = series(data,ref)
@@ -322,9 +332,9 @@ const directory = (() => {
     <section class="pd-section">
       ${head('01 / Thực hành','Tự đưa ra quyết định','Chọn phương án trước khi xem kết quả. Tất cả kịch bản dưới đây chạy trực tiếp trong trình duyệt.')}
       <div class="pd-shelves">${chapters.map(([path,n,kind,title,d])=>
-        `<a href="${safeStudio(path)+path}"><span class="pd-index">${kind}<i aria-hidden="true">↗</i></span>
+        `<a href="${safeStudio(path)+path}${path==='scheduling/' && local && workspaces.includes('scheduling') ? '?local=1' : ''}"><span class="pd-index">${kind}<i aria-hidden="true">↗</i></span>
         <h3>${title}</h3><p>${d}</p></a>`).join('')}</div>
-      <div class="pd-foot"><a href="${safeStudio('scheduling/')}scheduling/${local && workspaces.includes('scheduling') ? '?local=1' : ''}">Lập lại lịch P01 →</a><a href="#lab">Mở bản thực hành gốc</a><a href="#flow">Xem luồng phối hợp</a><a href="#practice">Giải bài tập phân bổ</a></div>
+      <div class="pd-foot"><a href="#lab">Mở bản thực hành gốc</a><a href="#flow">Xem luồng phối hợp</a><a href="#practice">Giải bài tập phân bổ</a></div>
     </section>
     <section id="pd-projects">
       ${head('02 / Nghiên cứu','16 bài toán ngân hàng bán lẻ',

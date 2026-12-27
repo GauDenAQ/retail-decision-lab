@@ -159,3 +159,19 @@ def test_invalid_edits(request_local, updates):
     status, body = request_local(recipe={**recipe, **updates})
     assert status == 400
     assert set(body) == {"error"} and body["error"]
+
+
+def test_local_studies(request_local):
+    status, workspace = request_local("/api/studio/status")
+    assert status == 200
+    for section, names in server.STATIC.items():
+        url = "/" + section
+        assert section in workspace["workspaces"]
+        assert request_local(url) == (302, url + "/")
+        for name in names:
+            expected = (server.ROOT / "docs" / section / name).read_bytes().decode("utf8")
+            assert request_local(url + "/" + name + "?v=1") == (200, expected)
+            if name == "index.html":
+                assert request_local(url + "/") == (200, expected)
+        for bad in ("../app.js", "missing.pdf", "sub/app.js", "%2e%2e/index.html"):
+            assert request_local(url + "/" + bad)[0] == 404

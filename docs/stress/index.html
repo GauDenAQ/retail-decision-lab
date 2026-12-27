@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#102f37">
+<title>Khi giả định thay đổi · Retail Decision Lab</title>
+<meta name="description" content="Khảo sát ba quyết định bán lẻ qua phản ví dụ về gói dịch vụ, tái tục và tiếp quỹ. Mô phỏng độc lập trên dữ liệu giả lập.">
+<link rel="icon" href="../mark.svg">
+<link rel="stylesheet" href="stress.css">
+<script defer src="data.js"></script>
+<script defer src="app.js"></script>
+</head>
+<body>
+<header><div class="wrap line"><a class="brand" href="../"><img src="../mark.svg" width="30" height="30" alt="">Retail Decision Lab</a>
+<a href="https://github.com/GauDenAQ/retail-decision-lab/tree/main/quality/stress_release">Bằng chứng ↗</a></div></header>
+<main class="wrap">
+<div class="intro"><div class="tag">Nghiên cứu &nbsp; / &nbsp; Ngân hàng bán lẻ</div>
+<h1>Khi giả định thay đổi</h1>
+<p>Từ gói dịch vụ đến tiếp quỹ, thử đổi từng tình huống để tìm lúc một quyết định tốt chuyển thành bất lợi.</p>
+<div class="notice">Mô phỏng độc lập • dữ liệu giả lập • chưa được VietinBank xác nhận</div></div>
+<nav aria-label="Bài toán"><a href="#P02">P02 <span>Gói dịch vụ</span></a><a href="#P03">P03 <span>Tái tục</span></a><a href="#P13">P13 <span>Tiếp quỹ</span></a></nav>
+<section id="panel" aria-labelledby="title">
+<div class="head"><div><div class="tag" id="phase"></div><h2 id="title"></h2></div>
+<label><span id="label">Tình huống</span><select id="scenario"></select></label></div>
+<div id="output"></div>
+<div id="extra"></div>
+<div id="sources" class="sources"></div>
+<div class="sr" id="changed" role="status"></div>
+</section>
+<noscript>Hãy bật JavaScript hoặc đọc bảng bằng chứng ở đầu trang.</noscript>
+<footer><h2>Đọc đúng phạm vi</h2>
+<p>Ba nghiên cứu có mục tiêu, thời hạn và đơn vị riêng. Không cộng các kết quả thành tổng lợi ích. P02 và P03 dùng lại hạt phát triển. Chỉ P13 có mẫu đánh giá riêng sau khi khóa phương pháp. Chưa có xác nhận thực địa.</p>
+<p>Mỗi hạt sinh một danh mục hoặc một kỳ mô phỏng để so sánh các phương án trên cùng dữ liệu. Khoảng t 95% mô tả chênh lệch ghép cặp theo hạt. Các tình huống trên cùng hạt có liên hệ với nhau. Trang đọc kết quả đã lưu và không chạy lại bộ giải.</p>
+<a href="https://github.com/GauDenAQ/retail-decision-lab/blob/main/quality/stress_release/summary.json">Bảng tổng hợp JSON ↗</a> · <a href="../studio/">Về Studio</a>
+</footer>
+</main>
+</body>
+</html>

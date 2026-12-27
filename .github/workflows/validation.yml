@@ -67,6 +67,9 @@ jobs:
       - run: python -m quality.uplift_confirmation.forecasts
       - run: python -m quality.uplift_confirmation.diagnose
       - run: python -m quality.uplift_confirmation.review --check
+      - run: python -B -X utf8 -m quality.stress_release check
+      - run: python -B -X utf8 -m quality.stress_claims --check
+      - run: node --check docs/stress/app.js
       - run: python -m schedule_web.publish
       - run: python -B -S -X utf8 -m quality.scheduling_claims --check
       - run: python -B -S -X utf8 -m quality.scheduling_cli_review --check

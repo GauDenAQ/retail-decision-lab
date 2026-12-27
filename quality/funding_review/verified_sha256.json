@@ -1,0 +1,8 @@
+{
+  "research/funding_stress/verified/__init__.py": "658e4e5215f88f46447bb1fc64a17f9c1de91a6b8808d94aeec90cbe7b0e6fd1",
+  "research/funding_stress/verified/__main__.py": "373189ed3a0ae9b475c8cdf5783a74148dbad4e3dcf7025fa036d68bbc0ddeec",
+  "research/funding_stress/verified/api.py": "c595aaf94d5006665000e9db3be6f2ca56581e9bf1dd136ced2779f9c0890647",
+  "research/funding_stress/verified/contract.py": "f9bb8c4d97a4f97f0adb86f00974527a007703151664179df150bce6c3ad190a",
+  "research/funding_stress/verified/README.md": "2b4779555fd987c313df0f7baa897784d2e3a3dada4d5b26a88fd17fbe82fece",
+  "research/funding_stress/verified/test_verified_funding.py": "0a554e82b379397f961f762a473c9ad41deb419ec9984d737e3d2f192774a582"
+}

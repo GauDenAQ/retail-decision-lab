@@ -35,6 +35,28 @@ def read(docs):
         f = base.parent / name
         need(f.is_file() and f.resolve() == f and not f.is_symlink(), f"Missing or redirected {name}")
         data = f.read_bytes().replace(b"\r\n", b"\n")
+        # A later edition groups the new online workspaces and their papers.
+        # Only the exact reviewed navigation block can be projected out.
+        if name == "docs/style.css":
+            layout = b"""@media(min-width:1051px) {
+  .pd-shelves:has(> a:nth-child(6):last-child),
+  .pd-shelves:has(> a:nth-child(9):last-child) { grid-template-columns:repeat(3,minmax(0,1fr)) }
+}
+"""
+            if layout in data:
+                need(data.count(layout) == 1, "Unexpected source " + name)
+                data = data.replace(layout, b"")
+        if name == "docs/app.js" and b"  // EXTENDED STUDIES" in data:
+            begin = b"  // EXTENDED STUDIES\n"
+            end = b"  // END EXTENDED STUDIES\n"
+            need(data.count(begin) == data.count(end) == 1, "Unexpected source " + name)
+            start, stop = data.find(begin), data.find(end) + len(end)
+            panel = data[start:stop]
+            pin = "4b38d10ae97de5a1909fc7ecb17c87e61274f77e387a6531703227fbbb8ead1d"
+            need(sha256(panel).hexdigest() == pin, "Unexpected source " + name)
+            live = b"""${safeStudio(path)+path}${path==='scheduling/' && local && workspaces.includes('scheduling') ? '?local=1' : ''}"""
+            need(data.count(live) == 1, "Unexpected source " + name)
+            data = (data[:start] + data[stop:]).replace(live, b"${safeStudio(path)+path}")
         # The portable edition was released before local rescheduling.
         # Project out one exact navigation change. Older hashes still apply.
         if name == "docs/app.js":
