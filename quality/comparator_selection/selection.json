@@ -1,0 +1,1457 @@
+{
+  "schema": "comparator-selection/1",
+  "notice": "Mô phỏng độc lập • dữ liệu giả lập • chưa được VietinBank xác nhận",
+  "limits": "Phân tích lại các điểm đã công bố. Các phần chia chồng lặp. Không có dữ liệu xác nhận mới, khoảng tin cậy hay kết luận nhân quả.",
+  "scope": {
+    "projects": 16,
+    "pairs": 100,
+    "unique_seeds": 10,
+    "control_columns": 37,
+    "control_scores": 235,
+    "scores": 335,
+    "loo": 100,
+    "near_half": 1248
+  },
+  "by_rule": {
+    "fixed": {
+      "higher": 11,
+      "tied": 2,
+      "lower": 3
+    },
+    "loo": {
+      "higher": 11,
+      "tied": 2,
+      "lower": 3
+    },
+    "half_floor": {
+      "higher": 11,
+      "tied": 2,
+      "lower": 3
+    },
+    "half_ceil": {
+      "higher": 11,
+      "tied": 2,
+      "lower": 3
+    }
+  },
+  "projects": {
+    "P01": {
+      "title": "Phân bổ sản phẩm và kênh tiếp cận",
+      "unit": "nghìn đồng / kỳ",
+      "evidence": "reports/evaluation.json",
+      "splits_sha256": "4f63312128985be5ea7c0cd5c0f765bf5e6312ad978b25ffd03feb21b84f6398",
+      "seeds": [
+        3127,
+        9001,
+        62,
+        207,
+        954,
+        7401,
+        102,
+        811,
+        9037,
+        661
+      ],
+      "priority": [
+        "baseline",
+        "greedy"
+      ],
+      "fixed": "greedy",
+      "full_ties": [
+        "greedy"
+      ],
+      "fixed_delta": 2582.589573757495,
+      "fixed_side": "higher",
+      "loo": {
+        "train_size": 9,
+        "test_size": 1,
+        "splits": 10,
+        "selected": {
+          "baseline": 0,
+          "greedy": 10
+        },
+        "switches": 0,
+        "training_ties": 0,
+        "delta": 2582.589573757495,
+        "difference": 0.0,
+        "side": "higher",
+        "min_delta": 1812.8152655656231,
+        "max_delta": 2855.668086307278,
+        "split_counts": {
+          "higher": 10,
+          "tied": 0,
+          "lower": 0
+        },
+        "min_mean_over_ties": 2582.589573757495,
+        "max_mean_over_ties": 2582.589573757495
+      },
+      "half": {
+        "train_size": 5,
+        "test_size": 5,
+        "splits": 252,
+        "selected": {
+          "baseline": 0,
+          "greedy": 252
+        },
+        "switches": 0,
+        "training_ties": 0,
+        "delta": 2582.589573757495,
+        "difference": 0.0,
+        "side": "higher",
+        "min_delta": 2376.3708785958274,
+        "max_delta": 2788.808268919163,
+        "split_counts": {
+          "higher": 252,
+          "tied": 0,
+          "lower": 0
+        },
+        "min_mean_over_ties": 2582.589573757495,
+        "max_mean_over_ties": 2582.589573757495
+      }
+    },
+    "P02": {
+      "title": "Thiết kế gói dịch vụ và phí",
+      "unit": "nghìn đồng/12 tháng",
+      "evidence": "reports/evaluation.json",
+      "splits_sha256": "017fed6d5b91c9207ae1971e21aafff9d0bd0b1dca38a8d5f3f70d99af08ba26",
+      "seeds": [
+        3127,
+        9001,
+        62,
+        207,
+        954,
+        7401,
+        102,
+        811,
+        9037,
+        661
+      ],
+      "priority": [
+        "baseline",
+        "coordinate",
+        "separate"
+      ],
+      "fixed": "coordinate",
+      "full_ties": [
+        "coordinate"
+      ],
+      "fixed_delta": 0.0,
+      "fixed_side": "tied",
+      "loo": {
+        "train_size": 9,
+        "test_size": 1,
+        "splits": 10,
+        "selected": {
+          "baseline": 0,
+          "coordinate": 10,
+          "separate": 0
+        },
+        "switches": 0,
+        "training_ties": 0,
+        "delta": 0.0,
+        "difference": 0.0,
+        "side": "tied",
+        "min_delta": 0.0,
+        "max_delta": 0.0,
+        "split_counts": {
+          "higher": 0,
+          "tied": 10,
+          "lower": 0
+        },
+        "min_mean_over_ties": 0.0,
+        "max_mean_over_ties": 0.0
+      },
+      "half": {
+        "train_size": 5,
+        "test_size": 5,
+        "splits": 252,
+        "selected": {
+          "baseline": 0,
+          "coordinate": 252,
+          "separate": 0
+        },
+        "switches": 0,
+        "training_ties": 0,
+        "delta": 0.0,
+        "difference": 0.0,
+        "side": "tied",
+        "min_delta": 0.0,
+        "max_delta": 0.0,
+        "split_counts": {
+          "higher": 0,
+          "tied": 252,
+          "lower": 0
+        },
+        "min_mean_over_ties": 0.0,
+        "max_mean_over_ties": 0.0
+      }
+    },
+    "P03": {
+      "title": "Tái tục tiền gửi đáo hạn",
+      "unit": "nghìn đồng / toàn kỳ hạn",
+      "evidence": "reports/evaluation.json",
+      "splits_sha256": "e19061a2ceed1bd082171d7aa552a572d7083cbdbafc2061fc7ad615113bc65d",
+      "seeds": [
+        3127,
+        9001,
+        62,
+        207,
+        954,
+        7401,
+        102,
+        811,
+        9037,
+        661
+      ],
+      "priority": [
+        "baseline",
+        "large_balance",
+        "marginal"
+      ],
+      "fixed": "marginal",
+      "full_ties": [
+        "marginal"
+      ],
+      "fixed_delta": 23133.462659476394,
+      "fixed_side": "higher",
+      "loo": {
+        "train_size": 9,
+        "test_size": 1,
+        "splits": 10,
+        "selected": {
+          "baseline": 0,
+          "large_balance": 0,
+          "marginal": 10
+        },
+        "switches": 0,
+        "training_ties": 0,
+        "delta": 23133.462659476394,
+        "difference": 0.0,
+        "side": "higher",
+        "min_delta": 11445.590786216519,
+        "max_delta": 33171.891580126234,
+        "split_counts": {
+          "higher": 10,
+          "tied": 0,
+          "lower": 0
+        },
+        "min_mean_over_ties": 23133.462659476394,
+        "max_mean_over_ties": 23133.462659476394
+      },
+      "half": {
+        "train_size": 5,
+        "test_size": 5,
+        "splits": 252,
+        "selected": {
+          "baseline": 0,
+          "large_balance": 0,
+          "marginal": 252
+        },
+        "switches": 0,
+        "training_ties": 0,
+        "delta": 23133.462659476394,
+        "difference": 0.0,
+        "side": "higher",
+        "min_delta": 18318.95318281875,
+        "max_delta": 27947.972136134034,
+        "split_counts": {
+          "higher": 252,
+          "tied": 0,
+          "lower": 0
+        },
+        "min_mean_over_ties": 23133.462659476394,
+        "max_mean_over_ties": 23133.462659476394
+      }
+    },
+    "P04": {
+      "title": "Mô phỏng chính sách hạn mức",
+      "unit": "nghìn đồng / 12 tháng",
+      "evidence": "reports/evaluation.json",
+      "splits_sha256": "76e131174acf8c0d3e18f02ddc84fc33d9776e3cf63573c7111aadc3bfed0b69",
+      "seeds": [
+        3127,
+        9001,
+        62,
+        207,
+        954,
+        7401,
+        102,
+        811,
+        9037,
+        661
+      ],
+      "priority": [
+        "baseline",
+        "density"
+      ],
+      "fixed": "density",
+      "full_ties": [
+        "density"
+      ],
+      "fixed_delta": 621.631283634837,
+      "fixed_side": "higher",
+      "loo": {
+        "train_size": 9,
+        "test_size": 1,
+        "splits": 10,
+        "selected": {
+          "baseline": 0,
+          "density": 10
+        },
+        "switches": 0,
+        "training_ties": 0,
+        "delta": 621.631283634837,
+        "difference": 0.0,
+        "side": "higher",
+        "min_delta": -289.1924672222667,
+        "max_delta": 1104.3478807024221,
+        "split_counts": {
+          "higher": 9,
+          "tied": 0,
+          "lower": 1
+        },
+        "min_mean_over_ties": 621.631283634837,
+        "max_mean_over_ties": 621.631283634837
+      },
+      "half": {
+        "train_size": 5,
+        "test_size": 5,
+        "splits": 252,
+        "selected": {
+          "baseline": 0,
+          "density": 252
+        },
+        "switches": 0,
+        "training_ties": 0,
+        "delta": 621.631283634837,
+        "difference": 0.0,
+        "side": "higher",
+        "min_delta": 318.4379528740072,
+        "max_delta": 924.8246143956669,
+        "split_counts": {
+          "higher": 252,
+          "tied": 0,
+          "lower": 0
+        },
+        "min_mean_over_ties": 621.631283634837,
+        "max_mean_over_ties": 621.631283634837
+      }
+    },
+    "P05": {
+      "title": "Hoàn tất hành trình số",
+      "unit": "lượt / 7 ngày",
+      "evidence": "reports/evaluation.json",
+      "splits_sha256": "b9d37a0aef0a9a89ffb46a2cda68afdd968e87e910c7f7e15da65f66e4d7381a",
+      "seeds": [
+        3127,
+        9001,
+        62,
+        207,
+        954
+      ],
+      "priority": [
+        "baseline",
+        "per_minute"
+      ],
+      "fixed": "per_minute",
+      "full_ties": [
+        "per_minute"
+      ],
+      "fixed_delta": 0.2470665889147398,
+      "fixed_side": "higher",
+      "loo": {
+        "train_size": 4,
+        "test_size": 1,
+        "splits": 5,
+        "selected": {
+          "baseline": 0,
+          "per_minute": 5
+        },
+        "switches": 0,
+        "training_ties": 0,
+        "delta": 0.2470665889147398,
+        "difference": 0.0,
+        "side": "higher",
+        "min_delta": -0.011582963261744794,
+        "max_delta": 0.5674308168691198,
+        "split_counts": {
+          "higher": 4,
+          "tied": 0,
+          "lower": 1
+        },
+        "min_mean_over_ties": 0.2470665889147398,
+        "max_mean_over_ties": 0.2470665889147398
+      },
+      "half": {
+        "train_size": 2,
+        "test_size": 3,
+        "splits": 10,
+        "selected": {
+          "baseline": 0,
+          "per_minute": 10
+        },
+        "switches": 0,
+        "training_ties": 0,
+        "delta": 0.2470665889147398,
+        "difference": 0.0,
+        "side": "higher",
+        "min_delta": 0.09533261444223247,
+        "max_delta": 0.40213196705738596,
+        "split_counts": {
+          "higher": 10,
+          "tied": 0,
+          "lower": 0
+        },
+        "min_mean_over_ties": 0.2470665889147398,
+        "max_mean_over_ties": 0.2470665889147398
+      },
+      "half_plus": {
+        "train_size": 3,
+        "test_size": 2,
+        "splits": 10,
+        "selected": {
+          "baseline": 0,
+          "per_minute": 10
+        },
+        "switches": 0,
+        "training_ties": 0,
+        "delta": 0.2470665889147398,
+        "difference": 0.0,
+        "side": "higher",
+        "min_delta": 0.01446852170077051,
+        "max_delta": 0.47466755062350074,
+        "split_counts": {
+          "higher": 10,
+          "tied": 0,
+          "lower": 0
+        },
+        "min_mean_over_ties": 0.2470665889147398,
+        "max_mean_over_ties": 0.2470665889147398
+      }
+    },
+    "P06": {
+      "title": "Thiết kế chương trình hoàn tiền thẻ",
+      "unit": "nghìn đồng / kỳ",
+      "evidence": "reports/evaluation.json",
+      "splits_sha256": "6aad1c4af6fce11e451b30af8399edd49d7481787ebac0edc813cec6bc9e4f0f",
+      "seeds": [
+        3127,
+        9001,
+        62,
+        207,
+        954
+      ],
+      "priority": [
+        "baseline",
+        "best_flat"
+      ],
+      "fixed": "best_flat",
+      "full_ties": [
+        "best_flat"
+      ],
+      "fixed_delta": 0.0,
+      "fixed_side": "tied",
+      "loo": {
+        "train_size": 4,
+        "test_size": 1,
+        "splits": 5,
+        "selected": {
+          "baseline": 0,
+          "best_flat": 5
+        },
+        "switches": 0,
+        "training_ties": 0,
+        "delta": 0.0,
+        "difference": 0.0,
+        "side": "tied",
+        "min_delta": 0.0,
+        "max_delta": 0.0,
+        "split_counts": {
+          "higher": 0,
+          "tied": 5,
+          "lower": 0
+        },
+        "min_mean_over_ties": 0.0,
+        "max_mean_over_ties": 0.0
+      },
+      "half": {
+        "train_size": 2,
+        "test_size": 3,
+        "splits": 10,
+        "selected": {
+          "baseline": 0,
+          "best_flat": 10
+        },
+        "switches": 0,
+        "training_ties": 0,
+        "delta": 0.0,
+        "difference": 0.0,
+        "side": "tied",
+        "min_delta": 0.0,
+        "max_delta": 0.0,
+        "split_counts": {
+          "higher": 0,
+          "tied": 10,
+          "lower": 0
+        },
+        "min_mean_over_ties": 0.0,
+        "max_mean_over_ties": 0.0
+      },
+      "half_plus": {
+        "train_size": 3,
+        "test_size": 2,
+        "splits": 10,
+        "selected": {
+          "baseline": 0,
+          "best_flat": 10
+        },
+        "switches": 0,
+        "training_ties": 0,
+        "delta": 0.0,
+        "difference": 0.0,
+        "side": "tied",
+        "min_delta": 0.0,
+        "max_delta": 0.0,
+        "split_counts": {
+          "higher": 0,
+          "tied": 10,
+          "lower": 0
+        },
+        "min_mean_over_ties": 0.0,
+        "max_mean_over_ties": 0.0
+      }
+    },
+    "P07": {
+      "title": "Phân công chuyên viên",
+      "unit": "nghìn đồng / ca",
+      "evidence": "reports/evaluation.json",
+      "splits_sha256": "0efc53c95e95c40ea6f8a52e28598b100e5126b6b3e887e59d6206cd353533f3",
+      "seeds": [
+        3127,
+        9001,
+        62,
+        207,
+        954
+      ],
+      "priority": [
+        "baseline",
+        "greedy"
+      ],
+      "fixed": "greedy",
+      "full_ties": [
+        "greedy"
+      ],
+      "fixed_delta": 1898.8720971834584,
+      "fixed_side": "higher",
+      "loo": {
+        "train_size": 4,
+        "test_size": 1,
+        "splits": 5,
+        "selected": {
+          "baseline": 0,
+          "greedy": 5
+        },
+        "switches": 0,
+        "training_ties": 0,
+        "delta": 1898.8720971834584,
+        "difference": 0.0,
+        "side": "higher",
+        "min_delta": 1180.7663545192918,
+        "max_delta": 2564.411283268957,
+        "split_counts": {
+          "higher": 5,
+          "tied": 0,
+          "lower": 0
+        },
+        "min_mean_over_ties": 1898.8720971834584,
+        "max_mean_over_ties": 1898.8720971834584
+      },
+      "half": {
+        "train_size": 2,
+        "test_size": 3,
+        "splits": 10,
+        "selected": {
+          "baseline": 0,
+          "greedy": 10
+        },
+        "switches": 0,
+        "training_ties": 0,
+        "delta": 1898.8720971834584,
+        "difference": 0.0,
+        "side": "higher",
+        "min_delta": 1585.5531640720535,
+        "max_delta": 2290.836024629903,
+        "split_counts": {
+          "higher": 10,
+          "tied": 0,
+          "lower": 0
+        },
+        "min_mean_over_ties": 1898.8720971834584,
+        "max_mean_over_ties": 1898.8720971834584
+      },
+      "half_plus": {
+        "train_size": 3,
+        "test_size": 2,
+        "splits": 10,
+        "selected": {
+          "baseline": 0,
+          "greedy": 10
+        },
+        "switches": 0,
+        "training_ties": 0,
+        "delta": 1898.8720971834584,
+        "difference": 0.0,
+        "side": "higher",
+        "min_delta": 1310.9262060137917,
+        "max_delta": 2368.850496850566,
+        "split_counts": {
+          "higher": 10,
+          "tied": 0,
+          "lower": 0
+        },
+        "min_mean_over_ties": 1898.8720971834584,
+        "max_mean_over_ties": 1898.8720971834584
+      }
+    },
+    "P08": {
+      "title": "Phân bổ vốn theo rủi ro đuôi",
+      "unit": "triệu đồng quy đổi / năm",
+      "evidence": "reports/evaluation.json",
+      "splits_sha256": "33418a331f3365ddc8bbbee062d23dc34864f3e471ebd417251d5127bb741637",
+      "seeds": [
+        3127,
+        9001,
+        62,
+        207,
+        954
+      ],
+      "priority": [
+        "baseline",
+        "mean_only"
+      ],
+      "fixed": "baseline",
+      "full_ties": [
+        "baseline"
+      ],
+      "fixed_delta": -0.7697839655441726,
+      "fixed_side": "lower",
+      "loo": {
+        "train_size": 4,
+        "test_size": 1,
+        "splits": 5,
+        "selected": {
+          "baseline": 5,
+          "mean_only": 0
+        },
+        "switches": 0,
+        "training_ties": 0,
+        "delta": -0.7697839655441726,
+        "difference": 0.0,
+        "side": "lower",
+        "min_delta": -3.1312845410618593,
+        "max_delta": 4.074774147970658,
+        "split_counts": {
+          "higher": 1,
+          "tied": 0,
+          "lower": 4
+        },
+        "min_mean_over_ties": -0.7697839655441726,
+        "max_mean_over_ties": -0.7697839655441726
+      },
+      "half": {
+        "train_size": 2,
+        "test_size": 3,
+        "splits": 10,
+        "selected": {
+          "baseline": 10,
+          "mean_only": 0
+        },
+        "switches": 0,
+        "training_ties": 0,
+        "delta": -0.7697839655441726,
+        "difference": 0.0,
+        "side": "lower",
+        "min_delta": -2.635750270358443,
+        "max_delta": 0.6544160733389314,
+        "split_counts": {
+          "higher": 3,
+          "tied": 0,
+          "lower": 7
+        },
+        "min_mean_over_ties": -0.7697839655441726,
+        "max_mean_over_ties": -0.7697839655441726
+      },
+      "half_plus": {
+        "train_size": 3,
+        "test_size": 2,
+        "splits": 10,
+        "selected": {
+          "baseline": 10,
+          "mean_only": 0
+        },
+        "switches": 0,
+        "training_ties": 0,
+        "delta": -0.7697839655441726,
+        "difference": 0.0,
+        "side": "lower",
+        "min_delta": -2.9060840238688286,
+        "max_delta": 2.029165491677233,
+        "split_counts": {
+          "higher": 4,
+          "tied": 0,
+          "lower": 6
+        },
+        "min_mean_over_ties": -0.7697839655441726,
+        "max_mean_over_ties": -0.7697839655441726
+      }
+    },
+    "P09": {
+      "title": "Hàng đợi và bố trí ca thẩm định",
+      "unit": "hồ sơ / ngày",
+      "evidence": "reports/evaluation.json",
+      "splits_sha256": "615604e2116cc28c24df01461d0d968ebdc9b4f235fd2fa50017be7a40abcbe1",
+      "seeds": [
+        3127,
+        9001,
+        62,
+        207,
+        954
+      ],
+      "priority": [
+        "baseline",
+        "edf",
+        "roster_edf"
+      ],
+      "fixed": "roster_edf",
+      "full_ties": [
+        "roster_edf"
+      ],
+      "fixed_delta": -15.4,
+      "fixed_side": "lower",
+      "loo": {
+        "train_size": 4,
+        "test_size": 1,
+        "splits": 5,
+        "selected": {
+          "baseline": 0,
+          "edf": 0,
+          "roster_edf": 5
+        },
+        "switches": 0,
+        "training_ties": 0,
+        "delta": -15.4,
+        "difference": 0.0,
+        "side": "lower",
+        "min_delta": -20.0,
+        "max_delta": -11.0,
+        "split_counts": {
+          "higher": 0,
+          "tied": 0,
+          "lower": 5
+        },
+        "min_mean_over_ties": -15.4,
+        "max_mean_over_ties": -15.4
+      },
+      "half": {
+        "train_size": 2,
+        "test_size": 3,
+        "splits": 10,
+        "selected": {
+          "baseline": 0,
+          "edf": 0,
+          "roster_edf": 10
+        },
+        "switches": 0,
+        "training_ties": 0,
+        "delta": -15.4,
+        "difference": 0.0,
+        "side": "lower",
+        "min_delta": -18.0,
+        "max_delta": -12.666666666666666,
+        "split_counts": {
+          "higher": 0,
+          "tied": 0,
+          "lower": 10
+        },
+        "min_mean_over_ties": -15.4,
+        "max_mean_over_ties": -15.4
+      },
+      "half_plus": {
+        "train_size": 3,
+        "test_size": 2,
+        "splits": 10,
+        "selected": {
+          "baseline": 0,
+          "edf": 0,
+          "roster_edf": 10
+        },
+        "switches": 0,
+        "training_ties": 0,
+        "delta": -15.4,
+        "difference": 0.0,
+        "side": "lower",
+        "min_delta": -19.5,
+        "max_delta": -11.5,
+        "split_counts": {
+          "higher": 0,
+          "tied": 0,
+          "lower": 10
+        },
+        "min_mean_over_ties": -15.4,
+        "max_mean_over_ties": -15.4
+      }
+    },
+    "P10": {
+      "title": "Giữ chân khách giảm hoạt động",
+      "unit": "nghìn đồng/90 ngày",
+      "evidence": "reports/evaluation.json",
+      "splits_sha256": "228f9034f2b18e7f2456cf0d7d1937fc14b1f4cf96d400df4c4d662bd176093c",
+      "seeds": [
+        3127,
+        9001,
+        62,
+        207,
+        954
+      ],
+      "priority": [
+        "baseline",
+        "response",
+        "safe_risk"
+      ],
+      "fixed": "response",
+      "full_ties": [
+        "response"
+      ],
+      "fixed_delta": 2517.4834700244996,
+      "fixed_side": "higher",
+      "loo": {
+        "train_size": 4,
+        "test_size": 1,
+        "splits": 5,
+        "selected": {
+          "baseline": 0,
+          "response": 5,
+          "safe_risk": 0
+        },
+        "switches": 0,
+        "training_ties": 0,
+        "delta": 2517.4834700244996,
+        "difference": 0.0,
+        "side": "higher",
+        "min_delta": 1968.4548775162548,
+        "max_delta": 3364.610777882517,
+        "split_counts": {
+          "higher": 5,
+          "tied": 0,
+          "lower": 0
+        },
+        "min_mean_over_ties": 2517.4834700244996,
+        "max_mean_over_ties": 2517.4834700244996
+      },
+      "half": {
+        "train_size": 2,
+        "test_size": 3,
+        "splits": 10,
+        "selected": {
+          "baseline": 0,
+          "response": 10,
+          "safe_risk": 0
+        },
+        "switches": 0,
+        "training_ties": 0,
+        "delta": 2517.4834700244996,
+        "difference": 0.0,
+        "side": "higher",
+        "min_delta": 2092.9788721113123,
+        "max_delta": 2877.1315383986816,
+        "split_counts": {
+          "higher": 10,
+          "tied": 0,
+          "lower": 0
+        },
+        "min_mean_over_ties": 2517.4834700244996,
+        "max_mean_over_ties": 2517.4834700244996
+      },
+      "half_plus": {
+        "train_size": 3,
+        "test_size": 2,
+        "splits": 10,
+        "selected": {
+          "baseline": 0,
+          "response": 10,
+          "safe_risk": 0
+        },
+        "switches": 0,
+        "training_ties": 0,
+        "delta": 2517.4834700244996,
+        "difference": 0.0,
+        "side": "higher",
+        "min_delta": 1978.0113674632266,
+        "max_delta": 3154.2403668942807,
+        "split_counts": {
+          "higher": 10,
+          "tied": 0,
+          "lower": 0
+        },
+        "min_mean_over_ties": 2517.4834700244996,
+        "max_mean_over_ties": 2517.4834700244996
+      }
+    },
+    "P11": {
+      "title": "Dịch vụ thanh toán cho hộ kinh doanh",
+      "unit": "nghìn đồng/90 ngày",
+      "evidence": "reports/evaluation.json",
+      "splits_sha256": "c983799296622ac2ffbb09bd1fb0e0248f320d7f81ef8ca3394e618b6a34551c",
+      "seeds": [
+        3127,
+        9001,
+        62,
+        207,
+        954
+      ],
+      "priority": [
+        "baseline",
+        "greedy"
+      ],
+      "fixed": "greedy",
+      "full_ties": [
+        "greedy"
+      ],
+      "fixed_delta": 33718.54150158751,
+      "fixed_side": "higher",
+      "loo": {
+        "train_size": 4,
+        "test_size": 1,
+        "splits": 5,
+        "selected": {
+          "baseline": 0,
+          "greedy": 5
+        },
+        "switches": 0,
+        "training_ties": 0,
+        "delta": 33718.54150158751,
+        "difference": 0.0,
+        "side": "higher",
+        "min_delta": 26674.324774416324,
+        "max_delta": 39132.71965255213,
+        "split_counts": {
+          "higher": 5,
+          "tied": 0,
+          "lower": 0
+        },
+        "min_mean_over_ties": 33718.54150158751,
+        "max_mean_over_ties": 33718.54150158751
+      },
+      "half": {
+        "train_size": 2,
+        "test_size": 3,
+        "splits": 10,
+        "selected": {
+          "baseline": 0,
+          "greedy": 10
+        },
+        "switches": 0,
+        "training_ties": 0,
+        "delta": 33718.54150158751,
+        "difference": 0.0,
+        "side": "higher",
+        "min_delta": 30341.790504921402,
+        "max_delta": 36812.582392373915,
+        "split_counts": {
+          "higher": 10,
+          "tied": 0,
+          "lower": 0
+        },
+        "min_mean_over_ties": 33718.54150158751,
+        "max_mean_over_ties": 33718.54150158751
+      },
+      "half_plus": {
+        "train_size": 3,
+        "test_size": 2,
+        "splits": 10,
+        "selected": {
+          "baseline": 0,
+          "greedy": 10
+        },
+        "switches": 0,
+        "training_ties": 0,
+        "delta": 33718.54150158751,
+        "difference": 0.0,
+        "side": "higher",
+        "min_delta": 29077.480165407906,
+        "max_delta": 38783.66799658668,
+        "split_counts": {
+          "higher": 10,
+          "tied": 0,
+          "lower": 0
+        },
+        "min_mean_over_ties": 33718.54150158751,
+        "max_mean_over_ties": 33718.54150158751
+      }
+    },
+    "P12": {
+      "title": "Phân bổ ngân sách thử nghiệm sản phẩm",
+      "unit": "nghìn đồng/90 ngày",
+      "evidence": "reports/evaluation.json",
+      "splits_sha256": "bc54e57554687fd09c0b5d91594d13288fde32bf5962e09b6f211b89b5cd75db",
+      "seeds": [
+        3127,
+        9001,
+        62,
+        207,
+        954
+      ],
+      "priority": [
+        "baseline",
+        "interim",
+        "neyman"
+      ],
+      "fixed": "neyman",
+      "full_ties": [
+        "neyman"
+      ],
+      "fixed_delta": 601.6149331152849,
+      "fixed_side": "higher",
+      "loo": {
+        "train_size": 4,
+        "test_size": 1,
+        "splits": 5,
+        "selected": {
+          "baseline": 0,
+          "interim": 0,
+          "neyman": 5
+        },
+        "switches": 0,
+        "training_ties": 0,
+        "delta": 601.6149331152849,
+        "difference": 0.0,
+        "side": "higher",
+        "min_delta": -585.5215525818394,
+        "max_delta": 1411.9599393112676,
+        "split_counts": {
+          "higher": 4,
+          "tied": 0,
+          "lower": 1
+        },
+        "min_mean_over_ties": 601.6149331152849,
+        "max_mean_over_ties": 601.6149331152849
+      },
+      "half": {
+        "train_size": 2,
+        "test_size": 3,
+        "splits": 10,
+        "selected": {
+          "baseline": 4,
+          "interim": 0,
+          "neyman": 6
+        },
+        "switches": 4,
+        "training_ties": 0,
+        "delta": 1297.18966132963,
+        "difference": 695.5747282143453,
+        "side": "higher",
+        "min_delta": 242.01610618325472,
+        "max_delta": 2898.7666331998803,
+        "split_counts": {
+          "higher": 10,
+          "tied": 0,
+          "lower": 0
+        },
+        "min_mean_over_ties": 1297.18966132963,
+        "max_mean_over_ties": 1297.18966132963
+      },
+      "half_plus": {
+        "train_size": 3,
+        "test_size": 2,
+        "splits": 10,
+        "selected": {
+          "baseline": 0,
+          "interim": 0,
+          "neyman": 10
+        },
+        "switches": 0,
+        "training_ties": 0,
+        "delta": 601.6149331152849,
+        "difference": 0.0,
+        "side": "higher",
+        "min_delta": -46.53431123067503,
+        "max_delta": 1141.01317351333,
+        "split_counts": {
+          "higher": 9,
+          "tied": 0,
+          "lower": 1
+        },
+        "min_mean_over_ties": 601.6149331152849,
+        "max_mean_over_ties": 601.6149331152849
+      }
+    },
+    "P13": {
+      "title": "Tồn quỹ và tiếp quỹ trên mạng ATM hư cấu",
+      "unit": "nghìn đồng / kỳ",
+      "evidence": "reports/extended/P13.json",
+      "splits_sha256": "94eeaad1910c5644c0eae2d80ba3bf16560edc02277cf059208a09a1449d460d",
+      "seeds": [
+        3127,
+        9001,
+        62,
+        207,
+        954
+      ],
+      "priority": [
+        "baseline",
+        "buffered"
+      ],
+      "fixed": "buffered",
+      "full_ties": [
+        "buffered"
+      ],
+      "fixed_delta": -1822.8,
+      "fixed_side": "lower",
+      "loo": {
+        "train_size": 4,
+        "test_size": 1,
+        "splits": 5,
+        "selected": {
+          "baseline": 0,
+          "buffered": 5
+        },
+        "switches": 0,
+        "training_ties": 0,
+        "delta": -1822.8,
+        "difference": 0.0,
+        "side": "lower",
+        "min_delta": -2521.0,
+        "max_delta": -889.0,
+        "split_counts": {
+          "higher": 0,
+          "tied": 0,
+          "lower": 5
+        },
+        "min_mean_over_ties": -1822.8,
+        "max_mean_over_ties": -1822.8
+      },
+      "half": {
+        "train_size": 2,
+        "test_size": 3,
+        "splits": 10,
+        "selected": {
+          "baseline": 0,
+          "buffered": 10
+        },
+        "switches": 0,
+        "training_ties": 0,
+        "delta": -1822.8,
+        "difference": 0.0,
+        "side": "lower",
+        "min_delta": -2349.6666666666665,
+        "max_delta": -1436.0,
+        "split_counts": {
+          "higher": 0,
+          "tied": 0,
+          "lower": 10
+        },
+        "min_mean_over_ties": -1822.8,
+        "max_mean_over_ties": -1822.8
+      },
+      "half_plus": {
+        "train_size": 3,
+        "test_size": 2,
+        "splits": 10,
+        "selected": {
+          "baseline": 0,
+          "buffered": 10
+        },
+        "switches": 0,
+        "training_ties": 0,
+        "delta": -1822.8,
+        "difference": 0.0,
+        "side": "lower",
+        "min_delta": -2403.0,
+        "max_delta": -1032.5,
+        "split_counts": {
+          "higher": 0,
+          "tied": 0,
+          "lower": 10
+        },
+        "min_mean_over_ties": -1822.8,
+        "max_mean_over_ties": -1822.8
+      }
+    },
+    "P14": {
+      "title": "Quy hoạch điểm phục vụ trên bản đồ giả lập",
+      "unit": "khách / ngày",
+      "evidence": "reports/extended/P14.json",
+      "splits_sha256": "c1c13d84413ad46fb28115b3c2827064c1bc5ca5efcae8cfb1871cccf2ef4460",
+      "seeds": [
+        3127,
+        9001,
+        62,
+        207,
+        954
+      ],
+      "priority": [
+        "baseline",
+        "unique"
+      ],
+      "fixed": "baseline",
+      "full_ties": [
+        "baseline"
+      ],
+      "fixed_delta": 0.8,
+      "fixed_side": "higher",
+      "loo": {
+        "train_size": 4,
+        "test_size": 1,
+        "splits": 5,
+        "selected": {
+          "baseline": 5,
+          "unique": 0
+        },
+        "switches": 0,
+        "training_ties": 1,
+        "delta": 0.8,
+        "difference": 0.0,
+        "side": "higher",
+        "min_delta": -1.0,
+        "max_delta": 3.0,
+        "split_counts": {
+          "higher": 2,
+          "tied": 2,
+          "lower": 1
+        },
+        "min_mean_over_ties": 0.8,
+        "max_mean_over_ties": 1.4
+      },
+      "half": {
+        "train_size": 2,
+        "test_size": 3,
+        "splits": 10,
+        "selected": {
+          "baseline": 7,
+          "unique": 3
+        },
+        "switches": 3,
+        "training_ties": 1,
+        "delta": 1.3,
+        "difference": 0.5,
+        "side": "higher",
+        "min_delta": 0.3333333333333333,
+        "max_delta": 2.0,
+        "split_counts": {
+          "higher": 10,
+          "tied": 0,
+          "lower": 0
+        },
+        "min_mean_over_ties": 1.3,
+        "max_mean_over_ties": 1.4
+      },
+      "half_plus": {
+        "train_size": 3,
+        "test_size": 2,
+        "splits": 10,
+        "selected": {
+          "baseline": 7,
+          "unique": 3
+        },
+        "switches": 3,
+        "training_ties": 0,
+        "delta": 1.5,
+        "difference": 0.7,
+        "side": "higher",
+        "min_delta": 0.5,
+        "max_delta": 2.5,
+        "split_counts": {
+          "higher": 10,
+          "tied": 0,
+          "lower": 0
+        },
+        "min_mean_over_ties": 1.5,
+        "max_mean_over_ties": 1.5
+      }
+    },
+    "P15": {
+      "title": "Cảnh báo sớm thiếu hụt số dư tuần tới",
+      "unit": "điểm cảnh báo / 7 ngày",
+      "evidence": "reports/extended/P15.json",
+      "splits_sha256": "da8e44670221b711c7fda253e9f86e36a4f8d39e7027bfe41c8a209861a39bb6",
+      "seeds": [
+        3127,
+        9001,
+        62,
+        207,
+        954
+      ],
+      "priority": [
+        "baseline",
+        "planned"
+      ],
+      "fixed": "planned",
+      "full_ties": [
+        "planned"
+      ],
+      "fixed_delta": 21.959999999999997,
+      "fixed_side": "higher",
+      "loo": {
+        "train_size": 4,
+        "test_size": 1,
+        "splits": 5,
+        "selected": {
+          "baseline": 0,
+          "planned": 5
+        },
+        "switches": 0,
+        "training_ties": 0,
+        "delta": 21.959999999999997,
+        "difference": 0.0,
+        "side": "higher",
+        "min_delta": -0.20000000000000284,
+        "max_delta": 36.19999999999999,
+        "split_counts": {
+          "higher": 4,
+          "tied": 0,
+          "lower": 1
+        },
+        "min_mean_over_ties": 21.959999999999997,
+        "max_mean_over_ties": 21.959999999999997
+      },
+      "half": {
+        "train_size": 2,
+        "test_size": 3,
+        "splits": 10,
+        "selected": {
+          "baseline": 0,
+          "planned": 10
+        },
+        "switches": 0,
+        "training_ties": 0,
+        "delta": 21.959999999999997,
+        "difference": 0.0,
+        "side": "higher",
+        "min_delta": 12.86666666666666,
+        "max_delta": 32.4,
+        "split_counts": {
+          "higher": 10,
+          "tied": 0,
+          "lower": 0
+        },
+        "min_mean_over_ties": 21.959999999999997,
+        "max_mean_over_ties": 21.959999999999997
+      },
+      "half_plus": {
+        "train_size": 3,
+        "test_size": 2,
+        "splits": 10,
+        "selected": {
+          "baseline": 0,
+          "planned": 10
+        },
+        "switches": 0,
+        "training_ties": 0,
+        "delta": 21.959999999999997,
+        "difference": 0.0,
+        "side": "higher",
+        "min_delta": 6.29999999999999,
+        "max_delta": 35.6,
+        "split_counts": {
+          "higher": 10,
+          "tied": 0,
+          "lower": 0
+        },
+        "min_mean_over_ties": 21.959999999999997,
+        "max_mean_over_ties": 21.959999999999997
+      }
+    },
+    "P16": {
+      "title": "Lập lịch đầu tư sáng kiến số",
+      "unit": "triệu đồng / 6 quý",
+      "evidence": "reports/extended/P16.json",
+      "splits_sha256": "0a68e6b59e5980152391a03861e01b8982a371becf7207a7417d0c1d836b349c",
+      "seeds": [
+        3127,
+        9001,
+        62,
+        207,
+        954
+      ],
+      "priority": [
+        "baseline",
+        "value_first"
+      ],
+      "fixed": "baseline",
+      "full_ties": [
+        "baseline"
+      ],
+      "fixed_delta": 94.90614505727031,
+      "fixed_side": "higher",
+      "loo": {
+        "train_size": 4,
+        "test_size": 1,
+        "splits": 5,
+        "selected": {
+          "baseline": 2,
+          "value_first": 3
+        },
+        "switches": 3,
+        "training_ties": 0,
+        "delta": 132.07114584265733,
+        "difference": 37.16500078538702,
+        "side": "higher",
+        "min_delta": 61.16981867820732,
+        "max_delta": 263.108582470531,
+        "split_counts": {
+          "higher": 5,
+          "tied": 0,
+          "lower": 0
+        },
+        "min_mean_over_ties": 132.07114584265733,
+        "max_mean_over_ties": 132.07114584265733
+      },
+      "half": {
+        "train_size": 2,
+        "test_size": 3,
+        "splits": 10,
+        "selected": {
+          "baseline": 5,
+          "value_first": 5
+        },
+        "switches": 5,
+        "training_ties": 0,
+        "delta": 109.9275327199034,
+        "difference": 15.021387662633098,
+        "side": "higher",
+        "min_delta": 74.27564046405132,
+        "max_delta": 134.1587084019446,
+        "split_counts": {
+          "higher": 10,
+          "tied": 0,
+          "lower": 0
+        },
+        "min_mean_over_ties": 109.9275327199034,
+        "max_mean_over_ties": 109.9275327199034
+      },
+      "half_plus": {
+        "train_size": 3,
+        "test_size": 2,
+        "splits": 10,
+        "selected": {
+          "baseline": 7,
+          "value_first": 3
+        },
+        "switches": 3,
+        "training_ties": 0,
+        "delta": 113.48864544996381,
+        "difference": 18.58250039269351,
+        "side": "higher",
+        "min_delta": 47.35603046759411,
+        "max_delta": 170.65315326381324,
+        "split_counts": {
+          "higher": 10,
+          "tied": 0,
+          "lower": 0
+        },
+        "min_mean_over_ties": 113.48864544996381,
+        "max_mean_over_ties": 113.48864544996381
+      }
+    }
+  }
+}
