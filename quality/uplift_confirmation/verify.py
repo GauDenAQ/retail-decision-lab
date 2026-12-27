@@ -4,6 +4,7 @@ import numpy as np
 from .decision import (check_fit, decide, difference, envelope, gains, off_policy,
                        select)
 from .inputs import METHODS, REGIMES, need, same
+from .cohorts import check as check_cohort
 from .panel import FEES, build, ess, log_report, reveal
 
 
@@ -93,7 +94,9 @@ def examine(row):
     chosen = select(valid,tuning,fit)
     x, future = build(seed,2)
     need(train.ids[-1]<valid.ids[0] and valid.ids[-1]<x.ids[0], "Cohorts overlap")
-    expected = dict(train=train.digest, validation=valid.digest, target=x.digest,
+    expected = dict(train=check_cohort(train,row,0,verbose=True),
+                    validation=check_cohort(valid,row,1,verbose=True),
+                    target=check_cohort(x,row,2,verbose=True),
                     n=x.n, budget_k=x.budget, train_log=log_report(train,old),
                     validation_log=log_report(valid,tuning))
     same(expected,row["inputs"],"Inputs")

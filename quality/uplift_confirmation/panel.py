@@ -54,7 +54,7 @@ def build(seed, period):
     margin = 70.0 + np.minimum(.009 * raw["spend"], 200)
     # Do not attach simulator outcomes to the policy input.
     x = SimpleNamespace(z=z, ids=raw["uid"], group=stratum, budget=n*3//4, n=count,
-                        margin=margin, digest=signature(raw))
+                        margin=margin, digest=signature(raw), raw=raw)
     u = SimpleNamespace(action=arm, prop=e, date=day, arrive=last, coin=unobserved["u"][selected],
                         digital=2*(digital-.5), product=4*(digital-.5)*diff,
                         demand=unobserved["demand"][selected])
