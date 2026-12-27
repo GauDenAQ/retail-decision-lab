@@ -208,7 +208,7 @@
       const item=el("button",i);
       item.type="button";
       item.tabIndex=i===state.day?0:-1;
-      const accessible="Ngày "+i+", đã giao "+d.served+" trên "+d.request+" bó, thiếu "+d.lost+
+      const accessible="Ngày "+i+", khách rút được "+d.served+" trên "+d.request+" bó, thiếu "+d.lost+
         ", tồn cuối "+d.end+(d.target?", ghé nạp "+d.loaded+" bó":"");
       item.setAttribute("aria-label",accessible);
       item.setAttribute("aria-pressed",String(i===state.day));
@@ -234,7 +234,7 @@
     const t=state.day, d=days[t], start=C.epochs.filter(x=>x<=t).pop();
     put("dayLine","Ngày "+t+" · "+(current().method==="reference"?"Chốt từ đầu kỳ":"Chốt ở ngày "+start)+
       (d.target?" · Ghé, mức đích "+d.target:" · Không ghé")+" · Yêu cầu "+d.request+" bó");
-    $("ledger").replaceChildren(...[["Đầu",d.open],["Nạp",d.loaded],["Giao",d.served],["Cuối",d.end],["Thiếu",d.lost]]
+    $("ledger").replaceChildren(...[["Đầu",d.open],["Nạp",d.loaded],["Rút",d.served],["Cuối",d.end],["Thiếu",d.lost]]
       .map(([key,value],i)=>{
         const cell=el("div",undefined,i===4 && value?"short":"");
         cell.append(el("dt",key),el("dd",value));
@@ -326,7 +326,7 @@
     const pointGap=100*(a.fill_rate-b.fill_rate);
     $("metrics").replaceChildren(
       row(["Phục vụ",pct(a.fill_rate),pct(b.fill_rate),signed(pointGap,x=>rate.format(x))+" đpt"],"sum"),
-      numberRow("demand_bundles","Bó yêu cầu"),numberRow("served_bundles","Bó đã giao"),
+      numberRow("demand_bundles","Bó yêu cầu"),numberRow("served_bundles","Bó khách rút được"),
       numberRow("shortage_bundles","Bó thiếu"),numberRow("below90","Máy dưới 90%"),
       numberRow("machines_short3","Máy hụt ≥ 3 ngày"),numberRow("trips","Chuyến"),
       numberRow("empty_trips","Ghé không nạp"));
@@ -336,8 +336,8 @@
       numberRow("operating_k","Chi phí chính",true),numberRow("terminal_cost_k","Phạt hụt sàn cuối"),
       numberRow("full_k","Gồm phạt cuối",true));
     const difference=a.operating_k-b.operating_k;
-    put("tradeoff","So với B, lịch A "+(pointGap===0?"giao cùng số bó":
-      "giao "+(pointGap>0?"nhiều":"ít")+" hơn "+n(Math.abs(a.served_bundles-b.served_bundles))+" bó")+
+    put("tradeoff","So với B, lịch A "+(pointGap===0?"trả cho khách cùng số bó":
+      "trả cho khách "+(pointGap>0?"nhiều":"ít")+" hơn "+n(Math.abs(a.served_bundles-b.served_bundles))+" bó")+
       " và "+(difference===0?"có cùng chi phí chính":
         (difference>0?"tốn thêm ":"tiết kiệm ")+n(Math.abs(difference))+" nghìn đồng chi phí chính")+
       ". Đơn vị đpt là điểm phần trăm.");

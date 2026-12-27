@@ -196,8 +196,8 @@
     guard(a.position===b.position && a.scene===b.scene && a.method!==b.method);
     guard(id===null || integer(id,179));
     const fields=id===null ?
-      ["Yêu cầu","Đã giao","Thiếu","Ngày hụt (số ngày)","Chuyến","Ghé không nạp","Nạp","Tồn cuối kỳ"] :
-      ["Ngày","Đầu ngày","Mức đích (0 nếu không ghé)","Nạp","Khả dụng","Yêu cầu","Đã giao","Thiếu","Cuối ngày"];
+      ["Yêu cầu","Khách rút được","Thiếu","Ngày hụt (số ngày)","Chuyến","Ghé không nạp","Nạp","Tồn cuối kỳ"] :
+      ["Ngày","Đầu ngày","Mức đích (0 nếu không ghé)","Nạp","Khả dụng","Yêu cầu","Khách rút được","Thiếu","Cuối ngày"];
     const rows=[["Kỳ","Đường cầu","Lịch","Phương pháp","Máy",...fields,"Đơn vị lượng","Thông báo"]];
     for (const [letter,p] of [["A",a],["B",b]]) {
       guard(methods.includes(p.method) && scenes.includes(p.scene) && integer(p.position,32));

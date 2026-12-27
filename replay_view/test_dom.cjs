@@ -33,7 +33,7 @@ const config = {
   P13: {
     price: 12000, max: 24000, unit: "kỳ", comparator: "buffered", label: "Có dự phòng",
     note: "5 triệu", terms: ["Tiền giữ tồn", "Vận chuyển", "Phạt tồn cuối kỳ", "Thiếu khi rút"],
-    counts: ["Số bó thiếu khi rút", "Bó đã giao", "Máy phục vụ dưới 90%", "Bó hụt mục tiêu cuối kỳ"],
+    counts: ["Số bó thiếu khi rút", "Bó khách rút được", "Máy phục vụ dưới 90%", "Bó hụt mục tiêu cuối kỳ"],
   },
 };
 const cases = p => ledger.projects[p].cases;

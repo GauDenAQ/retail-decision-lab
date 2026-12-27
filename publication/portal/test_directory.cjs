@@ -393,7 +393,7 @@ test("Landing page, 16 cards, four spotlights, reports and local source links", 
   assert.equal(href(all(".pd-trail a")[0]),zipURL);
   assert.ok(text(one(".pd-trail small")).includes(index.archive.sha256));
   assert.equal(text(one(".pd-trail code")),
-    "python -m publication.evidence --check --archive "+index.archive.name+" --regenerate");
+    "python -m publication.evidence --check --archive "+index.archive.name);
 });
 
 test("Unaccented search, empty sets, filter intersection and return to projects", async () => {

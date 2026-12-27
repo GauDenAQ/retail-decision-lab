@@ -378,10 +378,10 @@ const directory = (() => {
     ${reports()}
     <aside class="pd-trail">
       <div><span class="pd-index">04 / Tái lập</span><h2>Tự chấm lại 335 phương án</h2>
-      <p>Tải gói dữ liệu kèm bản phát hành và mở thư mục mã đã cài thư viện. Đặt gói cạnh tệp lab.py rồi chạy lệnh bên dưới.</p></div>
+      <p>Tải gói dữ liệu kèm bản phát hành và mở thư mục mã đã cài thư viện. Đặt gói cạnh tệp lab.py rồi chạy lệnh bên dưới để chấm trên dữ liệu đã lưu. Muốn sinh lại dữ liệu từ hạt, xem điều kiện về phiên bản và hệ điều hành trong hướng dẫn.</p></div>
       <div class="pd-foot"><a href="${gh}/releases/download/v2.4.0/${archive.name}">${archive.name} · ${fmt(archive.bytes/1000000,1)} MB ↓</a>
         <a href="${source('publication/evidence/README.md')}">Xem hướng dẫn ↗</a></div>
-      <code>python -m publication.evidence --check --archive ${archive.name} --regenerate</code>
+      <code>python -m publication.evidence --check --archive ${archive.name}</code>
       <small>SHA-256 &nbsp; ${archive.sha256}</small>
     </aside>`
     document.querySelectorAll('[data-focus-case]').forEach(b=>b.onclick=()=>{

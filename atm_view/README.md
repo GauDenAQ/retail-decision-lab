@@ -6,7 +6,7 @@ Mở [trang tiếp quỹ](../docs/refill/index.html) bằng trình duyệt có J
 
 ## Ba lượt diễn tập
 
-1. **Mạng đạt, máy hụt.** Bấm **Ví dụ máy 65**. Kỳ 1 có cầu giảm rồi bật tăng. Lịch A phục vụ 11.453 / 11.683 bó, đạt 98,031% toàn mạng. Máy 65 giao 57 / 77 bó, chỉ đạt 74,026%. Chọn ngày 9 để thấy mức đích 33 nhưng chỉ nạp thêm 29 do còn 4 bó. Ngày 12 thiếu 13 bó, ngày 13 thiếu 7 bó. Lọc các máy dưới 90%. Đổi sang B và xem cùng ngày. Riêng kỳ này A giao ít hơn B 5 bó và tốn thêm 2.959 nghìn đồng chi phí chính, dù A đạt 98% ở nhiều kỳ bật tăng hơn B trên cả mẫu.
+1. **Mạng đạt, máy hụt.** Bấm **Ví dụ máy 65**. Kỳ 1 có cầu giảm rồi bật tăng. Lịch A phục vụ 11.453 / 11.683 bó, đạt 98,031% toàn mạng. Khách tại máy 65 rút được 57 / 77 bó, chỉ đạt 74,026%. Chọn ngày 9 để thấy mức đích 33 nhưng chỉ nạp thêm 29 do còn 4 bó. Ngày 12 thiếu 13 bó, ngày 13 thiếu 7 bó. Lọc các máy dưới 90%. Đổi sang B và xem cùng ngày. Riêng kỳ này A trả cho khách ít hơn B 5 bó và tốn thêm 2.959 nghìn đồng chi phí chính, dù A đạt 98% ở nhiều kỳ bật tăng hơn B trên cả mẫu.
 2. **Chưa biết tuần tới.** Giữ kỳ 1, lịch A. So **Giảm kéo dài** với **Giảm rồi bật tăng**. Kiểm bảng mốc chốt ngày 7. Cả hai đều chốt 170 chuyến trong ba ngày. Sang ngày 10, số chuyến lần lượt là 6 và 284. Lịch có thể thích ứng sau khi quan sát. Không đưa lượng thiếu ẩn, đường cầu hay cận hậu nghiệm vào lúc quyết định.
 3. **Phân biệt hai kiểu thất bại.** Giữ **Giảm rồi bật tăng**, lịch A và cặp gợi ý đầu. Ở kỳ 23, sau khi cố định bốn ngày đầu, cần ít nhất 617 chuyến cả kỳ dù biết trước tương lai, vượt trần 604. Sang kỳ 5, đầu ngày 10 vẫn còn cách đạt nếu biết hết cầu. Thực tế thiếu 348 bó so với tối đa 234 bó được phép hụt. Hai trường hợp đòi hỏi đánh giá khác nhau về phần lịch đã khóa.
 

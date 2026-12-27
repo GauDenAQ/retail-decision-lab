@@ -11,7 +11,7 @@ PREVIOUS = "9b6398ec0c05f7feada34113e3d2bc3b60a81819884f3e2860f833e6ba447a31"
 # Hash UTF-8 file contents after normalizing CRLF. See README before changing this set.
 LOCK = {
     "docs/index.html": "c4f3a82deddc9efb31af608368dbab3d066d686d34968652862fd6c8a01d3a09",
-    "docs/app.js": "4f0b1efead735b8d26bde3db4e36258574a5eb651f804e8848933fbdbb89841b",
+    "docs/app.js": "641b8e8c4ba29243f859abf6b17cd56bf874eebd2855e5ec46dba9e26536f21c",
     "docs/style.css": "7d7729e4af10dbd1498ac89135e4d42d3bd4889c1e8952ec5fd63f7c6b0aa5fa",
     "docs/catalog.json": "3142d8046d8f738d1cdddaf9343077d7f8a1e6b9f665aa0f8997b1970860f720",
     "publication/evidence/index.json": "7321935648a9fb7c985d43b4be5b488f517afedba021b752ff20daf7a025f4a5",

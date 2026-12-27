@@ -19,10 +19,10 @@ from . import pages, sources
 
 # Key = (include scale, source includes the P07 registered trial note)
 INVENTORIES = {
-    (False, False): "7dc8c82f7e2bb14389e13a0c386245a9b04d89156ddf51f91b2eb09102ec3e39",
-    (False, True): "72e2a195006dbf7323c3060da7f46f927d762f9ebd4be55713ba37db147a980a",
-    (True, False): "628fd61a41903ec903acbc273346e43eefedc5d6e99aa62888f7a1f76300c678",
-    (True, True): "1d73119fa2da3353908da1b37f4f964a550027e475e9618b4eabeaa2ba59baaa",
+    (False, False): "b69baae736fcc32f80aa7fa5cbaeb8076205c36cc9e31caba9b84d54a096c404",
+    (False, True): "706763323d5fa8c9186432956c552e8f758ead1bcdf06a53bc0ddca50df8fe34",
+    (True, False): "32faac01b9879ca90f4f3a876677589d2af530cf3f041beba13cd8f833f465d9",
+    (True, True): "357a4acc23b32085c110cf9c836620f6aa4463735fba20dd850c39683c131575",
 }
 BASE_HASH = "13b9f321bce52481a8e1a1f3dfdae091d6c5fca69dfa273825ac36e394e20915"
 SVG_NS = '.createElementNS("http://www.w3.org/2000/svg",'

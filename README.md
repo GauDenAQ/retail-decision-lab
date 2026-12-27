@@ -37,6 +37,8 @@ Hai hàng dưới sử dụng kết quả sau chấm. Chúng cho thấy kết lu
 
 **Nếu phải chọn đối chứng trước khi biết điểm của hạt đang chấm thì sao?** [Phân tích 100 lượt giữ lại một hạt và 1.248 cách chia gần nửa](quality/comparator_selection/README.md) vẫn cho 11 bài cao hơn, 2 hòa và 3 thấp hơn. Riêng P16 đổi đối chứng ở 3 trong 5 lượt giữ lại một hạt. Các phép chia dùng lại cùng dữ liệu nên chưa xác nhận hiệu quả trên mẫu mới.
 
+Sau khi cài bằng [Setup_Lab.cmd](Setup_Lab.cmd) trên Windows, thay `python` ở đầu hai lệnh dưới và lệnh kiểm phiếu in ra cuối buổi bằng `.\.local\win313\python.exe`. Chạy tại thư mục chứa `Open_Lab.cmd`.
+
 ```sh
 python -B -S -X utf8 -m quality.acceptance
 python -B -X utf8 -m commercial.demo_run --seed 57 --budget 1.75
@@ -62,7 +64,7 @@ Bản kiểm thử dùng Python 3.10. Nhấn Ctrl+C để dừng. [Sổ tay](GUI
 
 | Tình huống | Thao tác | Kết quả để kiểm |
 |---|---|---|
-| [Thử tải P01](https://gaudenaq.github.io/retail-decision-lab/scale/) | So hai lịch, kiểm quỹ ở khối 990 trong 1.000 khối | Ca 10 triệu hồ sơ tăng 0,005273% giá trị dự báo, khoảng cận hẹp hơn 94,0803%. [Đọc đúng hai tỷ lệ](reports/scale_study/README.md) |
+| [Thử tải P01](https://gaudenaq.github.io/retail-decision-lab/scale/) | Chọn ca 10 triệu, đọc trần chi lũy kế cuối khối 990 trong 1.000 khối | Ca 10 triệu hồ sơ tăng 0,005273% giá trị dự báo, khoảng cận hẹp hơn 94,0803%. [Đọc đúng hai tỷ lệ](reports/scale_study/README.md) |
 | [Đổi lịch P07](https://gaudenaq.github.io/retail-decision-lab/shift/) | Ca 19727 thiếu người. So theo thời lượng với theo hạn hẹn | Hồ sơ 26 làm mất 71.727 đồng trong mô phỏng. [Kiểm cả ca](reports/shift/README.md) |
 | [Kiểm định P07](reports/appointment/README.md) | Đối chiếu chỉ số 824 của R30 trong [bảng kết quả](reports/appointment/trial/observations.csv) | Tăng 102.153 đồng trước quy đổi nhưng trễ thêm 4 hẹn. Sau khi trừ 14.000 đồng mỗi hẹn, vẫn tăng 46.153 đồng. [Đăng ký](https://github.com/GauDenAQ/retail-decision-lab/issues/32) |
 | [Chi phí giữ hẹn](https://gaudenaq.github.io/retail-decision-lab/appointments/) | Ca 19710, thử 4.548 rồi 4.549 đồng. Chọn lịch trước khi xem kết quả | Quy tắc thận trọng đổi quyết định khi mức trừ tăng một đồng. [Cách tính](quality/appointment_cost/README.md) |
