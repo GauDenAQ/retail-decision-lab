@@ -1,0 +1,29 @@
+{
+  "notice": "Mô phỏng độc lập • dữ liệu giả lập • chưa được VietinBank xác nhận",
+  "source": {
+    "projects/P10/__init__.py": "3d60d73e9190bfa9631f84641619c33e082c038ac0ac727e38c3ee12941c86fa",
+    "projects/P10/learning.py": "a4c57dab5bedc98594f35b91d7b66c4da4c1999980a319daaa554eb495939919",
+    "requirements.lock": "2cc03d4e9469f6ba6d4554a32ff9de267b95e981582ed383f6e8ea88aa1cc277",
+    "research/uplift/PROTOCOL.md": "2b81e22ec4ba3a761df8cff83c1809e1a1055b1ccf65b58d71fcfd9bbd0cdbe8",
+    "research/uplift/__init__.py": "14b2ad64de0b912daf66e294716df2603b2a039db0c6001396cefb338350bab5",
+    "research/uplift/__main__.py": "9e98cd69a30f0ae747c94a8978759c1277b388c172cb754b662d32782bc9d0a5",
+    "research/uplift/allocate.py": "cf26424b8378755c64c040a349db9183f4536aaddde96f3232ab9cc78185fc9c",
+    "research/uplift/analysis.py": "59ac1740c6468711b7c860cddb10506916c4e4cc8d5710e48b31a712d48ffa0f",
+    "research/uplift/api.py": "dc1e7d070529e9837b56cb96d1613e0296e69b8e41ffc834842b2e4764eb9ef3",
+    "research/uplift/explain.py": "65c1625006dc8e98c64d370f29752f6deb7a0b39da2dade04d8d8692a9dcdfc6",
+    "research/uplift/learn.py": "f4372f07c342e799419dda4c2b316f0e1753ac0d4b459e761b96d49388690b78",
+    "research/uplift/moments.py": "d0753dc650881badccee88e79a0e0998d68369bd79524d80f72b0df69ec22374",
+    "research/uplift/off_policy.py": "6c3411c8f716828ba949b08b38472fa70805b1f9328b60bb5ab1c3600518055a",
+    "research/uplift/schema.py": "66e654f70af36cef5bf06ae9ca42b08c76a79832beaefcab46da60cc7fd533f3",
+    "research/uplift/score.py": "4e3263689491178cd983b731cece81adaa164b309db61797b44d773465d370bd",
+    "research/uplift/simulate.py": "828e976f58dbad99d018a3ee25620be3fc95d3856415ad532ee511e01ca021af",
+    "research/uplift/study.py": "588ccaa1bdf9d2fad6b8462aeab17d1c65f7fd05fb1fdc92c591a20b9a9fa5d0",
+    "research/uplift/test_budget.py": "3b1334bea8c65d0fb0fbe2a02c4df73266fa64773f8996b9fb4f6f895950c0a1",
+    "research/uplift/test_evaluation.py": "88de2699b98948059ca93b31f917d39ffeb54eec53811a38507fa931cb5e7c61",
+    "research/uplift/test_replay.py": "e65db6569a8a66d6347e4f16ba90f7d7a3a60f84bc88ceb6efe29ced275ee0ef",
+    "research/uplift/test_trials.py": "36aa698b6a7c29199a8d212c445a388065f9436a5a7831c74a3e1229e36494a9",
+    "research/uplift/verify.py": "c8000554f7a73cb430628c122307e974a7cddc467bb2a832fa88b1414092182b",
+    "src/retail_lab/__init__.py": "f60712e8518818559778818ccb89eee40521564ed88b661a7544281e32249c72",
+    "src/retail_lab/world.py": "0a0edb12fb67788eeabc11394a95f2939a239c1fe9623cdaf662732b1679ff4e"
+  }
+}

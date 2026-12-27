@@ -26,7 +26,7 @@ LOCK = {
     "index.html": "55739b00a2c9c53a791c9e71f47c4c67f7f46c2be31e8d609c7e69dd7171df0f",
     "mark.svg": "7c9ded4b52df42c2fc52b6c04e84d4cd594136889b781e0d5f33a829e0589404",
     "studio/data.json": "93506aa742385f1d74223ed09dd3509c72526d8be34038df4a752a169d7a5a22",
-    "studio/index.html": "7f7a59ed42766faaf4215508025f5d85108f85faddda435e286e9bbb25028360",
+    "studio/index.html": "864cbd00264c2281d9ef9c1ca895d6435ce9f5a1619e4e3e3e246d67c7cdee49",
     "studio/sandbox/index.html": "0965672e69617051d5f9aa6b2ea7aa1719705d90f50a5510ac7d3a1d3a129e16",
     "studio/sandbox/sandbox.css": "5128e56e275b0377d83c3ab6e34836e4b8cf210c990acceeaa3f91697db5f86b",
     "studio/sandbox/solver.js": "1725e7bc8da3627bf2efb83f0435b87386f8c80af8503153ffeea6c950161fdd",
@@ -342,7 +342,7 @@ def labels(name, html):
             '    <a class="repo" href="studio/sandbox/index.html">Xếp ca →',
         )
     elif name == PAGES[1]:
-        html = once(html, '<a href="../adaptive/">Độ bền</a><a href="../desk/">Điều phối</a>', '')
+        html = once(html, '<a href="../adaptive/">Độ bền</a><a href="../desk/">Điều phối</a><a href="../impact/">Giữ chân</a>', '')
         for old, new in [
             ('href="../"', 'href="../index.html"'),
             ('href="./"', 'href="index.html"'),

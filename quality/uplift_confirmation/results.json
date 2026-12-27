@@ -1,0 +1,676 @@
+{
+  "cohort": 100,
+  "critical_99": 1.98421695,
+  "estimated_penalties": {
+    "R": {
+      "128": 44,
+      "32": 31,
+      "8": 25
+    },
+    "T": {
+      "2": 38,
+      "32": 34,
+      "8": 28
+    }
+  },
+  "first": {
+    "future": {
+      "R": {
+        "aipw_k": 12105.05139256,
+        "assisted": 43,
+        "contacts": 682,
+        "cost_k": 3072,
+        "ipw_k": 4499.27187024,
+        "online": 639,
+        "score_k": 11478.05475854
+      },
+      "T": {
+        "aipw_k": 13528.13798608,
+        "assisted": 38,
+        "contacts": 692,
+        "cost_k": 3072,
+        "ipw_k": 4099.14179238,
+        "online": 654,
+        "score_k": 11930.52991526
+      }
+    },
+    "opt_vnd": {
+      "R": 10116752,
+      "T": 11001136
+    },
+    "seed": 2408197266,
+    "selected": {
+      "R": 8,
+      "T": 2
+    },
+    "target": 1376
+  },
+  "freeze_sha256_lf": "d608beab19b83e08b88e69623ea0195319b732d078a969bc9e340d411e7f3eb2",
+  "max_gradient_below_1e_7": true,
+  "notice": "Mô phỏng độc lập • dữ liệu giả lập • chưa được VietinBank xác nhận",
+  "outputs_sha256_lf": {
+    ".csv": "2e7352e50a7cf7d373f4991f29440161d1414953ddd67aa630bee5c8be833742",
+    ".json": "a38fd3796dfb4814b06708a467700c5d7f6aeb12acf1c270b4a1e46195e5195c",
+    ".jsonl": "e328162284bfee082376c631a3daa356889f4599923eafa91877bd7686191eca"
+  },
+  "overlap": {
+    "test_log": {
+      "mean_fee_k": 6633.64,
+      "mean_n": 1325.57,
+      "min_ess": [
+        425.58170727,
+        304.98879602,
+        265.9240212
+      ],
+      "min_probability": 0.15,
+      "smallest_cell": 54
+    },
+    "train_log": {
+      "mean_fee_k": 53289.36,
+      "mean_n": 10597.61,
+      "min_ess": [
+        3596.28035498,
+        2539.11085754,
+        2293.06671031
+      ],
+      "min_probability": 0.15,
+      "smallest_cell": 217
+    },
+    "validation_log": {
+      "mean_fee_k": 13291.84,
+      "mean_n": 2648.35,
+      "min_ess": [
+        861.02643188,
+        610.46788277,
+        553.74505146
+      ],
+      "min_probability": 0.15,
+      "smallest_cell": 96
+    }
+  },
+  "plan_sha256": "772a099fe3dcf7ea5b550488a7dc7a293d34aeaeb132af2b3668cd0d9b6bcbb2",
+  "policy_counts_T_rows_R_columns": [
+    [
+      58541,
+      2788,
+      298
+    ],
+    [
+      2115,
+      65804,
+      76
+    ],
+    [
+      465,
+      162,
+      2308
+    ]
+  ],
+  "primary": {
+    "high": -39.30108784,
+    "losses": 70,
+    "low": -94.40774715,
+    "maximum": 371.61288326,
+    "mean": -66.8544175,
+    "median": -62.32570026,
+    "minimum": -452.47515672,
+    "n": 100,
+    "p10": -258.95672454,
+    "sd": 138.86248494,
+    "ties": 0,
+    "wins": 30
+  },
+  "protocol": "future R minus T, score_k",
+  "regimes": {
+    "future": {
+      "calibration": {
+        "R": {
+          "brier": 0.21880145,
+          "ece": 0.04081764,
+          "rmse_uplift": 0.05875329
+        },
+        "T": {
+          "brier": 0.21881447,
+          "ece": 0.04148681,
+          "rmse_uplift": 0.05813478
+        }
+      },
+      "direct": {
+        "high": -52.93115642,
+        "losses": 89,
+        "low": -73.75391941,
+        "maximum": 65.62186626,
+        "mean": -63.34253791,
+        "median": -53.1417684,
+        "minimum": -219.97585969,
+        "n": 100,
+        "p10": -130.99720698,
+        "sd": 52.47098349,
+        "ties": 0,
+        "wins": 11
+      },
+      "latent": {
+        "high": -39.30108784,
+        "losses": 70,
+        "low": -94.40774715,
+        "maximum": 371.61288326,
+        "mean": -66.8544175,
+        "median": -62.32570026,
+        "minimum": -452.47515672,
+        "n": 100,
+        "p10": -258.95672454,
+        "sd": 138.86248494,
+        "ties": 0,
+        "wins": 30
+      },
+      "mean_changed": 59.04,
+      "methods": {
+        "R": {
+          "assisted": 26.82,
+          "contacts": 714.36,
+          "cost_k": 3072.0,
+          "expected_durable": 95.6981189,
+          "forecast_k": 10660.93158039,
+          "harmed": 30.95,
+          "negative_batches": 0,
+          "nonpositive": 30.95,
+          "score_k": 10480.93123013,
+          "uncovered": 60.87
+        },
+        "T": {
+          "assisted": 29.35,
+          "contacts": 709.3,
+          "cost_k": 3072.0,
+          "expected_durable": 96.25040524,
+          "forecast_k": 11346.6008243,
+          "harmed": 28.43,
+          "negative_batches": 0,
+          "nonpositive": 28.43,
+          "score_k": 10547.78564763,
+          "uncovered": 55.17
+        },
+        "none": {
+          "assisted": 0.0,
+          "contacts": 0.0,
+          "cost_k": 0.0,
+          "expected_durable": 0.0,
+          "forecast_k": 0.0,
+          "harmed": 0.0,
+          "negative_batches": 0,
+          "nonpositive": 0.0,
+          "score_k": 0.0,
+          "uncovered": 0.0
+        },
+        "ratio": {
+          "assisted": 27.15,
+          "contacts": 713.7,
+          "cost_k": 3072.0,
+          "expected_durable": 96.35171951,
+          "forecast_k": 11334.10011579,
+          "harmed": 29.36,
+          "negative_batches": 0,
+          "nonpositive": 29.36,
+          "score_k": 10536.05085963,
+          "uncovered": 57.39
+        },
+        "risk": {
+          "assisted": 0.0,
+          "contacts": 768.0,
+          "cost_k": 3072.0,
+          "expected_durable": 14.49648132,
+          "forecast_k": 195.66561159,
+          "harmed": 377.84,
+          "negative_batches": 99,
+          "nonpositive": 377.84,
+          "score_k": -1229.84568265,
+          "uncovered": 478.75
+        }
+      },
+      "pilot_estimates": {
+        "aipw": {
+          "conditional_sd_mean": 132.71779739,
+          "error": {
+            "average_abs": 1150.47958886,
+            "bias": -63.62379597,
+            "rmse": 1416.0598874
+          },
+          "high": 150.402824,
+          "losses": 56,
+          "low": -411.35925093,
+          "maximum": 4287.70453459,
+          "mean": -130.47821346,
+          "median": -221.14890323,
+          "minimum": -4266.14002042,
+          "n": 100,
+          "opposite_sign": 46,
+          "p10": -1700.18561518,
+          "sd": 1415.5762415,
+          "standardized_error": -0.47939159,
+          "ties": 0,
+          "wins": 44
+        },
+        "ipw": {
+          "conditional_sd_mean": 186.2538399,
+          "error": {
+            "average_abs": 1569.30280931,
+            "bias": 10.70289517,
+            "rmse": 1998.64670743
+          },
+          "high": 343.00795014,
+          "losses": 49,
+          "low": -455.3109948,
+          "maximum": 5440.72404333,
+          "mean": -56.15152233,
+          "median": 158.8223194,
+          "minimum": -5764.02379143,
+          "n": 100,
+          "opposite_sign": 47,
+          "p10": -2636.99612743,
+          "sd": 2011.67252479,
+          "standardized_error": 0.05746402,
+          "ties": 0,
+          "wins": 51
+        }
+      },
+      "realized": {
+        "high": -12.36199854,
+        "losses": 57,
+        "low": -145.55798726,
+        "maximum": 771.1748,
+        "mean": -78.9599929,
+        "median": -90.567855,
+        "minimum": -1318.36126,
+        "n": 100,
+        "p10": -420.570057,
+        "sd": 335.6386725,
+        "ties": 3,
+        "wins": 40
+      },
+      "strata": [
+        {
+          "delta_harmed": 0.2,
+          "delta_score_k": -58.41960086,
+          "people": 448.52
+        },
+        {
+          "delta_harmed": 0.55,
+          "delta_score_k": 8.3696289,
+          "people": 561.93
+        },
+        {
+          "delta_harmed": 1.77,
+          "delta_score_k": -16.80444553,
+          "people": 315.12
+        }
+      ]
+    },
+    "null": {
+      "calibration": {
+        "R": {
+          "brier": 0.22948434,
+          "ece": 0.05270388,
+          "rmse_uplift": 0.09662685
+        },
+        "T": {
+          "brier": 0.23013872,
+          "ece": 0.05374734,
+          "rmse_uplift": 0.10141422
+        }
+      },
+      "direct": {
+        "high": -52.93115642,
+        "losses": 89,
+        "low": -73.75391941,
+        "maximum": 65.62186626,
+        "mean": -63.34253791,
+        "median": -53.1417684,
+        "minimum": -219.97585969,
+        "n": 100,
+        "p10": -130.99720698,
+        "sd": 52.47098349,
+        "ties": 0,
+        "wins": 11
+      },
+      "latent": {
+        "high": 0.0,
+        "losses": 0,
+        "low": 0.0,
+        "maximum": 0.0,
+        "mean": 0.0,
+        "median": 0.0,
+        "minimum": 0.0,
+        "n": 100,
+        "p10": 0.0,
+        "sd": 0.0,
+        "ties": 100,
+        "wins": 0
+      },
+      "mean_changed": 59.04,
+      "methods": {
+        "R": {
+          "assisted": 26.82,
+          "contacts": 714.36,
+          "cost_k": 3072.0,
+          "expected_durable": 0.0,
+          "forecast_k": 10660.93158039,
+          "harmed": 0.0,
+          "negative_batches": 100,
+          "nonpositive": 714.36,
+          "score_k": -3072.0,
+          "uncovered": 714.36
+        },
+        "T": {
+          "assisted": 29.35,
+          "contacts": 709.3,
+          "cost_k": 3072.0,
+          "expected_durable": 0.0,
+          "forecast_k": 11346.6008243,
+          "harmed": 0.0,
+          "negative_batches": 100,
+          "nonpositive": 709.3,
+          "score_k": -3072.0,
+          "uncovered": 709.3
+        },
+        "none": {
+          "assisted": 0.0,
+          "contacts": 0.0,
+          "cost_k": 0.0,
+          "expected_durable": 0.0,
+          "forecast_k": 0.0,
+          "harmed": 0.0,
+          "negative_batches": 0,
+          "nonpositive": 0.0,
+          "score_k": 0.0,
+          "uncovered": 0.0
+        },
+        "ratio": {
+          "assisted": 27.15,
+          "contacts": 713.7,
+          "cost_k": 3072.0,
+          "expected_durable": 0.0,
+          "forecast_k": 11334.10011579,
+          "harmed": 0.0,
+          "negative_batches": 100,
+          "nonpositive": 713.7,
+          "score_k": -3072.0,
+          "uncovered": 713.7
+        },
+        "risk": {
+          "assisted": 0.0,
+          "contacts": 768.0,
+          "cost_k": 3072.0,
+          "expected_durable": 0.0,
+          "forecast_k": 195.66561159,
+          "harmed": 0.0,
+          "negative_batches": 100,
+          "nonpositive": 768.0,
+          "score_k": -3072.0,
+          "uncovered": 768.0
+        }
+      },
+      "pilot_estimates": {
+        "aipw": {
+          "conditional_sd_mean": 132.82568792,
+          "error": {
+            "average_abs": 1084.41293068,
+            "bias": -51.03213186,
+            "rmse": 1368.74115008
+          },
+          "high": 221.73423364,
+          "losses": 49,
+          "low": -323.79849737,
+          "maximum": 3562.41636126,
+          "mean": -51.03213186,
+          "median": 65.30534629,
+          "minimum": -3689.06028042,
+          "n": 100,
+          "opposite_sign": 0,
+          "p10": -1673.47073126,
+          "sd": 1374.68014919,
+          "standardized_error": -0.38420378,
+          "ties": 0,
+          "wins": 51
+        },
+        "ipw": {
+          "conditional_sd_mean": 179.32792664,
+          "error": {
+            "average_abs": 1413.55616401,
+            "bias": 23.29455927,
+            "rmse": 1884.91809229
+          },
+          "high": 399.1586827,
+          "losses": 47,
+          "low": -352.56956416,
+          "maximum": 4997.32882333,
+          "mean": 23.29455927,
+          "median": 74.53582512,
+          "minimum": -5764.02379143,
+          "n": 100,
+          "opposite_sign": 0,
+          "p10": -2372.79692157,
+          "sd": 1894.26928908,
+          "standardized_error": 0.12989923,
+          "ties": 0,
+          "wins": 53
+        }
+      },
+      "realized": {
+        "high": 0.0,
+        "losses": 0,
+        "low": 0.0,
+        "maximum": 0.0,
+        "mean": 0.0,
+        "median": 0.0,
+        "minimum": 0.0,
+        "n": 100,
+        "p10": 0.0,
+        "sd": 0.0,
+        "ties": 100,
+        "wins": 0
+      },
+      "strata": [
+        {
+          "delta_harmed": 0.0,
+          "delta_score_k": 38.88,
+          "people": 448.52
+        },
+        {
+          "delta_harmed": 0.0,
+          "delta_score_k": -35.08,
+          "people": 561.93
+        },
+        {
+          "delta_harmed": 0.0,
+          "delta_score_k": -3.8,
+          "people": 315.12
+        }
+      ]
+    },
+    "shock": {
+      "calibration": {
+        "R": {
+          "brier": 0.21252571,
+          "ece": 0.11225188,
+          "rmse_uplift": 0.17680977
+        },
+        "T": {
+          "brier": 0.21225634,
+          "ece": 0.11129034,
+          "rmse_uplift": 0.17593145
+        }
+      },
+      "direct": {
+        "high": -52.93115642,
+        "losses": 89,
+        "low": -73.75391941,
+        "maximum": 65.62186626,
+        "mean": -63.34253791,
+        "median": -53.1417684,
+        "minimum": -219.97585969,
+        "n": 100,
+        "p10": -130.99720698,
+        "sd": 52.47098349,
+        "ties": 0,
+        "wins": 11
+      },
+      "latent": {
+        "high": -64.22572014,
+        "losses": 67,
+        "low": -225.0256771,
+        "maximum": 886.56308145,
+        "mean": -144.62569862,
+        "median": -101.43258234,
+        "minimum": -1100.82502018,
+        "n": 100,
+        "p10": -698.26797269,
+        "sd": 405.19751843,
+        "ties": 0,
+        "wins": 33
+      },
+      "mean_changed": 59.04,
+      "methods": {
+        "R": {
+          "assisted": 26.82,
+          "contacts": 714.36,
+          "cost_k": 3072.0,
+          "expected_durable": -28.09496974,
+          "forecast_k": 10660.93158039,
+          "harmed": 502.58,
+          "negative_batches": 100,
+          "nonpositive": 502.58,
+          "score_k": -7280.01351402,
+          "uncovered": 569.51
+        },
+        "T": {
+          "assisted": 29.35,
+          "contacts": 709.3,
+          "cost_k": 3072.0,
+          "expected_durable": -27.42799424,
+          "forecast_k": 11346.6008243,
+          "harmed": 496.78,
+          "negative_batches": 100,
+          "nonpositive": 496.78,
+          "score_k": -7135.3878154,
+          "uncovered": 564.13
+        },
+        "none": {
+          "assisted": 0.0,
+          "contacts": 0.0,
+          "cost_k": 0.0,
+          "expected_durable": 0.0,
+          "forecast_k": 0.0,
+          "harmed": 0.0,
+          "negative_batches": 0,
+          "nonpositive": 0.0,
+          "score_k": 0.0,
+          "uncovered": 0.0
+        },
+        "ratio": {
+          "assisted": 27.15,
+          "contacts": 713.7,
+          "cost_k": 3072.0,
+          "expected_durable": -28.05366049,
+          "forecast_k": 11334.10011579,
+          "harmed": 501.08,
+          "negative_batches": 100,
+          "nonpositive": 501.08,
+          "score_k": -7236.16589423,
+          "uncovered": 568.41
+        },
+        "risk": {
+          "assisted": 0.0,
+          "contacts": 768.0,
+          "cost_k": 3072.0,
+          "expected_durable": -93.06386676,
+          "forecast_k": 195.66561159,
+          "harmed": 726.76,
+          "negative_batches": 100,
+          "nonpositive": 726.76,
+          "score_k": -14705.73509175,
+          "uncovered": 743.97
+        }
+      },
+      "pilot_estimates": {
+        "aipw": {
+          "conditional_sd_mean": 130.57249732,
+          "error": {
+            "average_abs": 1009.03021904,
+            "bias": -108.44577731,
+            "rmse": 1305.71951352
+          },
+          "high": 31.12067871,
+          "losses": 58,
+          "low": -537.26363057,
+          "maximum": 3562.41636126,
+          "mean": -253.07147593,
+          "median": -252.0928861,
+          "minimum": -4042.96238042,
+          "n": 100,
+          "opposite_sign": 37,
+          "p10": -2181.06212605,
+          "sd": 1432.26351542,
+          "standardized_error": -0.83054073,
+          "ties": 0,
+          "wins": 42
+        },
+        "ipw": {
+          "conditional_sd_mean": 162.85498632,
+          "error": {
+            "average_abs": 1282.45545955,
+            "bias": -34.11908618,
+            "rmse": 1692.4332971
+          },
+          "high": 176.92302081,
+          "losses": 55,
+          "low": -534.4125904,
+          "maximum": 4822.02686333,
+          "mean": -178.7447848,
+          "median": -170.98743607,
+          "minimum": -5013.6974581,
+          "n": 100,
+          "opposite_sign": 36,
+          "p10": -2134.51024119,
+          "sd": 1792.48446254,
+          "standardized_error": -0.20950593,
+          "ties": 0,
+          "wins": 45
+        }
+      },
+      "realized": {
+        "high": -94.08325973,
+        "losses": 63,
+        "low": -319.54222467,
+        "maximum": 1440.61738,
+        "mean": -206.8127422,
+        "median": -194.5834,
+        "minimum": -1672.25873,
+        "n": 100,
+        "p10": -1004.361029,
+        "sd": 568.13083055,
+        "ties": 3,
+        "wins": 34
+      },
+      "strata": [
+        {
+          "delta_harmed": -4.76,
+          "delta_score_k": 90.76101663,
+          "people": 448.52
+        },
+        {
+          "delta_harmed": 9.0,
+          "delta_score_k": -188.61330733,
+          "people": 561.93
+        },
+        {
+          "delta_harmed": 1.56,
+          "delta_score_k": -46.77340791,
+          "people": 315.12
+        }
+      ]
+    }
+  },
+  "sign": "negative",
+  "source_sha256": "c758fb244ba42ef99b2319b8606609807dc16c94dd7b2118950869e374e179e0",
+  "unique_test_profiles": 132557,
+  "unit": "nghìn đồng/90 ngày"
+}
