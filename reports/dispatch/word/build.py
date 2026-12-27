@@ -4,7 +4,7 @@ from pathlib import Path
 from statistics import mean, stdev
 from hashlib import sha256
 
-from evidence import verify, SCENES, METHODS, EVENTS, FEES
+from evidence import verify, consent_groups, SCENES, METHODS, EVENTS, FEES
 from layout import (caption, chart, clean, num, page, paragraph as p, sub, table, template,
                     DISCLAIMER, require)
 
@@ -22,6 +22,7 @@ TITLES = [
     "Bài thực hành và câu hỏi phỏng vấn",
 ]
 C, OUT, SAMPLES, STATS, PAIRS, EFFECTS, TOY = verify()
+BLOCK, _ = consent_groups(C)
 A = C["plans"]["candidate"]
 B = C["plans"][C["reference"]]
 Y, Z = OUT["candidate"], OUT[C["reference"]]
@@ -60,7 +61,7 @@ def figures():
 
 def opening(doc):
     doc.add_paragraph(TITLES[0], style="Title")
-    p(doc, "Một nhân viên nghỉ, khách rút đồng ý hoặc ngân sách giảm khi lịch đã xếp xong. "
+    p(doc, "Sau khi xếp lịch, một nhân viên nghỉ, một số mã khách bị chặn liên hệ hoặc ngân sách giảm. "
       "Nếu lập lại từ đầu, một số việc phải hủy hoặc bàn giao. Liệu phần giá trị thu thêm có bù nổi "
       "chi phí đổi lịch trong 30 ngày tới?")
     sub(doc, "Quyết định dành cho chủ nhiệm nghiệp vụ")
@@ -91,8 +92,10 @@ def opening(doc):
 def decide(doc):
     page(doc,TITLES[1])
     p(doc, f"Tình huống Kết hợp thuộc mẫu phát triển. Lịch gốc có {C['original']['contacts']} việc. "
-      f"Quỹ giảm từ {n(C['original_budget'])} xuống {n(C['budget'])} đồng. NV07 vắng, "
-      f"{len(C['change']['blocked'])} trong 1.000 khách rút quyền liên hệ. Mọi lịch phải loại họ.")
+      f"Quỹ giảm từ {n(C['original_budget'])} xuống {n(C['budget'])} đồng. NV07 vắng. "
+      f"Trong 1.000 mã khách, {BLOCK['blocked']} mã bị chặn liên hệ. Trong số này, "
+      f"{BLOCK['agreed']} khách đã đồng ý từ đầu và {BLOCK['never']} khách chưa đồng ý. "
+      "Không lịch mới nào được chứa mã bị chặn.")
     sub(doc, "Chọn một trong sáu lịch hoặc ghi lý do tạm dừng")
     table(doc, ["Phương án", "Số việc", "Giữ chỗ", "Giá trị ròng", "Phí đổi", "Dự báo"],
           [[name,n(d["contacts"]),n(d["reserve"]),n(d["gain"]),n(d["friction"]),n(d["score"])]
@@ -115,7 +118,8 @@ def decide(doc):
     p(doc, "Ví dụ, một cuộc rà soát ở vùng của NV07 cần 20 phút. Đồng nghiệp NV03 cùng vùng "
       f"và đủ kỹ năng còn {C['staff'][2]['minutes']-A['loads'][2]} phút. Nếu việc mới cần "
       f"{n(SAMPLES['moved'][2][7])} đồng giữ chỗ thì vẫn phải điều chỉnh lịch hoặc từ chối việc đó.")
-    caption(doc, "Đầu vào diễn tập tại docs/desk/examples/3701-combined.json. Chưa mở tệp kết quả.")
+    caption(doc, "Nguồn lịch và danh sách chặn tại docs/desk/examples/3701-combined.json. Trạng thái đồng ý "
+            "ban đầu lấy từ bộ sinh trong src/retail_lab/world.py. Chưa cần xem kết quả cuối kỳ.")
 
 
 def offer(row):
@@ -134,8 +138,8 @@ def sample_rows():
 
 def ledger(doc):
     page(doc,TITLES[2])
-    p(doc, "So từng mã khách giữa lịch cũ và lịch Tính phí khi xếp. Khách rút đồng ý phải ra "
-      "khỏi lịch ngay. Với người còn quyền liên hệ, xét theo thứ tự bỏ việc, đổi đề xuất, "
+    p(doc, "So từng mã khách giữa lịch cũ và lịch Tính phí khi xếp. Nếu mã bị chặn đã có lịch, "
+      "phải hủy việc đó. Với khách được phép liên hệ, xét theo thứ tự bỏ việc, đổi đề xuất, "
       "rồi mới đến đổi người. Mỗi khách chịu nhiều nhất một khoản.")
     table(doc, ["Thay đổi", "Mã", "Lịch cũ", "Lịch mới", "Phí"],
           list(sample_rows()), [1.35,.88,1.83,1.9,.54], {4}, "Đối soát từng khách",11.5,84)
@@ -146,15 +150,16 @@ def ledger(doc):
       f"{n(FEES['changed'])} đồng nên không cộng phí bàn giao. Dòng này giải phóng "
       f"{n(old[7]-new[7])} đồng giữ chỗ, nhưng giá trị dự báo trước phí giảm {n(old[6]-new[6])} đồng.")
     p(doc, "KH0092 vẫn cần rà soát qua điện thoại. Việc chuyển từ NV07 sang NV03 giữ nguyên "
-      "đề xuất và chỉ phát sinh 50 đồng. Trong khi đó KH0156 đã rút quyền, do vậy cuộc gọi "
-      "bị hủy bắt buộc và phí bằng 0.")
+      "đề xuất và chỉ phát sinh 50 đồng. KH0156 có tên trong danh sách chặn nên phải hủy cuộc gọi. "
+      "Hủy bắt buộc không tính phí.")
     sub(doc, "Đối chiếu số lượng rồi mới đối chiếu tiền")
     z = A["changes"]
-    p(doc, f"Trong {C['original']['contacts']} việc cũ, {z['withdrawn']} việc phải hủy khi mất quyền "
-      f"liên hệ, {z['dropped']} việc bị bỏ chủ động. Còn {z['kept']} việc giữ nguyên, {z['changed']} "
-      f"việc đổi đề xuất và {z['moved']} việc đổi người. Thêm {z['added']} việc mới thành "
-      f"{A['contacts']} việc. {len(C['change']['blocked'])-z['withdrawn']} người khác rút quyền nhưng "
-      "không có trong lịch cũ.")
+    p(doc, f"Trong {BLOCK['blocked']} mã bị chặn, chỉ {BLOCK['cancelled']} mã có lịch phải hủy. "
+      f"Còn {BLOCK['unscheduled']} mã không có lịch cũ, gồm {BLOCK['unscheduled_agreed']} khách "
+      f"đã đồng ý từ đầu và {BLOCK['never']} khách chưa đồng ý. Nhóm này không phát sinh lượt hủy.")
+    p(doc, f"Từ {C['original']['contacts']} việc cũ, trừ {z['withdrawn']} việc hủy bắt buộc và "
+      f"{z['dropped']} việc bỏ chủ động. Còn {z['kept']} việc giữ nguyên, {z['changed']} việc đổi đề xuất "
+      f"và {z['moved']} việc đổi người. Thêm {z['added']} việc mới thành {A['contacts']} việc.")
     p(doc, f"Phí đổi bằng {z['dropped']} × 600 + {z['changed']} × 200 + {z['moved']} × 50 = "
       f"{n(A['friction'])} đồng. Điểm dự báo bằng {n(A['gain'])} − {n(A['friction'])} = "
       f"{n(A['score'])} đồng.")
@@ -235,12 +240,13 @@ def study(doc):
     p(doc, "Mỗi hạt mô phỏng tạo một danh mục gồm 1.000 khách, tám nhân viên và một lịch gốc "
       "trong 30 ngày. Mỗi biến động bắt đầu từ cùng lịch ấy. Khi chấm một đề xuất, mọi phương án "
       "dùng chung kết quả ẩn của khách. Vì vậy có thể so từng cặp.")
-    table(doc, ["Tình huống", "Quỹ còn", "Người vắng", "Rút quyền", "Cặp lịch"],
+    table(doc, ["Tình huống", "Quỹ còn", "Người vắng", "Bị chặn", "Cặp lịch"],
           [[SCENES[k],f"{q}%",str(absent),f"{w}%",str(BY[k]["delta"]["n"])]
            for k,q,absent,w in zip(SCENES,(100,100,75,80),(1,0,0,1),(0,10,0,6))],
           [1.86,1.09,1.29,1.18,1.08],{1,2,3,4},"Thiết kế ghép cặp")
-    caption(doc, "Tỷ lệ rút quyền tính trên cả danh mục. Cùng một nhân viên nghỉ trong cả hai tình huống có người vắng. "
-            "Mỗi cặp dùng lịch tính phí khi xếp và đối chứng tốt nhất theo dự báo.")
+    caption(doc, "Tỷ lệ bị chặn tính trên cả danh mục, kể cả khách chưa đồng ý từ đầu. Chỉ hủy nếu mã bị chặn "
+            "đã có lịch. Cùng một nhân viên nghỉ trong hai tình huống có người vắng. Mỗi cặp so lịch tính phí "
+            "khi xếp với đối chứng tốt nhất theo dự báo.")
     sub(doc, "Vì sao 2.400 dòng chỉ cho 100 quan sát độc lập?")
     refs = sum(s["references"].get("rebuild",0) for s in BY.values())
     p(doc, f"Mỗi tình huống có sáu lịch. Theo quy tắc ở trang 2, Lập từ đầu làm đối chứng "
@@ -276,7 +282,7 @@ def risks(doc):
           [1.53,1.16,1.26,1.38,1.17], {1,2,3,4}, "Đánh đổi và tổn thất theo tình huống",11,78)
     caption(doc, "Dự báo và cuối kỳ là chênh lệch trung bình. Phân vị tính trên hiệu cuối kỳ. "
             "Đơn vị là đồng. Cột cuối đếm số lượt đảo chiều.")
-    p(doc, "Khi chỉ có khách rút đồng ý, số lần thắng nhiều hơn số lần thua nhưng hiệu trung bình "
+    p(doc, "Khi chỉ chặn liên hệ, số lần thắng nhiều hơn số lần thua nhưng hiệu trung bình "
       "lại âm. Đếm lượt thắng bỏ qua độ lớn của từng lần mất điểm.")
     (seed,k),worst = min(PAIRS.items(),key=lambda t:t[1]["realized"])
     p(doc, "Đảo chiều đòi hỏi đồng thời dự báo tốt hơn và kết quả thấp hơn. Các lượt hòa "
@@ -317,7 +323,7 @@ def controls(doc):
       "kết quả. Nếu thiếu căn cứ, chọn Tạm dừng và lưu lý do. Khi đó cả sáu kết quả đều là "
       "giả định. Chưa có mô hình chi phí chờ để tính điểm cho việc dừng.")
     table(doc, ["Dấu hiệu cần dừng", "Việc phải làm trước khi xem xét lại"],[
-        ["Quyền liên hệ chưa rõ", "Đối chiếu danh sách chặn với từng dòng. Loại mọi lượt không còn quyền."],
+        ["Quyền liên hệ chưa rõ", "Đối chiếu từng dòng. Chỉ giữ khách đã đồng ý và không bị chặn."],
         ["Thiếu người hoặc quá tải", "Kiểm vùng, kỹ năng, phút từng người và số lượt từng kênh. Không giao việc cho người vắng."],
         ["Phí đổi lịch chưa xác minh", "Đo thời gian hủy, đổi đề xuất và bàn giao riêng. Kiểm cả chi phí chạy phần mềm."],
         ["Dự báo thiếu căn cứ", "So giả định nhu cầu và thực chi với kịch bản bất lợi. Giữ nguyên dấu vết quyết định trước khi mở nhãn."],
@@ -363,7 +369,7 @@ def workshop(doc):
       "được xét lại mỗi lượt có thể bỏ sót cả hai. Bộ giải tham chiếu đạt 100, cận 198. "
       f"Trong mẫu xác nhận chỉ {REACHED}/{len(PAIRS)} lượt chạm cận.")
     p(doc, "Câu 2 được 3 điểm khi nêu được lỗi nhìn trước và tính lại ca 3701 ở trang 4. "
-      "Câu 3 được 3 điểm khi tách ba loại phí và loại khách đã rút quyền. Khi trình bày trên CV, "
+      "Câu 3 được 3 điểm khi tách ba loại phí và loại mọi mã bị chặn hoặc chưa đồng ý. Khi trình bày trên CV, "
       "ghi rõ phần đã tự làm, phép kiểm đã chạy và phạm vi mô phỏng.")
     caption(doc, "Mẫu thực hành không có chức năng phê duyệt, nhận diện người dùng hoặc kết nối ngân hàng.")
 

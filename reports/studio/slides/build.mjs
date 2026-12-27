@@ -1,5 +1,5 @@
 /** Build from the repository root. See README.md for the isolated runtime. */
-import { Presentation, PresentationFile, SpreadsheetFile } from '@oai/artifact-tool';
+import { FileBlob, Presentation, PresentationFile, SpreadsheetFile } from '@oai/artifact-tool';
 import sharp from 'sharp';
 import JSZip from 'jszip';
 import { readFile, writeFile, mkdir } from 'node:fs/promises';
@@ -23,7 +23,7 @@ const proof='evidence/summary.json';
 const csv='evidence/paired.csv';
 const disclosure='Mô phỏng độc lập • dữ liệu giả lập • chưa được VietinBank xác nhận';
 const groups=['capital','portfolio','queueing','retention','inventory','coordination'];
-const checked=JSON.parse(execFileSync(RUNTIME_PYTHON,['reports/studio/slides/verify.py','--evidence'],
+const checked=JSON.parse(execFileSync(process.env.LAB_PYTHON||RUNTIME_PYTHON,['reports/studio/slides/verify.py','--evidence'],
   {encoding:'utf8',maxBuffer:5000000}));
 assert.equal(checked.disclaimer,disclosure);
 const attempts=checked.rows;
@@ -205,19 +205,22 @@ const clustered=(s,key,seriesName,metric,max,step,source,scale=1)=>{
 }
 // 3. Predeclared comparison and statistical unit.
 {
-  const s=page('Một trăm cặp cho mỗi quyết định',
-    'Mỗi bộ dữ liệu được chấm hai lần. Sáu nghiên cứu có tổng cộng 600 bộ dữ liệu và 1.200 lượt chấm',
+  const {seeds,matched,changed}=checked.pairing;
+  const s=page('Mỗi nghiên cứu dùng 100 hạt giống',
+    'Mỗi hạt tạo một cặp tình huống. Sáu nghiên cứu dùng '+seeds+' hạt, tương ứng '+money(attempts.length)+' lượt chấm',
     'Nguồn từ Retail Decision Lab, giao thức xác nhận theo cặp và danh sách các lượt chấm.',
-    ['Chỉ dùng tập xác nhận cuối theo giao thức đã khóa. Mỗi lần sinh dữ liệu dùng một hạt giống đã đăng ký. Cùng hạt cho phép so sánh các chính sách trên cùng khách hoặc cùng ngày.',
-     'Hai điều kiện dùng chung hạt nên không được tính như hai quan sát độc lập. Giữa các bài, tập hạt tách biệt.',
+    ['Trong mỗi lượt, các chính sách nhận cùng thông tin và giới hạn. Ta so điểm đề xuất với đối chứng trên cùng lượt. Mỗi hạt ghép tình huống cơ sở với tình huống thay đổi.',
+     'Có '+matched+' cặp trùng dấu đầu vào và '+changed+' cặp khác dấu. P09 thay giờ hồ sơ đến. P01 và P07 thay số chuyên viên từ 40 xuống 4.',
+     'Hai tình huống cùng hạt phụ thuộc nhau. Mỗi nghiên cứu có 100 hạt riêng. Kiểm định chính dùng 100 hiệu giữa hai chính sách ở điều kiện cơ sở.',
      'Chỉ sáu phép so sánh chính ở điều kiện cơ sở được hiệu chỉnh Holm cho giá trị p hai phía. Khoảng t 95% của từng chênh lệch vẫn được báo riêng.',
      'Khi các hiệu đều giống nhau, không suy luận bằng kiểm định t. Nếu chỉ số được tính bằng chi phí, đổi dấu để điểm cao hơn luôn có lợi.'],
-    [protocol,'evidence/confirmation-plan.json và studies/plan-v2.sha256.','workbench/statistics.py, paired và holm. '+csv+', các trường study, scenario, seed và delta.']);
+    [protocol,'evidence/confirmation-plan.json và studies/plan-v2.sha256.','workbench/statistics.py, paired và holm. '+csv+', các trường study, scenario, seed, input_hash và delta.',
+     'studies/queueing/inputs.py, hàm day. studies/coordination/api.py, hàm run.']);
   table(s,[
     ['Bước kiểm tra','Cách thực hiện','Lỗi cần tránh'],
-    ['Chốt dữ liệu','Ghi lại phiên bản mã và danh sách hạt giống trước khi chấm.','Chọn lại mẫu vì có lượt bất lợi.'],
+    ['Chốt mẫu','Ghi lại phiên bản mã và danh sách hạt giống trước khi chấm.','Coi hai tình huống cùng hạt là hai mẫu độc lập.'],
     ['Lập phương án','Chỉ dùng thông tin có sẵn tại thời điểm ra quyết định.','Dùng kết quả tương lai để xếp lịch.'],
-    ['Tính chênh lệch','Lấy điểm mới trừ điểm của đối chứng chính trên từng cặp.','Cộng điểm khác đơn vị giữa các bài.'],
+    ['Tính chênh lệch','Trong mỗi lượt, lấy điểm đề xuất trừ điểm của đối chứng chính.','Cộng điểm khác đơn vị giữa các bài.'],
     ['Đánh giá độ chắc chắn','Tính khoảng t 95% cho hiệu trung bình và hiệu chỉnh Holm cho sáu giá trị p.','Coi mô phỏng là bằng chứng tác động thực tế.']
   ],[269,494,394],{top:177,header:55,row:94,bodyPt:16,boldFirst:true});
 }
@@ -514,12 +517,18 @@ await writeFile(candidatePath,await pack.generateAsync({type:'nodebuffer',compre
 const {receiptPath}=await finalizePresentation({
   maxTotalSlideCount:15,requiredNativeTableOwnerSlides:tableOwners,
   requiredNativeChartOwnerSlides:chartOwners,
-  workspaceDir:root,candidatePath,finalPath,pythonExecutable:RUNTIME_PYTHON,
+  workspaceDir:resolve(TMP_DIR),candidatePath,finalPath,pythonExecutable:RUNTIME_PYTHON,
+  sourcePresentationPath:join(root,'reports/studio/Decision_Studio.pptx'),
   integrityValidatorPath:join(lib,'inspect_presentation_package_integrity.py'),
   layoutValidatorPath:join(lib,'inspect_presentation_layout_geometry.py'),
-  layoutArgs:['--expected-slide-size-emu','12192000,6858000','--validate-bullet-geometry',
+  layoutArgs:['--cover-role','preserve','--expected-slide-size-emu','12192000,6858000','--validate-bullet-geometry',
     ...tableOwners.flatMap(n=>['--require-native-table-slide',String(n)])],
   fontPolicy:{basis:'design',families:[font]},verifyArtifactToolImport:true,
   receiptPath:join(staging,'validation.json')
 });
 console.log({finalPath,receiptPath,chartOwners,tableOwners});
+const reopened=await PresentationFile.importPptx(await FileBlob.load(finalPath));
+for(const [index,slide] of reopened.slides.items.entries()){
+  const img=await reopened.export({slide,format:'png',scale:1});
+  await writeFile(join(staging,'slide-'+String(index+1).padStart(2,'0')+'.png'),new Uint8Array(await img.arrayBuffer()));
+}

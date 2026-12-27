@@ -50,6 +50,36 @@ def fingerprint(text):
     return sha256(text.encode("utf-8")).hexdigest()
 
 
+def historical_source(name, text):
+    """Project only the newer directory out of the original offline edition.
+
+    check_source still requires all legacy SHA-256 values. New assets are
+    checked separately by publication.portal before packaging for the web.
+    """
+    def without(start, stop):
+        if start not in text and stop not in text:
+            return text
+        need(text.count(start) == text.count(stop) == 1, "Expected one public directory")
+        a, b = text.index(start), text.index(stop)
+        need(a < b, "Directory boundaries")
+        return text[:a] + text[b + len(stop):]
+
+    if name == "index.html":
+        text = without("<!-- portfolio -->", "<!-- /portfolio -->\n")
+    elif name == "style.css":
+        text = without("/* PUBLIC DIRECTORY */", "/* END DIRECTORY */\n")
+    elif name == "app.js" and "// PUBLIC DIRECTORY" in text:
+        text = without("// PUBLIC DIRECTORY", "// END DIRECTORY\n")
+        text = without(" // CHECK DIRECTORY", " // END CHECK\n")
+        text = without(" // VERIFY DIRECTORY", " // END VERIFY\n")
+        text = once(text, " if(directory(hash))return\n", "")
+        if "workspaces=Array.isArray(status.workspaces)" in text:
+            text = section(text, "   try{\n    const status=await",
+                           "   catch{link.href=",
+                           "   try{if(!(await (await fetch('api/studio/status')).json()).studio)throw Error()}\n")
+    return text
+
+
 def source_bundle(docs=DOCS):
     docs = Path(docs).resolve()
     refs = {f"evidence/P{i:02d}{j}.json" for i in range(1, 13) for j in range(9 if i <= 4 else 1)}
@@ -67,7 +97,7 @@ def source_bundle(docs=DOCS):
         need(
             p.is_file() and p.resolve() == p and not p.is_symlink(), f"Missing or redirected {name}"
         )
-        files[name] = p.read_bytes().decode("utf8").replace("\r\n", "\n")
+        files[name] = historical_source(name, p.read_bytes().decode("utf8").replace("\r\n", "\n"))
     return files
 
 

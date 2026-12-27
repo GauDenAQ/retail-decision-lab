@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 432" width="1080" height="432" role="img" aria-labelledby="title descr">
+<title id="title">P13 · Hiệu điểm theo đối chứng trên 180 máy ATM mô phỏng</title>
+<desc id="descr">Thuật toán thắng lịch định kỳ, thua lịch dự phòng ở cả năm hạt. Nghìn đồng mỗi kỳ.</desc>
+<rect x="0" y="0" width="1080" height="432" rx="18" fill="#0a3034"/>
+<g font-family="Segoe UI,Arial,sans-serif" fill="#ffffff">
+<text x="42" y="44" fill="#8ee0c7" font-size="18" font-weight="700" letter-spacing="1.5">P13  /  TIẾP QUỸ ATM</text>
+<text x="1036" y="44" font-size="17" text-anchor="end" fill="#c6dedc">180 máy mỗi lượt · nghìn đồng / kỳ</text>
+<text x="42" y="88" font-size="33" font-weight="700">Cùng một phương án, hai kết luận</text>
+<g font-size="18" fill="#c6dedc"><text x="42" y="138">Hạt</text>
+<text x="430" y="138" text-anchor="end" fill="#ffc792">So với lịch dự phòng</text>
+<text x="472" y="138" fill="#88eacc">So với lịch định kỳ</text></g>
+<path d="M42 154H1036M42 361H1036" stroke="#396166"/>
+<path d="M451 154V361" stroke="#9dbbbb" stroke-width="2"/>
+<text x="42" y="185" font-size="19">3127</text>
+<rect x="260.345" y="169" width="190.655" height="20" rx="3" fill="#ffc792"/>
+<text x="247.34500000000003" y="185" font-size="18" fill="#ffc792" text-anchor="end">−2.243</text>
+<rect x="451" y="169" width="314.755" height="20" rx="3" fill="#88eacc"/>
+<text x="778.755" y="185" font-size="18" fill="#88eacc" text-anchor="start">+3.703</text>
+<text x="42" y="224" font-size="19">9001</text>
+<rect x="375.435" y="208" width="75.565" height="20" rx="3" fill="#ffc792"/>
+<text x="362.435" y="224" font-size="18" fill="#ffc792" text-anchor="end">−889</text>
+<rect x="451" y="208" width="429.59" height="20" rx="3" fill="#88eacc"/>
+<text x="893.5899999999999" y="224" font-size="18" fill="#88eacc" text-anchor="start">+5.054</text>
+<text x="42" y="263" font-size="19">62</text>
+<rect x="236.715" y="247" width="214.285" height="20" rx="3" fill="#ffc792"/>
+<text x="223.715" y="263" font-size="18" fill="#ffc792" text-anchor="end">−2.521</text>
+<rect x="451" y="247" width="314.075" height="20" rx="3" fill="#88eacc"/>
+<text x="778.075" y="263" font-size="18" fill="#88eacc" text-anchor="start">+3.695</text>
+<text x="42" y="302" font-size="19">207</text>
+<rect x="256.775" y="286" width="194.225" height="20" rx="3" fill="#ffc792"/>
+<text x="243.77499999999998" y="302" font-size="18" fill="#ffc792" text-anchor="end">−2.285</text>
+<rect x="451" y="286" width="325.125" height="20" rx="3" fill="#88eacc"/>
+<text x="789.125" y="302" font-size="18" fill="#88eacc" text-anchor="start">+3.825</text>
+<text x="42" y="341" font-size="19">954</text>
+<rect x="351.04" y="325" width="99.96" height="20" rx="3" fill="#ffc792"/>
+<text x="338.04" y="341" font-size="18" fill="#ffc792" text-anchor="end">−1.176</text>
+<rect x="451" y="325" width="479.4" height="20" rx="3" fill="#88eacc"/>
+<text x="943.4" y="341" font-size="18" fill="#88eacc" text-anchor="start">+5.640</text>
+<text x="42" y="403" font-size="17" fill="#c6dedc">Mô phỏng độc lập • dữ liệu giả lập • chưa được VietinBank xác nhận</text></g></svg>

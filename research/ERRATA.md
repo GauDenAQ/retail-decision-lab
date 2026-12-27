@@ -30,3 +30,14 @@ python -m pytest -q commercial/operations quality/customer_revision_review quali
 ```
 
 Lệnh đầu ghi biên nhận mới vào thư mục của lượt chạy. Hai lệnh sau kiểm các tệp hiện có. Bản kiểm nhiễu khả chuyển liệt kê mọi mã băm khác bản gốc, dù kết quả chấm giữ nguyên. Muốn kiểm cả từng byte nhiễu, bỏ cờ `--portable`. [Biên bản P12](../quality/trial_revision_review/README.md) lưu các ca đã từng qua kiểm mặc dù không hợp lệ.
+
+## v2.4.0 · Ba tệp thuyết trình và báo cáo được sửa cách diễn đạt
+
+Mô phỏng độc lập • dữ liệu giả lập • chưa được VietinBank xác nhận
+
+| Tệp | Nội dung sửa | Căn cứ |
+|---|---|---|
+| [Slide Decision Studio](../reports/studio/Decision_Studio.pptx) | 600 cặp tình huống ghép theo hạt. Chỉ 400 cặp có tệp đầu vào trùng dấu. 200 cặp hàng đợi và liên thông có đầu vào đổi theo tình huống. | [Thiết kế và kiểm từng hạt](../publication/claims/cohorts.py) |
+| [Word](../reports/dispatch/word/Dispatch_Review.docx) và [slide điều phối](../reports/dispatch/slides/Dispatch_Brief.pptx) | Ở ca 3701, 60 mã vào danh sách chặn. 52 mã từng có quyền liên hệ, 8 mã vốn đã thiếu quyền. Chỉ 16 việc đã có lịch phải hủy. | [Kiểm dữ liệu 3701](../publication/claims/examples.py) |
+
+Giữ nguyên các tệp lịch sử ở [v2.0.0](https://github.com/GauDenAQ/retail-decision-lab/releases/tag/v2.0.0) và [v2.2.0](https://github.com/GauDenAQ/retail-decision-lab/releases/tag/v2.2.0). Đính chính này không thay điểm thí nghiệm. Dùng [quy trình tái kiểm](../publication/claims/README.md) để đối chiếu số đã công bố.
