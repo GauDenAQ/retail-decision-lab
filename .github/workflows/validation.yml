@@ -45,7 +45,30 @@ jobs:
               print("P02", json.dumps(d), r["comparisons"]["primary"])
               p = verify()
               print("P03", json.dumps({k: p[k] for k in ("platform", "native_check_all", "drifts", "plans_checked")}))
+      - name: Check that research and independent tests can be collected together
+        if: matrix.suite == 'quality'
+        run: python -m pytest --collect-only -qq research quality
       - run: python -m pytest -q ${{ matrix.suite }}
+      - if: matrix.suite == 'research'
+        name: Compare native and reference BLAS on six development LPs
+        shell: python {0}
+        run: |
+          import os, subprocess, sys
+          from numpy._core._multiarray_umath import __cpu_features__ as caps
+          args = [sys.executable, "-B", "-m", "quality.reserve_diagnosis", "--full"]
+          subprocess.run(args, check=True)
+          if not all(caps.get(f) for f in ("AVX2","FMA3")):
+              sys.exit("Reference BLAS kernel unavailable on this runner")
+          env = dict(os.environ, OPENBLAS_CORETYPE="Haswell")
+          subprocess.run(args, env=env, check=True)
+      - if: matrix.suite == 'research'
+        name: Check fixed dry decisions and measure default kernel drift
+        run: python -m quality.reserve_portability.compare --diagnose
+      - if: matrix.suite == 'research'
+        name: Re-solve all ten dry portfolios with the reference kernel
+        env:
+          OPENBLAS_CORETYPE: Haswell
+        run: python -m quality.reserve_portability.compare
   verify:
     strategy:
       fail-fast: false
@@ -81,6 +104,11 @@ jobs:
       - run: node --test publication/portal/test_directory.cjs
       - run: python -B -S -X utf8 -m training.defense.publish
       - run: python -B -S -X utf8 -m quality.practice_claims --check
+      - run: python -B -S -X utf8 -m quality.reserve_results --check
+      - run: python -B -S -X utf8 -m quality.reserve_claims --check
+      - run: python -B -S -X utf8 -m reserve_view.publish
+      - run: python -B -m pytest -q reserve_view
+      - run: node --test reserve_view/test_model.cjs reserve_view/test_dom.cjs
       - run: python -B -S -X utf8 -m quality.p02_education --check
       - run: node --test tests/test_practice_model.cjs tests/test_practice_dom.cjs
       - run: python -B -S -m tools.portable_course --out .cache/Lab-offline-v2.7.0.zip

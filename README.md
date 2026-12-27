@@ -32,6 +32,7 @@ Bản kiểm thử dùng Python 3.10. Nhấn Ctrl+C để dừng. [Sổ tay](GUI
 
 | Tình huống | Thao tác | Kết quả để kiểm |
 |---|---|---|
+| [Dự phòng theo vùng](https://gaudenaq.github.io/retail-decision-lab/reserve/) | Đặt phí giả định cho mỗi đồng thiếu ở đuôi bằng 0,30 | Trên 1.000 danh mục, chênh lệch điểm từ +106,14 còn −0,39 nghìn đồng. [Hai phép kiểm và giới hạn](reports/reserve/README.md) |
 | [Bảo vệ quyết định](https://gaudenaq.github.io/retail-decision-lab/practice/#P10) | Chọn một liên hệ rồi mở xác suất dùng để kiểm | Sai số dự báo nhỏ hơn có thể dẫn tới lợi ích thấp hơn. [12 bài tự kiểm](training/defense/README.md) |
 | [Đổi giả định](https://gaudenaq.github.io/retail-decision-lab/stress/#P03) | Đổi từ Cơ sở sang Cần vốn từ ngày 31 | Lợi thế của lịch tái tục theo ngày từ +2.416,15 thành −816,36 nghìn đồng mỗi danh mục. [Xem ba bài](quality/stress_release/README.md) |
 | [Lập lại lịch](https://gaudenaq.github.io/retail-decision-lab/scheduling/) | Chọn Đổi một lấy hai và giảm quỹ xuống 99% | Hai đề xuất cần 101 triệu đồng, vượt quỹ mới 1,01 triệu. [Giải lại trên máy](scheduling_app/web/README.md) |
@@ -80,6 +81,7 @@ python -m publication.portal
 | Decision Studio | [Word](reports/studio/Decision_Studio.docx) | [PowerPoint](reports/studio/Decision_Studio.pptx) | [1.200 lượt](evidence/REPORT.md) |
 | Độ bền khi dự báo sai | [Word](reports/adaptive/word/Adaptive_Review.docx) | [PowerPoint](reports/adaptive/slides/Adaptive_Brief.pptx) | [1.500 lượt](adaptive/REPORT.md) |
 | Điều phối lại | [Word](reports/dispatch/word/Dispatch_Review.docx) | [PowerPoint](reports/dispatch/slides/Dispatch_Brief.pptx) | [400 tình huống](dispatch/evidence/REPORT.md) |
+| Dự phòng vốn theo vùng | [Word](reports/reserve/word/Reserve_Review.docx) | [PowerPoint](reports/reserve/slides/Reserve_Brief.pptx) | [1.000 danh mục](reports/reserve/README.md) |
 | Tập bảo vệ quyết định | [Word](reports/practice/word/Defense_Workbook.docx) | [PowerPoint](reports/practice/slides/Defense_Brief.pptx) | [12 đề, 4 phiếu mở, 62 kết quả số](training/defense/README.md) |
 | Khi giả định thay đổi | [Word](reports/stress/word/Stress_Review.docx) | [PowerPoint](reports/stress/slides/Stress_Brief.pptx) | [Gói dịch vụ, tái tục và tiếp quỹ](quality/stress_claims/README.md) |
 | Lập lại lịch P01 | [Word](reports/scheduling/word/Scheduling_Review.docx) | [PowerPoint](reports/scheduling/slides/Scheduling_Brief.pptx) | [30 đề chiến dịch và 33 đề dựng tay](research/scheduling/INDEX.md) |

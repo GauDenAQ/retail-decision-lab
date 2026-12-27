@@ -10,3 +10,4 @@
 reports/scale/** -text whitespace=cr-at-eol
 reports/reviews/** -text whitespace=cr-at-eol
 reports/extended/reviews/** -text whitespace=cr-at-eol
+reports/reserve/evidence/reserve-execution.jsonl -text whitespace=cr-at-eol
