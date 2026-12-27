@@ -7,7 +7,7 @@ from pathlib import Path
 import numpy as np
 
 from . import TRAIN, DEV, STATES, LEVELS, NAMES, NOTICE, require
-from . import book, frontier, envelope, replay, continuum
+from . import book, frontier, envelope, replay, continuum, boundary
 from .examples import examples
 
 HERE = Path(__file__).resolve().parent
@@ -83,8 +83,10 @@ def alternate(rows):
     return dict(zip(("protocol","scene_specific","shared_q"),map(float,risk("option")-risk("robust"))))
 
 
-def run():
+def run(*, edges=None):
     files = pins()
+    if edges is not None:
+        refs = boundary.reference(HERE/"edge_reference.json",sha,read)
     protocol = files["research/menu_stress/PROTOCOL.md"]
     d = read(SRC/"decisions.json")
     w = read(SRC/"witnesses.json")
@@ -97,7 +99,10 @@ def run():
     for i,rec,cert in zip(DEV,d["records"],w["records"],strict=True):
         require(type(rec["seed"]) is int and rec["seed"]==i,"seed")
         data = book.features(i)
-        policies,meta = frontier.inspect(rec,book.Market(data),hist)
+        def diagnose(*args):
+            edges.append(boundary.inspect(refs[i],*args))
+        policies,meta = frontier.inspect(rec,book.Market(data),hist,
+                                         diagnose=diagnose if edges is not None else None)
         shocks = book.future(i)
         markets = [book.Market(data,s,shocks) for s in STATES]
         sheets = [m.values() for m in markets]
@@ -121,15 +126,18 @@ def check_examples():
     return examples(read(SRC/"decisions.json")["records"],read(HERE/"examples.json"))
 
 
-def check():
+def check(*, diagnostics=None):
     require(sha(HERE/"evidence.json")==EVIDENCE,"review evidence changed")
     expected = read(HERE/"evidence.json")
     require(expected["sha256_lf"]==pins(),"input changed since review")
-    result = run()
+    edges = []
+    result = run(edges=edges)
     cases = check_examples()
     lp = {r["seed"]:r["lp"] for r in result["details"]}
     require(abs(cases["sign"]["option"]-lp[4620]["strict70"])<1e-6
             and all(abs(cases[s]["difference"]-lp[4629]["delta_"+s])<1e-6 for s in ("low","high")),
             "example scores vs LP")
-    replay.compare(result,expected)
+    boundary.compare(result,expected,edges)
+    if diagnostics is not None:
+        diagnostics.update(boundary.summary(edges))
     return result

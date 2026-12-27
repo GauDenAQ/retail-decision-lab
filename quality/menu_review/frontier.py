@@ -108,7 +108,7 @@ def action_check(values, level, chosen, tie=False):
     return int(mismatch.sum())
 
 
-def inspect(record, nominal, hist):
+def inspect(record, nominal, hist, *, diagnose=None):
     require(set(record) == {"seed","plans","proof"} and set(record["plans"]) == set(NAMES), "policy names")
     policies = {k:decode(k, v) for k,v in record["plans"].items()}
     val = nominal.values()
@@ -162,5 +162,7 @@ def inspect(record, nominal, hist):
     j = proof["pure"]
     require(type(j) is int and j in (0,1) and np.array_equal(first("pure"),lottery[j].action)
             and max(risks[j]) <= max(risks[1-j])+1e-8, "wrong pure policy")
+    if diagnose is not None:
+        diagnose(v,p,post[lottery[0].m][1],lottery,proof["weights"],ties)
     return policies, dict(cells=sum(r.action.size for group in policies.values() for r in group),
                           edge_ties=ties, optimum=optimum, gap=float(abs(achieved-optimum)))

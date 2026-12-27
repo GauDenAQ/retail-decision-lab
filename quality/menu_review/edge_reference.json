@@ -1,0 +1,150 @@
+{
+  "notice": "Mô phỏng độc lập • dữ liệu giả lập • chưa được VietinBank xác nhận",
+  "reference": "Windows / NumPy 2.2.6 / OpenBLAS 0.3.29 Haswell / 1",
+  "rows": [
+    {
+      "seed": 4619,
+      "k": 7,
+      "actions": [
+        0,
+        976
+      ],
+      "means_hex": [
+        "0x0.0p+0",
+        "0x1.9fb5b4f18b9d6p+12"
+      ]
+    },
+    {
+      "seed": 4620,
+      "k": 6,
+      "actions": [
+        0,
+        1119
+      ],
+      "means_hex": [
+        "0x0.0p+0",
+        "0x1.e553f174bee54p+11"
+      ]
+    },
+    {
+      "seed": 4621,
+      "k": 7,
+      "actions": [
+        0,
+        1132
+      ],
+      "means_hex": [
+        "0x0.0p+0",
+        "0x1.f1e0fc579a062p+12"
+      ]
+    },
+    {
+      "seed": 4622,
+      "k": 9,
+      "actions": [
+        1756,
+        1759
+      ],
+      "means_hex": [
+        "0x1.5fb937edae1a0p+14",
+        "0x1.892e648b8c66cp+14"
+      ]
+    },
+    {
+      "seed": 4623,
+      "k": 8,
+      "actions": [
+        1756,
+        1760
+      ],
+      "means_hex": [
+        "0x1.01c3faff8fb6dp+14",
+        "0x1.23c21890ce459p+14"
+      ]
+    },
+    {
+      "seed": 4624,
+      "k": 7,
+      "actions": [
+        0,
+        1119
+      ],
+      "means_hex": [
+        "0x0.0p+0",
+        "0x1.a98f0a2bf020fp+12"
+      ]
+    },
+    {
+      "seed": 4625,
+      "k": 7,
+      "actions": [
+        0,
+        963
+      ],
+      "means_hex": [
+        "0x0.0p+0",
+        "0x1.af4d08253fd19p+12"
+      ]
+    },
+    {
+      "seed": 4626,
+      "k": 7,
+      "actions": [
+        0,
+        1119
+      ],
+      "means_hex": [
+        "0x0.0p+0",
+        "0x1.77d722846b474p+12"
+      ]
+    },
+    {
+      "seed": 4627,
+      "k": 9,
+      "actions": [
+        1756,
+        1759
+      ],
+      "means_hex": [
+        "0x1.53b23d49ba7f5p+14",
+        "0x1.87dad51d97ea3p+14"
+      ]
+    },
+    {
+      "seed": 4628,
+      "k": 10,
+      "actions": [
+        1756,
+        1759
+      ],
+      "means_hex": [
+        "0x1.6649c696f62c0p+14",
+        "0x1.942d7a6256660p+14"
+      ]
+    },
+    {
+      "seed": 4629,
+      "k": 7,
+      "actions": [
+        0,
+        976
+      ],
+      "means_hex": [
+        "0x0.0p+0",
+        "0x1.d83e0bd54864fp+12"
+      ]
+    },
+    {
+      "seed": 4630,
+      "k": 7,
+      "actions": [
+        0,
+        963
+      ],
+      "means_hex": [
+        "0x0.0p+0",
+        "0x1.cf8b6a6811cbfp+12"
+      ]
+    }
+  ]
+}
