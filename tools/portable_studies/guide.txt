@@ -1,0 +1,26 @@
+RETAIL DECISION LAB    /    {{EDITION}}
+{{NOTICE}}
+
+Mở trên máy
+Giải nén toàn bộ vào một thư mục có quyền đọc. Mở index.html ở cấp ngoài cùng trong trình duyệt mới có JavaScript. Đừng mở từ cửa sổ xem trước của tệp nén. Không cần máy chủ hay kết nối mạng. Từng trang cung cấp các dữ liệu mà nó dùng để tính và hiển thị. Không có trình cài đặt hoặc báo cáo Office trong gói.
+
+Cách quay lại
+Các chuyên đề có nút Mục lục chuyên đề ở đầu trang. Riêng bộ học v2.7.0 nằm trong course/. Từ một bài thuộc bộ học, dùng liên kết ở đầu bài để trở về từng cấp rồi chọn Mục lục chuyên đề. Hãy tải bài làm hoặc bảng cần giữ trước khi rời trang. Trạng thái lựa chọn có thể mất khi đóng trang hoặc tải lại. Trình duyệt có thể hỏi nơi lưu CSV, JSON hay bài làm.
+
+Gợi ý cho một buổi tự học
+• Mở P13, kỳ 1, đường cầu Giảm rồi bật tăng, lịch A. Đối chiếu 57 bó giao trên 77 bó yêu cầu tại máy 65 với 11.453 trên 11.683 bó của toàn mạng. Lọc máy dưới 90% để tìm bốn máy còn lại. Xem ngày bị thiếu, rồi đọc cận ở từng mốc. Cận nhìn trước dùng cả nhu cầu tương lai nên chỉ để chẩn đoán sau kỳ.
+• Mở P07 Đổi người giữa ca. So hai ca có cùng lịch chốt trước khi xem biến động cùng vùng. Thử cộng phí mỗi hẹn bất lợi và giải thích vì sao điểm sau chấm gốc vẫn giữ nguyên trong tệp tải.
+• Sang P07 Định giá một lần lỡ hẹn. Đặt phí, viết lý do chọn lịch rồi chốt để xem kết quả. Nội dung trả lời nằm ngay trong tệp, vì vậy đây là tự học, không phải thi kín.
+• Ở P09, đặt cùng trọng số cho năm tình huống. Tìm điểm hòa giữa hai lịch và kiểm tra lại một ngày cụ thể.
+• Mở P04. Đối chiếu phí dự phòng với mức thiếu ở đuôi phân phối và xem xét riêng hai điều kiện về rủi ro và điểm kinh tế.
+{{SCALE}}
+
+Đọc phạm vi mẫu
+Mỗi bài là một mô phỏng riêng. Không cộng tiền hay số quan sát giữa các bài. Thay phí và trọng số sẽ tính lại phép so sánh trên dữ liệu đã lưu. Phần chuyên đề không gọi bộ giải để tạo lịch mới. Một số bài tự luyện của bộ nền chạy thuật toán nhỏ bằng JavaScript trên máy.
+
+P13 gồm 32 kỳ phát triển dùng chung cho ba đường cầu, 23 chính sách mỗi đường. Bốn kỳ đầu từng được dùng để điều chỉnh thiết kế. Ở P07, trang điều phối có 12 ca ví dụ và trang chi phí hẹn dùng 30 hạt phát triển. Các tình huống chung hạt không phải các lần thử độc lập. {{TRIAL}} P09 dùng lại 20 ngày phát triển qua năm tình huống. P04 tách 10 danh mục diễn tập khỏi bảng gộp 1.000 danh mục xác nhận. Không suy từ dữ liệu mô phỏng sang hiệu quả tài chính thực tế.
+
+Đối chiếu bản sao
+SHA256SUMS.txt ở cấp ngoài ghi dấu của mọi tệp còn lại. Hai bảng dấu trong course/ và course/catalog/ dùng đường dẫn tương đối với từng thư mục. Tại trang chủ của bộ nền có thêm một đường về mục lục. Vì vậy dấu của trang đó và bảng dấu của course/ khác bản v2.7.0 phát riêng. Nội dung học của bộ nền giữ nguyên. Các lệnh Python và đường dẫn nghiên cứu trong bài dùng với bản mã nguồn riêng.
+
+Nếu gặp lỗi, hãy kiểm tra đã giải nén đủ và đang mở đúng index.html, rồi đối chiếu SHA-256 của tệp ZIP với dấu nhận từ nguồn phát hành tin cậy. Tệp dấu đi kèm giúp phát hiện lỗi sao chép. Một mình nó không chứng minh tác giả.

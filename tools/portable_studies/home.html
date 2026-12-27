@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="{{POLICY}}">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Thực hành quyết định ngân hàng từ các lịch và số liệu mô phỏng có sẵn. Dùng trực tiếp trên máy, không cần kết nối mạng.">
+<title>Chuyên đề thực hành · Retail Decision Lab · Ngoại tuyến</title>
+<link rel="icon" href="{{MARK}}">
+<style>
+:root{color-scheme:light;--deep:#0a3440;--ink:#102f3d;--muted:#48616a;--teal:#056957;--line:#ceddd8;--paper:#f5f8f6;--peach:#ffd28d}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);font:1rem/1.56 system-ui,"Segoe UI",sans-serif;color:var(--ink);overflow-wrap:anywhere}
+.wrap{width:min(1144px,92%);margin-inline:auto}
+.row,nav,.brand,.tags,.line,.read{display:flex;align-items:center;flex-wrap:wrap;gap:10px 20px}
+.row,.line,.read{justify-content:space-between}
+a{color:var(--teal);text-decoration-thickness:.09em;text-underline-offset:.22em}
+:focus-visible{outline:3px solid #cc4b1b;outline-offset:4px;border-radius:3px}
+.skip{position:absolute;top:-10rem;left:5%;z-index:4;background:white;padding:10px 16px}
+.skip:focus{top:8px}
+header{padding:16px 0;background:white;border-bottom:1px solid var(--line)}
+.brand{gap:10px;font-size:1.09rem;font-weight:710;letter-spacing:-.02em}
+.brand span{font-size:.76rem;font-weight:620;letter-spacing:.07em;text-transform:uppercase;color:var(--teal);padding-left:10px;border-left:1px solid #b2ccc5}
+nav a{font-size:.925rem;text-decoration:none;font-weight:630;padding-block:5px}
+nav a:hover,.read a:hover,footer a:hover{text-decoration:underline}
+h1,h2,h3,p{margin:0}
+h1,h2,h3{line-height:1.19;letter-spacing:-.03em;text-wrap:balance}
+h1{font-size:clamp(2.25rem,4vw,3.35rem);max-width:18ch}
+h2{font-size:clamp(1.5rem,2.8vw,2rem)}
+h3{font-size:1.3rem}
+.label{font-size:.78rem;letter-spacing:.105em;text-transform:uppercase;font-weight:740;color:var(--teal)}
+.hero{display:grid;grid-template-columns:1fr .96fr;gap:clamp(24px,5vw,80px);align-items:center;padding:clamp(26px,4.3vw,60px) 0 24px}
+.intro .label{margin-bottom:12px}
+.lead{font-size:1.06rem;color:var(--muted);max-width:51ch;margin:18px 0}
+.primary{background:var(--teal);padding:11px 16px;display:inline-block;border-radius:6px;font-weight:680;color:white;text-decoration:none}
+.primary:hover{background:var(--deep)}
+.micro{font-size:.9rem;color:var(--muted);margin-top:12px}
+.example{color:white;text-decoration:none;display:block;border-radius:15px;background:#0c3944;padding:clamp(21px,2.9vw,34px);font-variant-numeric:tabular-nums}
+.example:hover{background:#124853}
+.example h2{margin:10px 0 18px;font-size:clamp(1.4rem,2.4vw,1.72rem)}
+.example .label{color:#9cead0}
+.example .line{font-size:.98rem;gap:6px}
+.line strong{font-size:1.16rem}
+.metric{height:9px;border-radius:3px;background:#40616b;overflow:hidden;margin:4px 0 14px}
+.metric i{display:block;background:#80ddbd;height:100%;width:98.031%}
+.metric .machine{width:74.026%;background:var(--peach)}
+.example small{color:#d7e7e6;font-size:.88rem}
+.action{display:block;color:#b2f3de;font-weight:690;margin-top:15px}
+.example:hover .action,.tile:hover .open{text-decoration:underline;text-underline-offset:4px}
+.disclosure{color:var(--muted);font-size:.91rem;padding:3px 0 23px;border-bottom:1px solid var(--line)}
+section{scroll-margin-top:14px}
+#topics{padding:26px 0 32px}
+#topics .row{align-items:baseline;margin-bottom:18px}
+#topics .row p{color:var(--muted);font-size:.94rem}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.tile{background:#fff;text-decoration:none;color:var(--ink);border-top:3px solid var(--teal);border-radius:5px 5px 11px 11px;display:flex;flex-direction:column;padding:21px 22px 18px;box-shadow:0 1px 3px #10334017}
+.tile:hover{border-color:#c55f2f;box-shadow:0 3px 12px #10334023}
+.tags{font-size:.8rem;font-weight:640;gap:6px 12px;color:var(--muted);margin-bottom:12px}
+.tags b{font-variant-numeric:tabular-nums;color:var(--teal);font-size:.9rem}
+.tile p{font-size:.96rem;color:var(--muted);margin:11px 0 18px}
+.open{color:var(--teal);margin-top:auto;font-weight:670;font-size:.92rem}
+.notes{border-top:1px solid var(--line);padding:25px 0}
+.read{gap:1rem 2rem;align-items:flex-start}
+.read h2{font-size:1.45rem}
+.read p{color:var(--muted);margin-top:7px;max-width:67ch}
+.read ul{margin:0;padding-left:1.15em}
+.read li+li{margin-top:6px}
+footer{font-size:.89rem;color:var(--muted);padding:16px 0 24px;border-top:1px solid var(--line)}
+@media(max-width:930px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.hero{gap:23px}.example .line{flex-direction:column;align-items:flex-start}}
+@media(max-width:760px){.hero,.grid{grid-template-columns:1fr}.wrap{width:min(92%,580px)}h1{max-width:none}.tile{padding:17px 19px}.example .line{flex-direction:row;align-items:center}nav{gap:8px 16px}}
+@media(max-width:410px){.brand span{font-size:.68rem}.brand{gap:7px;font-size:1rem}.example{padding:18px}.line strong{font-size:1rem}}
+@media print{body{background:white}nav,.skip{display:none}.hero,.grid{display:block}.example,.tile{color:var(--ink);break-inside:avoid;background:white;border:1px solid #888;margin-top:14px}.example .label,.example small,.action,.primary{color:var(--ink)}.metric{display:none}}
+</style>
+</head>
+<body>
+<a class="skip" href="#topics">Đến danh sách chuyên đề</a>
+<header><div class="wrap row">
+  <div class="brand"><img src="{{MARK}}" alt="" width="33" height="33">Retail Decision Lab <span>Ngoại tuyến</span></div>
+  <nav aria-label="Điều hướng"><a href="#topics">Chuyên đề</a><a href="course/index.html">Bộ học v2.7</a><a href="#guide">Cách dùng</a></nav>
+</div></header>
+<main class="wrap">
+  <div class="hero">
+    <div class="intro">
+      <p class="label">Thực hành quyết định ngân hàng</p>
+      <h1>Khi nào nên đổi một lịch đã chốt?</h1>
+      <p class="lead">Chọn một tình huống, so hai phương án và tìm nơi kết quả bình quân che khuất một khoản thiếu hoặc một lần lỡ hẹn.</p>
+      <a class="primary" href="course/catalog/index.html#projects">Khám phá 16 đề tài →</a>
+      <p class="micro">Đã có ví dụ trên máy. Bạn có thể đổi giả định và đọc lại lịch, không cần cài đặt hay kết nối mạng.</p>
+    </div>
+    <a class="example" href="refill/index.html">
+      <span class="label">P13 &nbsp; / &nbsp; Kỳ 1 · Giảm rồi bật tăng</span>
+      <h2>Toàn mạng đạt 98%. Máy 65 thì sao?</h2>
+      <div class="line"><span>180 máy · 11.453 / 11.683 bó</span><strong>98,031%</strong></div>
+      <div class="metric" aria-hidden="true"><i></i></div>
+      <div class="line"><span>Máy 65 · 57 / 77 bó</span><strong>74,026%</strong></div>
+      <div class="metric" aria-hidden="true"><i class="machine"></i></div>
+      <small>Lịch A · Tỷ lệ số bó đã giao trên số bó yêu cầu trong 14 ngày. Cả hai thanh dùng cùng thang 0–100%.</small>
+      <span class="action">Xem ngày máy 65 thiếu tiền →</span>
+    </a>
+  </div>
+  <p class="disclosure">{{NOTICE}}</p>
+  <section id="topics" aria-labelledby="title">
+    <div class="row"><h2 id="title">{{COUNT}} chuyên đề thực hành</h2><p>Đọc phạm vi mẫu trước khi so sánh.</p></div>
+    <div class="grid">
+      <a class="tile" href="refill/index.html">
+        <div class="tags"><b>P13</b> 32 kỳ phát triển</div>
+        <h3>Điều phối tiếp quỹ ATM</h3>
+        <p>So 23 lịch dưới ba đường cầu. Lọc các máy dưới 90% rồi xem ngày nào máy có nhu cầu vượt số tiền còn sẵn.</p>
+        <span class="open">Mở bản đồ 180 máy →</span>
+      </a>
+      <a class="tile" href="shift/index.html">
+        <div class="tags"><b>P07</b> 12 ca mẫu</div>
+        <h3>Đổi người giữa ca</h3>
+        <p>Một nhân viên xin nghỉ. Giữ nguyên các việc đã bắt đầu, rồi xem bốn lịch phân công phần còn lại cho ai.</p>
+        <span class="open">Đọc lịch theo phút →</span>
+      </a>
+      <a class="tile" href="appointments/index.html">
+        <div class="tags"><b>P07</b> 30 hạt phát triển</div>
+        <h3>Định giá một lần lỡ hẹn</h3>
+        <p>Đặt mức phí, chốt một lịch rồi mới xem kết quả. {{TRIAL}}</p>
+        <span class="open">Thử giữ hẹn →</span>
+      </a>
+      <a class="tile" href="roster/index.html">
+        <div class="tags"><b>P09</b> 20 ngày phát triển</div>
+        <h3>Chia người vào ca sớm</h3>
+        <p>Thay trọng số cho tình huống hồ sơ đến sớm hai giờ. Tìm lúc hai lịch có cùng số hồ sơ đúng hạn bình quân.</p>
+        <span class="open">Tìm điểm hòa →</span>
+      </a>
+      <a class="tile" href="reserve/index.html">
+        <div class="tags"><b>P04</b> Diễn tập và xác nhận</div>
+        <h3>Chừa vốn dự phòng</h3>
+        <p>So phí giữ vốn với thiệt hại khi thiếu. Tách 10 danh mục diễn tập khỏi kết quả tổng hợp của 1.000 danh mục xác nhận.</p>
+        <span class="open">Kiểm tra hai điều kiện →</span>
+      </a>
+      {{SCALE}}
+    </div>
+  </section>
+  <section class="notes read" id="guide" aria-labelledby="guide-title">
+    <div>
+      <h2 id="guide-title">Đọc kết quả đúng phạm vi</h2>
+      <p>Các chuyên đề phát lại dữ liệu có sẵn. Khi bạn đổi phí hay trọng số, trình duyệt tính lại phép so sánh trên cùng các lịch. Để giải bài toán mới, cần dùng bản mã nguồn riêng.</p>
+      <p>Muốn tự luyện, hãy mở bộ học v2.7.0. Từ đó chọn một đề, ghi dự đoán rồi so với kết quả đã lưu. Nút “Mục lục chuyên đề” đưa bạn trở về đây.</p>
+    </div>
+    <ul>
+      <li><a href="course/index.html">Bốn phần của bộ học v2.7.0</a></li>
+      <li><a href="course/practice/index.html">Tự luyện với 12 bài phản biện</a></li>
+      <li><a href="HUONG-DAN.txt">Hướng dẫn và phạm vi dữ liệu</a></li>
+      <li><a href="SHA256SUMS.txt">Dấu SHA-256 từng tệp</a></li>
+    </ul>
+  </section>
+  <noscript>Hãy bật JavaScript để tương tác sau khi mở một chuyên đề.</noscript>
+</main>
+<footer class="wrap row"><span>Retail Decision Lab · {{EDITION}} · Nền v2.7.0</span><a href="#topics">Về danh sách ↑</a></footer>
+</body>
+</html>
