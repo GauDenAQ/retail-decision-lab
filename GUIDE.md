@@ -2,9 +2,19 @@
 
 [![Validation](https://github.com/GauDenAQ/retail-decision-lab/actions/workflows/validation.yml/badge.svg)](https://github.com/GauDenAQ/retail-decision-lab/actions/workflows/validation.yml)
 
-**[Lập lại lịch P01](https://gaudenaq.github.io/retail-decision-lab/scheduling/) · [Giữ chân khách hàng](https://gaudenaq.github.io/retail-decision-lab/impact/) · [Điều phối lại](https://gaudenaq.github.io/retail-decision-lab/desk/) · [Mở Decision Studio](https://gaudenaq.github.io/retail-decision-lab/studio/) · [Thử độ bền](https://gaudenaq.github.io/retail-decision-lab/adaptive/) · [Tự xếp lịch](https://gaudenaq.github.io/retail-decision-lab/studio/sandbox/) · [16 bài toán](https://gaudenaq.github.io/retail-decision-lab/#results) · [Tải bản phát hành](https://github.com/GauDenAQ/retail-decision-lab/releases)**
+**[Khi giả định thay đổi](https://gaudenaq.github.io/retail-decision-lab/stress/) · [Lập lại lịch P01](https://gaudenaq.github.io/retail-decision-lab/scheduling/) · [Giữ chân khách hàng](https://gaudenaq.github.io/retail-decision-lab/impact/) · [Điều phối lại](https://gaudenaq.github.io/retail-decision-lab/desk/) · [Mở Decision Studio](https://gaudenaq.github.io/retail-decision-lab/studio/) · [Thử độ bền](https://gaudenaq.github.io/retail-decision-lab/adaptive/) · [Tự xếp lịch](https://gaudenaq.github.io/retail-decision-lab/studio/sandbox/) · [16 bài toán](https://gaudenaq.github.io/retail-decision-lab/#results) · [Tải bản phát hành](https://github.com/GauDenAQ/retail-decision-lab/releases)**
 
 **Mô phỏng độc lập • dữ liệu giả lập • chưa được VietinBank xác nhận**
+
+## Khi giả định thay đổi
+
+Mở [ba phép thử độ nhạy](https://gaudenaq.github.io/retail-decision-lab/stress/). Ghi lựa chọn của bạn trước khi đổi tình huống.
+
+1. **Gói dịch vụ P02**. Cùng 70% khách cân nhắc gói và giữ xác suất trả phí trong từng phân khúc, liệu lãi có luôn dương? Ở hạt 4620, chỉ đổi thành phần của nhóm vắng mặt đã chuyển lãi mô phỏng từ +4.793,99 xuống −322,09 nghìn đồng trên 1.000 hồ sơ trong 12 tháng.
+2. **Tái tục P03**. Với mức thưởng 20 điểm cơ bản, lịch theo ngày có lợi thế +2.416,15 nghìn đồng mỗi danh mục so với lịch gộp ở kịch bản cơ sở. Chuyển sang **Cần vốn từ ngày 31** để thấy hiệu đổi thành −816,36 nghìn đồng. Hãy kiểm xem hai lịch có còn hơn giữ nguyên hay không.
+3. **Tiếp quỹ P13**. Chọn **Cầu còn 40%** và ngưỡng 98%. Trong 150 kỳ đánh giá, lịch đơn giản hụt ngưỡng ở 39 kỳ. Premium đạt cả 150 nhưng chi thêm bình quân 1.320,67 nghìn đồng mỗi kỳ cho cả mạng, chưa tính phạt cuối kỳ. Đổi về cầu gốc để tìm lịch đủ bằng chứng. Còn bao nhiêu lịch?
+
+P02 và P03 dùng dữ liệu phát triển. P13 có 150 kỳ đánh giá riêng cho từng tình huống. Các kịch bản dùng chung hạt trong mỗi nghiên cứu. Đọc [giả định và khoảng ước lượng](quality/stress_release/README.md), [kiểm tra các con số](quality/stress_claims/README.md) hoặc tải [Word](reports/stress/word/Stress_Review.docx) và [PowerPoint](reports/stress/slides/Stress_Brief.pptx).
 
 ## Lập lại lịch khi ngân sách bị cắt
 

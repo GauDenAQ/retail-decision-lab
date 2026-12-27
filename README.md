@@ -2,7 +2,7 @@
 
 [![Validation](https://github.com/GauDenAQ/retail-decision-lab/actions/workflows/validation.yml/badge.svg)](https://github.com/GauDenAQ/retail-decision-lab/actions/workflows/validation.yml)
 
-**[Mở phòng thực hành](https://gaudenaq.github.io/retail-decision-lab/) · [Lập lại lịch P01](https://gaudenaq.github.io/retail-decision-lab/scheduling/) · [Tra cứu 16 dự án](https://gaudenaq.github.io/retail-decision-lab/#projects) · [Tải dữ liệu](https://github.com/GauDenAQ/retail-decision-lab/releases/download/v2.4.0/portfolio-100.zip) · [Đọc sổ tay](GUIDE.md) · [English](#english)**
+**[Mở phòng thực hành](https://gaudenaq.github.io/retail-decision-lab/) · [Đổi giả định](https://gaudenaq.github.io/retail-decision-lab/stress/) · [Lập lại lịch P01](https://gaudenaq.github.io/retail-decision-lab/scheduling/) · [Tra cứu 16 dự án](https://gaudenaq.github.io/retail-decision-lab/#projects) · [Tải dữ liệu](https://github.com/GauDenAQ/retail-decision-lab/releases/download/v2.4.0/portfolio-100.zip) · [Đọc sổ tay](GUIDE.md) · [English](#english)**
 
 Mở [P13](https://gaudenaq.github.io/retail-decision-lab/#evidence/P13/9001/baseline) và đổi lịch định kỳ sang lịch nạp có dự phòng. Cùng 180 máy ATM, cùng nhu cầu, cùng phương án đề xuất. Vì sao từ thắng cả năm lượt lại thành thua cả năm?
 
@@ -28,10 +28,11 @@ python studio.py serve --port 0
 
 Bản kiểm thử dùng Python 3.10. Nhấn Ctrl+C để dừng. [Sổ tay](GUIDE.md) có lệnh chạy không cần kích hoạt môi trường, cách dùng từng ứng dụng và các gói ngoại tuyến.
 
-## Bốn quyết định có thể thử ngay
+## Các quyết định có thể thử ngay
 
 | Tình huống | Thao tác | Kết quả để kiểm |
 |---|---|---|
+| [Đổi giả định](https://gaudenaq.github.io/retail-decision-lab/stress/#P03) | Đổi từ Cơ sở sang Cần vốn từ ngày 31 | Lợi thế của lịch tái tục theo ngày từ +2.416,15 thành −816,36 nghìn đồng mỗi danh mục. [Xem ba bài](quality/stress_release/README.md) |
 | [Lập lại lịch](https://gaudenaq.github.io/retail-decision-lab/scheduling/) | Chọn Đổi một lấy hai và giảm quỹ xuống 99% | Hai đề xuất cần 101 triệu đồng, vượt quỹ mới 1,01 triệu. [Giải lại trên máy](scheduling_app/web/README.md) |
 | [Giữ chân](https://gaudenaq.github.io/retail-decision-lab/impact/) | Chọn 8801, mô hình T, ghim rồi tăng quỹ 4.000 đồng | Dự báo tăng 1.621 đồng nhưng kỳ vọng theo mô phỏng giảm 11.417 đồng. [Cách chấm](quality/impact_frontier/README.md) |
 | [Điều phối](https://gaudenaq.github.io/retail-decision-lab/desk/) | Chọn 3701 và Kết hợp | 60 mã vào danh sách chặn. 16 việc đã xếp phải hủy. [Ai thực sự còn quyền liên hệ?](desk/README.md) |
@@ -78,6 +79,7 @@ python -m publication.portal
 | Decision Studio | [Word](reports/studio/Decision_Studio.docx) | [PowerPoint](reports/studio/Decision_Studio.pptx) | [1.200 lượt](evidence/REPORT.md) |
 | Độ bền khi dự báo sai | [Word](reports/adaptive/word/Adaptive_Review.docx) | [PowerPoint](reports/adaptive/slides/Adaptive_Brief.pptx) | [1.500 lượt](adaptive/REPORT.md) |
 | Điều phối lại | [Word](reports/dispatch/word/Dispatch_Review.docx) | [PowerPoint](reports/dispatch/slides/Dispatch_Brief.pptx) | [400 tình huống](dispatch/evidence/REPORT.md) |
+| Khi giả định thay đổi | [Word](reports/stress/word/Stress_Review.docx) | [PowerPoint](reports/stress/slides/Stress_Brief.pptx) | [Gói dịch vụ, tái tục và tiếp quỹ](quality/stress_claims/README.md) |
 | Lập lại lịch P01 | [Word](reports/scheduling/word/Scheduling_Review.docx) | [PowerPoint](reports/scheduling/slides/Scheduling_Brief.pptx) | [30 đề chiến dịch và 33 đề dựng tay](research/scheduling/INDEX.md) |
 | Giữ chân khách hàng | [Word](reports/impact/word/Impact_Review.docx) | [PowerPoint](reports/impact/slides/Impact_Brief.pptx) | [100 danh mục mới](research/uplift/README.md) |
 

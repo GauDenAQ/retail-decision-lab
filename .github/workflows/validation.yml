@@ -29,6 +29,22 @@ jobs:
           cache: pip
           cache-dependency-path: requirements.lock
       - run: python -m pip install -r requirements.lock
+      - name: Verify P02 and P03 numerical differences against the registered evidence
+        if: matrix.suite == 'quality'
+        shell: python
+        run: |
+          import sys, json, numpy
+          from threadpoolctl import threadpool_info, threadpool_limits
+          sys.path.insert(0, ".")
+          from quality.menu_review.review import check
+          from quality.funding_review.equivalence import verify
+          print(numpy.__version__, [(m.get("architecture"), m.get("version")) for m in threadpool_info()])
+          with threadpool_limits(limits=1):
+              d = {}
+              r = check(diagnostics=d)
+              print("P02", json.dumps(d), r["comparisons"]["primary"])
+              p = verify()
+              print("P03", json.dumps({k: p[k] for k in ("platform", "native_check_all", "drifts", "plans_checked")}))
       - run: python -m pytest -q ${{ matrix.suite }}
   verify:
     strategy:
@@ -67,6 +83,9 @@ jobs:
       - run: python -m quality.uplift_confirmation.forecasts
       - run: python -m quality.uplift_confirmation.diagnose
       - run: python -m quality.uplift_confirmation.review --check
+      - run: python -B -X utf8 -m quality.stress_release check
+      - run: python -B -X utf8 -m quality.stress_claims --check
+      - run: node --check docs/stress/app.js
       - run: python -m schedule_web.publish
       - run: python -B -S -X utf8 -m quality.scheduling_claims --check
       - run: python -B -S -X utf8 -m quality.scheduling_cli_review --check

@@ -11,7 +11,7 @@ PREVIOUS = "9b6398ec0c05f7feada34113e3d2bc3b60a81819884f3e2860f833e6ba447a31"
 # Hash UTF-8 file contents after normalizing CRLF. See README before changing this set.
 LOCK = {
     "docs/index.html": "c4f3a82deddc9efb31af608368dbab3d066d686d34968652862fd6c8a01d3a09",
-    "docs/app.js": "67616287a29117fe7b5e3c2c9748966dfa92526e577c8428da87b64f4ab52744",
+    "docs/app.js": "4f0b1efead735b8d26bde3db4e36258574a5eb651f804e8848933fbdbb89841b",
     "docs/style.css": "7d7729e4af10dbd1498ac89135e4d42d3bd4889c1e8952ec5fd63f7c6b0aa5fa",
     "docs/catalog.json": "3142d8046d8f738d1cdddaf9343077d7f8a1e6b9f665aa0f8997b1970860f720",
     "publication/evidence/index.json": "7321935648a9fb7c985d43b4be5b488f517afedba021b752ff20daf7a025f4a5",
@@ -35,6 +35,28 @@ def read(docs):
         f = base.parent / name
         need(f.is_file() and f.resolve() == f and not f.is_symlink(), f"Missing or redirected {name}")
         data = f.read_bytes().replace(b"\r\n", b"\n")
+        # A later edition groups the new online workspaces and their papers.
+        # Only the exact reviewed navigation block can be projected out.
+        if name == "docs/style.css":
+            layout = b"""@media(min-width:1051px) {
+  .pd-shelves:has(> a:nth-child(6):last-child),
+  .pd-shelves:has(> a:nth-child(9):last-child) { grid-template-columns:repeat(3,minmax(0,1fr)) }
+}
+"""
+            if layout in data:
+                need(data.count(layout) == 1, "Unexpected source " + name)
+                data = data.replace(layout, b"")
+        if name == "docs/app.js" and b"  // EXTENDED STUDIES" in data:
+            begin = b"  // EXTENDED STUDIES\n"
+            end = b"  // END EXTENDED STUDIES\n"
+            need(data.count(begin) == data.count(end) == 1, "Unexpected source " + name)
+            start, stop = data.find(begin), data.find(end) + len(end)
+            panel = data[start:stop]
+            pin = "4b38d10ae97de5a1909fc7ecb17c87e61274f77e387a6531703227fbbb8ead1d"
+            need(sha256(panel).hexdigest() == pin, "Unexpected source " + name)
+            live = b"""${safeStudio(path)+path}${path==='scheduling/' && local && workspaces.includes('scheduling') ? '?local=1' : ''}"""
+            need(data.count(live) == 1, "Unexpected source " + name)
+            data = (data[:start] + data[stop:]).replace(live, b"${safeStudio(path)+path}")
         # The portable edition was released before local rescheduling.
         # Project out one exact navigation change. Older hashes still apply.
         if name == "docs/app.js":

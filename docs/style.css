@@ -160,6 +160,10 @@ summary{cursor:pointer;font-weight:600;color:var(--green)}
 .pd-numbers strong { color:var(--ink); font-weight:650; font-size:34px; letter-spacing:-.04em }
 .pd-intro { align-items:flex-end; margin:52px 0 22px }
 .pd-intro p { width:46%; color:var(--sub); font-size:15px }
+@media(min-width:1051px) {
+  .pd-shelves:has(> a:nth-child(6):last-child),
+  .pd-shelves:has(> a:nth-child(9):last-child) { grid-template-columns:repeat(3,minmax(0,1fr)) }
+}
 .pd-shelves { gap:14px }
 .pd-shelves a { display:flex; flex-direction:column; background:white; border:1px solid var(--edge); padding:23px; border-radius:var(--r); color:var(--ink) }
 .pd-shelves a:hover { border-color:var(--green); box-shadow:0 3px 16px #183d350b; text-decoration:none }

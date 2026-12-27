@@ -1,0 +1,1284 @@
+{
+  "inputs_sha256_lf": {
+    "fixed": "9de80511203a66959fabb98d1462040dbf26b126d961d7ae505129f3c789fdea",
+    "full": "b827f881321966ad0d88778dd871e56c64aa3377ed059da88b048d54761156a3"
+  },
+  "mean_shortage_k_days": {
+    "bucket": 109444571.09228593,
+    "bucket20": 126200662.92708784,
+    "dated": 151303919.64694098,
+    "dated20": 132696446.17060973
+  },
+  "notice": "Mô phỏng độc lập • dữ liệu giả lập • chưa được VietinBank xác nhận",
+  "paired": {
+    "fixed": {
+      "break_even_bp": 1357.64128321,
+      "effect_k": {
+        "0": {
+          "ci95": [
+            1362.09165918,
+            3470.20614804
+          ],
+          "losses": 2,
+          "maximum": 10153.84298985,
+          "mean": 2416.14890361,
+          "median": 1796.86902591,
+          "minimum": -769.98930827,
+          "n": 30,
+          "p10": 66.96015119,
+          "sd": 2822.81714377,
+          "ties": 1,
+          "wins": 27
+        },
+        "100": {
+          "ci95": [
+            1111.76492517,
+            3364.59955363
+          ],
+          "losses": 4,
+          "maximum": 11130.13089816,
+          "mean": 2238.1822394,
+          "median": 1614.03972822,
+          "minimum": -1466.6032634,
+          "n": 30,
+          "p10": -556.5644102,
+          "sd": 3016.60096969,
+          "ties": 1,
+          "wins": 25
+        },
+        "25": {
+          "ci95": [
+            1307.48228277,
+            3435.83219234
+          ],
+          "losses": 4,
+          "maximum": 10397.91496693,
+          "mean": 2371.65723755,
+          "median": 1809.4097337,
+          "minimum": -738.64710122,
+          "n": 30,
+          "p10": -82.74465874,
+          "sd": 2849.91286974,
+          "ties": 1,
+          "wins": 25
+        },
+        "250": {
+          "ci95": [
+            605.30832066,
+            3337.15616552
+          ],
+          "losses": 7,
+          "maximum": 12594.56276062,
+          "mean": 1971.23224309,
+          "median": 1175.54946214,
+          "minimum": -4160.23268047,
+          "n": 30,
+          "p10": -1509.80363468,
+          "sd": 3658.01144644,
+          "ties": 1,
+          "wins": 22
+        },
+        "500": {
+          "ci95": [
+            -428.5084964,
+            3481.13966155
+          ],
+          "losses": 9,
+          "maximum": 15035.2825314,
+          "mean": 1526.31558258,
+          "median": 1066.45920882,
+          "minimum": -9030.0088542,
+          "n": 30,
+          "p10": -4034.35080991,
+          "sd": 5235.11503037,
+          "ties": 1,
+          "wins": 20
+        }
+      },
+      "marginal_k_per_bp": -1.77966664,
+      "omitted_one_no_root": 0,
+      "omitted_one_range_bp": [
+        975.30764219,
+        2293.86255998
+      ],
+      "short_k_days": {
+        "ci95": [
+          -4817462.40944232,
+          17809028.89648609
+        ],
+        "losses": 12,
+        "maximum": 83331457.75694291,
+        "mean": 6495783.24352189,
+        "median": 755115.19568887,
+        "minimum": -63787451.89374059,
+        "n": 30,
+        "p10": -15095220.73425497,
+        "sd": 30297428.2939896,
+        "ties": 1,
+        "wins": 17
+      }
+    },
+    "full": {
+      "break_even_bp": 237.14449928,
+      "effect_k": {
+        "0": {
+          "ci95": [
+            1783.10214588,
+            3656.19333525
+          ],
+          "losses": 4,
+          "maximum": 7556.02576956,
+          "mean": 2719.64774057,
+          "median": 3124.03805737,
+          "minimum": -5199.96004428,
+          "n": 30,
+          "p10": -466.49469772,
+          "sd": 2508.11516601,
+          "ties": 0,
+          "wins": 26
+        },
+        "100": {
+          "ci95": [
+            700.56011708,
+            2445.07242955
+          ],
+          "losses": 5,
+          "maximum": 6253.36905639,
+          "mean": 1572.81627332,
+          "median": 1375.36084137,
+          "minimum": -5252.01696099,
+          "n": 30,
+          "p10": -676.34244579,
+          "sd": 2335.94488781,
+          "ties": 0,
+          "wins": 25
+        },
+        "25": {
+          "ci95": [
+            1527.50217344,
+            3338.37757407
+          ],
+          "losses": 4,
+          "maximum": 7230.36159127,
+          "mean": 2432.93987375,
+          "median": 2760.26564786,
+          "minimum": -5212.97427346,
+          "n": 30,
+          "p10": -500.54778746,
+          "sd": 2424.80669487,
+          "ties": 0,
+          "wins": 26
+        },
+        "250": {
+          "ci95": [
+            -1220.26396215,
+            925.40210703
+          ],
+          "losses": 16,
+          "maximum": 6044.473169,
+          "mean": -147.43092756,
+          "median": -179.8445044,
+          "minimum": -5676.67705,
+          "n": 30,
+          "p10": -4008.78068008,
+          "sd": 2873.09963329,
+          "ties": 0,
+          "wins": 14
+        },
+        "500": {
+          "ci95": [
+            -4832.9497038,
+            -1196.06948758
+          ],
+          "losses": 21,
+          "maximum": 6533.33447,
+          "mean": -3014.50959569,
+          "median": -2934.30127223,
+          "minimum": -14127.16365716,
+          "n": 30,
+          "p10": -9174.11569106,
+          "sd": 4869.87204843,
+          "ties": 0,
+          "wins": 9
+        }
+      },
+      "marginal_k_per_bp": -11.46831467,
+      "omitted_one_no_root": 0,
+      "omitted_one_range_bp": [
+        219.74782311,
+        254.04112603
+      ],
+      "short_k_days": {
+        "ci95": [
+          27696969.87221846,
+          56021727.23709165
+        ],
+        "losses": 4,
+        "maximum": 123377104.46453631,
+        "mean": 41859348.55465505,
+        "median": 35784645.8281929,
+        "minimum": -7662321.87121289,
+        "n": 30,
+        "p10": -2706729.54060383,
+        "sd": 37927546.67985351,
+        "ties": 0,
+        "wins": 26
+      }
+    }
+  },
+  "phase": "exploratory development base",
+  "rows": [
+    {
+      "keep_k_days": 1625466833.6739998,
+      "methods": {
+        "bucket": {
+          "breach_rate": 1.0,
+          "days_short": 41.4921875,
+          "gap_k": 2367264.57526211,
+          "score_k": 45848.78577324,
+          "shortage_k_days": 46299009.63934763
+        },
+        "bucket20": {
+          "breach_rate": 1.0,
+          "days_short": 103.0390625,
+          "gap_k": 3526370.35946797,
+          "score_k": 41882.93747176,
+          "shortage_k_days": 149697955.6747222
+        },
+        "dated": {
+          "breach_rate": 1.0,
+          "days_short": 84.54296875,
+          "gap_k": 3527065.97663398,
+          "score_k": 50086.94521193,
+          "shortage_k_days": 168075722.7567234
+        },
+        "dated20": {
+          "breach_rate": 0.9921875,
+          "days_short": 63.03515625,
+          "gap_k": 2649560.56733633,
+          "score_k": 45251.24006221,
+          "shortage_k_days": 85910503.7809816
+        }
+      },
+      "notice": "Mô phỏng độc lập • dữ liệu giả lập • chưa được VietinBank xác nhận",
+      "seed": 4501
+    },
+    {
+      "keep_k_days": 1644617694.3269002,
+      "methods": {
+        "bucket": {
+          "breach_rate": 1.0,
+          "days_short": 145.21875,
+          "gap_k": 5040903.69626969,
+          "score_k": 16740.33226877,
+          "shortage_k_days": 315968457.311777
+        },
+        "bucket20": {
+          "breach_rate": 1.0,
+          "days_short": 120.18359375,
+          "gap_k": 4742125.97916188,
+          "score_k": 25297.98800691,
+          "shortage_k_days": 298648842.5942784
+        },
+        "dated": {
+          "breach_rate": 1.0,
+          "days_short": 135.86328125,
+          "gap_k": 5149751.6057975,
+          "score_k": 24296.35803833,
+          "shortage_k_days": 363515427.3426348
+        },
+        "dated20": {
+          "breach_rate": 1.0,
+          "days_short": 120.640625,
+          "gap_k": 4731843.73479344,
+          "score_k": 25430.97112895,
+          "shortage_k_days": 299147983.4661403
+        }
+      },
+      "notice": "Mô phỏng độc lập • dữ liệu giả lập • chưa được VietinBank xác nhận",
+      "seed": 4502
+    },
+    {
+      "keep_k_days": 1636827180.3444,
+      "methods": {
+        "bucket": {
+          "breach_rate": 0.95703125,
+          "days_short": 28.046875,
+          "gap_k": 2293207.41678406,
+          "score_k": 59314.38162149,
+          "shortage_k_days": 34399837.42231203
+        },
+        "bucket20": {
+          "breach_rate": 1.0,
+          "days_short": 66.3515625,
+          "gap_k": 2907676.39189523,
+          "score_k": 49459.67988302,
+          "shortage_k_days": 84543217.45234054
+        },
+        "dated": {
+          "breach_rate": 0.90625,
+          "days_short": 52.88671875,
+          "gap_k": 2558035.29930789,
+          "score_k": 62660.74410924,
+          "shortage_k_days": 84675437.35526146
+        },
+        "dated20": {
+          "breach_rate": 0.90234375,
+          "days_short": 41.296875,
+          "gap_k": 2125211.77113453,
+          "score_k": 59613.52287287,
+          "shortage_k_days": 48908708.79904936
+        }
+      },
+      "notice": "Mô phỏng độc lập • dữ liệu giả lập • chưa được VietinBank xác nhận",
+      "seed": 4503
+    },
+    {
+      "keep_k_days": 1623285533.9510996,
+      "methods": {
+        "bucket": {
+          "breach_rate": 0.921875,
+          "days_short": 40.0078125,
+          "gap_k": 1798604.37381555,
+          "score_k": 59924.00913435,
+          "shortage_k_days": 44116555.6795917
+        },
+        "bucket20": {
+          "breach_rate": 1.0,
+          "days_short": 43.7265625,
+          "gap_k": 2442601.25177133,
+          "score_k": 52672.39009412,
+          "shortage_k_days": 49392275.13031608
+        },
+        "dated": {
+          "breach_rate": 0.92578125,
+          "days_short": 56.06640625,
+          "gap_k": 2222534.18108328,
+          "score_k": 59429.51164411,
+          "shortage_k_days": 93761537.07156296
+        },
+        "dated20": {
+          "breach_rate": 0.9609375,
+          "days_short": 41.41796875,
+          "gap_k": 2000761.32117617,
+          "score_k": 53603.56603091,
+          "shortage_k_days": 45138509.62182654
+        }
+      },
+      "notice": "Mô phỏng độc lập • dữ liệu giả lập • chưa được VietinBank xác nhận",
+      "seed": 4504
+    },
+    {
+      "keep_k_days": 1489710431.8101997,
+      "methods": {
+        "bucket": {
+          "breach_rate": 1.0,
+          "days_short": 20.98828125,
+          "gap_k": 2662037.73699055,
+          "score_k": 58802.9510162,
+          "shortage_k_days": 24166825.27104874
+        },
+        "bucket20": {
+          "breach_rate": 1.0,
+          "days_short": 32.53515625,
+          "gap_k": 1997300.30893859,
+          "score_k": 56427.32537158,
+          "shortage_k_days": 24082416.27455357
+        },
+        "dated": {
+          "breach_rate": 0.96484375,
+          "days_short": 49.0546875,
+          "gap_k": 2219766.11129281,
+          "score_k": 62679.8773705,
+          "shortage_k_days": 61534003.00144864
+        },
+        "dated20": {
+          "breach_rate": 0.9453125,
+          "days_short": 26.76953125,
+          "gap_k": 1802889.28538562,
+          "score_k": 58713.68513801,
+          "shortage_k_days": 23742519.98583249
+        }
+      },
+      "notice": "Mô phỏng độc lập • dữ liệu giả lập • chưa được VietinBank xác nhận",
+      "seed": 4505
+    },
+    {
+      "keep_k_days": 1662220656.5909,
+      "methods": {
+        "bucket": {
+          "breach_rate": 1.0,
+          "days_short": 142.64453125,
+          "gap_k": 4310499.54897398,
+          "score_k": 18291.66282914,
+          "shortage_k_days": 297642063.5534924
+        },
+        "bucket20": {
+          "breach_rate": 1.0,
+          "days_short": 133.9609375,
+          "gap_k": 4360584.25203109,
+          "score_k": 19318.68917616,
+          "shortage_k_days": 271469803.4258722
+        },
+        "dated": {
+          "breach_rate": 1.0,
+          "days_short": 147.41015625,
+          "gap_k": 5196231.31157344,
+          "score_k": 21065.4723863,
+          "shortage_k_days": 421019168.01802874
+        },
+        "dated20": {
+          "breach_rate": 1.0,
+          "days_short": 124.84765625,
+          "gap_k": 3981930.8326982,
+          "score_k": 21074.81119881,
+          "shortage_k_days": 264432381.16091233
+        }
+      },
+      "notice": "Mô phỏng độc lập • dữ liệu giả lập • chưa được VietinBank xác nhận",
+      "seed": 4506
+    },
+    {
+      "keep_k_days": 1657268034.1503997,
+      "methods": {
+        "bucket": {
+          "breach_rate": 0.7734375,
+          "days_short": 11.4921875,
+          "gap_k": 1193839.6724482,
+          "score_k": 67653.23952712,
+          "shortage_k_days": 11087168.85115062
+        },
+        "bucket20": {
+          "breach_rate": 1.0,
+          "days_short": 40.63671875,
+          "gap_k": 1812893.05451672,
+          "score_k": 57873.89143361,
+          "shortage_k_days": 35389133.51562865
+        },
+        "dated": {
+          "breach_rate": 0.71875,
+          "days_short": 34.8125,
+          "gap_k": 1265691.08924359,
+          "score_k": 69852.82066073,
+          "shortage_k_days": 47033805.31858998
+        },
+        "dated20": {
+          "breach_rate": 0.9453125,
+          "days_short": 43.13671875,
+          "gap_k": 1871678.92024453,
+          "score_k": 66236.07652955,
+          "shortage_k_days": 48118320.99009052
+        }
+      },
+      "notice": "Mô phỏng độc lập • dữ liệu giả lập • chưa được VietinBank xác nhận",
+      "seed": 4507
+    },
+    {
+      "keep_k_days": 1625076995.8027995,
+      "methods": {
+        "bucket": {
+          "breach_rate": 0.578125,
+          "days_short": 1.78125,
+          "gap_k": 389972.58329047,
+          "score_k": 86650.34379299,
+          "shortage_k_days": 920648.64281977
+        },
+        "bucket20": {
+          "breach_rate": 0.6953125,
+          "days_short": 5.71484375,
+          "gap_k": 798501.16785008,
+          "score_k": 78890.80199308,
+          "shortage_k_days": 3504004.35447352
+        },
+        "dated": {
+          "breach_rate": 0.3203125,
+          "days_short": 3.66796875,
+          "gap_k": 294362.96885086,
+          "score_k": 81450.38374871,
+          "shortage_k_days": 2820726.10288165
+        },
+        "dated20": {
+          "breach_rate": 0.5703125,
+          "days_short": 3.83984375,
+          "gap_k": 539736.16275469,
+          "score_k": 82245.94111498,
+          "shortage_k_days": 2329754.37420118
+        }
+      },
+      "notice": "Mô phỏng độc lập • dữ liệu giả lập • chưa được VietinBank xác nhận",
+      "seed": 4508
+    },
+    {
+      "keep_k_days": 1539777404.2417998,
+      "methods": {
+        "bucket": {
+          "breach_rate": 1.0,
+          "days_short": 167.4375,
+          "gap_k": 5484024.68895797,
+          "score_k": 3997.77011149,
+          "shortage_k_days": 417201663.20350164
+        },
+        "bucket20": {
+          "breach_rate": 1.0,
+          "days_short": 152.03125,
+          "gap_k": 5543172.44832102,
+          "score_k": 11389.14625527,
+          "shortage_k_days": 377043013.2725258
+        },
+        "dated": {
+          "breach_rate": 1.0,
+          "days_short": 153.70703125,
+          "gap_k": 5422938.42726633,
+          "score_k": 8081.85202263,
+          "shortage_k_days": 414181649.0169436
+        },
+        "dated20": {
+          "breach_rate": 1.0,
+          "days_short": 166.52734375,
+          "gap_k": 5273185.02485672,
+          "score_k": 11718.29593658,
+          "shortage_k_days": 442587995.75452125
+        }
+      },
+      "notice": "Mô phỏng độc lập • dữ liệu giả lập • chưa được VietinBank xác nhận",
+      "seed": 4509
+    },
+    {
+      "keep_k_days": 1561278516.8667996,
+      "methods": {
+        "bucket": {
+          "breach_rate": 0.96875,
+          "days_short": 54.4765625,
+          "gap_k": 1910917.89838664,
+          "score_k": 39738.30463987,
+          "shortage_k_days": 58367968.38099459
+        },
+        "bucket20": {
+          "breach_rate": 1.0,
+          "days_short": 76.2421875,
+          "gap_k": 2875470.75956687,
+          "score_k": 41462.09578721,
+          "shortage_k_days": 97036492.97996324
+        },
+        "dated": {
+          "breach_rate": 0.984375,
+          "days_short": 74.4609375,
+          "gap_k": 2286179.97032523,
+          "score_k": 44666.96531769,
+          "shortage_k_days": 90636600.76956606
+        },
+        "dated20": {
+          "breach_rate": 1.0,
+          "days_short": 76.5,
+          "gap_k": 2861917.97242453,
+          "score_k": 41536.4959552,
+          "shortage_k_days": 97138542.45791957
+        }
+      },
+      "notice": "Mô phỏng độc lập • dữ liệu giả lập • chưa được VietinBank xác nhận",
+      "seed": 4510
+    },
+    {
+      "keep_k_days": 1571896075.7187996,
+      "methods": {
+        "bucket": {
+          "breach_rate": 1.0,
+          "days_short": 71.234375,
+          "gap_k": 3153165.67772828,
+          "score_k": 40441.5176405,
+          "shortage_k_days": 89407197.29654223
+        },
+        "bucket20": {
+          "breach_rate": 1.0,
+          "days_short": 113.0390625,
+          "gap_k": 3362484.66118539,
+          "score_k": 37807.83897304,
+          "shortage_k_days": 148785396.8673094
+        },
+        "dated": {
+          "breach_rate": 1.0,
+          "days_short": 83.15234375,
+          "gap_k": 3356437.73245781,
+          "score_k": 45349.53532173,
+          "shortage_k_days": 159921065.5950102
+        },
+        "dated20": {
+          "breach_rate": 0.9921875,
+          "days_short": 80.38671875,
+          "gap_k": 2809140.67332148,
+          "score_k": 40685.94502067,
+          "shortage_k_days": 102971442.53409517
+        }
+      },
+      "notice": "Mô phỏng độc lập • dữ liệu giả lập • chưa được VietinBank xác nhận",
+      "seed": 4511
+    },
+    {
+      "keep_k_days": 1743145138.6184998,
+      "methods": {
+        "bucket": {
+          "breach_rate": 1.0,
+          "days_short": 60.609375,
+          "gap_k": 3760636.33677891,
+          "score_k": 49050.84545056,
+          "shortage_k_days": 78173077.39945938
+        },
+        "bucket20": {
+          "breach_rate": 1.0,
+          "days_short": 77.60546875,
+          "gap_k": 3165862.41704375,
+          "score_k": 47145.36556148,
+          "shortage_k_days": 94110404.69525623
+        },
+        "dated": {
+          "breach_rate": 1.0,
+          "days_short": 83.63671875,
+          "gap_k": 3861478.36586602,
+          "score_k": 54898.76632739,
+          "shortage_k_days": 185870870.7744402
+        },
+        "dated20": {
+          "breach_rate": 0.9921875,
+          "days_short": 68.53515625,
+          "gap_k": 2931407.30863086,
+          "score_k": 46375.37625321,
+          "shortage_k_days": 89534442.46615973
+        }
+      },
+      "notice": "Mô phỏng độc lập • dữ liệu giả lập • chưa được VietinBank xác nhận",
+      "seed": 4512
+    },
+    {
+      "keep_k_days": 1635381319.0110002,
+      "methods": {
+        "bucket": {
+          "breach_rate": 1.0,
+          "days_short": 151.64453125,
+          "gap_k": 4147293.80822656,
+          "score_k": 15197.94476684,
+          "shortage_k_days": 298556050.5239217
+        },
+        "bucket20": {
+          "breach_rate": 1.0,
+          "days_short": 142.40625,
+          "gap_k": 4560993.40785312,
+          "score_k": 13744.88846482,
+          "shortage_k_days": 295827369.58414125
+        },
+        "dated": {
+          "breach_rate": 1.0,
+          "days_short": 126.09765625,
+          "gap_k": 4715734.67758398,
+          "score_k": 18116.64425614,
+          "shortage_k_days": 333044717.52101785
+        },
+        "dated20": {
+          "breach_rate": 1.0,
+          "days_short": 146.48828125,
+          "gap_k": 4909781.61945898,
+          "score_k": 14847.96467097,
+          "shortage_k_days": 331940777.07217914
+        }
+      },
+      "notice": "Mô phỏng độc lập • dữ liệu giả lập • chưa được VietinBank xác nhận",
+      "seed": 4513
+    },
+    {
+      "keep_k_days": 1571118530.2178,
+      "methods": {
+        "bucket": {
+          "breach_rate": 1.0,
+          "days_short": 25.91796875,
+          "gap_k": 2432861.3275757,
+          "score_k": 67720.80424479,
+          "shortage_k_days": 27756117.3213419
+        },
+        "bucket20": {
+          "breach_rate": 0.93359375,
+          "days_short": 40.53515625,
+          "gap_k": 1934026.09163578,
+          "score_k": 63429.14337802,
+          "shortage_k_days": 44920744.62720107
+        },
+        "dated": {
+          "breach_rate": 0.95703125,
+          "days_short": 22.35546875,
+          "gap_k": 1723698.98043141,
+          "score_k": 68925.21030639,
+          "shortage_k_days": 20093795.45012901
+        },
+        "dated20": {
+          "breach_rate": 0.94140625,
+          "days_short": 42.953125,
+          "gap_k": 1884683.91420805,
+          "score_k": 65557.43110708,
+          "shortage_k_days": 45931834.14671693
+        }
+      },
+      "notice": "Mô phỏng độc lập • dữ liệu giả lập • chưa được VietinBank xác nhận",
+      "seed": 4514
+    },
+    {
+      "keep_k_days": 1581481625.3569994,
+      "methods": {
+        "bucket": {
+          "breach_rate": 0.98828125,
+          "days_short": 12.42578125,
+          "gap_k": 2105257.48005391,
+          "score_k": 67174.1454918,
+          "shortage_k_days": 12700789.89734375
+        },
+        "bucket20": {
+          "breach_rate": 1.0,
+          "days_short": 25.56640625,
+          "gap_k": 1460067.06895977,
+          "score_k": 59981.02130107,
+          "shortage_k_days": 16954757.76374845
+        },
+        "dated": {
+          "breach_rate": 0.99609375,
+          "days_short": 31.94921875,
+          "gap_k": 2676217.13818984,
+          "score_k": 68195.76532676,
+          "shortage_k_days": 43109719.07498323
+        },
+        "dated20": {
+          "breach_rate": 0.94140625,
+          "days_short": 30.48046875,
+          "gap_k": 1545866.12988359,
+          "score_k": 65309.17902582,
+          "shortage_k_days": 26143849.64978088
+        }
+      },
+      "notice": "Mô phỏng độc lập • dữ liệu giả lập • chưa được VietinBank xác nhận",
+      "seed": 4515
+    },
+    {
+      "keep_k_days": 1568234292.0690997,
+      "methods": {
+        "bucket": {
+          "breach_rate": 1.0,
+          "days_short": 105.27734375,
+          "gap_k": 3775566.85594789,
+          "score_k": 31362.21004202,
+          "shortage_k_days": 175661910.70436662
+        },
+        "bucket20": {
+          "breach_rate": 1.0,
+          "days_short": 102.8046875,
+          "gap_k": 3588355.51954203,
+          "score_k": 27357.45838211,
+          "shortage_k_days": 151346414.01785606
+        },
+        "dated": {
+          "breach_rate": 0.99609375,
+          "days_short": 95.55078125,
+          "gap_k": 3375217.62955539,
+          "score_k": 36917.82191002,
+          "shortage_k_days": 168524535.70973152
+        },
+        "dated20": {
+          "breach_rate": 1.0,
+          "days_short": 101.15234375,
+          "gap_k": 4377412.86431016,
+          "score_k": 35173.29771715,
+          "shortage_k_days": 218212432.38301498
+        }
+      },
+      "notice": "Mô phỏng độc lập • dữ liệu giả lập • chưa được VietinBank xác nhận",
+      "seed": 4516
+    },
+    {
+      "keep_k_days": 1653568446.7340007,
+      "methods": {
+        "bucket": {
+          "breach_rate": 0.953125,
+          "days_short": 13.07421875,
+          "gap_k": 1860297.31587656,
+          "score_k": 70441.43732142,
+          "shortage_k_days": 13619614.47809023
+        },
+        "bucket20": {
+          "breach_rate": 1.0,
+          "days_short": 33.9375,
+          "gap_k": 1645893.12579492,
+          "score_k": 60773.24331089,
+          "shortage_k_days": 25500848.0645203
+        },
+        "dated": {
+          "breach_rate": 0.9296875,
+          "days_short": 38.32421875,
+          "gap_k": 1741579.34564258,
+          "score_k": 71940.73916526,
+          "shortage_k_days": 49242269.66703667
+        },
+        "dated20": {
+          "breach_rate": 0.95703125,
+          "days_short": 43.203125,
+          "gap_k": 2068334.28019726,
+          "score_k": 60992.9928611,
+          "shortage_k_days": 69064068.25647846
+        }
+      },
+      "notice": "Mô phỏng độc lập • dữ liệu giả lập • chưa được VietinBank xác nhận",
+      "seed": 4517
+    },
+    {
+      "keep_k_days": 1455301582.2622998,
+      "methods": {
+        "bucket": {
+          "breach_rate": 0.98046875,
+          "days_short": 13.0234375,
+          "gap_k": 1585024.42571531,
+          "score_k": 63664.42782825,
+          "shortage_k_days": 10900371.75482726
+        },
+        "bucket20": {
+          "breach_rate": 0.9921875,
+          "days_short": 32.76171875,
+          "gap_k": 2272694.78145094,
+          "score_k": 55892.27874684,
+          "shortage_k_days": 34626579.73538991
+        },
+        "dated": {
+          "breach_rate": 0.86328125,
+          "days_short": 14.95703125,
+          "gap_k": 1039570.01652422,
+          "score_k": 63201.04455192,
+          "shortage_k_days": 10908430.60176593
+        },
+        "dated20": {
+          "breach_rate": 0.99609375,
+          "days_short": 40.13671875,
+          "gap_k": 2346140.82326859,
+          "score_k": 58500.15197986,
+          "shortage_k_days": 43756009.19913678
+        }
+      },
+      "notice": "Mô phỏng độc lập • dữ liệu giả lập • chưa được VietinBank xác nhận",
+      "seed": 4518
+    },
+    {
+      "keep_k_days": 1629243350.9165,
+      "methods": {
+        "bucket": {
+          "breach_rate": 1.0,
+          "days_short": 111.04296875,
+          "gap_k": 4843530.5986918,
+          "score_k": 34641.2440477,
+          "shortage_k_days": 247873449.26924536
+        },
+        "bucket20": {
+          "breach_rate": 1.0,
+          "days_short": 89.48046875,
+          "gap_k": 3744129.57188398,
+          "score_k": 32864.66074959,
+          "shortage_k_days": 157535216.56424376
+        },
+        "dated": {
+          "breach_rate": 1.0,
+          "days_short": 104.30859375,
+          "gap_k": 5101348.01337774,
+          "score_k": 36278.67701444,
+          "shortage_k_days": 258861554.25516838
+        },
+        "dated20": {
+          "breach_rate": 1.0,
+          "days_short": 102.83984375,
+          "gap_k": 3796990.72681602,
+          "score_k": 33456.58960884,
+          "shortage_k_days": 174955055.11649102
+        }
+      },
+      "notice": "Mô phỏng độc lập • dữ liệu giả lập • chưa được VietinBank xác nhận",
+      "seed": 4519
+    },
+    {
+      "keep_k_days": 1562690851.9132998,
+      "methods": {
+        "bucket": {
+          "breach_rate": 0.78515625,
+          "days_short": 24.7421875,
+          "gap_k": 1237701.25944172,
+          "score_k": 57880.33170457,
+          "shortage_k_days": 23694066.20139407
+        },
+        "bucket20": {
+          "breach_rate": 1.0,
+          "days_short": 52.33984375,
+          "gap_k": 2658741.58512399,
+          "score_k": 58905.89662931,
+          "shortage_k_days": 73554510.19420081
+        },
+        "dated": {
+          "breach_rate": 0.890625,
+          "days_short": 34.39453125,
+          "gap_k": 1502574.9025382,
+          "score_k": 61385.5158191,
+          "shortage_k_days": 40993799.33006909
+        },
+        "dated20": {
+          "breach_rate": 0.9921875,
+          "days_short": 52.0390625,
+          "gap_k": 2539474.40441539,
+          "score_k": 59020.83588979,
+          "shortage_k_days": 72258836.15656799
+        }
+      },
+      "notice": "Mô phỏng độc lập • dữ liệu giả lập • chưa được VietinBank xác nhận",
+      "seed": 4520
+    },
+    {
+      "keep_k_days": 1609251135.4380999,
+      "methods": {
+        "bucket": {
+          "breach_rate": 0.90625,
+          "days_short": 26.23046875,
+          "gap_k": 1055082.3756493,
+          "score_k": 58305.3273178,
+          "shortage_k_days": 21751282.95059058
+        },
+        "bucket20": {
+          "breach_rate": 1.0,
+          "days_short": 53.17578125,
+          "gap_k": 2202155.85008789,
+          "score_k": 47564.53209359,
+          "shortage_k_days": 53174030.72592095
+        },
+        "dated": {
+          "breach_rate": 0.9921875,
+          "days_short": 61.41796875,
+          "gap_k": 2593254.64406625,
+          "score_k": 62719.14986039,
+          "shortage_k_days": 96011584.93086332
+        },
+        "dated20": {
+          "breach_rate": 0.9609375,
+          "days_short": 36.26953125,
+          "gap_k": 1899096.7535639,
+          "score_k": 55363.62927254,
+          "shortage_k_days": 40360953.09378111
+        }
+      },
+      "notice": "Mô phỏng độc lập • dữ liệu giả lập • chưa được VietinBank xác nhận",
+      "seed": 4521
+    },
+    {
+      "keep_k_days": 1645379045.2341,
+      "methods": {
+        "bucket": {
+          "breach_rate": 1.0,
+          "days_short": 171.70703125,
+          "gap_k": 6177087.6860618,
+          "score_k": 2888.50569152,
+          "shortage_k_days": 533497242.28884995
+        },
+        "bucket20": {
+          "breach_rate": 1.0,
+          "days_short": 162.1640625,
+          "gap_k": 5701442.77857734,
+          "score_k": 6095.14538843,
+          "shortage_k_days": 462480105.3527932
+        },
+        "dated": {
+          "breach_rate": 1.0,
+          "days_short": 167.4765625,
+          "gap_k": 6788726.50970672,
+          "score_k": 4691.03184955,
+          "shortage_k_days": 550699945.3020675
+        },
+        "dated20": {
+          "breach_rate": 1.0,
+          "days_short": 163.91796875,
+          "gap_k": 5572877.80956719,
+          "score_k": 6817.95216949,
+          "shortage_k_days": 467142469.14295363
+        }
+      },
+      "notice": "Mô phỏng độc lập • dữ liệu giả lập • chưa được VietinBank xác nhận",
+      "seed": 4522
+    },
+    {
+      "keep_k_days": 1564880672.8973997,
+      "methods": {
+        "bucket": {
+          "breach_rate": 1.0,
+          "days_short": 60.5390625,
+          "gap_k": 3318185.39898914,
+          "score_k": 37937.66854876,
+          "shortage_k_days": 72683965.87861489
+        },
+        "bucket20": {
+          "breach_rate": 1.0,
+          "days_short": 93.67578125,
+          "gap_k": 2945073.28017445,
+          "score_k": 36334.77021389,
+          "shortage_k_days": 122407498.90348068
+        },
+        "dated": {
+          "breach_rate": 0.98046875,
+          "days_short": 75.0703125,
+          "gap_k": 3064389.23732297,
+          "score_k": 41267.04517419,
+          "shortage_k_days": 135734193.56638366
+        },
+        "dated20": {
+          "breach_rate": 0.9921875,
+          "days_short": 77.85546875,
+          "gap_k": 2786206.55158898,
+          "score_k": 36542.53943761,
+          "shortage_k_days": 111993877.16262718
+        }
+      },
+      "notice": "Mô phỏng độc lập • dữ liệu giả lập • chưa được VietinBank xác nhận",
+      "seed": 4523
+    },
+    {
+      "keep_k_days": 1651906269.6806996,
+      "methods": {
+        "bucket": {
+          "breach_rate": 0.5546875,
+          "days_short": 9.94140625,
+          "gap_k": 478885.37456273,
+          "score_k": 73364.58821989,
+          "shortage_k_days": 7873825.45323054
+        },
+        "bucket20": {
+          "breach_rate": 0.875,
+          "days_short": 22.48828125,
+          "gap_k": 1738070.55695211,
+          "score_k": 70609.17908077,
+          "shortage_k_days": 18999670.75265443
+        },
+        "dated": {
+          "breach_rate": 0.80078125,
+          "days_short": 17.6796875,
+          "gap_k": 1069217.33323812,
+          "score_k": 76695.57965152,
+          "shortage_k_days": 18083148.66720224
+        },
+        "dated20": {
+          "breach_rate": 0.875,
+          "days_short": 22.48828125,
+          "gap_k": 1738070.55695211,
+          "score_k": 70609.17908077,
+          "shortage_k_days": 18999670.75265443
+        }
+      },
+      "notice": "Mô phỏng độc lập • dữ liệu giả lập • chưa được VietinBank xác nhận",
+      "seed": 4524
+    },
+    {
+      "keep_k_days": 1633007375.6595995,
+      "methods": {
+        "bucket": {
+          "breach_rate": 0.91796875,
+          "days_short": 23.08984375,
+          "gap_k": 1964396.08651969,
+          "score_k": 60250.1215073,
+          "shortage_k_days": 28908792.17211966
+        },
+        "bucket20": {
+          "breach_rate": 1.0,
+          "days_short": 47.39453125,
+          "gap_k": 2108490.53453414,
+          "score_k": 54828.8114989,
+          "shortage_k_days": 44721559.64456909
+        },
+        "dated": {
+          "breach_rate": 0.875,
+          "days_short": 52.26171875,
+          "gap_k": 2097559.14673945,
+          "score_k": 61936.83373406,
+          "shortage_k_days": 89035062.22012657
+        },
+        "dated20": {
+          "breach_rate": 0.89453125,
+          "days_short": 35.80078125,
+          "gap_k": 1832884.43865555,
+          "score_k": 56666.42752808,
+          "shortage_k_days": 42891307.05042174
+        }
+      },
+      "notice": "Mô phỏng độc lập • dữ liệu giả lập • chưa được VietinBank xác nhận",
+      "seed": 4525
+    },
+    {
+      "keep_k_days": 1738673660.011799,
+      "methods": {
+        "bucket": {
+          "breach_rate": 1.0,
+          "days_short": 31.421875,
+          "gap_k": 3691548.78266711,
+          "score_k": 55982.82092672,
+          "shortage_k_days": 44663654.94795913
+        },
+        "bucket20": {
+          "breach_rate": 1.0,
+          "days_short": 81.41796875,
+          "gap_k": 3774685.036265,
+          "score_k": 55750.0040457,
+          "shortage_k_days": 140782977.34270772
+        },
+        "dated": {
+          "breach_rate": 1.0,
+          "days_short": 56.5625,
+          "gap_k": 3619600.79226461,
+          "score_k": 62191.96427281,
+          "shortage_k_days": 95708985.05632591
+        },
+        "dated20": {
+          "breach_rate": 1.0,
+          "days_short": 87.68359375,
+          "gap_k": 3328183.87501054,
+          "score_k": 55237.22739917,
+          "shortage_k_days": 142024114.433096
+        }
+      },
+      "notice": "Mô phỏng độc lập • dữ liệu giả lập • chưa được VietinBank xác nhận",
+      "seed": 4526
+    },
+    {
+      "keep_k_days": 1567814838.1077998,
+      "methods": {
+        "bucket": {
+          "breach_rate": 0.8203125,
+          "days_short": 18.796875,
+          "gap_k": 1164251.39701219,
+          "score_k": 70046.90005075,
+          "shortage_k_days": 16656936.62949845
+        },
+        "bucket20": {
+          "breach_rate": 0.98046875,
+          "days_short": 45.07421875,
+          "gap_k": 2258040.58195352,
+          "score_k": 58614.38426471,
+          "shortage_k_days": 52279430.83667643
+        },
+        "dated": {
+          "breach_rate": 0.8125,
+          "days_short": 32.10546875,
+          "gap_k": 1305812.37776414,
+          "score_k": 69273.61505998,
+          "shortage_k_days": 36099526.52630964
+        },
+        "dated20": {
+          "breach_rate": 0.96484375,
+          "days_short": 47.46484375,
+          "gap_k": 2138686.52489852,
+          "score_k": 60095.87067531,
+          "shortage_k_days": 57432022.32256518
+        }
+      },
+      "notice": "Mô phỏng độc lập • dữ liệu giả lập • chưa được VietinBank xác nhận",
+      "seed": 4527
+    },
+    {
+      "keep_k_days": 1724470630.7885008,
+      "methods": {
+        "bucket": {
+          "breach_rate": 0.9765625,
+          "days_short": 61.3515625,
+          "gap_k": 2731910.29836836,
+          "score_k": 51068.91509274,
+          "shortage_k_days": 88270468.57698593
+        },
+        "bucket20": {
+          "breach_rate": 1.0,
+          "days_short": 94.54296875,
+          "gap_k": 3258160.44133242,
+          "score_k": 45070.55268596,
+          "shortage_k_days": 123292955.43111013
+        },
+        "dated": {
+          "breach_rate": 0.984375,
+          "days_short": 73.76171875,
+          "gap_k": 3205168.57025664,
+          "score_k": 52874.97261776,
+          "shortage_k_days": 151172515.66597378
+        },
+        "dated20": {
+          "breach_rate": 1.0,
+          "days_short": 90.33203125,
+          "gap_k": 4329876.37579883,
+          "score_k": 47455.81201764,
+          "shortage_k_days": 206624413.18805304
+        }
+      },
+      "notice": "Mô phỏng độc lập • dữ liệu giả lập • chưa được VietinBank xác nhận",
+      "seed": 4528
+    },
+    {
+      "keep_k_days": 1564945590.7957995,
+      "methods": {
+        "bucket": {
+          "breach_rate": 1.0,
+          "days_short": 109.5390625,
+          "gap_k": 3185396.72683937,
+          "score_k": 25356.6896497,
+          "shortage_k_days": 169845815.42050663
+        },
+        "bucket20": {
+          "breach_rate": 1.0,
+          "days_short": 112.109375,
+          "gap_k": 4212385.57093789,
+          "score_k": 26599.50564229,
+          "shortage_k_days": 242059651.3859472
+        },
+        "dated": {
+          "breach_rate": 1.0,
+          "days_short": 118.96875,
+          "gap_k": 4257900.58454469,
+          "score_k": 28954.34514656,
+          "shortage_k_days": 280747407.2278279
+        },
+        "dated20": {
+          "breach_rate": 1.0,
+          "days_short": 113.0390625,
+          "gap_k": 4266209.8042807,
+          "score_k": 29141.95970385,
+          "shortage_k_days": 263143322.67643285
+        }
+      },
+      "notice": "Mô phỏng độc lập • dữ liệu giả lập • chưa được VietinBank xác nhận",
+      "seed": 4529
+    },
+    {
+      "keep_k_days": 1692316934.9977,
+      "methods": {
+        "bucket": {
+          "breach_rate": 1.0,
+          "days_short": 47.57421875,
+          "gap_k": 3945510.52155813,
+          "score_k": 63707.84480858,
+          "shortage_k_days": 70672305.64765349
+        },
+        "bucket20": {
+          "breach_rate": 1.0,
+          "days_short": 65.3828125,
+          "gap_k": 3387714.73021563,
+          "score_k": 55232.19356313,
+          "shortage_k_days": 91852610.64823389
+        },
+        "dated": {
+          "breach_rate": 1.0,
+          "days_short": 48.62890625,
+          "gap_k": 3517688.64220078,
+          "score_k": 64950.31540771,
+          "shortage_k_days": 68000385.51215568
+        },
+        "dated20": {
+          "breach_rate": 0.99609375,
+          "days_short": 70.62890625,
+          "gap_k": 3144092.19151195,
+          "score_k": 58485.31916842,
+          "shortage_k_days": 98057267.92361039
+        }
+      },
+      "notice": "Mô phỏng độc lập • dữ liệu giả lập • chưa được VietinBank xác nhận",
+      "seed": 4530
+    }
+  ],
+  "scope_sha256_lf": "3514f91fbe11308f8cb4920c54380ad7b25a60fa491e06d90425d3624a6d388c",
+  "source_sha256_lf": "257886dfa6429673ad5995c727673084b51e445b4cd24b96d07dfdd541e5132c"
+}

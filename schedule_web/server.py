@@ -21,6 +21,9 @@ UI = ROOT / "docs" / "scheduling"
 ASSETS = ("index.html", "app.css", "app.js", "cases.js", "model.js")
 RECIPE = frozenset(("seed", "profile", "scenario", "budget_pct", "capacity_pct", "seconds"))
 API = "/api/scheduling/run"
+STATIC = {
+    "stress": ("index.html", "stress.css", "data.js", "app.js"),
+}
 
 
 def parse(data):
@@ -54,7 +57,7 @@ def solve(recipe):
 
 
 class Handler(Impact):
-    workspaces = Impact.workspaces + ("scheduling",)
+    workspaces = Impact.workspaces + ("scheduling", *STATIC)
 
     def respond(self, status, body, kind="application/json"):
         # The browser may leave the page before a long calculation ends.
@@ -64,7 +67,27 @@ class Handler(Impact):
         except ConnectionError:
             self.close_connection = True
 
+    def auxiliary(self, section, raw_path):
+        if not self.allowed():
+            return self.fail(403, "Chỉ dùng trên máy này.")
+        if raw_path == "/"+section:
+            self.send_response(302)
+            self.send_header("Location", "/"+section+"/")
+            self.end_headers()
+            return
+        name = raw_path.removeprefix("/"+section+"/") or "index.html"
+        if name not in STATIC[section]:
+            return self.fail(404, "Không tìm thấy nội dung.")
+        path = ROOT / "docs" / section / name
+        if path.resolve() != path or not path.is_file():
+            return self.fail(404, "Không tìm thấy nội dung.")
+        return self.respond(200, path.read_bytes(), TYPES[path.suffix])
+
     def do_GET(self):
+        raw_path = urlsplit(self.path).path
+        for section in STATIC:
+            if raw_path == "/"+section or raw_path.startswith("/"+section+"/"):
+                return self.auxiliary(section, raw_path)
         if not self.path.startswith(("/scheduling", "/api/scheduling")):
             return super().do_GET()
         if not self.allowed():
