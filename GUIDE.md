@@ -6,6 +6,14 @@
 
 **Mô phỏng độc lập • dữ liệu giả lập • chưa được VietinBank xác nhận**
 
+## Đánh đổi giữa điểm kinh tế và thiếu vốn
+
+[Mở P04](https://gaudenaq.github.io/retail-decision-lab/reserve/) và giữ **1.000 danh mục đã duyệt**. Hai số lớn ở đầu trang dùng đơn vị nghìn đồng cho 3.000 hồ sơ trong 12 tháng. Điểm cao hơn 106,14 đi cùng mức thiếu ở đuôi cao hơn 355,08. Chọn **Thử 0,30 đồng** để áp thêm một giá giả định cho mỗi đồng thiếu trong 5% lượt xấu nhất. Hiệu đổi dấu thành −0,39. Đây là câu hỏi sau khi xem kết quả, không phải phí đã dùng để chọn phương án.
+
+Kéo xuống **Hai cổng** rồi bấm **Một bên lên 39**. Với 39 thay cho 38 trường hợp vượt trần, phép kiểm điểm trong ví dụ không còn được mở. Các số công bố vẫn là 33 và 28. Đổi nguồn sang **10 danh mục diễn tập** để xem việc chọn mức đệm trong từng ca. Các lịch diễn tập chỉ dùng để giải thích. Mốc xác nhận có bằng chứng riêng trong [bộ báo cáo và hướng dẫn tái lập](reports/reserve/README.md).
+
+Đừng cộng kết quả trên với điểm [P04 cỡ nhỏ](https://gaudenaq.github.io/retail-decision-lab/#P04) hoặc lượt đánh giá trước trong phần thử độ bền. Chúng dùng những danh mục, cách so sánh và câu hỏi khác nhau.
+
 ## Bảo vệ một quyết định trong 10 phút
 
 Mở [P10 trong phòng tự học](https://gaudenaq.github.io/retail-decision-lab/practice/#P10). Hãy chọn một danh sách cho từng mô hình khi tiền hỗ trợ chỉ đủ cho một người. Ghi tên phương án, ngày và phép tính lãi tăng thêm. Chốt rồi mới xem xác suất sinh nhãn.

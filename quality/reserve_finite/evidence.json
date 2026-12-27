@@ -1,0 +1,64 @@
+{
+  "alpha": "0.05",
+  "collision_probability_if_iid": "0.0002497188566587584182900",
+  "collision_union_bound": "0.00024975",
+  "confidence": "0.95",
+  "disclaimer": "Mô phỏng độc lập • dữ liệu giả lập • chưa được VietinBank xác nhận",
+  "examples": [
+    {
+      "finite_hypergeometric": {
+        "at_most_alpha": true,
+        "left_at_K": "0.05000000565251861526213",
+        "left_at_K_plus_one": "0.04999999840730361939927",
+        "left_at_five_percent": "0.04334815223540966794628",
+        "upper95": "0.049512867",
+        "upper95_K": 99025734
+      },
+      "hyper_minus_bin": "-3.837150016554039022674E-8",
+      "hypothetical_count": 38,
+      "protocol_binomial": {
+        "at_most_alpha": true,
+        "left_at_five_percent": "0.04334819060690983348667",
+        "upper95_bracket": [
+          "0.0495128702559259",
+          "0.049512870255926"
+        ]
+      },
+      "quick_by_union_bound": "below_or_equal"
+    },
+    {
+      "finite_hypergeometric": {
+        "at_most_alpha": false,
+        "left_at_K": "0.05000000572413517742142",
+        "left_at_K_plus_one": "0.04999999855183230124777",
+        "left_at_five_percent": "0.05981483345239095640741",
+        "upper95": "0.0506340035",
+        "upper95_K": 101268007
+      },
+      "hyper_minus_bin": "-4.559951237304506824637E-8",
+      "hypothetical_count": 39,
+      "protocol_binomial": {
+        "at_most_alpha": false,
+        "left_at_five_percent": "0.05981487905190332945247",
+        "upper95_bracket": [
+          "0.0506340067948879",
+          "0.050634006794888"
+        ]
+      },
+      "quick_by_union_bound": "above"
+    }
+  ],
+  "hypothetical_affected_at_null": 100000000,
+  "sample_size": 1000,
+  "scope": "hypothetical_counts_only",
+  "seed_space_size": 2000000000,
+  "sweep": {
+    "binomial_cutoff": 38,
+    "counts": 1001,
+    "disagreements": 0,
+    "hypergeometric_cutoff": 38,
+    "inconclusive_quick_checks": 0,
+    "largest_at_count": 43,
+    "max_abs_tail_difference": "6.328812869208849509062E-8"
+  }
+}

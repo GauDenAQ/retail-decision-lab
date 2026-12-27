@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; base-uri 'none'; object-src 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="description" content="Thực hành P04 bằng dữ liệu giả lập. So sánh chi phí giữ vốn, mức thiếu ở đuôi và hai phép kiểm một phía.">
+  <title>Chừa bao nhiêu vốn? · Retail Decision Lab</title>
+  <link rel="stylesheet" href="./app.css">
+  <script defer src="./data.js"></script>
+  <script defer src="./model.js"></script>
+  <script defer src="./app.js"></script>
+</head>
+<body>
+  <a href="#main" class="skip">Đến phần thực hành</a>
+  <header>
+    <div class="wrap top">
+      <a href="../" class="brand"><span class="logo" aria-hidden="true"><i></i><i></i><i></i></span>Retail Decision Lab</a>
+      <nav aria-label="Các phần">
+        <a href="#compare">Đánh đổi</a><a href="#stress">Cú sốc</a>
+        <a href="#calibrate">Hiệu chỉnh</a><a href="#gates">Hai cổng</a>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap" id="main">
+    <div class="intro">
+      <div>
+        <p class="eyebrow">P04 &nbsp; / &nbsp; Bài toán phân bổ hạn mức</p>
+        <h1>Chừa bao nhiêu vốn dự phòng?</h1>
+        <p class="muted">Một khoản đệm có thể giảm thiếu hụt khi nhu cầu tăng. Đổi lại, danh mục có thể bỏ lỡ cơ hội sinh lời.</p>
+      </div>
+      <div class="unit"><b>3.000 hồ sơ / danh mục</b><span>Nghìn đồng · 12 tháng</span></div>
+    </div>
+    <p class="notice">Mô phỏng độc lập • dữ liệu giả lập • chưa được VietinBank xác nhận</p>
+    <noscript>Hãy bật JavaScript để đọc sổ và thử các phương án.</noscript>
+    <p hidden class="alert" id="invalid" role="alert"></p>
+    <div id="ready" hidden>
+      <section id="compare" aria-labelledby="compareTitle">
+        <div class="row">
+          <h2 id="compareTitle">So hai phương án</h2><span class="tag" id="mode"></span>
+        </div>
+        <div class="controls">
+          <label for="source">Nguồn dữ liệu<select id="source"></select></label>
+          <label for="a"><span><i class="badge">A</i> Phương án</span><select id="a"></select></label>
+          <label for="b"><span><i class="badge other">B</i> Đối chứng</span><select id="b"></select></label>
+          <label for="scene">Thế giới tính điểm<select id="scene"></select></label>
+        </div>
+        <div class="presets" role="group" aria-label="So nhanh các phương án">
+          <span>Thử nhanh</span><button id="primary">Cặp chính</button>
+          <button id="cost">So với đệm 5%</button><button id="safety">Đổi ngưỡng bảo vệ</button>
+          <button id="swap">Đổi A và B</button>
+        </div>
+        <div class="snapshot">
+          <article class="verdict" aria-live="polite" aria-atomic="true">
+            <p id="comparison"></p>
+            <h2 id="title"></h2>
+            <div class="delta">
+              <div><span>Chênh lệch điểm</span><b id="scoreDelta"></b></div>
+              <div><span>Chênh lệch thiếu ở đuôi</span><b id="tailDelta"></b></div>
+            </div>
+            <p id="reason"></p>
+            <p class="paired" id="paired"></p>
+          </article>
+          <article class="graph">
+            <h3>Điểm cao hơn ở phía trên, thiếu ít hơn ở bên trái</h3>
+            <div id="plot"></div>
+            <div id="legend" class="legend"></div>
+            <p class="hint">Đuôi 5% lấy trung bình mức thiếu trong các lượt xấu nhất của từng danh mục, rồi mới tính trung bình giữa các danh mục.</p>
+          </article>
+        </div>
+        <div class="context" id="definitions"></div>
+        <article class="panel trade" aria-labelledby="tradeTitle">
+          <div class="row">
+            <h3 id="tradeTitle">Nếu mức thiếu ở đuôi cũng bị tính phí?</h3>
+            <span class="tag warm">Thử giả định sau khi xem kết quả</span>
+          </div>
+          <div class="tradeGrid">
+            <div>
+              <label for="price">Phí cho mỗi đồng thiếu ở đuôi <b id="unitPrice"></b></label>
+              <input id="price" type="range" min="0" max="1000" step="1" value="0" aria-describedby="priceHint">
+              <div class="presets"><button id="free">Bỏ phí</button><button id="thirty">Thử 0,30 đồng</button></div>
+            </div>
+            <div class="tradeResult" role="status"><b id="adjusted"></b><p id="switchPoint"></p></div>
+          </div>
+          <p class="hint" id="priceHint">Lấy chênh lệch điểm A trừ B, rồi trừ phí giả định nhân với chênh lệch thiếu ở đuôi. Điểm đã trừ mức thiếu của từng thế giới. Khoản thêm chỉ minh họa mức ngại rủi ro. Cả hai cổng vẫn dùng thước đo ban đầu.</p>
+        </article>
+
+        <article class="panel">
+          <div class="row"><h3>Điểm thay đổi vì đâu?</h3><span class="hint">Chênh lệch lấy A trừ B · đpt là điểm phần trăm</span></div>
+          <div class="scroll" role="region" aria-label="Phân tích chi phí" tabindex="0"><table id="ledger"></table></div>
+          <p class="note"><b>Điểm = thu ròng − phí giữ vốn − thiếu vốn.</b> Thu ròng đã trừ tổn thất kỳ vọng (EL) một lần. Phí bằng 2% vốn chừa theo dự báo.
+            Với mỗi thế giới, lấy số lớn hơn giữa thiếu toàn danh mục và tổng thiếu của bốn vùng. Một đơn vị vốn có thể bù cả hai.</p>
+          <details>
+            <summary>Trần cứng khi lập kế hoạch</summary>
+            <p>Mỗi hồ sơ tối đa một hành động. Giới hạn vốn là 165.000 toàn danh mục, 51.150 mỗi vùng. EL dự báo tối đa 15.000. Có 60 lượt rà soát. Mức vượt sau biến động được ghi riêng.</p>
+            <div class="scroll" role="region" aria-label="Các đại lượng khi lập kế hoạch" tabindex="0"><table id="limits"></table></div>
+          </details>
+          <details id="full">
+            <summary>Xem đủ 15 phương án và các thước đo trên biểu đồ</summary>
+            <p id="legendNote"></p>
+            <div class="scroll" role="region" aria-label="Mười lăm phương án" tabindex="0"><table id="all"></table></div>
+          </details>
+        </article>
+      </section>
+      <section id="stress" aria-labelledby="stressTitle">
+        <p class="eyebrow">Đo sau khi chốt phương án</p>
+        <h2 id="stressTitle">Nếu giả định thay đổi thì sao?</h2>
+        <p class="lead">Xem tỷ lệ lượt vượt trần vốn trên 2.048 lần thử phụ cho mỗi danh mục. Cùng một cú sốc được dùng cho cả hai phương án. Các lần thử này chỉ giúp chẩn đoán.</p>
+        <article class="panel">
+          <div class="row"><div id="stressLegend" class="legend"></div><span class="hint">Cùng thang 0–100%</span></div>
+          <div id="stressBars"></div>
+          <p id="surprise" class="note"></p>
+          <details>
+            <summary>Một lần vượt được tính thế nào?</summary>
+            <p>Mỗi lượt lần lượt đặt từng vùng vào vị trí chịu nhu cầu cao. Chỉ cần một vị trí khiến vốn vượt trần tổng hoặc trần vùng thì cả lượt tính một lần. Ngưỡng sai số là 10⁻⁷ nghìn đồng.</p>
+            <p>Với cú sốc chung Z, phép bao lấy giá trị lớn hơn giữa 0,095Z và 0,15Z. Phần dịch tăng theo hệ số khi Z dương và giảm khi Z âm. Vì vốn tăng theo sử dụng, phép bao chặn được các mức trung gian khi giữ nguyên phần nhiễu khác.</p>
+            <p>Bốn phép thử cuối mỗi lần đổi một giả định. Tỷ lệ bằng 0 trong mẫu không chứng minh rủi ro bằng 0. Đổi thế giới tính điểm ở đầu trang chỉ đổi sổ kinh tế. Các chỉ tiêu rủi ro vẫn dùng mẫu phụ ban đầu.</p>
+            <p>Với 2.048 lần thử, 5% tương ứng 102,4 lượt. Xếp mức thiếu từ cao xuống thấp, lấy tổng 102 mức đầu tiên cộng 40% mức thứ 103 rồi chia cho 102,4. Kết quả là mức thiếu trung bình ở đuôi của danh mục.</p>
+          </details>
+        </article>
+      </section>
+      <section id="calibrate" aria-labelledby="calTitle">
+        <div class="row"><h2 id="calTitle">Vì sao dừng ở mức này?</h2><span class="tag">Chỉ diễn tập · 10 danh mục</span></div>
+        <p class="lead">Trên mỗi dãy, thử từ trái sang phải. Mỗi mức được xét trên 1.024 cú sốc dùng riêng cho hiệu chỉnh. Ngừng ngay tại lần đầu không đủ bằng chứng để bác bỏ giả thuyết rủi ro từ α trở lên.</p>
+        <article class="panel">
+          <div class="calControls">
+            <label for="portfolio">Danh mục diễn tập<select id="portfolio"></select></label>
+            <label for="family">Dãy phương án<select id="family"></select></label>
+            <label for="level">Rủi ro kiểm tra α<select id="level"></select></label>
+          </div>
+          <p id="calSummary" class="callout" aria-live="polite"></p>
+          <p class="hint">Chọn ô hoặc dùng phím ← → để xem cận từng mức. Viền đậm đánh dấu ô đang xem. Dấu ★ chỉ lịch đã chốt.</p>
+          <div id="steps" role="group" aria-label="Chọn một mức để đọc cận dự báo"></div>
+          <div class="legend keys">
+            <span><i class="key pass">✓</i> Đủ điều kiện</span>
+            <span><i class="key stop">×</i> Lần trượt đầu</span>
+            <span><i class="key skip">·</i> Chưa thử</span>
+            <span><i class="key chosen">★</i> Đã chọn</span>
+          </div>
+          <div id="stepDetails" aria-live="polite"></div>
+          <p class="note">Mỗi ô cho biết một lịch đã lập. Có thể xem cả cận của lịch chưa thử. Chỉ chọn từ các mức đạt liên tiếp trước lần trượt đầu và phương án lùi. Ưu tiên mục tiêu dự báo lớn nhất, hòa chọn mức đứng trước.</p>
+          <details>
+            <summary>Cận dự báo chứng minh được gì?</summary>
+            <p>Cận trên của bài quy hoạch tuyến tính giới hạn giá trị tốt nhất trên mô hình dự báo. Hiệu giữa cận và giá trị lịch khả thi là phần có thể còn cải thiện trên mô hình đó. Cận không bảo đảm lịch tối ưu hoặc điểm sau biến động.</p>
+            <p>Đệm đều áp cùng tỷ lệ giảm trần cho tổng và từng vùng. Theo vùng thay độ lệch log dùng để dự báo vốn khi mỗi vùng lần lượt chịu áp lực. Phương án lùi được lập với xác suất sử dụng bằng 1.</p>
+            <p>Ở một danh mục, hai dãy dùng kiểm định nhị thức đuôi trái ở mức 2,5% mỗi dãy. Dừng ngay lần trượt đầu giúp khống chế nguy cơ đi qua giả thuyết đúng đầu tiên. Bảo đảm đồng thời này chỉ dành cho hai dãy ở một mức α, trên một danh mục.</p>
+          </details>
+        </article>
+      </section>
+      <section id="gates" aria-labelledby="gateTitle">
+        <p class="eyebrow">Giao thức định trước</p>
+        <h2 id="gateTitle">Hai cổng để đưa ra kết luận</h2>
+        <p id="evidence" class="lead"></p>
+        <div id="approved" hidden class="panel"></div>
+        <article class="panel lab">
+          <div class="row"><h3>Thử ranh giới bác bỏ</h3><span class="tag warm">Ví dụ giả định · độc lập với sổ trên</span></div>
+          <p>Điều chỉnh số danh mục vượt trần và độ phân tán của hiệu điểm. Các ô bên dưới minh họa phép tính cho đúng 1.000 danh mục. Chúng không thay đổi dữ liệu hoặc kết luận của nghiên cứu.</p>
+          <div class="presets" role="group" aria-label="Bài tính giả định">
+            <button id="edge">Hai bên cùng 38</button><button id="miss">Một bên lên 39</button><button id="weak">Điểm tăng ít</button>
+          </div>
+          <div class="gates">
+            <div>
+              <h3><i class="badge">1</i> Rủi ro</h3>
+              <p>Đếm một biến cố mới cho mỗi phương án trên từng danh mục. Cả hai phải có tối đa 38 lần vượt.</p>
+              <div class="inputs">
+                <label for="evA">Theo vùng<input id="evA" inputmode="numeric" value="38" maxlength="4"></label>
+                <label for="evB">Đệm đều<input id="evB" inputmode="numeric" value="38" maxlength="4"></label>
+              </div>
+              <div id="first" class="gate"></div>
+            </div>
+            <div>
+              <h3><i class="badge">2</i> Điểm kinh tế</h3>
+              <p>Chỉ mở nếu cổng 1 qua. Hiệu điểm bằng Theo vùng trừ Đệm đều, bình quân đều ba thế giới.</p>
+              <div class="inputs">
+                <label for="mean">Hiệu trung bình<input id="mean" inputmode="text" value="4" maxlength="20"></label>
+                <label for="sd">Độ lệch chuẩn<input id="sd" inputmode="decimal" value="50" maxlength="20"></label>
+              </div>
+              <div id="second" class="gate"></div>
+            </div>
+          </div>
+          <p id="conclusion" role="status" class="callout"></p>
+          <details>
+            <summary>Hướng kiểm định và giới hạn suy luận</summary>
+            <p><strong>Rủi ro.</strong> Giả thuyết gốc là ít nhất một bên có xác suất vượt từ 5% trở lên. Với mỗi bên, lấy xác suất có số lần vượt nhỏ hơn hoặc bằng số quan sát nếu xác suất thật bằng 5%. Phải có cả hai giá trị p không quá 0,05. Không đòi hỏi hai bên độc lập.</p>
+            <p><strong>Điểm.</strong> Giả thuyết gốc là hiệu điểm trung bình không dương. Cận dưới một phía 95% bằng trung bình mẫu trừ 1,64638 lần sai số chuẩn. Cần cận dương và độ lệch chuẩn mẫu dương. Kiểm định t ghép cặp này chỉ là xấp xỉ.</p>
+            <p>Không dùng mẫu hiệu chỉnh hoặc các lần thử phụ để thay cho biến cố mới. Vượt cả hai cổng cũng chưa chứng minh phương án tốt hơn ở cùng mức rủi ro hoặc ngoài luật sinh giả lập.</p>
+          </details>
+        </article>
+      </section>
+      <section class="panel sources" aria-labelledby="proofTitle">
+        <h2 id="proofTitle">Phạm vi chứng cứ</h2>
+        <p>Trang đọc số đã tính từ sổ công khai. Các nút giúp so các phương án đã chốt. Không có kết nối hệ thống khách hàng hoặc tác vụ cấp hạn mức.</p>
+        <details>
+          <summary>Đối chiếu nguồn và dấu SHA-256</summary>
+          <div id="pins"></div>
+          <p>Đường dẫn trong kho mã</p>
+          <code>research/reserve_trial/PROTOCOL.md</code>
+          <code>research/reserve_trial/dry/summary.json</code>
+          <code>reserve_view/build.py</code>
+        </details>
+      </section>
+    </div>
+  </main>
+  <footer class="wrap row"><a href="../">← Retail Decision Lab</a><span>Thực hành trên dữ liệu giả lập · P04</span><a href="#main">Về đầu trang ↑</a></footer>
+</body>
+</html>

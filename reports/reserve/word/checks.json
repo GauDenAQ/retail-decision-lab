@@ -1,0 +1,73 @@
+{
+  "origin": {
+    "elapsed_s": 4951.0686076,
+    "exit": 0,
+    "report": {
+      "disclaimer": "Mô phỏng độc lập • dữ liệu giả lập • chưa được VietinBank xác nhận",
+      "historical_checks": 5000,
+      "ladder_checks": 43000,
+      "mode": "trial",
+      "origins_sha256": "a0bc03cc04987f3bb654b89b14de7023ea78d0749c9e7c72d2311ae01bdfbe74",
+      "review_sha256": "d73415c228332e70bfd3f99c7914f732992827d14b2072a241f3c70cf5d00fb5",
+      "summary_sha256": "8388e8c60439ee0d6ee81ac4119fd5a3a0b4410f1d79c49e68cb956df33ba04f",
+      "tail_sha256": "acf167ddfe06e5e4a2da2087445be865a68ae9f3f509d056df36c21b35db0430"
+    },
+    "start": "2026-12-27T09:03:58.8118568Z"
+  },
+  "proof": {
+    "elapsed_s": 975.51446,
+    "exit": 0,
+    "report": {
+      "count_plans": 43000,
+      "csv_rows": 15000,
+      "csv_sha256": "0c6ffc988470507cb1d8f599c0c6a903d2b2c750b67d17ad79d5714915fb05af",
+      "disclaimer": "Mô phỏng độc lập • dữ liệu giả lập • chưa được VietinBank xác nhận",
+      "gates": {
+        "economic": {
+          "lower95": 88.58472641744233,
+          "p": 1.2664237399500409e-22,
+          "status": "PASS"
+        },
+        "passed": true,
+        "risk": {
+          "arms": {
+            "conditional": {
+              "events": 33,
+              "p": 0.005920605063022906,
+              "threshold_met": true,
+              "upper95": 0.04387862053037168
+            },
+            "scalar": {
+              "events": 28,
+              "p": 0.00039171400190335685,
+              "threshold_met": true,
+              "upper95": 0.03818886502517633
+            }
+          },
+          "status": "PASS"
+        }
+      },
+      "independent_provenance_required": true,
+      "ledgers": 90000,
+      "max_correction_k": 1.423254e-06,
+      "outward": true,
+      "records": 1000,
+      "summary_file_sha256": "8388e8c60439ee0d6ee81ac4119fd5a3a0b4410f1d79c49e68cb956df33ba04f",
+      "tail_sha256": "acf167ddfe06e5e4a2da2087445be865a68ae9f3f509d056df36c21b35db0430"
+    },
+    "start": "2026-12-27T09:03:58.8090195Z"
+  },
+  "strict": {
+    "elapsed_s": 4984.5123059,
+    "exit": 0,
+    "report": {
+      "disclaimer": "Mô phỏng độc lập • dữ liệu giả lập • chưa được VietinBank xác nhận",
+      "mode": "trial",
+      "n": 1000,
+      "replay": true,
+      "summary_sha256": "8388e8c60439ee0d6ee81ac4119fd5a3a0b4410f1d79c49e68cb956df33ba04f",
+      "tail_sha256": "acf167ddfe06e5e4a2da2087445be865a68ae9f3f509d056df36c21b35db0430"
+    },
+    "start": "2026-12-27T09:03:58.8165962Z"
+  }
+}

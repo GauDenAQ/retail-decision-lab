@@ -101,6 +101,11 @@ jobs:
       - run: node --test publication/portal/test_directory.cjs
       - run: python -B -S -X utf8 -m training.defense.publish
       - run: python -B -S -X utf8 -m quality.practice_claims --check
+      - run: python -B -S -X utf8 -m quality.reserve_results --check
+      - run: python -B -S -X utf8 -m quality.reserve_claims --check
+      - run: python -B -S -X utf8 -m reserve_view.publish
+      - run: python -B -m pytest -q reserve_view
+      - run: node --test reserve_view/test_model.cjs reserve_view/test_dom.cjs
       - run: python -B -S -X utf8 -m quality.p02_education --check
       - run: node --test tests/test_practice_model.cjs tests/test_practice_dom.cjs
       - run: python -B -S -m tools.portable_course --out .cache/Lab-offline-v2.7.0.zip
