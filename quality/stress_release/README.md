@@ -49,3 +49,9 @@ Gắn `notice` và đơn vị lên từng biểu đồ. `rows` là dữ liệu t
 1. **Vì sao hỏi thêm người trả phí chưa chắc giúp quyết định mở gói?** Dùng hạt 4620 để chỉ ra thông tin về nhóm chưa được quan sát còn thiếu.
 2. **Nếu đối chứng cũng lỗ thì lấy gì làm mốc?** Đặt cả hai lịch cạnh giữ nguyên, giải thích cách tính phí trên vốn thiếu từng ngày và khi nào phí bị tính trùng.
 3. **Vì sao chọn lịch đắt hơn?** Lọc điều kiện phục vụ trước rồi so chi phí trên mọi kỳ, kể cả kỳ hụt. Dùng hạt 2758185422088 để chỉ ra mạng đạt 4.615/4.670 bó nhưng vẫn có 5 máy dưới 90%.
+
+## Khi chạy lại trên máy khác
+
+Cùng một kết quả kinh tế có thể đi kèm các dấu số thực khác nhau. Trong [lượt đo trên hai hệ điều hành](https://github.com/GauDenAQ/retail-decision-lab/actions/runs/52095542362), với OpenBLAS SkylakeX 0.3.29, Windows và Ubuntu đều đếm ba trường hợp sát biên ở P02. Hai tập ba trường hợp khác nhau và kho gốc ghi bốn. Cả 12 hiệu chính giữ dấu. Bộ kiểm [P02](../menu_review/BOUNDARY.md) đối chiếu riêng mỗi phép đếm ở hai phía của biên bằng dữ liệu gốc.
+
+Với P03, xác suất của một hồ sơ ở hạt 4525 trên Ubuntu lệch đúng một bước số thực biểu diễn được. API yêu cầu đúng đầu vào lưu trữ sẽ từ chối. [Kiểm trên hai hệ](../funding_review/PORTABILITY.md) tách kết quả theo nền tảng và xác minh từng trường hợp. Tóm tắt kiểm thử thành công cần được đọc cùng trường `native_check_all`. Khi trường này là `false`, phép so tương đương trên dữ liệu cục bộ không chứng nhận tái lập đúng từng byte.

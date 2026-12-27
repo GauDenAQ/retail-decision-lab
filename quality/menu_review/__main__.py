@@ -34,9 +34,10 @@ def main():
         if args.examples:
             output.update(verified=True,examples=check_examples())
         else:
-            report = check()
+            ties = {}
+            report = check(diagnostics=ties)
             n = len(report["details"])
-            output.update(verified=True,markets=n,rows=report["rows"],original_lp=2*n,
+            output.update(verified=True,boundary=ties,markets=n,rows=report["rows"],original_lp=2*n,
                           additional_lp=3*n,max_score_error=report["errors"]["score"],
                           max_stress_error=max(x["lp"]["errors"]["stress"] for x in report["details"]))
     except Exception as exc:

@@ -14,8 +14,13 @@ def test_negative_controls_reproduced_and_fixed():
 
 
 def test_repaired_panel_vs_independent_replay():
-    from research.funding_stress.verified.api import check_all
-    observed = check_all()
+    from .equivalence import verify
+    # Native equality remains mandatory on the original panel. On the one authenticated
+    # alternate panel, require the strict API to reject and re-audit every local case.
+    observed = verify()
+    assert observed["native_check_all"] == (not observed["drifts"])
+    assert observed["reconstructed"]["fixed_feasible"] == 36_091_140
+    assert observed["reconstructed"]["fixed_rows"] == 750
     reference = parse((HERE/"evidence.json").read_bytes())
     assert observed["plans_checked"] == 120 and observed["cohorts"] == 30
     for name in ("fixed","full"):
