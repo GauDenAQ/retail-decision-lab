@@ -35,6 +35,13 @@ STATIC = {
 }
 
 
+# Standalone, checked-in HTML must run without script-src 'unsafe-inline'.
+# Keep the general server policy for every other workspace.
+SCRIPT_PINS = {
+    "roster": ("sha256-/HrPrEYxLq0Z7Vo54xiCRBZkAYnrhbSx2g1qKSpzdiM=",),
+}
+
+
 def parse(data):
     request = json.loads(data.decode("utf8"), object_pairs_hook=unique)
     if type(request) is not dict or request.keys() != RECIPE:
@@ -77,6 +84,15 @@ def solve(recipe):
 
 class Handler(Impact):
     workspaces = Impact.workspaces + ("scheduling", *STATIC, "refill")
+
+    def send_header(self, keyword, value):
+        if keyword.lower() == "content-security-policy":
+            path = urlsplit(self.path).path
+            for workspace, pins in SCRIPT_PINS.items():
+                if path in (f"/{workspace}/", f"/{workspace}/index.html"):
+                    value += "; script-src " + " ".join(f"'{pin}'" for pin in pins)
+                    break
+        return super().send_header(keyword, value)
 
     def respond(self, status, body, kind="application/json"):
         # The browser may leave the page before a long calculation ends.
