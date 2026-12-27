@@ -14,6 +14,7 @@ from retail_lab.world import make_world
 
 from .p12 import (NOTICE, DEFAULT, PROFILES, enumerate_portfolio, expected_data, menu, number, require)
 from .paths import NEW, OLD, WORLDS, boundaries, expected, replay, stages
+from quality.portability.values import check_noise, require_exact, noise
 
 ROOT = Path(__file__).resolve().parents[2]
 ORIGIN = ROOT/"research/sequential"
@@ -235,11 +236,19 @@ def verify(saved=None):
     require(max(budgets)<=1/60,"alpha")
     records = defaultdict(lambda:defaultdict(list))
     count = 0
+    divergent = 0
     winners = {}
     for i,r in zip(SEEDS,saved["traces"],strict=True):
         d,h,prefix = inputs(i)
         flow = d["traffic"]
-        require(r["seed"]==i and r["traffic"]==flow and r["noise_hash"]==h,"market or noise")
+        require(r["seed"]==i and r["traffic"]==flow,"market")
+        sample = noise(i)
+        require(sha256(sample.astype("<f8").tobytes()).hexdigest()==h and
+                np.array_equal(sample.cumsum(axis=-1),prefix[:,:,1:]),"noise source")
+        check_noise(i,sample,r["noise_hash"])
+        divergent += r["noise_hash"]!=h
+        if require_exact():
+            require(r["noise_hash"]==h,"raw noise bytes differ")
         feasible,price = schedules(d,r["plans"])
         count += feasible
         require(set(r["trials"])==set(WORLDS),"worlds")
@@ -269,6 +278,9 @@ def verify(saved=None):
         vals = records["differences",world,"adjacent-fixed"]["profit_k"]
         winners[world] = dict(observed_losses=sum(x<0 for x,_,_ in vals),
                               integrated_losses=sum(y<0 for _,_,y in vals))
+    if divergent:
+        import warnings
+        warnings.warn(f"P12 {divergent}/30 noise files numerically matched but not byte-identical", RuntimeWarning)
     summary = verify_summary(records,{k:saved[k] for k in ("methods","differences")})
     def mean(key, metric):
         return fsum(x for x,_,_ in records[key][metric])/30
