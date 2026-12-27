@@ -1,0 +1,1732 @@
+{
+  "by_scenario": {
+    "base": {
+      "hindsight_regret": {
+        "candidate": {
+          "ci95": null,
+          "high": 0.0,
+          "losses": 0,
+          "low": 0.0,
+          "mean": 0.0,
+          "median": 0.0,
+          "n": 30,
+          "p10": 0.0,
+          "sd": 0.0,
+          "ties": 30,
+          "wins": 0
+        },
+        "delayed": {
+          "ci95": null,
+          "high": 0.0,
+          "losses": 0,
+          "low": 0.0,
+          "mean": 0.0,
+          "median": 0.0,
+          "n": 30,
+          "p10": 0.0,
+          "sd": 0.0,
+          "ties": 30,
+          "wins": 0
+        },
+        "reference": {
+          "ci95": null,
+          "high": 0.0,
+          "losses": 0,
+          "low": 0.0,
+          "mean": 0.0,
+          "median": 0.0,
+          "n": 30,
+          "p10": 0.0,
+          "sd": 0.0,
+          "ties": 30,
+          "wins": 0
+        },
+        "staged": {
+          "ci95": null,
+          "high": 0.0,
+          "losses": 0,
+          "low": 0.0,
+          "mean": 0.0,
+          "median": 0.0,
+          "n": 30,
+          "p10": 0.0,
+          "sd": 0.0,
+          "ties": 30,
+          "wins": 0
+        },
+        "threshold": {
+          "ci95": null,
+          "high": 0.0,
+          "losses": 0,
+          "low": 0.0,
+          "mean": 0.0,
+          "median": 0.0,
+          "n": 30,
+          "p10": 0.0,
+          "sd": 0.0,
+          "ties": 30,
+          "wins": 0
+        }
+      },
+      "metrics": {
+        "baseline": {
+          "backlog": 73.23333333,
+          "backlog_cost": 18.30833333,
+          "break_min": 1020,
+          "late_completed": 12.93333333,
+          "long_wait_count": 5.7,
+          "max_wait_min": 131.36666667,
+          "move_cost": 0.0,
+          "moved_120": 0,
+          "moved_60": 0,
+          "moved_staff": 0,
+          "on_time": 663.83333333,
+          "option_cost": 0.0,
+          "p95_wait_min": 93.81833333,
+          "paid_min": 24480,
+          "repeat_cost": 18.68833333,
+          "repeat_done": 99.06666667,
+          "repeat_min": 1332.16666667,
+          "repeat_pending": 10.73333333,
+          "repeat_required": 109.8,
+          "score": 623.98666667,
+          "service_min": 19782,
+          "sla_pct": 88.51111113,
+          "total_cost": 39.84666667,
+          "utilization_pct": 84.3222507,
+          "violations": 0,
+          "wait_cost": 2.85
+        },
+        "candidate": {
+          "backlog": 73.23333333,
+          "backlog_cost": 18.30833333,
+          "break_min": 1020,
+          "late_completed": 12.93333333,
+          "long_wait_count": 5.7,
+          "max_wait_min": 131.36666667,
+          "move_cost": 0.0,
+          "moved_120": 0,
+          "moved_60": 0,
+          "moved_staff": 0,
+          "on_time": 663.83333333,
+          "option_cost": 2.4,
+          "p95_wait_min": 93.81833333,
+          "paid_min": 24480,
+          "repeat_cost": 18.68833333,
+          "repeat_done": 99.06666667,
+          "repeat_min": 1332.16666667,
+          "repeat_pending": 10.73333333,
+          "repeat_required": 109.8,
+          "score": 621.58666667,
+          "service_min": 19782,
+          "sla_pct": 88.51111113,
+          "total_cost": 42.24666667,
+          "utilization_pct": 84.3222507,
+          "violations": 0,
+          "wait_cost": 2.85
+        },
+        "delayed": {
+          "backlog": 73.23333333,
+          "backlog_cost": 18.30833333,
+          "break_min": 1020,
+          "late_completed": 12.93333333,
+          "long_wait_count": 5.7,
+          "max_wait_min": 131.36666667,
+          "move_cost": 0.0,
+          "moved_120": 0,
+          "moved_60": 0,
+          "moved_staff": 0,
+          "on_time": 663.83333333,
+          "option_cost": 2.4,
+          "p95_wait_min": 93.81833333,
+          "paid_min": 24480,
+          "repeat_cost": 18.68833333,
+          "repeat_done": 99.06666667,
+          "repeat_min": 1332.16666667,
+          "repeat_pending": 10.73333333,
+          "repeat_required": 109.8,
+          "score": 621.58666667,
+          "service_min": 19782,
+          "sla_pct": 88.51111113,
+          "total_cost": 42.24666667,
+          "utilization_pct": 84.3222507,
+          "violations": 0,
+          "wait_cost": 2.85
+        },
+        "old_candidate": {
+          "backlog": 72.36666667,
+          "backlog_cost": 18.09166667,
+          "break_min": 1020,
+          "late_completed": 13.26666667,
+          "long_wait_count": 1.13333333,
+          "max_wait_min": 124.5,
+          "move_cost": 0.0,
+          "moved_120": 0,
+          "moved_60": 0,
+          "moved_staff": 0,
+          "on_time": 664.36666667,
+          "option_cost": 2.4,
+          "p95_wait_min": 91.725,
+          "paid_min": 24480,
+          "repeat_cost": 17.69333333,
+          "repeat_done": 101.5,
+          "repeat_min": 1344.33333333,
+          "repeat_pending": 8.5,
+          "repeat_required": 110,
+          "score": 625.615,
+          "service_min": 19600.83333333,
+          "sla_pct": 88.58222223,
+          "total_cost": 38.75166667,
+          "utilization_pct": 83.5500142,
+          "violations": 0,
+          "wait_cost": 0.56666667
+        },
+        "reference": {
+          "backlog": 73.23333333,
+          "backlog_cost": 18.30833333,
+          "break_min": 1020,
+          "late_completed": 12.93333333,
+          "long_wait_count": 5.7,
+          "max_wait_min": 131.36666667,
+          "move_cost": 0.0,
+          "moved_120": 0,
+          "moved_60": 0,
+          "moved_staff": 0,
+          "on_time": 663.83333333,
+          "option_cost": 2.4,
+          "p95_wait_min": 93.81833333,
+          "paid_min": 24480,
+          "repeat_cost": 18.68833333,
+          "repeat_done": 99.06666667,
+          "repeat_min": 1332.16666667,
+          "repeat_pending": 10.73333333,
+          "repeat_required": 109.8,
+          "score": 621.58666667,
+          "service_min": 19782,
+          "sla_pct": 88.51111113,
+          "total_cost": 42.24666667,
+          "utilization_pct": 84.3222507,
+          "violations": 0,
+          "wait_cost": 2.85
+        },
+        "staged": {
+          "backlog": 73.23333333,
+          "backlog_cost": 18.30833333,
+          "break_min": 1020,
+          "late_completed": 12.93333333,
+          "long_wait_count": 5.7,
+          "max_wait_min": 131.36666667,
+          "move_cost": 0.0,
+          "moved_120": 0,
+          "moved_60": 0,
+          "moved_staff": 0,
+          "on_time": 663.83333333,
+          "option_cost": 2.4,
+          "p95_wait_min": 93.81833333,
+          "paid_min": 24480,
+          "repeat_cost": 18.68833333,
+          "repeat_done": 99.06666667,
+          "repeat_min": 1332.16666667,
+          "repeat_pending": 10.73333333,
+          "repeat_required": 109.8,
+          "score": 621.58666667,
+          "service_min": 19782,
+          "sla_pct": 88.51111113,
+          "total_cost": 42.24666667,
+          "utilization_pct": 84.3222507,
+          "violations": 0,
+          "wait_cost": 2.85
+        },
+        "threshold": {
+          "backlog": 73.23333333,
+          "backlog_cost": 18.30833333,
+          "break_min": 1020,
+          "late_completed": 12.93333333,
+          "long_wait_count": 5.7,
+          "max_wait_min": 131.36666667,
+          "move_cost": 0.0,
+          "moved_120": 0,
+          "moved_60": 0,
+          "moved_staff": 0,
+          "on_time": 663.83333333,
+          "option_cost": 2.4,
+          "p95_wait_min": 93.81833333,
+          "paid_min": 24480,
+          "repeat_cost": 18.68833333,
+          "repeat_done": 99.06666667,
+          "repeat_min": 1332.16666667,
+          "repeat_pending": 10.73333333,
+          "repeat_required": 109.8,
+          "score": 621.58666667,
+          "service_min": 19782,
+          "sla_pct": 88.51111113,
+          "total_cost": 42.24666667,
+          "utilization_pct": 84.3222507,
+          "violations": 0,
+          "wait_cost": 2.85
+        }
+      },
+      "paired": {
+        "baseline": {
+          "ci95": null,
+          "high": -2.4,
+          "losses": 30,
+          "low": -2.4,
+          "mean": -2.4,
+          "median": -2.4,
+          "n": 30,
+          "p10": -2.4,
+          "sd": 0.0,
+          "ties": 0,
+          "wins": 0
+        },
+        "delayed": {
+          "ci95": null,
+          "high": 0.0,
+          "losses": 0,
+          "low": 0.0,
+          "mean": 0.0,
+          "median": 0.0,
+          "n": 30,
+          "p10": 0.0,
+          "sd": 0.0,
+          "ties": 30,
+          "wins": 0
+        },
+        "old_candidate": {
+          "ci95": [
+            -6.4300499,
+            -1.62661677
+          ],
+          "high": 7.2,
+          "losses": 22,
+          "low": -17.0,
+          "mean": -4.02833333,
+          "median": -3.865,
+          "n": 30,
+          "p10": -13.427,
+          "sd": 6.43191508,
+          "ties": 0,
+          "wins": 8
+        },
+        "reference": {
+          "ci95": null,
+          "high": 0.0,
+          "losses": 0,
+          "low": 0.0,
+          "mean": 0.0,
+          "median": 0.0,
+          "n": 30,
+          "p10": 0.0,
+          "sd": 0.0,
+          "ties": 30,
+          "wins": 0
+        },
+        "staged": {
+          "ci95": null,
+          "high": 0.0,
+          "losses": 0,
+          "low": 0.0,
+          "mean": 0.0,
+          "median": 0.0,
+          "n": 30,
+          "p10": 0.0,
+          "sd": 0.0,
+          "ties": 30,
+          "wins": 0
+        },
+        "threshold": {
+          "ci95": null,
+          "high": 0.0,
+          "losses": 0,
+          "low": 0.0,
+          "mean": 0.0,
+          "median": 0.0,
+          "n": 30,
+          "p10": 0.0,
+          "sd": 0.0,
+          "ties": 30,
+          "wins": 0
+        }
+      },
+      "prices": {
+        "baseline": {
+          "fees": {
+            "intercept": 0.0,
+            "root": 0.0,
+            "slope": -2.4,
+            "values": {
+              "0": 0.0,
+              "0.5": -1.2,
+              "1": -2.4,
+              "10": -24.0,
+              "2": -4.8,
+              "5": -12.0
+            }
+          },
+          "wait": {
+            "intercept": -2.4,
+            "root": null,
+            "slope": 0,
+            "values": {
+              "0": -2.4,
+              "0.25": -2.4,
+              "0.5": -2.4,
+              "1": -2.4,
+              "2": -2.4
+            }
+          }
+        },
+        "delayed": {
+          "fees": {
+            "intercept": 0.0,
+            "root": null,
+            "slope": -0.0,
+            "values": {
+              "0": 0.0,
+              "0.5": 0.0,
+              "1": 0.0,
+              "10": 0.0,
+              "2": 0.0,
+              "5": 0.0
+            }
+          },
+          "wait": {
+            "intercept": 0.0,
+            "root": null,
+            "slope": 0,
+            "values": {
+              "0": 0.0,
+              "0.25": 0.0,
+              "0.5": 0.0,
+              "1": 0.0,
+              "2": 0.0
+            }
+          }
+        },
+        "old_candidate": {
+          "fees": {
+            "intercept": -4.02833333,
+            "root": null,
+            "slope": -0.0,
+            "values": {
+              "0": -4.02833333,
+              "0.5": -4.02833333,
+              "1": -4.02833333,
+              "10": -4.02833333,
+              "2": -4.02833333,
+              "5": -4.02833333
+            }
+          },
+          "wait": {
+            "intercept": -1.745,
+            "root": null,
+            "slope": -4.56666667,
+            "values": {
+              "0": -1.745,
+              "0.25": -2.88666667,
+              "0.5": -4.02833333,
+              "1": -6.31166667,
+              "2": -10.87833333
+            }
+          }
+        },
+        "reference": {
+          "fees": {
+            "intercept": 0.0,
+            "root": null,
+            "slope": -0.0,
+            "values": {
+              "0": 0.0,
+              "0.5": 0.0,
+              "1": 0.0,
+              "10": 0.0,
+              "2": 0.0,
+              "5": 0.0
+            }
+          },
+          "wait": {
+            "intercept": 0.0,
+            "root": null,
+            "slope": 0,
+            "values": {
+              "0": 0.0,
+              "0.25": 0.0,
+              "0.5": 0.0,
+              "1": 0.0,
+              "2": 0.0
+            }
+          }
+        },
+        "staged": {
+          "fees": {
+            "intercept": 0.0,
+            "root": null,
+            "slope": -0.0,
+            "values": {
+              "0": 0.0,
+              "0.5": 0.0,
+              "1": 0.0,
+              "10": 0.0,
+              "2": 0.0,
+              "5": 0.0
+            }
+          },
+          "wait": {
+            "intercept": 0.0,
+            "root": null,
+            "slope": 0,
+            "values": {
+              "0": 0.0,
+              "0.25": 0.0,
+              "0.5": 0.0,
+              "1": 0.0,
+              "2": 0.0
+            }
+          }
+        },
+        "threshold": {
+          "fees": {
+            "intercept": 0.0,
+            "root": null,
+            "slope": -0.0,
+            "values": {
+              "0": 0.0,
+              "0.5": 0.0,
+              "1": 0.0,
+              "10": 0.0,
+              "2": 0.0,
+              "5": 0.0
+            }
+          },
+          "wait": {
+            "intercept": 0.0,
+            "root": null,
+            "slope": 0,
+            "values": {
+              "0": 0.0,
+              "0.25": 0.0,
+              "0.5": 0.0,
+              "1": 0.0,
+              "2": 0.0
+            }
+          }
+        }
+      }
+    },
+    "reversal": {
+      "hindsight_regret": {
+        "candidate": {
+          "ci95": [
+            76.33523202,
+            95.73876798
+          ],
+          "high": 149.23,
+          "losses": 0,
+          "low": 47.13,
+          "mean": 86.037,
+          "median": 81.975,
+          "n": 30,
+          "p10": 58.413,
+          "sd": 25.98181183,
+          "ties": 0,
+          "wins": 30
+        },
+        "delayed": {
+          "ci95": [
+            22.97532205,
+            49.30134461
+          ],
+          "high": 115.94,
+          "losses": 0,
+          "low": 0.0,
+          "mean": 36.13833333,
+          "median": 37.03,
+          "n": 30,
+          "p10": 0.0,
+          "sd": 35.25119162,
+          "ties": 11,
+          "wins": 19
+        },
+        "reference": {
+          "ci95": [
+            179.88766847,
+            226.73566486
+          ],
+          "high": 303.25,
+          "losses": 0,
+          "low": 86.72,
+          "mean": 203.31166667,
+          "median": 197.4,
+          "n": 30,
+          "p10": 130.945,
+          "sd": 62.73061927,
+          "ties": 0,
+          "wins": 30
+        },
+        "staged": {
+          "ci95": [
+            94.19883088,
+            115.60650245
+          ],
+          "high": 162.36,
+          "losses": 0,
+          "low": 47.58,
+          "mean": 104.90266667,
+          "median": 109.675,
+          "n": 30,
+          "p10": 63.619,
+          "sd": 28.66539869,
+          "ties": 0,
+          "wins": 30
+        },
+        "threshold": {
+          "ci95": [
+            179.88766847,
+            226.73566486
+          ],
+          "high": 303.25,
+          "losses": 0,
+          "low": 86.72,
+          "mean": 203.31166667,
+          "median": 197.4,
+          "n": 30,
+          "p10": 130.945,
+          "sd": 62.73061927,
+          "ties": 0,
+          "wins": 30
+        }
+      },
+      "metrics": {
+        "baseline": {
+          "backlog": 98.53333333,
+          "backlog_cost": 24.63333333,
+          "break_min": 1020,
+          "late_completed": 58.46666667,
+          "long_wait_count": 46.1,
+          "max_wait_min": 180.8,
+          "move_cost": 0.0,
+          "moved_120": 0,
+          "moved_60": 0,
+          "moved_staff": 0,
+          "on_time": 593,
+          "option_cost": 0.0,
+          "p95_wait_min": 126.34333333,
+          "paid_min": 24480,
+          "repeat_cost": 18.49566667,
+          "repeat_done": 94.26666667,
+          "repeat_min": 1266.23333333,
+          "repeat_pending": 11.66666667,
+          "repeat_required": 105.93333333,
+          "score": 526.821,
+          "service_min": 18990.06666667,
+          "sla_pct": 79.0666667,
+          "total_cost": 66.179,
+          "utilization_pct": 80.94657577,
+          "violations": 0,
+          "wait_cost": 23.05
+        },
+        "candidate": {
+          "backlog": 179.96666667,
+          "backlog_cost": 44.99166667,
+          "break_min": 1020,
+          "late_completed": 34.8,
+          "long_wait_count": 49.9,
+          "max_wait_min": 185.23333333,
+          "move_cost": 7.16,
+          "moved_120": 10.53333333,
+          "moved_60": 8,
+          "moved_staff": 18.53333333,
+          "on_time": 535.23333333,
+          "option_cost": 2.4,
+          "p95_wait_min": 128.04,
+          "paid_min": 24480,
+          "repeat_cost": 15.02766667,
+          "repeat_done": 84.96666667,
+          "repeat_min": 1147.76666667,
+          "repeat_pending": 7.1,
+          "repeat_required": 92.06666667,
+          "score": 440.704,
+          "service_min": 16637.6,
+          "sla_pct": 71.3644444,
+          "total_cost": 94.52933333,
+          "utilization_pct": 70.919011,
+          "violations": 0,
+          "wait_cost": 24.95
+        },
+        "delayed": {
+          "backlog": 148.86666667,
+          "backlog_cost": 37.21666667,
+          "break_min": 1020,
+          "late_completed": 31.8,
+          "long_wait_count": 38.06666667,
+          "max_wait_min": 165.5,
+          "move_cost": 4.32,
+          "moved_120": 14.4,
+          "moved_60": 0,
+          "moved_staff": 14.4,
+          "on_time": 569.33333333,
+          "option_cost": 2.4,
+          "p95_wait_min": 118.315,
+          "paid_min": 24480,
+          "repeat_cost": 15.76066667,
+          "repeat_done": 88.83333333,
+          "repeat_min": 1199.4,
+          "repeat_pending": 7.53333333,
+          "repeat_required": 96.36666667,
+          "score": 490.60266667,
+          "service_min": 17536.4,
+          "sla_pct": 75.91111117,
+          "total_cost": 78.73066667,
+          "utilization_pct": 74.7502132,
+          "violations": 0,
+          "wait_cost": 19.03333333
+        },
+        "old_candidate": {
+          "backlog": 233.7,
+          "backlog_cost": 58.425,
+          "break_min": 1020,
+          "late_completed": 48.26666667,
+          "long_wait_count": 70.76666667,
+          "max_wait_min": 154.66666667,
+          "move_cost": 12.0,
+          "moved_120": 0,
+          "moved_60": 24,
+          "moved_staff": 24,
+          "on_time": 468.03333333,
+          "option_cost": 2.4,
+          "p95_wait_min": 128.405,
+          "paid_min": 24480,
+          "repeat_cost": 14.661,
+          "repeat_done": 74.26666667,
+          "repeat_min": 987.76666667,
+          "repeat_pending": 9.56666667,
+          "repeat_required": 83.83333333,
+          "score": 345.164,
+          "service_min": 15098.93333333,
+          "sla_pct": 62.40444437,
+          "total_cost": 122.86933333,
+          "utilization_pct": 64.36032967,
+          "violations": 0,
+          "wait_cost": 35.38333333
+        },
+        "reference": {
+          "backlog": 233.23333333,
+          "backlog_cost": 58.30833333,
+          "break_min": 1020,
+          "late_completed": 67.33333333,
+          "long_wait_count": 79.63333333,
+          "max_wait_min": 205.63333333,
+          "move_cost": 12.0,
+          "moved_120": 0,
+          "moved_60": 24,
+          "moved_staff": 24,
+          "on_time": 449.43333333,
+          "option_cost": 2.4,
+          "p95_wait_min": 142.81833333,
+          "paid_min": 24480,
+          "repeat_cost": 13.479,
+          "repeat_done": 77.66666667,
+          "repeat_min": 1051.23333333,
+          "repeat_pending": 5.93333333,
+          "repeat_required": 83.6,
+          "score": 323.42933333,
+          "service_min": 15065.73333333,
+          "sla_pct": 59.92444447,
+          "total_cost": 126.004,
+          "utilization_pct": 64.21881217,
+          "violations": 0,
+          "wait_cost": 39.81666667
+        },
+        "staged": {
+          "backlog": 189.8,
+          "backlog_cost": 47.45,
+          "break_min": 1020,
+          "late_completed": 38.16666667,
+          "long_wait_count": 54.9,
+          "max_wait_min": 191.8,
+          "move_cost": 8.16,
+          "moved_120": 7.2,
+          "moved_60": 12,
+          "moved_staff": 19.2,
+          "on_time": 522.03333333,
+          "option_cost": 2.4,
+          "p95_wait_min": 132.13333333,
+          "paid_min": 24480,
+          "repeat_cost": 14.735,
+          "repeat_done": 83.56666667,
+          "repeat_min": 1130.16666667,
+          "repeat_pending": 6.86666667,
+          "repeat_required": 90.43333333,
+          "score": 421.83833333,
+          "service_min": 16340.83333333,
+          "sla_pct": 69.60444443,
+          "total_cost": 100.195,
+          "utilization_pct": 69.65402097,
+          "violations": 0,
+          "wait_cost": 27.45
+        },
+        "threshold": {
+          "backlog": 233.23333333,
+          "backlog_cost": 58.30833333,
+          "break_min": 1020,
+          "late_completed": 67.33333333,
+          "long_wait_count": 79.63333333,
+          "max_wait_min": 205.63333333,
+          "move_cost": 12.0,
+          "moved_120": 0,
+          "moved_60": 24,
+          "moved_staff": 24,
+          "on_time": 449.43333333,
+          "option_cost": 2.4,
+          "p95_wait_min": 142.81833333,
+          "paid_min": 24480,
+          "repeat_cost": 13.479,
+          "repeat_done": 77.66666667,
+          "repeat_min": 1051.23333333,
+          "repeat_pending": 5.93333333,
+          "repeat_required": 83.6,
+          "score": 323.42933333,
+          "service_min": 15065.73333333,
+          "sla_pct": 59.92444447,
+          "total_cost": 126.004,
+          "utilization_pct": 64.21881217,
+          "violations": 0,
+          "wait_cost": 39.81666667
+        }
+      },
+      "paired": {
+        "baseline": {
+          "ci95": [
+            -95.97756214,
+            -76.25643786
+          ],
+          "high": -49.53,
+          "losses": 30,
+          "low": -151.63,
+          "mean": -86.117,
+          "median": -81.29,
+          "n": 30,
+          "p10": -119.61,
+          "sd": 26.40707039,
+          "ties": 0,
+          "wins": 0
+        },
+        "delayed": {
+          "ci95": [
+            -65.11067473,
+            -34.68665861
+          ],
+          "high": -7.4,
+          "losses": 30,
+          "low": -149.23,
+          "mean": -49.89866667,
+          "median": -31.83,
+          "n": 30,
+          "p10": -96.724,
+          "sd": 40.73850578,
+          "ties": 0,
+          "wins": 0
+        },
+        "old_candidate": {
+          "ci95": [
+            74.77568442,
+            116.30431558
+          ],
+          "high": 189.94,
+          "losses": 1,
+          "low": -3.19,
+          "mean": 95.54,
+          "median": 78.835,
+          "n": 30,
+          "p10": 41.971,
+          "sd": 55.60785841,
+          "ties": 0,
+          "wins": 29
+        },
+        "reference": {
+          "ci95": [
+            96.18063885,
+            138.36869448
+          ],
+          "high": 223.12,
+          "losses": 0,
+          "low": 36.11,
+          "mean": 117.27466667,
+          "median": 93.05,
+          "n": 30,
+          "p10": 66.477,
+          "sd": 56.49084398,
+          "ties": 0,
+          "wins": 30
+        },
+        "staged": {
+          "ci95": [
+            9.53566274,
+            28.19567059
+          ],
+          "high": 54.17,
+          "losses": 5,
+          "low": -47.92,
+          "mean": 18.86566667,
+          "median": 17.3,
+          "n": 30,
+          "p10": -5.452,
+          "sd": 24.98620939,
+          "ties": 0,
+          "wins": 25
+        },
+        "threshold": {
+          "ci95": [
+            96.18063885,
+            138.36869448
+          ],
+          "high": 223.12,
+          "losses": 0,
+          "low": 36.11,
+          "mean": 117.27466667,
+          "median": 93.05,
+          "n": 30,
+          "p10": 66.477,
+          "sd": 56.49084398,
+          "ties": 0,
+          "wins": 30
+        }
+      },
+      "prices": {
+        "baseline": {
+          "fees": {
+            "intercept": -76.557,
+            "root": null,
+            "slope": -9.56,
+            "values": {
+              "0": -76.557,
+              "0.5": -81.337,
+              "1": -86.117,
+              "10": -172.157,
+              "2": -95.677,
+              "5": -124.357
+            }
+          },
+          "wait": {
+            "intercept": -84.217,
+            "root": null,
+            "slope": -3.8,
+            "values": {
+              "0": -84.217,
+              "0.25": -85.167,
+              "0.5": -86.117,
+              "1": -88.017,
+              "2": -91.817
+            }
+          }
+        },
+        "delayed": {
+          "fees": {
+            "intercept": -47.05866667,
+            "root": null,
+            "slope": -2.84,
+            "values": {
+              "0": -47.05866667,
+              "0.5": -48.47866667,
+              "1": -49.89866667,
+              "10": -75.45866667,
+              "2": -52.73866667,
+              "5": -61.25866667
+            }
+          },
+          "wait": {
+            "intercept": -43.982,
+            "root": null,
+            "slope": -11.83333333,
+            "values": {
+              "0": -43.982,
+              "0.25": -46.94033333,
+              "0.5": -49.89866667,
+              "1": -55.81533333,
+              "2": -67.64866667
+            }
+          }
+        },
+        "old_candidate": {
+          "fees": {
+            "intercept": 90.7,
+            "root": null,
+            "slope": 4.84,
+            "values": {
+              "0": 90.7,
+              "0.5": 93.12,
+              "1": 95.54,
+              "10": 139.1,
+              "2": 100.38,
+              "5": 114.9
+            }
+          },
+          "wait": {
+            "intercept": 85.10666667,
+            "root": null,
+            "slope": 20.86666667,
+            "values": {
+              "0": 85.10666667,
+              "0.25": 90.32333333,
+              "0.5": 95.54,
+              "1": 105.97333333,
+              "2": 126.84
+            }
+          }
+        },
+        "reference": {
+          "fees": {
+            "intercept": 112.43466667,
+            "root": null,
+            "slope": 4.84,
+            "values": {
+              "0": 112.43466667,
+              "0.5": 114.85466667,
+              "1": 117.27466667,
+              "10": 160.83466667,
+              "2": 122.11466667,
+              "5": 136.63466667
+            }
+          },
+          "wait": {
+            "intercept": 102.408,
+            "root": null,
+            "slope": 29.73333333,
+            "values": {
+              "0": 102.408,
+              "0.25": 109.84133333,
+              "0.5": 117.27466667,
+              "1": 132.14133333,
+              "2": 161.87466667
+            }
+          }
+        },
+        "staged": {
+          "fees": {
+            "intercept": 17.86566667,
+            "root": null,
+            "slope": 1.0,
+            "values": {
+              "0": 17.86566667,
+              "0.5": 18.36566667,
+              "1": 18.86566667,
+              "10": 27.86566667,
+              "2": 19.86566667,
+              "5": 22.86566667
+            }
+          },
+          "wait": {
+            "intercept": 16.36566667,
+            "root": null,
+            "slope": 5,
+            "values": {
+              "0": 16.36566667,
+              "0.25": 17.61566667,
+              "0.5": 18.86566667,
+              "1": 21.36566667,
+              "2": 26.36566667
+            }
+          }
+        },
+        "threshold": {
+          "fees": {
+            "intercept": 112.43466667,
+            "root": null,
+            "slope": 4.84,
+            "values": {
+              "0": 112.43466667,
+              "0.5": 114.85466667,
+              "1": 117.27466667,
+              "10": 160.83466667,
+              "2": 122.11466667,
+              "5": 136.63466667
+            }
+          },
+          "wait": {
+            "intercept": 102.408,
+            "root": null,
+            "slope": 29.73333333,
+            "values": {
+              "0": 102.408,
+              "0.25": 109.84133333,
+              "0.5": 117.27466667,
+              "1": 132.14133333,
+              "2": 161.87466667
+            }
+          }
+        }
+      }
+    },
+    "shift": {
+      "hindsight_regret": {
+        "candidate": {
+          "ci95": [
+            27.44483353,
+            41.2544998
+          ],
+          "high": 67.55,
+          "losses": 0,
+          "low": 7.9,
+          "mean": 34.34966667,
+          "median": 32.74,
+          "n": 30,
+          "p10": 11.135,
+          "sd": 18.49148275,
+          "ties": 0,
+          "wins": 30
+        },
+        "delayed": {
+          "ci95": [
+            62.83544649,
+            85.45122018
+          ],
+          "high": 135.52,
+          "losses": 0,
+          "low": 26.8,
+          "mean": 74.14333333,
+          "median": 68.85,
+          "n": 30,
+          "p10": 36.814,
+          "sd": 30.28307714,
+          "ties": 0,
+          "wins": 30
+        },
+        "reference": {
+          "ci95": [
+            2.39498949,
+            6.54234384
+          ],
+          "high": 20.25,
+          "losses": 0,
+          "low": 0.0,
+          "mean": 4.46866667,
+          "median": 2.6,
+          "n": 30,
+          "p10": 0.0,
+          "sd": 5.55340947,
+          "ties": 11,
+          "wins": 19
+        },
+        "staged": {
+          "ci95": [
+            16.47357876,
+            25.74975457
+          ],
+          "high": 56.62,
+          "losses": 0,
+          "low": 0.0,
+          "mean": 21.11166667,
+          "median": 21.465,
+          "n": 30,
+          "p10": 2.55,
+          "sd": 12.42102752,
+          "ties": 2,
+          "wins": 28
+        },
+        "threshold": {
+          "ci95": [
+            2.39498949,
+            6.54234384
+          ],
+          "high": 20.25,
+          "losses": 0,
+          "low": 0.0,
+          "mean": 4.46866667,
+          "median": 2.6,
+          "n": 30,
+          "p10": 0.0,
+          "sd": 5.55340947,
+          "ties": 11,
+          "wins": 19
+        }
+      },
+      "metrics": {
+        "baseline": {
+          "backlog": 7.16666667,
+          "backlog_cost": 1.79166667,
+          "break_min": 1020,
+          "late_completed": 489.93333333,
+          "long_wait_count": 252.33333333,
+          "max_wait_min": 223.93333333,
+          "move_cost": 0.0,
+          "moved_120": 0,
+          "moved_60": 0,
+          "moved_staff": 0,
+          "on_time": 252.9,
+          "option_cost": 0.0,
+          "p95_wait_min": 180.79833333,
+          "paid_min": 24480,
+          "repeat_cost": 17.97966667,
+          "repeat_done": 115.5,
+          "repeat_min": 1562.96666667,
+          "repeat_pending": 4.7,
+          "repeat_required": 120.2,
+          "score": 106.962,
+          "service_min": 21878.63333333,
+          "sla_pct": 33.72,
+          "total_cost": 145.938,
+          "utilization_pct": 93.25930657,
+          "violations": 0,
+          "wait_cost": 126.16666667
+        },
+        "candidate": {
+          "backlog": 2.7,
+          "backlog_cost": 0.675,
+          "break_min": 1020,
+          "late_completed": 54.8,
+          "long_wait_count": 59.43333333,
+          "max_wait_min": 153.26666667,
+          "move_cost": 8.8,
+          "moved_120": 16,
+          "moved_60": 8,
+          "moved_staff": 24,
+          "on_time": 692.5,
+          "option_cost": 2.4,
+          "p95_wait_min": 128.89833333,
+          "paid_min": 24480,
+          "repeat_cost": 17.08133333,
+          "repeat_done": 118.8,
+          "repeat_min": 1621.46666667,
+          "repeat_pending": 1.73333333,
+          "repeat_required": 120.53333333,
+          "score": 633.827,
+          "service_min": 22003.46666667,
+          "sla_pct": 92.3333334,
+          "total_cost": 58.673,
+          "utilization_pct": 93.79141813,
+          "violations": 0,
+          "wait_cost": 29.71666667
+        },
+        "delayed": {
+          "backlog": 2.53333333,
+          "backlog_cost": 0.63333333,
+          "break_min": 1020,
+          "late_completed": 90.1,
+          "long_wait_count": 72,
+          "max_wait_min": 159.73333333,
+          "move_cost": 7.2,
+          "moved_120": 24,
+          "moved_60": 0,
+          "moved_staff": 24,
+          "on_time": 657.36666667,
+          "option_cost": 2.4,
+          "p95_wait_min": 133.83666667,
+          "paid_min": 24480,
+          "repeat_cost": 17.1,
+          "repeat_done": 118.8,
+          "repeat_min": 1621.66666667,
+          "repeat_pending": 1.76666667,
+          "repeat_required": 120.56666667,
+          "score": 594.03333333,
+          "service_min": 22010.33333333,
+          "sla_pct": 87.6488889,
+          "total_cost": 63.33333333,
+          "utilization_pct": 93.82068773,
+          "violations": 0,
+          "wait_cost": 36.0
+        },
+        "old_candidate": {
+          "backlog": 3.4,
+          "backlog_cost": 0.85,
+          "break_min": 1020,
+          "late_completed": 38.36666667,
+          "long_wait_count": 1.73333333,
+          "max_wait_min": 118.23333333,
+          "move_cost": 12.0,
+          "moved_120": 0,
+          "moved_60": 24,
+          "moved_staff": 24,
+          "on_time": 708.23333333,
+          "option_cost": 2.4,
+          "p95_wait_min": 96.21833333,
+          "paid_min": 24480,
+          "repeat_cost": 17.17966667,
+          "repeat_done": 118.26666667,
+          "repeat_min": 1611.3,
+          "repeat_pending": 2.13333333,
+          "repeat_required": 120.4,
+          "score": 674.937,
+          "service_min": 21976.46666667,
+          "sla_pct": 94.43111107,
+          "total_cost": 33.29633333,
+          "utilization_pct": 93.67632857,
+          "violations": 0,
+          "wait_cost": 0.86666667
+        },
+        "reference": {
+          "backlog": 3.6,
+          "backlog_cost": 0.9,
+          "break_min": 1020,
+          "late_completed": 32.93333333,
+          "long_wait_count": 34.6,
+          "max_wait_min": 152.23333333,
+          "move_cost": 12.0,
+          "moved_120": 0,
+          "moved_60": 24,
+          "moved_staff": 24,
+          "on_time": 713.46666667,
+          "option_cost": 2.4,
+          "p95_wait_min": 117.705,
+          "paid_min": 24480,
+          "repeat_cost": 17.15866667,
+          "repeat_done": 118.3,
+          "repeat_min": 1612.53333333,
+          "repeat_pending": 2.06666667,
+          "repeat_required": 120.36666667,
+          "score": 663.708,
+          "service_min": 21972.7,
+          "sla_pct": 95.12888883,
+          "total_cost": 49.75866667,
+          "utilization_pct": 93.66027287,
+          "violations": 0,
+          "wait_cost": 17.3
+        },
+        "staged": {
+          "backlog": 2.56666667,
+          "backlog_cost": 0.64166667,
+          "break_min": 1020,
+          "late_completed": 43.76666667,
+          "long_wait_count": 53.83333333,
+          "max_wait_min": 151.2,
+          "move_cost": 9.6,
+          "moved_120": 12,
+          "moved_60": 12,
+          "moved_staff": 24,
+          "on_time": 703.66666667,
+          "option_cost": 2.4,
+          "p95_wait_min": 126.41166667,
+          "paid_min": 24480,
+          "repeat_cost": 17.04333333,
+          "repeat_done": 118.86666667,
+          "repeat_min": 1622.66666667,
+          "repeat_pending": 1.63333333,
+          "repeat_required": 120.5,
+          "score": 647.065,
+          "service_min": 22004.16666667,
+          "sla_pct": 93.8222222,
+          "total_cost": 56.60166667,
+          "utilization_pct": 93.79440193,
+          "violations": 0,
+          "wait_cost": 26.91666667
+        },
+        "threshold": {
+          "backlog": 3.6,
+          "backlog_cost": 0.9,
+          "break_min": 1020,
+          "late_completed": 32.93333333,
+          "long_wait_count": 34.6,
+          "max_wait_min": 152.23333333,
+          "move_cost": 12.0,
+          "moved_120": 0,
+          "moved_60": 24,
+          "moved_staff": 24,
+          "on_time": 713.46666667,
+          "option_cost": 2.4,
+          "p95_wait_min": 117.705,
+          "paid_min": 24480,
+          "repeat_cost": 17.15866667,
+          "repeat_done": 118.3,
+          "repeat_min": 1612.53333333,
+          "repeat_pending": 2.06666667,
+          "repeat_required": 120.36666667,
+          "score": 663.708,
+          "service_min": 21972.7,
+          "sla_pct": 95.12888883,
+          "total_cost": 49.75866667,
+          "utilization_pct": 93.66027287,
+          "violations": 0,
+          "wait_cost": 17.3
+        }
+      },
+      "paired": {
+        "baseline": {
+          "ci95": [
+            507.86249802,
+            545.86750198
+          ],
+          "high": 635.84,
+          "losses": 0,
+          "low": 392.17,
+          "mean": 526.865,
+          "median": 538.085,
+          "n": 30,
+          "p10": 478.327,
+          "sd": 50.88963493,
+          "ties": 0,
+          "wins": 30
+        },
+        "delayed": {
+          "ci95": [
+            33.21864752,
+            46.36868581
+          ],
+          "high": 73.9,
+          "losses": 0,
+          "low": 4.78,
+          "mean": 39.79366667,
+          "median": 37.9,
+          "n": 30,
+          "p10": 19.8,
+          "sd": 17.60822466,
+          "ties": 0,
+          "wins": 30
+        },
+        "old_candidate": {
+          "ci95": [
+            -50.20910095,
+            -32.01089905
+          ],
+          "high": -2.15,
+          "losses": 30,
+          "low": -84.3,
+          "mean": -41.11,
+          "median": -34.265,
+          "n": 30,
+          "p10": -77.407,
+          "sd": 24.36783989,
+          "ties": 0,
+          "wins": 0
+        },
+        "reference": {
+          "ci95": [
+            -38.01625925,
+            -21.74574075
+          ],
+          "high": 12.35,
+          "losses": 28,
+          "low": -67.55,
+          "mean": -29.881,
+          "median": -32.24,
+          "n": 30,
+          "p10": -60.94,
+          "sd": 21.78662439,
+          "ties": 0,
+          "wins": 2
+        },
+        "staged": {
+          "ci95": [
+            -17.52308427,
+            -8.95291573
+          ],
+          "high": 3.3,
+          "losses": 27,
+          "low": -43.7,
+          "mean": -13.238,
+          "median": -10.615,
+          "n": 30,
+          "p10": -28.432,
+          "sd": 11.47566643,
+          "ties": 0,
+          "wins": 3
+        },
+        "threshold": {
+          "ci95": [
+            -38.01625925,
+            -21.74574075
+          ],
+          "high": 12.35,
+          "losses": 28,
+          "low": -67.55,
+          "mean": -29.881,
+          "median": -32.24,
+          "n": 30,
+          "p10": -60.94,
+          "sd": 21.78662439,
+          "ties": 0,
+          "wins": 2
+        }
+      },
+      "prices": {
+        "baseline": {
+          "fees": {
+            "intercept": 538.065,
+            "root": 48.04151786,
+            "slope": -11.2,
+            "values": {
+              "0": 538.065,
+              "0.5": 532.465,
+              "1": 526.865,
+              "10": 426.065,
+              "2": 515.665,
+              "5": 482.065
+            }
+          },
+          "wait": {
+            "intercept": 430.415,
+            "root": null,
+            "slope": 192.9,
+            "values": {
+              "0": 430.415,
+              "0.25": 478.64,
+              "0.5": 526.865,
+              "1": 623.315,
+              "2": 816.215
+            }
+          }
+        },
+        "delayed": {
+          "fees": {
+            "intercept": 41.39366667,
+            "root": 25.87104167,
+            "slope": -1.6,
+            "values": {
+              "0": 41.39366667,
+              "0.5": 40.59366667,
+              "1": 39.79366667,
+              "10": 25.39366667,
+              "2": 38.19366667,
+              "5": 33.39366667
+            }
+          },
+          "wait": {
+            "intercept": 33.51033333,
+            "root": null,
+            "slope": 12.56666667,
+            "values": {
+              "0": 33.51033333,
+              "0.25": 36.652,
+              "0.5": 39.79366667,
+              "1": 46.077,
+              "2": 58.64366667
+            }
+          }
+        },
+        "old_candidate": {
+          "fees": {
+            "intercept": -44.31,
+            "root": 13.846875,
+            "slope": 3.2,
+            "values": {
+              "0": -44.31,
+              "0.5": -42.71,
+              "1": -41.11,
+              "10": -12.31,
+              "2": -37.91,
+              "5": -28.31
+            }
+          },
+          "wait": {
+            "intercept": -12.26,
+            "root": null,
+            "slope": -57.7,
+            "values": {
+              "0": -12.26,
+              "0.25": -26.685,
+              "0.5": -41.11,
+              "1": -69.96,
+              "2": -127.66
+            }
+          }
+        },
+        "reference": {
+          "fees": {
+            "intercept": -33.081,
+            "root": 10.3378125,
+            "slope": 3.2,
+            "values": {
+              "0": -33.081,
+              "0.5": -31.481,
+              "1": -29.881,
+              "10": -1.081,
+              "2": -26.681,
+              "5": -17.081
+            }
+          },
+          "wait": {
+            "intercept": -17.46433333,
+            "root": null,
+            "slope": -24.83333333,
+            "values": {
+              "0": -17.46433333,
+              "0.25": -23.67266667,
+              "0.5": -29.881,
+              "1": -42.29766667,
+              "2": -67.131
+            }
+          }
+        },
+        "staged": {
+          "fees": {
+            "intercept": -14.038,
+            "root": 17.5475,
+            "slope": 0.8,
+            "values": {
+              "0": -14.038,
+              "0.5": -13.638,
+              "1": -13.238,
+              "10": -6.038,
+              "2": -12.438,
+              "5": -10.038
+            }
+          },
+          "wait": {
+            "intercept": -10.438,
+            "root": null,
+            "slope": -5.6,
+            "values": {
+              "0": -10.438,
+              "0.25": -11.838,
+              "0.5": -13.238,
+              "1": -16.038,
+              "2": -21.638
+            }
+          }
+        },
+        "threshold": {
+          "fees": {
+            "intercept": -33.081,
+            "root": 10.3378125,
+            "slope": 3.2,
+            "values": {
+              "0": -33.081,
+              "0.5": -31.481,
+              "1": -29.881,
+              "10": -1.081,
+              "2": -26.681,
+              "5": -17.081
+            }
+          },
+          "wait": {
+            "intercept": -17.46433333,
+            "root": null,
+            "slope": -24.83333333,
+            "values": {
+              "0": -17.46433333,
+              "0.25": -23.67266667,
+              "0.5": -29.881,
+              "1": -42.29766667,
+              "2": -67.131
+            }
+          }
+        }
+      }
+    }
+  },
+  "disclaimer": "Mô phỏng độc lập • dữ liệu giả lập • chưa được VietinBank xác nhận",
+  "reversal_share": {
+    "baseline": {
+      "intercept": 526.865,
+      "root": 0.85951137,
+      "slope": -612.982,
+      "values": {
+        "0": 526.865,
+        "0.05": 496.2159,
+        "0.1": 465.5668,
+        "0.25": 373.6195,
+        "0.5": 220.374,
+        "0.75": 67.1285,
+        "1": -86.117
+      }
+    },
+    "delayed": {
+      "intercept": 39.79366667,
+      "root": 0.44366854,
+      "slope": -89.69233334,
+      "values": {
+        "0": 39.79366667,
+        "0.05": 35.30905,
+        "0.1": 30.82443334,
+        "0.25": 17.37058333,
+        "0.5": -5.0525,
+        "0.75": -27.47558334,
+        "1": -49.89866667
+      }
+    },
+    "old_candidate": {
+      "intercept": -41.11,
+      "root": 0.30084157,
+      "slope": 136.65,
+      "values": {
+        "0": -41.11,
+        "0.05": -34.2775,
+        "0.1": -27.445,
+        "0.25": -6.9475,
+        "0.5": 27.215,
+        "0.75": 61.3775,
+        "1": 95.54
+      }
+    },
+    "reference": {
+      "intercept": -29.881,
+      "root": 0.20305708,
+      "slope": 147.15566667,
+      "values": {
+        "0": -29.881,
+        "0.05": -22.52321667,
+        "0.1": -15.16543333,
+        "0.25": 6.90791667,
+        "0.5": 43.69683334,
+        "0.75": 80.48575,
+        "1": 117.27466667
+      }
+    },
+    "staged": {
+      "intercept": -13.238,
+      "root": 0.41235165,
+      "slope": 32.10366667,
+      "values": {
+        "0": -13.238,
+        "0.05": -11.63281667,
+        "0.1": -10.02763333,
+        "0.25": -5.21208333,
+        "0.5": 2.81383333,
+        "0.75": 10.83975,
+        "1": 18.86566667
+      }
+    },
+    "threshold": {
+      "intercept": -29.881,
+      "root": 0.20305708,
+      "slope": 147.15566667,
+      "values": {
+        "0": -29.881,
+        "0.05": -22.52321667,
+        "0.1": -15.16543333,
+        "0.25": 6.90791667,
+        "0.5": 43.69683334,
+        "0.75": 80.48575,
+        "1": 117.27466667
+      }
+    }
+  },
+  "same_prefix_to_90": {
+    "0": {
+      "ci95": [
+        129.29153424,
+        182.89596576
+      ],
+      "high": 223.12,
+      "losses": 0,
+      "low": 77.76,
+      "mean": 156.09375,
+      "median": 177.07,
+      "n": 16,
+      "p10": 94.56,
+      "sd": 50.29856948,
+      "ties": 0,
+      "wins": 16
+    },
+    "1": {
+      "ci95": [
+        64.24158354,
+        81.57841646
+      ],
+      "high": 94.71,
+      "losses": 0,
+      "low": 36.11,
+      "mean": 72.91,
+      "median": 73.19,
+      "n": 14,
+      "p10": 58.719,
+      "sd": 15.01329155,
+      "ties": 0,
+      "wins": 14
+    }
+  },
+  "seeds": [
+    4301,
+    4330
+  ],
+  "unit": "hồ sơ đúng hạn tương đương/ngày"
+}

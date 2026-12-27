@@ -37,3 +37,7 @@ Bản nguồn `823b8c0` cho gói 51 tệp, 481.154 byte. SHA-256 của gói đư
 2. Với trang mới, khai báo đường dẫn cụ thể trong `LOCK` và `PAGES` của [build.py](build.py). Cập nhật `source_bundle` nếu mở rộng vùng đọc. Thêm quy tắc chuyển đổi trong `labels` và `page`, tên tệp dữ liệu, các liên kết và kiểm tra ở `route` và `verify_pages`. Bộ dựng mặc định từ chối tệp thừa trong `studio/` và `evidence/`.
 3. Chạy `python -B -m tools.offline.build --source-hashes`. Lệnh chỉ in dấu đề xuất, không tự sửa khóa. Đối chiếu từng thay đổi rồi cập nhật `LOCK`, `RECORDS` và `REVISION`. `RECORDS` là SHA-256 của bảng tên tệp và dấu SHA-256 từng tệp chi tiết, mã hóa JSON theo thứ tự khóa tăng dần.
 4. Sửa các mốc chuyển đổi nếu nguồn khác, bổ sung ca kiểm cho trang mới rồi chạy ba lệnh trên. Giải nén vào một thư mục khác, ngắt kết nối mạng và kiểm trực quan cả ba luồng hoặc mọi trang mới đã thêm. Cập nhật số tệp, dung lượng, dấu ZIP và giới hạn trong tài liệu theo kết quả thực tế.
+
+## Bản bốn trang v2.1
+
+Chạy `python -m tools.portable_adaptive --out .cache/Lab-offline-v2.1.zip` rồi lặp lại với `--check` để so với bản dựng mới. Dùng lệnh này cho bản có mục Độ bền trong Studio. Nó thêm trang tương tác, CSV và JSON vào gói ba trang. Dữ liệu được nhúng sẵn, không có yêu cầu mạng tự động. Chỉ cần mạng để mở tài liệu ngoài hoặc địa chỉ chia sẻ. Trước khi mở, kiểm dấu SHA-256 của toàn gói với danh sách từ bản phát hành. Danh sách bên trong chỉ giúp phát hiện hỏng tệp sau khi giải nén.

@@ -1,0 +1,1482 @@
+{
+  "disclaimer": "Mô phỏng độc lập • dữ liệu giả lập • chưa được VietinBank xác nhận",
+  "unit": "nghìn đồng / 14 ngày",
+  "n_pairs": 30,
+  "dev": [
+    4401,
+    4430
+  ],
+  "boundaries": [
+    0,
+    4,
+    7,
+    10,
+    14
+  ],
+  "base": {
+    "mean_metrics": {
+      "baseline": {
+        "trips": 604,
+        "empty_trips": 1.1666666666666667,
+        "transport_k": 15100,
+        "holding_k": 19756,
+        "shortage_cost_k": 14114.8,
+        "terminal_cost_k": 2938.8,
+        "terminal_shortfall_bundles": 244.9,
+        "demand_bundles": 11935.033333333333,
+        "delivered_bundles": 9277.933333333332,
+        "final_bundles": 938.6666666666666,
+        "shortage_bundles": 1176.2333333333333,
+        "machine_days_short": 330.8,
+        "idle_bundle_days": 19756,
+        "fill_rate": 0.901972580906643,
+        "score": -51909.6,
+        "violations": 0,
+        "depleted_days": 414.53333333333336,
+        "zero_supply_days": 104.93333333333334,
+        "phase_cost_k": [
+          13354.033333333333,
+          11161.633333333333,
+          10204.433333333332,
+          17189.5
+        ],
+        "multipliers": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "reference": {
+        "trips": 604,
+        "empty_trips": 0.43333333333333335,
+        "transport_k": 15100,
+        "holding_k": 23738.366666666665,
+        "shortage_cost_k": 8526.8,
+        "terminal_cost_k": 1472.8,
+        "terminal_shortfall_bundles": 122.73333333333333,
+        "demand_bundles": 11935.033333333333,
+        "delivered_bundles": 10150.6,
+        "final_bundles": 1345.6666666666667,
+        "shortage_bundles": 710.5666666666667,
+        "machine_days_short": 218.96666666666667,
+        "idle_bundle_days": 23738.366666666665,
+        "fill_rate": 0.9408134177937173,
+        "score": -48837.96666666667,
+        "violations": 0,
+        "depleted_days": 280.1666666666667,
+        "zero_supply_days": 63.1,
+        "phase_cost_k": [
+          13292.733333333334,
+          10207.166666666666,
+          9979.1,
+          15358.966666666667
+        ],
+        "multipliers": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "simple": {
+        "trips": 601.1333333333333,
+        "empty_trips": 0.16666666666666666,
+        "transport_k": 15028.333333333334,
+        "holding_k": 20639,
+        "shortage_cost_k": 9421.2,
+        "terminal_cost_k": 2351.2,
+        "terminal_shortfall_bundles": 195.93333333333334,
+        "demand_bundles": 11935.033333333333,
+        "delivered_bundles": 9765.2,
+        "final_bundles": 1034.8,
+        "shortage_bundles": 785.1,
+        "machine_days_short": 248.7,
+        "idle_bundle_days": 20639,
+        "fill_rate": 0.9344531664156738,
+        "score": -47439.73333333333,
+        "violations": 0,
+        "depleted_days": 332.1,
+        "zero_supply_days": 43.733333333333334,
+        "phase_cost_k": [
+          13292.733333333334,
+          9609.033333333333,
+          9038.2,
+          15499.766666666666
+        ],
+        "multipliers": [
+          0.9375384197948584,
+          0.9355179748647064,
+          0.9240639464335416
+        ]
+      },
+      "state": {
+        "trips": 603.8,
+        "empty_trips": 0.16666666666666666,
+        "transport_k": 15095,
+        "holding_k": 22829.433333333334,
+        "shortage_cost_k": 6789.2,
+        "terminal_cost_k": 1340.4,
+        "terminal_shortfall_bundles": 111.7,
+        "demand_bundles": 11935.033333333333,
+        "delivered_bundles": 10294.733333333334,
+        "final_bundles": 1345,
+        "shortage_bundles": 565.7666666666667,
+        "machine_days_short": 191.3,
+        "idle_bundle_days": 22829.433333333334,
+        "fill_rate": 0.952872284263539,
+        "score": -46054.03333333333,
+        "violations": 0,
+        "depleted_days": 260.26666666666665,
+        "zero_supply_days": 29.066666666666666,
+        "phase_cost_k": [
+          13292.733333333334,
+          9532.9,
+          8915.333333333334,
+          14313.066666666668
+        ],
+        "multipliers": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "naive": {
+        "trips": 601.5333333333333,
+        "empty_trips": 0.1,
+        "transport_k": 15038.333333333334,
+        "holding_k": 21976.466666666667,
+        "shortage_cost_k": 7744.8,
+        "terminal_cost_k": 1653.2,
+        "terminal_shortfall_bundles": 137.76666666666668,
+        "demand_bundles": 11935.033333333333,
+        "delivered_bundles": 10110.333333333334,
+        "final_bundles": 1240.2333333333333,
+        "shortage_bundles": 645.4,
+        "machine_days_short": 212.1,
+        "idle_bundle_days": 21976.466666666667,
+        "fill_rate": 0.946133109445664,
+        "score": -46412.8,
+        "violations": 0,
+        "depleted_days": 287.2,
+        "zero_supply_days": 33.53333333333333,
+        "phase_cost_k": [
+          13292.733333333334,
+          9506.933333333332,
+          9082.8,
+          14530.333333333334
+        ],
+        "multipliers": [
+          0.9375384197948584,
+          0.9534985136075032,
+          0.9319820752827128
+        ]
+      },
+      "candidate": {
+        "trips": 601.8333333333334,
+        "empty_trips": 0.23333333333333334,
+        "transport_k": 15045.833333333334,
+        "holding_k": 22644,
+        "shortage_cost_k": 7166.8,
+        "terminal_cost_k": 1401.2,
+        "terminal_shortfall_bundles": 116.76666666666667,
+        "demand_bundles": 11935.033333333333,
+        "delivered_bundles": 10238.833333333334,
+        "final_bundles": 1320.5666666666666,
+        "shortage_bundles": 597.2333333333333,
+        "machine_days_short": 199,
+        "idle_bundle_days": 22644,
+        "fill_rate": 0.9501592549281965,
+        "score": -46257.833333333336,
+        "violations": 0,
+        "depleted_days": 271.26666666666665,
+        "zero_supply_days": 31.266666666666666,
+        "phase_cost_k": [
+          13292.733333333334,
+          9562.833333333334,
+          9112.366666666667,
+          14289.9
+        ],
+        "multipliers": [
+          0.975148786418722,
+          1.0019790257001295,
+          0.9784633572908934
+        ]
+      }
+    },
+    "candidate_minus": {
+      "baseline": {
+        "mean": 5651.766666666666,
+        "sd": 1265.1124710348151,
+        "median": 5628.5,
+        "p10": 4166.5,
+        "minimum": 2696.0,
+        "maximum": 8141.0,
+        "ci95": [
+          5179.365906293063,
+          6124.16742704027
+        ],
+        "wins": 30,
+        "ties": 0,
+        "losses": 0,
+        "min_seed": 4418,
+        "max_seed": 4424,
+        "phase_gain": [
+          61.3,
+          1598.8,
+          1092.0666666666666,
+          2899.6
+        ],
+        "fill_rate_delta_pp": 4.81866740215536
+      },
+      "reference": {
+        "mean": 2580.133333333333,
+        "sd": 713.7020885946515,
+        "median": 2699.5,
+        "p10": 1919.4,
+        "minimum": 252.0,
+        "maximum": 3785.0,
+        "ci95": [
+          2313.632593635017,
+          2846.634073031649
+        ],
+        "wins": 30,
+        "ties": 0,
+        "losses": 0,
+        "min_seed": 4404,
+        "max_seed": 4414,
+        "phase_gain": [
+          0,
+          644.3333333333334,
+          866.7333333333333,
+          1069.0666666666666
+        ],
+        "fill_rate_delta_pp": 0.934583713447924
+      },
+      "simple": {
+        "mean": 1181.9,
+        "sd": 900.4392165818972,
+        "median": 1147.0,
+        "p10": 258.0000000000001,
+        "minimum": -696.0,
+        "maximum": 3430.0,
+        "ci95": [
+          845.6704707506639,
+          1518.1295292493364
+        ],
+        "wins": 28,
+        "ties": 0,
+        "losses": 2,
+        "min_seed": 4420,
+        "max_seed": 4404,
+        "phase_gain": [
+          0,
+          46.2,
+          -74.16666666666667,
+          1209.8666666666666
+        ],
+        "fill_rate_delta_pp": 1.5706088512522731
+      },
+      "state": {
+        "mean": -203.8,
+        "sd": 568.9024157275918,
+        "median": -17.0,
+        "p10": -735.1999999999999,
+        "minimum": -2166.0,
+        "maximum": 567.0,
+        "ci95": [
+          -416.2316532491906,
+          8.631653249190549
+        ],
+        "wins": 12,
+        "ties": 2,
+        "losses": 16,
+        "min_seed": 4404,
+        "max_seed": 4418,
+        "phase_gain": [
+          0,
+          -29.933333333333334,
+          -197.03333333333333,
+          23.166666666666668
+        ],
+        "fill_rate_delta_pp": -0.27130293353424245
+      },
+      "naive": {
+        "mean": 154.96666666666667,
+        "sd": 328.11451778549696,
+        "median": 146.0,
+        "p10": -248.7,
+        "minimum": -505.0,
+        "maximum": 1028.0,
+        "ci95": [
+          32.44669216613738,
+          277.48664116719596
+        ],
+        "wins": 21,
+        "ties": 0,
+        "losses": 9,
+        "min_seed": 4415,
+        "max_seed": 4409,
+        "phase_gain": [
+          0,
+          -55.9,
+          -29.566666666666666,
+          240.43333333333334
+        ],
+        "fill_rate_delta_pp": 0.4026145482532532
+      }
+    }
+  },
+  "shift": {
+    "mean_metrics": {
+      "baseline": {
+        "trips": 604,
+        "empty_trips": 51.93333333333333,
+        "transport_k": 15100,
+        "holding_k": 35443.166666666664,
+        "shortage_cost_k": 52.8,
+        "terminal_cost_k": 19.6,
+        "terminal_shortfall_bundles": 1.6333333333333333,
+        "demand_bundles": 4793.533333333334,
+        "delivered_bundles": 4741.6,
+        "final_bundles": 2372,
+        "shortage_bundles": 4.4,
+        "machine_days_short": 2.6666666666666665,
+        "idle_bundle_days": 35443.166666666664,
+        "fill_rate": 0.9990841266602261,
+        "score": -50615.566666666666,
+        "violations": 0,
+        "depleted_days": 5.733333333333333,
+        "zero_supply_days": 0.3,
+        "phase_cost_k": [
+          13908.333333333334,
+          10975.233333333334,
+          10849.133333333333,
+          14882.866666666667
+        ],
+        "multipliers": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "reference": {
+        "trips": 604,
+        "empty_trips": 27.666666666666668,
+        "transport_k": 15100,
+        "holding_k": 39858.066666666666,
+        "shortage_cost_k": 28.8,
+        "terminal_cost_k": 2.4,
+        "terminal_shortfall_bundles": 0.2,
+        "demand_bundles": 4793.533333333334,
+        "delivered_bundles": 5172.6,
+        "final_bundles": 2801,
+        "shortage_bundles": 2.4,
+        "machine_days_short": 1.7333333333333334,
+        "idle_bundle_days": 39858.066666666666,
+        "fill_rate": 0.9994926412803032,
+        "score": -54989.26666666667,
+        "violations": 0,
+        "depleted_days": 3.6333333333333333,
+        "zero_supply_days": 0.2,
+        "phase_cost_k": [
+          14792.366666666667,
+          12015.9,
+          11527.3,
+          16653.7
+        ],
+        "multipliers": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "simple": {
+        "trips": 319.93333333333334,
+        "empty_trips": 1.6666666666666667,
+        "transport_k": 7998.333333333333,
+        "holding_k": 28361.066666666666,
+        "shortage_cost_k": 1007.2,
+        "terminal_cost_k": 503.2,
+        "terminal_shortfall_bundles": 41.93333333333333,
+        "demand_bundles": 4793.533333333334,
+        "delivered_bundles": 3698.5,
+        "final_bundles": 1408.4333333333334,
+        "shortage_bundles": 83.93333333333334,
+        "machine_days_short": 41.4,
+        "idle_bundle_days": 28361.066666666666,
+        "fill_rate": 0.9825979893400583,
+        "score": -37869.8,
+        "violations": 0,
+        "depleted_days": 73.7,
+        "zero_supply_days": 10.733333333333333,
+        "phase_cost_k": [
+          14792.366666666667,
+          7114.066666666667,
+          6113.666666666667,
+          9849.7
+        ],
+        "multipliers": [
+          0.4634058450149584,
+          0.4860379642074392,
+          0.47057692419478814
+        ]
+      },
+      "state": {
+        "trips": 485.46666666666664,
+        "empty_trips": 16.366666666666667,
+        "transport_k": 12136.666666666666,
+        "holding_k": 34654.066666666666,
+        "shortage_cost_k": 37.2,
+        "terminal_cost_k": 2.4,
+        "terminal_shortfall_bundles": 0.2,
+        "demand_bundles": 4793.533333333334,
+        "delivered_bundles": 4797.7,
+        "final_bundles": 2426.8,
+        "shortage_bundles": 3.1,
+        "machine_days_short": 2.2,
+        "idle_bundle_days": 34654.066666666666,
+        "fill_rate": 0.9993478727899333,
+        "score": -46830.333333333336,
+        "violations": 0,
+        "depleted_days": 5.266666666666667,
+        "zero_supply_days": 0.23333333333333334,
+        "phase_cost_k": [
+          14792.366666666667,
+          9546,
+          8526.033333333333,
+          13965.933333333332
+        ],
+        "multipliers": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "naive": {
+        "trips": 327.03333333333336,
+        "empty_trips": 2.6333333333333333,
+        "transport_k": 8175.833333333333,
+        "holding_k": 28560.7,
+        "shortage_cost_k": 839.2,
+        "terminal_cost_k": 431.6,
+        "terminal_shortfall_bundles": 35.96666666666667,
+        "demand_bundles": 4793.533333333334,
+        "delivered_bundles": 3758.366666666667,
+        "final_bundles": 1454.3,
+        "shortage_bundles": 69.93333333333334,
+        "machine_days_short": 35.766666666666666,
+        "idle_bundle_days": 28560.7,
+        "fill_rate": 0.985498595719009,
+        "score": -38007.333333333336,
+        "violations": 0,
+        "depleted_days": 64.83333333333333,
+        "zero_supply_days": 9.466666666666667,
+        "phase_cost_k": [
+          14792.366666666667,
+          7141.666666666667,
+          6132.5,
+          9940.8
+        ],
+        "multipliers": [
+          0.4634058450149584,
+          0.4863645811452134,
+          0.4700866637507736
+        ]
+      },
+      "candidate": {
+        "trips": 329.23333333333335,
+        "empty_trips": 2.9,
+        "transport_k": 8230.833333333334,
+        "holding_k": 28632.5,
+        "shortage_cost_k": 814,
+        "terminal_cost_k": 388.8,
+        "terminal_shortfall_bundles": 32.4,
+        "demand_bundles": 4793.533333333334,
+        "delivered_bundles": 3780.3333333333335,
+        "final_bundles": 1474.1666666666667,
+        "shortage_bundles": 67.83333333333333,
+        "machine_days_short": 34.666666666666664,
+        "idle_bundle_days": 28632.5,
+        "fill_rate": 0.9859509995492897,
+        "score": -38066.13333333333,
+        "violations": 0,
+        "depleted_days": 63.333333333333336,
+        "zero_supply_days": 9.033333333333333,
+        "phase_cost_k": [
+          14792.366666666667,
+          7141.566666666667,
+          6150.2,
+          9982
+        ],
+        "multipliers": [
+          0.46388082808888204,
+          0.48930613945616647,
+          0.4782517351664138
+        ]
+      }
+    },
+    "candidate_minus": {
+      "baseline": {
+        "mean": 12549.433333333332,
+        "sd": 956.4652122784448,
+        "median": 12500.0,
+        "p10": 11444.0,
+        "minimum": 10290.0,
+        "maximum": 14950.0,
+        "ci95": [
+          12192.283353472922,
+          12906.583313193743
+        ],
+        "wins": 30,
+        "ties": 0,
+        "losses": 0,
+        "min_seed": 4415,
+        "max_seed": 4414,
+        "phase_gain": [
+          -884.0333333333333,
+          3833.6666666666665,
+          4698.933333333333,
+          4900.866666666667
+        ],
+        "fill_rate_delta_pp": -1.3133127110936356
+      },
+      "reference": {
+        "mean": 16923.133333333335,
+        "sd": 849.9772708252499,
+        "median": 17045.5,
+        "p10": 15795.5,
+        "minimum": 14702.0,
+        "maximum": 18768.0,
+        "ci95": [
+          16605.746604302287,
+          17240.520062364383
+        ],
+        "wins": 30,
+        "ties": 0,
+        "losses": 0,
+        "min_seed": 4415,
+        "max_seed": 4414,
+        "phase_gain": [
+          0,
+          4874.333333333333,
+          5377.1,
+          6671.7
+        ],
+        "fill_rate_delta_pp": -1.3541641731013565
+      },
+      "simple": {
+        "mean": -196.33333333333334,
+        "sd": 160.8639033540429,
+        "median": -203.0,
+        "p10": -384.79999999999995,
+        "minimum": -524.0,
+        "maximum": 153.0,
+        "ci95": [
+          -256.4009020285948,
+          -136.26576463807183
+        ],
+        "wins": 2,
+        "ties": 0,
+        "losses": 28,
+        "min_seed": 4406,
+        "max_seed": 4428,
+        "phase_gain": [
+          0,
+          -27.5,
+          -36.53333333333333,
+          -132.3
+        ],
+        "fill_rate_delta_pp": 0.3353010209231455
+      },
+      "state": {
+        "mean": 8764.2,
+        "sd": 682.7110965696327,
+        "median": 8863.0,
+        "p10": 7891.0,
+        "minimum": 7081.0,
+        "maximum": 10000.0,
+        "ci95": [
+          8509.271486908048,
+          9019.128513091953
+        ],
+        "wins": 30,
+        "ties": 0,
+        "losses": 0,
+        "min_seed": 4415,
+        "max_seed": 4414,
+        "phase_gain": [
+          0,
+          2404.4333333333334,
+          2375.8333333333335,
+          3983.9333333333334
+        ],
+        "fill_rate_delta_pp": -1.339687324064362
+      },
+      "naive": {
+        "mean": -58.8,
+        "sd": 65.49040466700657,
+        "median": -58.0,
+        "p10": -131.1,
+        "minimum": -246.0,
+        "maximum": 39.0,
+        "ci95": [
+          -83.25451900143156,
+          -34.34548099856843
+        ],
+        "wins": 7,
+        "ties": 0,
+        "losses": 23,
+        "min_seed": 4415,
+        "max_seed": 4409,
+        "phase_gain": [
+          0,
+          0.1,
+          -17.7,
+          -41.2
+        ],
+        "fill_rate_delta_pp": 0.04524038302807121
+      }
+    }
+  },
+  "reversal": {
+    "mean_metrics": {
+      "baseline": {
+        "trips": 604,
+        "empty_trips": 30.933333333333334,
+        "transport_k": 15100,
+        "holding_k": 24032.266666666666,
+        "shortage_cost_k": 29867.2,
+        "terminal_cost_k": 8102,
+        "terminal_shortfall_bundles": 675.1666666666666,
+        "demand_bundles": 11735.2,
+        "delivered_bundles": 7049.5,
+        "final_bundles": 222.76666666666668,
+        "shortage_bundles": 2488.9333333333334,
+        "machine_days_short": 437.43333333333334,
+        "idle_bundle_days": 24032.266666666666,
+        "fill_rate": 0.7901842733907829,
+        "score": -77101.46666666666,
+        "violations": 0,
+        "depleted_days": 492,
+        "zero_supply_days": 179.13333333333333,
+        "phase_cost_k": [
+          13908.333333333334,
+          10975.233333333334,
+          13732.366666666667,
+          38485.53333333333
+        ],
+        "multipliers": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "reference": {
+        "trips": 604,
+        "empty_trips": 16.966666666666665,
+        "transport_k": 15100,
+        "holding_k": 27652.5,
+        "shortage_cost_k": 21767.6,
+        "terminal_cost_k": 6515.6,
+        "terminal_shortfall_bundles": 542.9666666666667,
+        "demand_bundles": 11735.2,
+        "delivered_bundles": 7923.866666666667,
+        "final_bundles": 422.1666666666667,
+        "shortage_bundles": 1813.9666666666667,
+        "machine_days_short": 333.53333333333336,
+        "idle_bundle_days": 27652.5,
+        "fill_rate": 0.8474532030901493,
+        "score": -71035.7,
+        "violations": 0,
+        "depleted_days": 380.23333333333335,
+        "zero_supply_days": 113.3,
+        "phase_cost_k": [
+          14792.366666666667,
+          12015.9,
+          12257.9,
+          31969.533333333333
+        ],
+        "multipliers": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "simple": {
+        "trips": 474.03333333333336,
+        "empty_trips": 0.36666666666666664,
+        "transport_k": 11850.833333333334,
+        "holding_k": 22608.7,
+        "shortage_cost_k": 32865.2,
+        "terminal_cost_k": 7045.2,
+        "terminal_shortfall_bundles": 587.1,
+        "demand_bundles": 11735.2,
+        "delivered_bundles": 6917.5,
+        "final_bundles": 340.6,
+        "shortage_bundles": 2738.766666666667,
+        "machine_days_short": 505.03333333333336,
+        "idle_bundle_days": 22608.7,
+        "fill_rate": 0.7684214526947767,
+        "score": -74369.93333333333,
+        "violations": 0,
+        "depleted_days": 572.7,
+        "zero_supply_days": 189.96666666666667,
+        "phase_cost_k": [
+          14792.366666666667,
+          7114.066666666667,
+          19891.266666666666,
+          32572.233333333334
+        ],
+        "multipliers": [
+          0.4634058450149584,
+          0.4860379642074392,
+          0.9489635309069585
+        ]
+      },
+      "state": {
+        "trips": 554.7333333333333,
+        "empty_trips": 0.5,
+        "transport_k": 13868.333333333334,
+        "holding_k": 25070.1,
+        "shortage_cost_k": 20223.6,
+        "terminal_cost_k": 5334.4,
+        "terminal_shortfall_bundles": 444.53333333333336,
+        "demand_bundles": 11735.2,
+        "delivered_bundles": 8187.566666666667,
+        "final_bundles": 557.2,
+        "shortage_bundles": 1685.3,
+        "machine_days_short": 345.6666666666667,
+        "idle_bundle_days": 25070.1,
+        "fill_rate": 0.8580781675485202,
+        "score": -64496.433333333334,
+        "violations": 0,
+        "depleted_days": 404.6666666666667,
+        "zero_supply_days": 80.83333333333333,
+        "phase_cost_k": [
+          14792.366666666667,
+          9546,
+          12834.833333333334,
+          27323.233333333334
+        ],
+        "multipliers": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "naive": {
+        "trips": 484.9,
+        "empty_trips": 0.4,
+        "transport_k": 12122.5,
+        "holding_k": 23207.666666666668,
+        "shortage_cost_k": 29239.6,
+        "terminal_cost_k": 5810.8,
+        "terminal_shortfall_bundles": 484.23333333333335,
+        "demand_bundles": 11735.2,
+        "delivered_bundles": 7378.4,
+        "final_bundles": 499.3666666666667,
+        "shortage_bundles": 2436.633333333333,
+        "machine_days_short": 461.1666666666667,
+        "idle_bundle_days": 23207.666666666668,
+        "fill_rate": 0.7939215565623382,
+        "score": -70380.56666666667,
+        "violations": 0,
+        "depleted_days": 523.0666666666667,
+        "zero_supply_days": 168.3,
+        "phase_cost_k": [
+          14792.366666666667,
+          7141.666666666667,
+          19687.033333333333,
+          28759.5
+        ],
+        "multipliers": [
+          0.4634058450149584,
+          0.4863645811452134,
+          0.9553244534691574
+        ]
+      },
+      "candidate": {
+        "trips": 551.3333333333334,
+        "empty_trips": 0.5,
+        "transport_k": 13783.333333333334,
+        "holding_k": 25315.8,
+        "shortage_cost_k": 21294.4,
+        "terminal_cost_k": 2252.4,
+        "terminal_shortfall_bundles": 187.7,
+        "demand_bundles": 11735.2,
+        "delivered_bundles": 8712.933333333332,
+        "final_bundles": 1171.8,
+        "shortage_bundles": 1774.5333333333333,
+        "machine_days_short": 345.06666666666666,
+        "idle_bundle_days": 25315.8,
+        "fill_rate": 0.8496061601999213,
+        "score": -62645.933333333334,
+        "violations": 0,
+        "depleted_days": 396.53333333333336,
+        "zero_supply_days": 130.2,
+        "phase_cost_k": [
+          14792.366666666667,
+          7141.566666666667,
+          19636.233333333334,
+          21075.766666666666
+        ],
+        "multipliers": [
+          0.46388082808888204,
+          0.48930613945616647,
+          1.3999025869698383
+        ]
+      }
+    },
+    "candidate_minus": {
+      "baseline": {
+        "mean": 14455.533333333333,
+        "sd": 4216.240683221319,
+        "median": 14232.5,
+        "p10": 9565.3,
+        "minimum": 5329.0,
+        "maximum": 22359.0,
+        "ci95": [
+          12881.163188169328,
+          16029.903478497337
+        ],
+        "wins": 30,
+        "ties": 0,
+        "losses": 0,
+        "min_seed": 4418,
+        "max_seed": 4416,
+        "phase_gain": [
+          -884.0333333333333,
+          3833.6666666666665,
+          -5903.866666666667,
+          17409.766666666666
+        ],
+        "fill_rate_delta_pp": 5.9421886809138345
+      },
+      "reference": {
+        "mean": 8389.766666666666,
+        "sd": 3414.5529387116503,
+        "median": 8199.5,
+        "p10": 5247.300000000001,
+        "minimum": 1719.0,
+        "maximum": 15771.0,
+        "ci95": [
+          7114.751645066332,
+          9664.781688267001
+        ],
+        "wins": 30,
+        "ties": 0,
+        "losses": 0,
+        "min_seed": 4420,
+        "max_seed": 4428,
+        "phase_gain": [
+          0,
+          4874.333333333333,
+          -7378.333333333333,
+          10893.766666666666
+        ],
+        "fill_rate_delta_pp": 0.21529571097720546
+      },
+      "simple": {
+        "mean": 11724.0,
+        "sd": 3594.997223153692,
+        "median": 11463.0,
+        "p10": 7008.3,
+        "minimum": 4325.0,
+        "maximum": 19537.0,
+        "ci95": [
+          10381.605975246082,
+          13066.394024753918
+        ],
+        "wins": 30,
+        "ties": 0,
+        "losses": 0,
+        "min_seed": 4420,
+        "max_seed": 4409,
+        "phase_gain": [
+          0,
+          -27.5,
+          255.03333333333333,
+          11496.466666666667
+        ],
+        "fill_rate_delta_pp": 8.118470750514458
+      },
+      "state": {
+        "mean": 1850.5,
+        "sd": 2618.8285318650296,
+        "median": 1834.0,
+        "p10": -1567.6999999999998,
+        "minimum": -2918.0,
+        "maximum": 7717.0,
+        "ci95": [
+          872.6133550843927,
+          2828.3866449156076
+        ],
+        "wins": 23,
+        "ties": 0,
+        "losses": 7,
+        "min_seed": 4420,
+        "max_seed": 4428,
+        "phase_gain": [
+          0,
+          2404.4333333333334,
+          -6801.4,
+          6247.466666666666
+        ],
+        "fill_rate_delta_pp": -0.8472007348598923
+      },
+      "naive": {
+        "mean": 7734.633333333333,
+        "sd": 2955.784713864094,
+        "median": 7404.0,
+        "p10": 4704.3,
+        "minimum": 1786.0,
+        "maximum": 16285.0,
+        "ci95": [
+          6630.925182240696,
+          8838.34148442597
+        ],
+        "wins": 30,
+        "ties": 0,
+        "losses": 0,
+        "min_seed": 4420,
+        "max_seed": 4409,
+        "phase_gain": [
+          0,
+          0.1,
+          50.8,
+          7683.733333333334
+        ],
+        "fill_rate_delta_pp": 5.568460363758308
+      }
+    }
+  },
+  "moderate": {
+    "mean_metrics": {
+      "baseline": {
+        "trips": 604,
+        "empty_trips": 16.533333333333335,
+        "transport_k": 15100,
+        "holding_k": 29621.966666666667,
+        "shortage_cost_k": 679.6,
+        "terminal_cost_k": 287.6,
+        "terminal_shortfall_bundles": 23.966666666666665,
+        "demand_bundles": 7164.333333333333,
+        "delivered_bundles": 6534.5,
+        "final_bundles": 1846.3333333333333,
+        "shortage_bundles": 56.63333333333333,
+        "machine_days_short": 25.4,
+        "idle_bundle_days": 29621.966666666667,
+        "fill_rate": 0.9921555478381184,
+        "score": -45689.166666666664,
+        "violations": 0,
+        "depleted_days": 44.333333333333336,
+        "zero_supply_days": 5.533333333333333,
+        "phase_cost_k": [
+          12907.666666666666,
+          9661.866666666667,
+          9594.233333333334,
+          13525.4
+        ],
+        "multipliers": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "reference": {
+        "trips": 604,
+        "empty_trips": 7.6,
+        "transport_k": 15100,
+        "holding_k": 34115.76666666667,
+        "shortage_cost_k": 279.2,
+        "terminal_cost_k": 84.4,
+        "terminal_shortfall_bundles": 7.033333333333333,
+        "demand_bundles": 7164.333333333333,
+        "delivered_bundles": 7011.133333333333,
+        "final_bundles": 2289.6,
+        "shortage_bundles": 23.266666666666666,
+        "machine_days_short": 11.133333333333333,
+        "idle_bundle_days": 34115.76666666667,
+        "fill_rate": 0.996774159120674,
+        "score": -49579.36666666667,
+        "violations": 0,
+        "depleted_days": 20.8,
+        "zero_supply_days": 2.6666666666666665,
+        "phase_cost_k": [
+          13717.333333333334,
+          10622.966666666667,
+          10165.566666666668,
+          15073.5
+        ],
+        "multipliers": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "simple": {
+        "trips": 441.4,
+        "empty_trips": 0.4666666666666667,
+        "transport_k": 11035,
+        "holding_k": 23876.5,
+        "shortage_cost_k": 2922.4,
+        "terminal_cost_k": 1008,
+        "terminal_shortfall_bundles": 84,
+        "demand_bundles": 7164.333333333333,
+        "delivered_bundles": 5754.466666666666,
+        "final_bundles": 1253.2,
+        "shortage_bundles": 243.53333333333333,
+        "machine_days_short": 103.2,
+        "idle_bundle_days": 23876.5,
+        "fill_rate": 0.9662111089638885,
+        "score": -38841.9,
+        "violations": 0,
+        "depleted_days": 159.46666666666667,
+        "zero_supply_days": 24,
+        "phase_cost_k": [
+          13717.333333333334,
+          6711.766666666666,
+          6796.3,
+          11616.5
+        ],
+        "multipliers": [
+          0.6289723632657807,
+          0.6428675597546835,
+          0.6242685975821157
+        ]
+      },
+      "state": {
+        "trips": 550.3666666666667,
+        "empty_trips": 5.5,
+        "transport_k": 13759.166666666666,
+        "holding_k": 29719.733333333334,
+        "shortage_cost_k": 430.4,
+        "terminal_cost_k": 52,
+        "terminal_shortfall_bundles": 4.333333333333333,
+        "demand_bundles": 7164.333333333333,
+        "delivered_bundles": 6790.566666666667,
+        "final_bundles": 2081.633333333333,
+        "shortage_bundles": 35.86666666666667,
+        "machine_days_short": 17.966666666666665,
+        "idle_bundle_days": 29719.733333333334,
+        "fill_rate": 0.9950200244330437,
+        "score": -43961.3,
+        "violations": 0,
+        "depleted_days": 34.2,
+        "zero_supply_days": 2,
+        "phase_cost_k": [
+          13717.333333333334,
+          8907.166666666666,
+          8069.333333333333,
+          13267.466666666667
+        ],
+        "multipliers": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "naive": {
+        "trips": 448.93333333333334,
+        "empty_trips": 0.8666666666666667,
+        "transport_k": 11223.333333333334,
+        "holding_k": 24495.1,
+        "shortage_cost_k": 2384,
+        "terminal_cost_k": 739.6,
+        "terminal_shortfall_bundles": 61.63333333333333,
+        "demand_bundles": 7164.333333333333,
+        "delivered_bundles": 5902.2,
+        "final_bundles": 1356.0666666666666,
+        "shortage_bundles": 198.66666666666666,
+        "machine_days_short": 85.83333333333333,
+        "idle_bundle_days": 24495.1,
+        "fill_rate": 0.9724443047597612,
+        "score": -38842.03333333333,
+        "violations": 0,
+        "depleted_days": 138.06666666666666,
+        "zero_supply_days": 18.6,
+        "phase_cost_k": [
+          13717.333333333334,
+          6821.2,
+          6886.233333333334,
+          11417.266666666666
+        ],
+        "multipliers": [
+          0.6289723632657807,
+          0.6472692897747007,
+          0.6265433805339798
+        ]
+      },
+      "candidate": {
+        "trips": 452.76666666666665,
+        "empty_trips": 0.9,
+        "transport_k": 11319.166666666666,
+        "holding_k": 24729.266666666666,
+        "shortage_cost_k": 2222.4,
+        "terminal_cost_k": 658.8,
+        "terminal_shortfall_bundles": 54.9,
+        "demand_bundles": 7164.333333333333,
+        "delivered_bundles": 5965.033333333334,
+        "final_bundles": 1405.4333333333334,
+        "shortage_bundles": 185.2,
+        "machine_days_short": 81.2,
+        "idle_bundle_days": 24729.266666666666,
+        "fill_rate": 0.9743151737748031,
+        "score": -38929.63333333333,
+        "violations": 0,
+        "depleted_days": 130.8,
+        "zero_supply_days": 17.633333333333333,
+        "phase_cost_k": [
+          13717.333333333334,
+          6840.733333333334,
+          6940.633333333333,
+          11430.933333333332
+        ],
+        "multipliers": [
+          0.631550453301461,
+          0.6617731983444537,
+          0.6487931519263658
+        ]
+      }
+    },
+    "candidate_minus": {
+      "baseline": {
+        "mean": 6759.533333333334,
+        "sd": 1322.1620155647713,
+        "median": 6879.0,
+        "p10": 5103.6,
+        "minimum": 4366.0,
+        "maximum": 10193.0,
+        "ci95": [
+          6265.82992293299,
+          7253.236743733678
+        ],
+        "wins": 30,
+        "ties": 0,
+        "losses": 0,
+        "min_seed": 4415,
+        "max_seed": 4414,
+        "phase_gain": [
+          -809.6666666666666,
+          2821.133333333333,
+          2653.6,
+          2094.4666666666667
+        ],
+        "fill_rate_delta_pp": -1.7840374063315356
+      },
+      "reference": {
+        "mean": 10649.733333333334,
+        "sd": 1321.2175662892407,
+        "median": 10875.0,
+        "p10": 8792.5,
+        "minimum": 8039.0,
+        "maximum": 13878.0,
+        "ci95": [
+          10156.38258608833,
+          11143.084080578337
+        ],
+        "wins": 30,
+        "ties": 0,
+        "losses": 0,
+        "min_seed": 4416,
+        "max_seed": 4414,
+        "phase_gain": [
+          0,
+          3782.233333333333,
+          3224.9333333333334,
+          3642.5666666666666
+        ],
+        "fill_rate_delta_pp": -2.2458985345870905
+      },
+      "simple": {
+        "mean": -87.73333333333333,
+        "sd": 403.75879905717466,
+        "median": -211.0,
+        "p10": -401.9,
+        "minimum": -848.0,
+        "maximum": 955.0,
+        "ci95": [
+          -238.4993466713629,
+          63.03268000469622
+        ],
+        "wins": 10,
+        "ties": 0,
+        "losses": 20,
+        "min_seed": 4418,
+        "max_seed": 4416,
+        "phase_gain": [
+          0,
+          -128.96666666666667,
+          -144.33333333333334,
+          185.56666666666666
+        ],
+        "fill_rate_delta_pp": 0.8104064810914583
+      },
+      "state": {
+        "mean": 5031.666666666667,
+        "sd": 1062.362667257095,
+        "median": 5211.5,
+        "p10": 3856.4,
+        "minimum": 2447.0,
+        "maximum": 7675.0,
+        "ci95": [
+          4634.973927250165,
+          5428.359406083169
+        ],
+        "wins": 30,
+        "ties": 0,
+        "losses": 0,
+        "min_seed": 4404,
+        "max_seed": 4414,
+        "phase_gain": [
+          0,
+          2066.4333333333334,
+          1128.7,
+          1836.5333333333333
+        ],
+        "fill_rate_delta_pp": -2.070485065824065
+      },
+      "naive": {
+        "mean": -87.6,
+        "sd": 169.48839854509012,
+        "median": -108.0,
+        "p10": -292.7,
+        "minimum": -405.0,
+        "maximum": 403.0,
+        "ci95": [
+          -150.88800812603927,
+          -24.311991873960736
+        ],
+        "wins": 7,
+        "ties": 1,
+        "losses": 22,
+        "min_seed": 4412,
+        "max_seed": 4428,
+        "phase_gain": [
+          0,
+          -19.533333333333335,
+          -54.4,
+          -13.666666666666666
+        ],
+        "fill_rate_delta_pp": 0.18708690150419463
+      }
+    }
+  },
+  "clusters": {
+    "baseline": {
+      "mean_of_deltas": {
+        "mean": 10885.577777777778,
+        "sd": 1587.2358921303796,
+        "median": 10878.0,
+        "p10": 9115.633333333335,
+        "minimum": 7186.666666666667,
+        "maximum": 13763.333333333334,
+        "ci95": [
+          10292.894155173577,
+          11478.26140038198
+        ],
+        "wins": 30,
+        "ties": 0,
+        "losses": 0
+      },
+      "difference_of_minima": {
+        "mean": 14455.533333333333,
+        "sd": 4216.240683221319,
+        "median": 14232.5,
+        "p10": 9565.3,
+        "minimum": 5329.0,
+        "maximum": 22359.0,
+        "ci95": [
+          12881.163188169328,
+          16029.903478497337
+        ],
+        "wins": 30,
+        "ties": 0,
+        "losses": 0
+      }
+    },
+    "reference": {
+      "mean_of_deltas": {
+        "mean": 9297.677777777777,
+        "sd": 1112.1506123482627,
+        "median": 9353.833333333334,
+        "p10": 7893.8,
+        "minimum": 6824.0,
+        "maximum": 11695.0,
+        "ci95": [
+          8882.393914127657,
+          9712.961641427897
+        ],
+        "wins": 30,
+        "ties": 0,
+        "losses": 0
+      },
+      "difference_of_minima": {
+        "mean": 8389.766666666666,
+        "sd": 3414.5529387116503,
+        "median": 8199.5,
+        "p10": 5247.300000000001,
+        "minimum": 1719.0,
+        "maximum": 15771.0,
+        "ci95": [
+          7114.751645066332,
+          9664.781688267001
+        ],
+        "wins": 30,
+        "ties": 0,
+        "losses": 0
+      }
+    },
+    "simple": {
+      "mean_of_deltas": {
+        "mean": 4236.522222222222,
+        "sd": 1496.8886343948009,
+        "median": 4117.5,
+        "p10": 2399.4,
+        "minimum": 1113.6666666666667,
+        "maximum": 7223.333333333333,
+        "ci95": [
+          3677.5748200957514,
+          4795.469624348692
+        ],
+        "wins": 30,
+        "ties": 0,
+        "losses": 0
+      },
+      "difference_of_minima": {
+        "mean": 11724.0,
+        "sd": 3594.997223153692,
+        "median": 11463.0,
+        "p10": 7008.3,
+        "minimum": 4325.0,
+        "maximum": 19537.0,
+        "ci95": [
+          10381.605975246082,
+          13066.394024753918
+        ],
+        "wins": 30,
+        "ties": 0,
+        "losses": 0
+      }
+    },
+    "state": {
+      "mean_of_deltas": {
+        "mean": 3470.3,
+        "sd": 787.7403901173421,
+        "median": 3479.5,
+        "p10": 2635.7333333333336,
+        "minimum": 1672.0,
+        "maximum": 5032.666666666667,
+        "ci95": [
+          3176.152904157965,
+          3764.447095842035
+        ],
+        "wins": 30,
+        "ties": 0,
+        "losses": 0
+      },
+      "difference_of_minima": {
+        "mean": 1850.5,
+        "sd": 2618.8285318650296,
+        "median": 1834.0,
+        "p10": -1567.6999999999998,
+        "minimum": -2918.0,
+        "maximum": 7717.0,
+        "ci95": [
+          872.6133550843927,
+          2828.3866449156076
+        ],
+        "wins": 23,
+        "ties": 0,
+        "losses": 7
+      }
+    },
+    "naive": {
+      "mean_of_deltas": {
+        "mean": 2610.266666666667,
+        "sd": 1058.3061989462074,
+        "median": 2501.333333333333,
+        "p10": 1555.1333333333332,
+        "minimum": 504.0,
+        "maximum": 5784.0,
+        "ci95": [
+          2215.0886374110146,
+          3005.444695922319
+        ],
+        "wins": 30,
+        "ties": 0,
+        "losses": 0
+      },
+      "difference_of_minima": {
+        "mean": 7734.633333333333,
+        "sd": 2955.784713864094,
+        "median": 7404.0,
+        "p10": 4704.3,
+        "minimum": 1786.0,
+        "maximum": 16285.0,
+        "ci95": [
+          6630.925182240696,
+          8838.34148442597
+        ],
+        "wins": 30,
+        "ties": 0,
+        "losses": 0
+      }
+    }
+  },
+  "diagnostic": {
+    "uncapped": {
+      "naive": {
+        "mean": 0.9792984992803769,
+        "below_08": 0,
+        "new_below_08": 0,
+        "mean_abs_change": 0.0,
+        "minimum": 0.8288091894456274,
+        "maximum": 1.1050025977225795
+      },
+      "candidate": {
+        "mean": 0.9792984992803769,
+        "below_08": 0,
+        "new_below_08": 0,
+        "mean_abs_change": 0.0,
+        "minimum": 0.8288091894456274,
+        "maximum": 1.1050025977225795
+      }
+    },
+    "two": {
+      "naive": {
+        "mean": 0.4471793930092106,
+        "below_08": 30,
+        "new_below_08": 30,
+        "mean_abs_change": 0.5321191062711663,
+        "minimum": 0.42853690308337294,
+        "maximum": 0.47710411190398194
+      },
+      "candidate": {
+        "mean": 0.938353647988406,
+        "below_08": 0,
+        "new_below_08": 0,
+        "mean_abs_change": 0.04702477574155293,
+        "minimum": 0.8216834336300963,
+        "maximum": 1.0323239823934274
+      }
+    },
+    "zero": {
+      "naive": {
+        "mean": 0.2,
+        "below_08": 30,
+        "new_below_08": 30,
+        "mean_abs_change": 0.779298499280377,
+        "minimum": 0.2,
+        "maximum": 0.2
+      },
+      "candidate": {
+        "mean": 1.0,
+        "below_08": 0,
+        "new_below_08": 0,
+        "mean_abs_change": 0.07374405865852676,
+        "minimum": 1.0,
+        "maximum": 1.0
+      }
+    }
+  }
+}

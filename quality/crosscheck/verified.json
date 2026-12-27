@@ -1,0 +1,1921 @@
+{
+  "clusters": 500,
+  "complete": true,
+  "disclaimer": "Mô phỏng độc lập • dữ liệu giả lập • chưa được VietinBank xác nhận",
+  "excluded_initial_deposits": {
+    "challenger": 60248.803525112904,
+    "difference": 4058.1826990260015,
+    "objective": "nominal",
+    "reference": 56190.6208260869,
+    "rejected": true
+  },
+  "max_abs_score_error": 2.4010660126805305e-10,
+  "plan_sha256": "7d93350441cca3e89fa841aa1224681bebfeca24fcae2d0afd2125c348dad3e1",
+  "qa": {
+    "pilots/round1/invalid.json": "777052ffbf3fe906c652ca75d9e4defa0ac185e5014dae5bd8574692d3f6ffc1",
+    "quality/crosscheck/__init__.py": "f82aad00c5942704347626d600996bb3498119618622775602dae48ea7a87124",
+    "quality/crosscheck/__main__.py": "9365831e460443c18efc933fd66a40e1f1df81ca6d8cfb5063004d9d58089766",
+    "quality/crosscheck/finance.py": "9598df3a2bc41f708ab9aa1eb6bf12bc207a9c4ab25a777afbbb09e0b193d24c",
+    "quality/crosscheck/operations.py": "8a0bb680312107434fcbca8c0bb30fb5beb605e0c898730bb44f014eee636c58",
+    "quality/crosscheck/renewal.py": "d2ac9944b6bda7c636130326a9e28e5b0436c1466c1d2d7f40699805610975b8",
+    "quality/crosscheck/review.py": "a0719662849f61c25ea89a39116e772aa068e1741469929de15e22b013a54bfa",
+    "quality/crosscheck/storage.py": "927c3f1397bd42bb1a6a406fcebdc0b4b8756af2147a375c98ae1550ea408782",
+    "quality/field/review.py": "fb4b6e5da2ff2e9f6312a049a396542a973540fec3719907d4e5ee63c3c960a3",
+    "quality/funding/deposits.py": "07b9ae84a6c7222fccd9de0baf0bb13111f3394bb0c7b074d48726f722ad2c99",
+    "quality/funding/reserves.py": "f040e8e92dde5484619406b47a650a19ccc7e882707b992774aed0c6a4196b32",
+    "quality/menu/oracle.py": "bf870f19a66deb02f1846d8e5f2d48608d723780653c5d7869391c2d46767c86"
+  },
+  "records": 1500,
+  "scores": 8700,
+  "software": {
+    "numpy": "2.2.6",
+    "python": "3.10.7",
+    "scipy": "1.15.3"
+  },
+  "studies": {
+    "deposits": {
+      "clusters": 100,
+      "content_hash": "c4ecd22678a963ae8c2fbc1ab01aec00dfa118421690d2d82794777ef3d10e0b",
+      "holm_p": 1.1934009325158469e-34,
+      "max_abs_score_error": 2.9103830456733704e-11,
+      "n": 8000,
+      "primary": {
+        "ci95": [
+          5942.4443452500145,
+          7307.665878030033
+        ],
+        "losses": 2,
+        "max": 14647.087128118446,
+        "mean": 6625.055111640024,
+        "median": 6993.6766882731645,
+        "min": -1219.374219485114,
+        "n": 100,
+        "p10": 1534.1203487034923,
+        "p_two_sided": 2.983502331289617e-35,
+        "sd": 3440.202271451448,
+        "ties": 0,
+        "wins": 98
+      },
+      "records": 300,
+      "scenarios": {
+        "base": {
+          "indicators": {
+            "balance": {
+              "bank_k": 8267920.664360415,
+              "cost_k": 86968.48548717702,
+              "negative_paths": 55.57,
+              "organic_interest_k": 67111.13973909567,
+              "surplus_paths": 106.98
+            },
+            "baseline": {
+              "bank_k": 0.0,
+              "cost_k": 0.0,
+              "negative_paths": 0.0,
+              "organic_interest_k": 0.0,
+              "surplus_paths": 0.0
+            },
+            "candidate": {
+              "bank_k": 11665368.928660808,
+              "cost_k": 78267.38046603784,
+              "negative_paths": 10.2,
+              "organic_interest_k": 55930.09613609564,
+              "surplus_paths": 112.75
+            },
+            "marginal": {
+              "bank_k": 10869039.629313843,
+              "cost_k": 76977.83280742244,
+              "negative_paths": 18.68,
+              "organic_interest_k": 57968.886110589636,
+              "surplus_paths": 126.69
+            },
+            "reference": {
+              "bank_k": 9075427.350221172,
+              "cost_k": 77179.30291600815,
+              "negative_paths": 9.68,
+              "organic_interest_k": 55454.44753378105,
+              "surplus_paths": 120.61
+            },
+            "uniform": {
+              "bank_k": 8538321.244019289,
+              "cost_k": 46814.76077741491,
+              "negative_paths": 11.05,
+              "organic_interest_k": 31927.93544598562,
+              "surplus_paths": 210.49
+            }
+          },
+          "means": {
+            "balance": 22318.58595280334,
+            "baseline": 0.0,
+            "candidate": 56202.477869958384,
+            "marginal": 42433.48256867747,
+            "reference": 52954.59711672095,
+            "uniform": 14119.456064845535
+          },
+          "negative_scores": {
+            "balance": 15,
+            "baseline": 0,
+            "candidate": 0,
+            "marginal": 2,
+            "reference": 0,
+            "uniform": 0
+          },
+          "paired": {
+            "balance": {
+              "ci95": [
+                31063.157863507517,
+                36704.62597080257
+              ],
+              "losses": 0,
+              "mean": 33883.891917155044,
+              "ties": 0,
+              "wins": 100
+            },
+            "baseline": {
+              "ci95": [
+                52346.80834395891,
+                60058.14739595786
+              ],
+              "losses": 0,
+              "mean": 56202.477869958384,
+              "ties": 0,
+              "wins": 100
+            },
+            "marginal": {
+              "ci95": [
+                12890.449496545434,
+                14647.541106016399
+              ],
+              "losses": 0,
+              "mean": 13768.995301280916,
+              "ties": 0,
+              "wins": 100
+            },
+            "reference": {
+              "ci95": [
+                2469.4345808051535,
+                4026.326925669708
+              ],
+              "losses": 23,
+              "mean": 3247.880753237431,
+              "ties": 0,
+              "wins": 77
+            },
+            "uniform": {
+              "ci95": [
+                38514.441649901106,
+                45651.60196032459
+              ],
+              "losses": 0,
+              "mean": 42083.02180511285,
+              "ties": 0,
+              "wins": 100
+            }
+          }
+        },
+        "reversal": {
+          "indicators": {
+            "balance": {
+              "bank_k": 8276407.098328484,
+              "cost_k": 87343.12748598927,
+              "negative_paths": 214.44,
+              "organic_interest_k": 67107.62883162062,
+              "surplus_paths": 114.04
+            },
+            "baseline": {
+              "bank_k": 0.0,
+              "cost_k": 0.0,
+              "negative_paths": 0.0,
+              "organic_interest_k": 0.0,
+              "surplus_paths": 0.0
+            },
+            "candidate": {
+              "bank_k": 11670936.448575707,
+              "cost_k": 78598.16719628865,
+              "negative_paths": 98.83,
+              "organic_interest_k": 55926.90050731665,
+              "surplus_paths": 121.6
+            },
+            "marginal": {
+              "bank_k": 10888244.245583545,
+              "cost_k": 77375.06635420812,
+              "negative_paths": 117.29,
+              "organic_interest_k": 57968.42609842657,
+              "surplus_paths": 133.21
+            },
+            "reference": {
+              "bank_k": 9080595.817250509,
+              "cost_k": 77587.76889263517,
+              "negative_paths": 152.78,
+              "organic_interest_k": 55451.00224258901,
+              "surplus_paths": 124.98
+            },
+            "uniform": {
+              "bank_k": 8540803.703862457,
+              "cost_k": 47150.23104663392,
+              "negative_paths": 103.79,
+              "organic_interest_k": 31926.920063825757,
+              "surplus_paths": 192.99
+            }
+          },
+          "means": {
+            "balance": -32246.915993248527,
+            "baseline": 0.0,
+            "candidate": 2351.8927994329433,
+            "marginal": -1937.9408785300898,
+            "reference": -12688.39674737747,
+            "uniform": 3576.971761755757
+          },
+          "negative_scores": {
+            "balance": 99,
+            "baseline": 0,
+            "candidate": 35,
+            "marginal": 61,
+            "reference": 96,
+            "uniform": 9
+          },
+          "paired": {
+            "balance": {
+              "ci95": [
+                31750.307497208578,
+                37447.31008815436
+              ],
+              "losses": 0,
+              "mean": 34598.80879268147,
+              "ties": 0,
+              "wins": 100
+            },
+            "baseline": {
+              "ci95": [
+                -93.28215668660869,
+                4797.067755552495
+              ],
+              "losses": 35,
+              "mean": 2351.8927994329433,
+              "ties": 0,
+              "wins": 65
+            },
+            "marginal": {
+              "ci95": [
+                2566.4622029486145,
+                6013.205152977451
+              ],
+              "losses": 36,
+              "mean": 4289.833677963033,
+              "ties": 0,
+              "wins": 64
+            },
+            "reference": {
+              "ci95": [
+                14010.206291440323,
+                16070.372802180505
+              ],
+              "losses": 0,
+              "mean": 15040.289546810414,
+              "ties": 0,
+              "wins": 100
+            },
+            "uniform": {
+              "ci95": [
+                -3462.3833117253826,
+                1012.2253870797558
+              ],
+              "losses": 51,
+              "mean": -1225.0789623228134,
+              "ties": 0,
+              "wins": 49
+            }
+          }
+        },
+        "shift": {
+          "indicators": {
+            "balance": {
+              "bank_k": 8276407.098328484,
+              "cost_k": 87343.12748598927,
+              "negative_paths": 151.74,
+              "organic_interest_k": 67107.62883162062,
+              "surplus_paths": 114.04
+            },
+            "baseline": {
+              "bank_k": 0.0,
+              "cost_k": 0.0,
+              "negative_paths": 0.0,
+              "organic_interest_k": 0.0,
+              "surplus_paths": 0.0
+            },
+            "candidate": {
+              "bank_k": 11670936.448575707,
+              "cost_k": 78598.16719628865,
+              "negative_paths": 68.78,
+              "organic_interest_k": 55926.90050731665,
+              "surplus_paths": 121.6
+            },
+            "marginal": {
+              "bank_k": 10888244.245583545,
+              "cost_k": 77375.06635420812,
+              "negative_paths": 96.76,
+              "organic_interest_k": 57968.42609842657,
+              "surplus_paths": 133.21
+            },
+            "reference": {
+              "bank_k": 9080595.817250509,
+              "cost_k": 77587.76889263517,
+              "negative_paths": 73.89,
+              "organic_interest_k": 55451.00224258901,
+              "surplus_paths": 124.98
+            },
+            "uniform": {
+              "bank_k": 8540803.703862457,
+              "cost_k": 47150.23104663392,
+              "negative_paths": 174.78,
+              "organic_interest_k": 31926.920063825757,
+              "surplus_paths": 192.99
+            }
+          },
+          "means": {
+            "balance": -11965.829771450377,
+            "baseline": 0.0,
+            "candidate": 13741.96434700015,
+            "marginal": 4226.032519834128,
+            "reference": 12154.969312127923,
+            "uniform": -7183.343985478417
+          },
+          "negative_scores": {
+            "balance": 71,
+            "baseline": 0,
+            "candidate": 13,
+            "marginal": 34,
+            "reference": 12,
+            "uniform": 99
+          },
+          "paired": {
+            "balance": {
+              "ci95": [
+                23495.703152900387,
+                27919.88508400067
+              ],
+              "losses": 0,
+              "mean": 25707.79411845053,
+              "ties": 0,
+              "wins": 100
+            },
+            "baseline": {
+              "ci95": [
+                11300.20442596898,
+                16183.724268031321
+              ],
+              "losses": 13,
+              "mean": 13741.96434700015,
+              "ties": 0,
+              "wins": 87
+            },
+            "marginal": {
+              "ci95": [
+                8952.196528631332,
+                10079.667125700715
+              ],
+              "losses": 0,
+              "mean": 9515.931827166023,
+              "ties": 0,
+              "wins": 100
+            },
+            "reference": {
+              "ci95": [
+                1053.3287732689676,
+                2120.661296475484
+              ],
+              "losses": 32,
+              "mean": 1586.995034872226,
+              "ties": 0,
+              "wins": 68
+            },
+            "uniform": {
+              "ci95": [
+                18633.082698543287,
+                23217.533966413852
+              ],
+              "losses": 6,
+              "mean": 20925.30833247857,
+              "ties": 0,
+              "wins": 94
+            }
+          }
+        }
+      },
+      "scores": 1800,
+      "source": "8ce7b1167f7e05bdaf74ca0bae8ba6386ea157584dbb7c0e80c0125ad4167847",
+      "tamper_cases_rejected": 2,
+      "unit": "nghìn đồng / toàn kỳ hạn",
+      "worst": {
+        "ci95": [
+          14010.206291440323,
+          16070.372802180505
+        ],
+        "losses": 0,
+        "max": 26612.602003062057,
+        "mean": 15040.289546810414,
+        "median": 16531.823326856582,
+        "min": 2106.387090267699,
+        "n": 100,
+        "p10": 6605.984314421373,
+        "p_two_sided": 3.788624407679102e-50,
+        "sd": 5191.384211018439,
+        "ties": 0,
+        "wins": 100
+      }
+    },
+    "pricing": {
+      "clusters": 100,
+      "content_hash": "d43eed4c8064ca9b0401d69d866bfaf2c6eb3c5a171b5bd7de59f1dca6e69206",
+      "holm_p": 0.024474845031249606,
+      "max_abs_score_error": 4.3655745685100555e-11,
+      "n": 1000,
+      "primary": {
+        "ci95": [
+          -1110.6301408653412,
+          -78.13559555831068
+        ],
+        "losses": 65,
+        "max": 11598.686421429447,
+        "mean": -594.382868211826,
+        "median": -1259.365428161552,
+        "min": -12058.866371841863,
+        "n": 100,
+        "p10": -2556.880133583476,
+        "p_two_sided": 0.024474845031249606,
+        "sd": 2601.768280634654,
+        "ties": 1,
+        "wins": 34
+      },
+      "records": 300,
+      "scenarios": {
+        "base": {
+          "indicators": {
+            "baseline": {
+              "benefits_k": 23611.60245728418,
+              "fees_k": 37389.562800922395,
+              "overhead_k": 20400.0,
+              "watch_high_fee_pct": 3.0738989625141118,
+              "watch_uptake_pct": 16.849014399409615
+            },
+            "candidate": {
+              "benefits_k": 33813.73577397795,
+              "fees_k": 80131.22063197303,
+              "overhead_k": 28865.999999999996,
+              "watch_high_fee_pct": 6.13553514738045,
+              "watch_uptake_pct": 15.22521070463191
+            },
+            "guard": {
+              "benefits_k": 34719.294716287586,
+              "fees_k": 62956.437805158996,
+              "overhead_k": 29477.999999999996,
+              "watch_high_fee_pct": 4.826513737903259,
+              "watch_uptake_pct": 18.293188793776935
+            },
+            "reference": {
+              "benefits_k": 49687.70007359224,
+              "fees_k": 92395.87337122177,
+              "overhead_k": 28457.999999999996,
+              "watch_high_fee_pct": 8.547939922106046,
+              "watch_uptake_pct": 16.55616226307476
+            },
+            "worst": {
+              "benefits_k": 22426.332595014814,
+              "fees_k": 58075.339180855284,
+              "overhead_k": 20400.0,
+              "watch_high_fee_pct": 4.91851279638283,
+              "watch_uptake_pct": 15.12669484751606
+            }
+          },
+          "means": {
+            "baseline": -988.5686345432879,
+            "candidate": 25008.946557584513,
+            "guard": 6170.028572961932,
+            "reference": 25463.29081570889,
+            "worst": 20323.871157554895
+          },
+          "negative_scores": {
+            "baseline": 57,
+            "candidate": 0,
+            "guard": 24,
+            "reference": 0,
+            "worst": 0
+          },
+          "paired": {
+            "baseline": {
+              "ci95": [
+                24811.687539689137,
+                27183.342844566458
+              ],
+              "losses": 0,
+              "mean": 25997.515192127797,
+              "ties": 0,
+              "wins": 100
+            },
+            "guard": {
+              "ci95": [
+                18208.839552075475,
+                19468.99641716968
+              ],
+              "losses": 0,
+              "mean": 18838.917984622578,
+              "ties": 0,
+              "wins": 100
+            },
+            "reference": {
+              "ci95": [
+                -879.7003714731923,
+                -28.988144775563057
+              ],
+              "losses": 65,
+              "mean": -454.34425812437763,
+              "ties": 1,
+              "wins": 34
+            },
+            "worst": {
+              "ci95": [
+                3940.473996228121,
+                5429.67680383111
+              ],
+              "losses": 8,
+              "mean": 4685.075400029616,
+              "ties": 0,
+              "wins": 92
+            }
+          }
+        },
+        "reversal": {
+          "indicators": {
+            "baseline": {
+              "benefits_k": 22969.983023293145,
+              "fees_k": 65620.58985641063,
+              "overhead_k": 20400.0,
+              "watch_high_fee_pct": 6.3729183572902635,
+              "watch_uptake_pct": 23.02224574359255
+            },
+            "candidate": {
+              "benefits_k": 36913.18963569477,
+              "fees_k": 130985.09806581766,
+              "overhead_k": 28865.999999999996,
+              "watch_high_fee_pct": 11.800165144981635,
+              "watch_uptake_pct": 23.937599693553192
+            },
+            "guard": {
+              "benefits_k": 36342.91371235964,
+              "fees_k": 110461.0157894415,
+              "overhead_k": 29477.999999999996,
+              "watch_high_fee_pct": 9.848760718020662,
+              "watch_uptake_pct": 25.780936847820115
+            },
+            "reference": {
+              "benefits_k": 52667.35757449991,
+              "fees_k": 145740.84265347273,
+              "overhead_k": 28457.999999999996,
+              "watch_high_fee_pct": 15.580106827560133,
+              "watch_uptake_pct": 25.72099800177718
+            },
+            "worst": {
+              "benefits_k": 23563.772990968064,
+              "fees_k": 87775.74241651256,
+              "overhead_k": 20400.0,
+              "watch_high_fee_pct": 9.34505377550174,
+              "watch_uptake_pct": 23.110710694144704
+            }
+          },
+          "means": {
+            "baseline": 29057.610212140098,
+            "candidate": 74042.44152826417,
+            "guard": 53401.701570820485,
+            "reference": 77228.61953458216,
+            "worst": 49998.611980971415
+          },
+          "negative_scores": {
+            "baseline": 0,
+            "candidate": 0,
+            "guard": 0,
+            "reference": 0,
+            "worst": 0
+          },
+          "paired": {
+            "baseline": {
+              "ci95": [
+                42913.116182607446,
+                47056.5464496407
+              ],
+              "losses": 0,
+              "mean": 44984.83131612407,
+              "ties": 0,
+              "wins": 100
+            },
+            "guard": {
+              "ci95": [
+                19188.26957188262,
+                22093.21034300475
+              ],
+              "losses": 1,
+              "mean": 20640.739957443686,
+              "ties": 0,
+              "wins": 99
+            },
+            "reference": {
+              "ci95": [
+                -4913.866548069214,
+                -1458.489464566767
+              ],
+              "losses": 71,
+              "mean": -3186.178006317991,
+              "ties": 1,
+              "wins": 28
+            },
+            "worst": {
+              "ci95": [
+                22172.017286690985,
+                25915.641807894535
+              ],
+              "losses": 0,
+              "mean": 24043.82954729276,
+              "ties": 0,
+              "wins": 100
+            }
+          }
+        },
+        "shift": {
+          "indicators": {
+            "baseline": {
+              "benefits_k": 18269.780730684164,
+              "fees_k": 10844.380657432383,
+              "overhead_k": 20400.0,
+              "watch_high_fee_pct": 0.6906834047219834,
+              "watch_uptake_pct": 11.276571925841868
+            },
+            "candidate": {
+              "benefits_k": 18191.99835863304,
+              "fees_k": 26600.292000481575,
+              "overhead_k": 28865.999999999996,
+              "watch_high_fee_pct": 1.4358756067351635,
+              "watch_uptake_pct": 5.618168503187187
+            },
+            "guard": {
+              "benefits_k": 23427.260311122995,
+              "fees_k": 18794.2376090259,
+              "overhead_k": 29477.999999999996,
+              "watch_high_fee_pct": 1.0722739076771655,
+              "watch_uptake_pct": 11.617403898290691
+            },
+            "reference": {
+              "benefits_k": 27362.532916488813,
+              "fees_k": 31227.588659815225,
+              "overhead_k": 28457.999999999996,
+              "watch_high_fee_pct": 1.9585192491953398,
+              "watch_uptake_pct": 6.129674721536466
+            },
+            "worst": {
+              "benefits_k": 12623.591399064877,
+              "fees_k": 21395.441660347806,
+              "overhead_k": 20400.0,
+              "watch_high_fee_pct": 1.2164047742520285,
+              "watch_uptake_pct": 5.759392571151834
+            }
+          },
+          "means": {
+            "baseline": -24907.965997910174,
+            "candidate": -16327.156619290381,
+            "guard": -30253.1570294916,
+            "reference": -18184.530279097275,
+            "worst": -8854.933483183813
+          },
+          "negative_scores": {
+            "baseline": 100,
+            "candidate": 100,
+            "guard": 100,
+            "reference": 99,
+            "worst": 99
+          },
+          "paired": {
+            "baseline": {
+              "ci95": [
+                7770.367499777414,
+                9391.251257462165
+              ],
+              "losses": 0,
+              "mean": 8580.80937861979,
+              "ties": 0,
+              "wins": 100
+            },
+            "guard": {
+              "ci95": [
+                13316.007386378024,
+                14535.993434024414
+              ],
+              "losses": 0,
+              "mean": 13926.000410201219,
+              "ties": 0,
+              "wins": 100
+            },
+            "reference": {
+              "ci95": [
+                1169.813476383351,
+                2544.93384323043
+              ],
+              "losses": 20,
+              "mean": 1857.3736598068904,
+              "ties": 1,
+              "wins": 79
+            },
+            "worst": {
+              "ci95": [
+                -7870.556070996156,
+                -7073.890201216983
+              ],
+              "losses": 100,
+              "mean": -7472.22313610657,
+              "ties": 0,
+              "wins": 0
+            }
+          }
+        }
+      },
+      "scores": 1500,
+      "source": "4d5023b0628946f2170353eb23a22caa855661427cbf5112d1f6bd7479447f98",
+      "tamper_cases_rejected": 2,
+      "unit": "nghìn đồng / 12 tháng",
+      "worst": {
+        "ci95": [
+          1169.813476383351,
+          2544.93384323043
+        ],
+        "losses": 20,
+        "max": 8915.227213288601,
+        "mean": 1857.3736598068904,
+        "median": 3191.389750466584,
+        "min": -8755.579215183609,
+        "n": 100,
+        "p10": -2256.2715419521774,
+        "p_two_sided": 5.4384320040722e-07,
+        "sd": 3465.1462022528285,
+        "ties": 1,
+        "wins": 79
+      }
+    },
+    "refill": {
+      "clusters": 100,
+      "content_hash": "dc682643b3ae7f282bacaab854b4a62cd707cc0264cc794e15ef0bdb3fb7d10f",
+      "holm_p": 2.8590117517387367e-93,
+      "max_abs_score_error": 0.0,
+      "n": 180,
+      "primary": {
+        "ci95": [
+          8862.039228756845,
+          9289.500771243156
+        ],
+        "losses": 0,
+        "max": 12210.666666666666,
+        "mean": 9075.77,
+        "median": 9083.5,
+        "min": 5178.333333333333,
+        "n": 100,
+        "p10": 7922.833333333333,
+        "p_two_sided": 5.718023503477473e-94,
+        "sd": 1077.154245014757,
+        "ties": 0,
+        "wins": 100
+      },
+      "records": 300,
+      "scenarios": {
+        "base": {
+          "indicators": {
+            "baseline": {
+              "fill_rate": 0.9016546105058277,
+              "holding_k": 19894.24,
+              "shortage_cost_k": 14274.6,
+              "terminal_cost_k": 2702.4,
+              "transport_k": 15100.0
+            },
+            "candidate": {
+              "fill_rate": 0.9485756179606719,
+              "holding_k": 22867.84,
+              "shortage_cost_k": 7425.48,
+              "terminal_cost_k": 1314.36,
+              "transport_k": 15030.0
+            },
+            "naive": {
+              "fill_rate": 0.9450548874909007,
+              "holding_k": 22218.09,
+              "shortage_cost_k": 7934.52,
+              "terminal_cost_k": 1511.28,
+              "transport_k": 15018.75
+            },
+            "reference": {
+              "fill_rate": 0.9398110636505226,
+              "holding_k": 23905.47,
+              "shortage_cost_k": 8762.16,
+              "terminal_cost_k": 1318.2,
+              "transport_k": 15100.0
+            },
+            "simple": {
+              "fill_rate": 0.9336090528426125,
+              "holding_k": 20842.29,
+              "shortage_cost_k": 9572.76,
+              "terminal_cost_k": 2159.64,
+              "transport_k": 15021.75
+            },
+            "state": {
+              "fill_rate": 0.9518365689568138,
+              "holding_k": 22994.28,
+              "shortage_cost_k": 6995.4,
+              "terminal_cost_k": 1216.44,
+              "transport_k": 15090.0
+            }
+          },
+          "means": {
+            "baseline": -51971.24,
+            "candidate": -46637.68,
+            "naive": -46682.64,
+            "reference": -49085.83,
+            "simple": -47596.44,
+            "state": -46296.12
+          },
+          "negative_scores": {
+            "baseline": 100,
+            "candidate": 100,
+            "naive": 100,
+            "reference": 100,
+            "simple": 100,
+            "state": 100
+          },
+          "paired": {
+            "baseline": {
+              "ci95": [
+                5000.9530613208535,
+                5666.166938679147
+              ],
+              "losses": 0,
+              "mean": 5333.56,
+              "ties": 0,
+              "wins": 100
+            },
+            "naive": {
+              "ci95": [
+                -13.388036228434437,
+                103.30803622843445
+              ],
+              "losses": 43,
+              "mean": 44.96,
+              "ties": 2,
+              "wins": 55
+            },
+            "reference": {
+              "ci95": [
+                2300.834797451948,
+                2595.4652025480523
+              ],
+              "losses": 0,
+              "mean": 2448.15,
+              "ties": 0,
+              "wins": 100
+            },
+            "simple": {
+              "ci95": [
+                815.7534717622159,
+                1101.766528237784
+              ],
+              "losses": 4,
+              "mean": 958.76,
+              "ties": 0,
+              "wins": 96
+            },
+            "state": {
+              "ci95": [
+                -443.38338796708825,
+                -239.73661203291175
+              ],
+              "losses": 72,
+              "mean": -341.56,
+              "ties": 3,
+              "wins": 25
+            }
+          }
+        },
+        "reversal": {
+          "indicators": {
+            "baseline": {
+              "fill_rate": 0.7947549093106582,
+              "holding_k": 24243.87,
+              "shortage_cost_k": 29025.48,
+              "terminal_cost_k": 7886.76,
+              "transport_k": 15100.0
+            },
+            "candidate": {
+              "fill_rate": 0.8494242546637184,
+              "holding_k": 25680.18,
+              "shortage_cost_k": 21203.88,
+              "terminal_cost_k": 1931.64,
+              "transport_k": 13813.0
+            },
+            "naive": {
+              "fill_rate": 0.7967029534966497,
+              "holding_k": 23460.48,
+              "shortage_cost_k": 28671.36,
+              "terminal_cost_k": 5339.28,
+              "transport_k": 12228.25
+            },
+            "reference": {
+              "fill_rate": 0.8507712587159777,
+              "holding_k": 27887.79,
+              "shortage_cost_k": 21146.28,
+              "terminal_cost_k": 6239.4,
+              "transport_k": 15100.0
+            },
+            "simple": {
+              "fill_rate": 0.7712295796017515,
+              "holding_k": 22847.47,
+              "shortage_cost_k": 32272.44,
+              "terminal_cost_k": 6654.24,
+              "transport_k": 11917.5
+            },
+            "state": {
+              "fill_rate": 0.8598568922413592,
+              "holding_k": 25355.22,
+              "shortage_cost_k": 19839.96,
+              "terminal_cost_k": 4917.12,
+              "transport_k": 13872.25
+            }
+          },
+          "means": {
+            "baseline": -76256.11,
+            "candidate": -62628.7,
+            "naive": -69699.37,
+            "reference": -70373.47,
+            "simple": -73691.65,
+            "state": -63984.55
+          },
+          "negative_scores": {
+            "baseline": 100,
+            "candidate": 100,
+            "naive": 100,
+            "reference": 100,
+            "simple": 100,
+            "state": 100
+          },
+          "paired": {
+            "baseline": {
+              "ci95": [
+                12831.395803701267,
+                14423.424196298733
+              ],
+              "losses": 0,
+              "mean": 13627.41,
+              "ties": 0,
+              "wins": 100
+            },
+            "naive": {
+              "ci95": [
+                6524.941474074604,
+                7616.398525925396
+              ],
+              "losses": 0,
+              "mean": 7070.67,
+              "ties": 0,
+              "wins": 100
+            },
+            "reference": {
+              "ci95": [
+                7065.302357325514,
+                8424.237642674487
+              ],
+              "losses": 2,
+              "mean": 7744.77,
+              "ties": 0,
+              "wins": 98
+            },
+            "simple": {
+              "ci95": [
+                10362.962589574649,
+                11762.937410425353
+              ],
+              "losses": 0,
+              "mean": 11062.95,
+              "ties": 0,
+              "wins": 100
+            },
+            "state": {
+              "ci95": [
+                782.648670834762,
+                1929.0513291652378
+              ],
+              "losses": 37,
+              "mean": 1355.85,
+              "ties": 0,
+              "wins": 63
+            }
+          }
+        },
+        "shift": {
+          "indicators": {
+            "baseline": {
+              "fill_rate": 0.9991708780667209,
+              "holding_k": 35715.65,
+              "shortage_cost_k": 48.24,
+              "terminal_cost_k": 12.84,
+              "transport_k": 15100.0
+            },
+            "candidate": {
+              "fill_rate": 0.9869515410694959,
+              "holding_k": 28874.0,
+              "shortage_cost_k": 753.0,
+              "terminal_cost_k": 342.0,
+              "transport_k": 8228.0
+            },
+            "naive": {
+              "fill_rate": 0.9865241649321215,
+              "holding_k": 28800.01,
+              "shortage_cost_k": 777.48,
+              "terminal_cost_k": 369.12,
+              "transport_k": 8183.5
+            },
+            "reference": {
+              "fill_rate": 0.9996368018338053,
+              "holding_k": 40108.23,
+              "shortage_cost_k": 21.0,
+              "terminal_cost_k": 2.16,
+              "transport_k": 15100.0
+            },
+            "simple": {
+              "fill_rate": 0.9837992362108412,
+              "holding_k": 28580.13,
+              "shortage_cost_k": 934.32,
+              "terminal_cost_k": 463.68,
+              "transport_k": 8006.75
+            },
+            "state": {
+              "fill_rate": 0.9994495751945368,
+              "holding_k": 34915.39,
+              "shortage_cost_k": 31.92,
+              "terminal_cost_k": 3.48,
+              "transport_k": 12084.25
+            }
+          },
+          "means": {
+            "baseline": -50876.73,
+            "candidate": -38197.0,
+            "naive": -38130.11,
+            "reference": -55231.39,
+            "simple": -37984.88,
+            "state": -47035.04
+          },
+          "negative_scores": {
+            "baseline": 100,
+            "candidate": 100,
+            "naive": 100,
+            "reference": 100,
+            "simple": 100,
+            "state": 100
+          },
+          "paired": {
+            "baseline": {
+              "ci95": [
+                12522.027719050117,
+                12837.432280949883
+              ],
+              "losses": 0,
+              "mean": 12679.73,
+              "ties": 0,
+              "wins": 100
+            },
+            "naive": {
+              "ci95": [
+                -78.61325576078136,
+                -55.166744239218644
+              ],
+              "losses": 89,
+              "mean": -66.89,
+              "ties": 0,
+              "wins": 11
+            },
+            "reference": {
+              "ci95": [
+                16883.188110390165,
+                17185.591889609834
+              ],
+              "losses": 0,
+              "mean": 17034.39,
+              "ties": 0,
+              "wins": 100
+            },
+            "simple": {
+              "ci95": [
+                -251.90846680884027,
+                -172.33153319115974
+              ],
+              "losses": 84,
+              "mean": -212.12,
+              "ties": 0,
+              "wins": 16
+            },
+            "state": {
+              "ci95": [
+                8708.349055118904,
+                8967.730944881097
+              ],
+              "losses": 0,
+              "mean": 8838.04,
+              "ties": 0,
+              "wins": 100
+            }
+          }
+        }
+      },
+      "scores": 1800,
+      "source": "4d5023b0628946f2170353eb23a22caa855661427cbf5112d1f6bd7479447f98",
+      "tamper_cases_rejected": 2,
+      "unit": "nghìn đồng / 14 ngày",
+      "worst": {
+        "ci95": [
+          7065.302357325514,
+          8424.237642674487
+        ],
+        "losses": 2,
+        "max": 16977.0,
+        "mean": 7744.77,
+        "median": 7527.5,
+        "min": -3392.0,
+        "n": 100,
+        "p10": 3810.6,
+        "p_two_sided": 6.801638536833565e-41,
+        "sd": 3424.3616461961774,
+        "ties": 0,
+        "wins": 98
+      }
+    },
+    "reserves": {
+      "clusters": 100,
+      "content_hash": "6f081df9ab902f493f7a52ff6387ff75a0c8495d933c7f96369a269be523c1e5",
+      "holm_p": 6.044787981530937e-05,
+      "max_abs_score_error": 2.4010660126805305e-10,
+      "n": 3000,
+      "primary": {
+        "ci95": [
+          140.60137382424782,
+          374.0949414343884
+        ],
+        "losses": 35,
+        "max": 1927.2438226968723,
+        "mean": 257.3481576293181,
+        "median": 405.9151846844749,
+        "min": -827.6016024140439,
+        "n": 100,
+        "p10": -544.1949356487106,
+        "p_two_sided": 3.0223939907654686e-05,
+        "sd": 588.3771112414322,
+        "ties": 0,
+        "wins": 65
+      },
+      "records": 300,
+      "scenarios": {
+        "base": {
+          "indicators": {
+            "baseline": {
+              "capital_k": 163828.13760195088,
+              "outside_count": 0.01,
+              "over_count": 0.4,
+              "regions_over_count": 0.11,
+              "shortfall_k": 1774.569487360323
+            },
+            "candidate": {
+              "capital_k": 151815.26218968054,
+              "outside_count": 0.02,
+              "over_count": 0.01,
+              "regions_over_count": 0.0,
+              "shortfall_k": 15.214029987921531
+            },
+            "fixed_10": {
+              "capital_k": 147404.33407318196,
+              "outside_count": 0.01,
+              "over_count": 0.0,
+              "regions_over_count": 0.0,
+              "shortfall_k": 0.0
+            },
+            "reference": {
+              "capital_k": 155627.29500388997,
+              "outside_count": 0.01,
+              "over_count": 0.05,
+              "regions_over_count": 0.01,
+              "shortfall_k": 126.37076146011474
+            },
+            "scenario_v2": {
+              "capital_k": 156340.44143807318,
+              "outside_count": 0.01,
+              "over_count": 0.06,
+              "regions_over_count": 0.02,
+              "shortfall_k": 166.7432190917537
+            }
+          },
+          "means": {
+            "baseline": 34119.13738805823,
+            "candidate": 33791.19039426341,
+            "fixed_10": 33014.2823516221,
+            "reference": 34347.46941489612,
+            "scenario_v2": 34435.44432125241
+          },
+          "negative_scores": {
+            "baseline": 0,
+            "candidate": 0,
+            "fixed_10": 0,
+            "reference": 0,
+            "scenario_v2": 0
+          },
+          "paired": {
+            "baseline": {
+              "ci95": [
+                -876.0789866691048,
+                220.18499907946426
+              ],
+              "losses": 72,
+              "mean": -327.94699379482023,
+              "ties": 0,
+              "wins": 28
+            },
+            "fixed_10": {
+              "ci95": [
+                726.8217760256313,
+                826.9943092569898
+              ],
+              "losses": 1,
+              "mean": 776.9080426413105,
+              "ties": 0,
+              "wins": 99
+            },
+            "reference": {
+              "ci95": [
+                -672.9844243154804,
+                -439.57361694993835
+              ],
+              "losses": 97,
+              "mean": -556.2790206327094,
+              "ties": 0,
+              "wins": 3
+            },
+            "scenario_v2": {
+              "ci95": [
+                -785.2378698054968,
+                -503.26998417250405
+              ],
+              "losses": 96,
+              "mean": -644.2539269890004,
+              "ties": 0,
+              "wins": 4
+            }
+          }
+        },
+        "reversal": {
+          "indicators": {
+            "baseline": {
+              "capital_k": 147769.72915037052,
+              "outside_count": 0.0,
+              "over_count": 0.0,
+              "regions_over_count": 0.0,
+              "shortfall_k": 0.0
+            },
+            "candidate": {
+              "capital_k": 136913.67226337575,
+              "outside_count": 0.0,
+              "over_count": 0.0,
+              "regions_over_count": 0.0,
+              "shortfall_k": 0.0
+            },
+            "fixed_10": {
+              "capital_k": 132902.5298888766,
+              "outside_count": 0.0,
+              "over_count": 0.0,
+              "regions_over_count": 0.0,
+              "shortfall_k": 0.0
+            },
+            "reference": {
+              "capital_k": 140352.61378291546,
+              "outside_count": 0.0,
+              "over_count": 0.0,
+              "regions_over_count": 0.0,
+              "shortfall_k": 0.0
+            },
+            "scenario_v2": {
+              "capital_k": 141007.15713261417,
+              "outside_count": 0.0,
+              "over_count": 0.0,
+              "regions_over_count": 0.0,
+              "shortfall_k": 0.0
+            }
+          },
+          "means": {
+            "baseline": 22317.613099125043,
+            "candidate": 21153.253786239653,
+            "fixed_10": 20694.087969897773,
+            "reference": 21529.973341892462,
+            "scenario_v2": 21608.33421661823
+          },
+          "negative_scores": {
+            "baseline": 0,
+            "candidate": 0,
+            "fixed_10": 0,
+            "reference": 0,
+            "scenario_v2": 0
+          },
+          "paired": {
+            "baseline": {
+              "ci95": [
+                -1232.5592160817848,
+                -1096.1594096889974
+              ],
+              "losses": 100,
+              "mean": -1164.359312885391,
+              "ties": 0,
+              "wins": 0
+            },
+            "fixed_10": {
+              "ci95": [
+                422.7559860326393,
+                495.57564665111744
+              ],
+              "losses": 1,
+              "mean": 459.1658163418784,
+              "ties": 0,
+              "wins": 99
+            },
+            "reference": {
+              "ci95": [
+                -411.4600445893987,
+                -341.9790667162218
+              ],
+              "losses": 100,
+              "mean": -376.71955565281024,
+              "ties": 0,
+              "wins": 0
+            },
+            "scenario_v2": {
+              "ci95": [
+                -490.77146077712996,
+                -419.38939998002434
+              ],
+              "losses": 100,
+              "mean": -455.08043037857715,
+              "ties": 0,
+              "wins": 0
+            }
+          }
+        },
+        "shift": {
+          "indicators": {
+            "baseline": {
+              "capital_k": 177350.021941129,
+              "outside_count": 0.66,
+              "over_count": 0.98,
+              "regions_over_count": 0.5,
+              "shortfall_k": 12458.81066364598
+            },
+            "candidate": {
+              "capital_k": 164342.73661336896,
+              "outside_count": 0.62,
+              "over_count": 0.43,
+              "regions_over_count": 0.02,
+              "shortfall_k": 1807.6733301809343
+            },
+            "fixed_10": {
+              "capital_k": 159574.91832863956,
+              "outside_count": 0.63,
+              "over_count": 0.13,
+              "regions_over_count": 0.05,
+              "shortfall_k": 366.98674700379775
+            },
+            "reference": {
+              "capital_k": 168475.12414354662,
+              "outside_count": 0.62,
+              "over_count": 0.76,
+              "regions_over_count": 0.24,
+              "shortfall_k": 4430.630545060531
+            },
+            "scenario_v2": {
+              "capital_k": 169243.28256575618,
+              "outside_count": 0.61,
+              "over_count": 0.82,
+              "regions_over_count": 0.27,
+              "shortfall_k": 5042.3136310983045
+            }
+          },
+          "means": {
+            "baseline": 34889.6876482188,
+            "candidate": 42656.815086682094,
+            "fixed_10": 43006.9549317582,
+            "reference": 40951.77203750862,
+            "scenario_v2": 40515.40805188861
+          },
+          "negative_scores": {
+            "baseline": 0,
+            "candidate": 0,
+            "fixed_10": 0,
+            "reference": 0,
+            "scenario_v2": 0
+          },
+          "paired": {
+            "baseline": {
+              "ci95": [
+                7096.381001534727,
+                8437.873875391864
+              ],
+              "losses": 6,
+              "mean": 7767.127438463295,
+              "ties": 0,
+              "wins": 94
+            },
+            "fixed_10": {
+              "ci95": [
+                -721.932660738456,
+                21.652970586249637
+              ],
+              "losses": 36,
+              "mean": -350.1398450761032,
+              "ties": 0,
+              "wins": 64
+            },
+            "reference": {
+              "ci95": [
+                1368.9110030188554,
+                2041.1750953280925
+              ],
+              "losses": 28,
+              "mean": 1705.043049173474,
+              "ties": 0,
+              "wins": 72
+            },
+            "scenario_v2": {
+              "ci95": [
+                1760.152901781316,
+                2522.6611678056465
+              ],
+              "losses": 24,
+              "mean": 2141.407034793481,
+              "ties": 0,
+              "wins": 76
+            }
+          }
+        }
+      },
+      "scores": 1500,
+      "source": "4d5023b0628946f2170353eb23a22caa855661427cbf5112d1f6bd7479447f98",
+      "tamper_cases_rejected": 2,
+      "unit": "nghìn đồng / 12 tháng",
+      "worst": {
+        "ci95": [
+          -411.4600445893987,
+          -341.9790667162218
+        ],
+        "losses": 100,
+        "max": -33.6529611758524,
+        "mean": -376.71955565281024,
+        "median": -372.33811706672896,
+        "min": -957.9327687684636,
+        "n": 100,
+        "p10": -605.4216672752893,
+        "p_two_sided": 4.1470990195273235e-39,
+        "sd": 175.08412529593932,
+        "ties": 0,
+        "wins": 0
+      }
+    },
+    "shifts": {
+      "clusters": 100,
+      "content_hash": "04b8779320643215aa9c6cb92046937da60d320d5b2603fd70f38f2b5f1a297f",
+      "holm_p": 1.0348970902571236e-25,
+      "max_abs_score_error": 0.0,
+      "n": 750,
+      "primary": {
+        "ci95": [
+          23.733737425489615,
+          31.27079590784372
+        ],
+        "losses": 2,
+        "max": 89.04666666666668,
+        "mean": 27.502266666666667,
+        "median": 23.36499999999999,
+        "min": -12.563333333333352,
+        "n": 100,
+        "p10": 8.796333333333344,
+        "p_two_sided": 3.449656967523745e-26,
+        "sd": 18.992526186030346,
+        "ties": 0,
+        "wins": 98
+      },
+      "records": 300,
+      "scenarios": {
+        "base": {
+          "indicators": {
+            "baseline": {
+              "backlog": 75.14,
+              "long_wait_count": 4.28,
+              "moved_staff": 0.0,
+              "on_time": 661.81,
+              "repeat_pending": 10.65
+            },
+            "candidate": {
+              "backlog": 75.14,
+              "long_wait_count": 4.28,
+              "moved_staff": 0.0,
+              "on_time": 661.81,
+              "repeat_pending": 10.65
+            },
+            "delayed": {
+              "backlog": 75.14,
+              "long_wait_count": 4.28,
+              "moved_staff": 0.0,
+              "on_time": 661.81,
+              "repeat_pending": 10.65
+            },
+            "old_candidate": {
+              "backlog": 75.98,
+              "long_wait_count": 1.08,
+              "moved_staff": 0.16,
+              "on_time": 661.38,
+              "repeat_pending": 8.53
+            },
+            "reference": {
+              "backlog": 75.9,
+              "long_wait_count": 4.65,
+              "moved_staff": 0.16,
+              "on_time": 661.04,
+              "repeat_pending": 10.56
+            },
+            "staged": {
+              "backlog": 75.14,
+              "long_wait_count": 4.28,
+              "moved_staff": 0.0,
+              "on_time": 661.81,
+              "repeat_pending": 10.65
+            },
+            "threshold": {
+              "backlog": 75.14,
+              "long_wait_count": 4.28,
+              "moved_staff": 0.0,
+              "on_time": 661.81,
+              "repeat_pending": 10.65
+            }
+          },
+          "means": {
+            "baseline": 622.1749,
+            "candidate": 619.7749,
+            "delayed": 619.7749,
+            "old_candidate": 621.7404,
+            "reference": 618.6018,
+            "staged": 619.7749,
+            "threshold": 619.7749
+          },
+          "negative_scores": {
+            "baseline": 0,
+            "candidate": 0,
+            "delayed": 0,
+            "old_candidate": 0,
+            "reference": 0,
+            "staged": 0,
+            "threshold": 0
+          },
+          "paired": {
+            "baseline": {
+              "ci95": [
+                -2.4000000000000155,
+                -2.399999999999996
+              ],
+              "losses": 100,
+              "mean": -2.4000000000000057,
+              "ties": 0,
+              "wins": 0
+            },
+            "delayed": {
+              "ci95": null,
+              "losses": 0,
+              "mean": 0.0,
+              "ties": 100,
+              "wins": 0
+            },
+            "old_candidate": {
+              "ci95": [
+                -4.141265684966766,
+                0.21026568496676012
+              ],
+              "losses": 71,
+              "mean": -1.965500000000003,
+              "ties": 0,
+              "wins": 29
+            },
+            "reference": {
+              "ci95": [
+                -0.5764439524698672,
+                2.9226439524698686
+              ],
+              "losses": 0,
+              "mean": 1.1731000000000007,
+              "ties": 98,
+              "wins": 2
+            },
+            "staged": {
+              "ci95": null,
+              "losses": 0,
+              "mean": 0.0,
+              "ties": 100,
+              "wins": 0
+            },
+            "threshold": {
+              "ci95": null,
+              "losses": 0,
+              "mean": 0.0,
+              "ties": 100,
+              "wins": 0
+            }
+          }
+        },
+        "reversal": {
+          "indicators": {
+            "baseline": {
+              "backlog": 102.26,
+              "long_wait_count": 49.3,
+              "moved_staff": 0.0,
+              "on_time": 583.19,
+              "repeat_pending": 11.16
+            },
+            "candidate": {
+              "backlog": 189.3,
+              "long_wait_count": 54.42,
+              "moved_staff": 20.16,
+              "on_time": 525.18,
+              "repeat_pending": 7.21
+            },
+            "delayed": {
+              "backlog": 157.92,
+              "long_wait_count": 43.88,
+              "moved_staff": 15.84,
+              "on_time": 558.42,
+              "repeat_pending": 7.8
+            },
+            "old_candidate": {
+              "backlog": 237.16,
+              "long_wait_count": 73.57,
+              "moved_staff": 23.84,
+              "on_time": 463.68,
+              "repeat_pending": 9.87
+            },
+            "reference": {
+              "backlog": 236.25,
+              "long_wait_count": 82.13,
+              "moved_staff": 23.84,
+              "on_time": 446.0,
+              "repeat_pending": 5.79
+            },
+            "staged": {
+              "backlog": 196.62,
+              "long_wait_count": 56.81,
+              "moved_staff": 19.92,
+              "on_time": 513.01,
+              "repeat_pending": 7.0
+            },
+            "threshold": {
+              "backlog": 237.08,
+              "long_wait_count": 82.63,
+              "moved_staff": 24.0,
+              "on_time": 444.58,
+              "repeat_pending": 5.68
+            }
+          },
+          "means": {
+            "baseline": 514.6258,
+            "candidate": 425.5493,
+            "delayed": 473.9328,
+            "old_candidate": 338.5217,
+            "reference": 318.14549999999997,
+            "staged": 409.9128,
+            "threshold": 316.2554
+          },
+          "negative_scores": {
+            "baseline": 0,
+            "candidate": 0,
+            "delayed": 0,
+            "old_candidate": 0,
+            "reference": 0,
+            "staged": 0,
+            "threshold": 0
+          },
+          "paired": {
+            "baseline": {
+              "ci95": [
+                -95.87317013566263,
+                -82.27982986433736
+              ],
+              "losses": 100,
+              "mean": -89.0765,
+              "ties": 0,
+              "wins": 0
+            },
+            "delayed": {
+              "ci95": [
+                -57.05017908094899,
+                -39.716820919051
+              ],
+              "losses": 98,
+              "mean": -48.3835,
+              "ties": 0,
+              "wins": 2
+            },
+            "old_candidate": {
+              "ci95": [
+                77.81251307254709,
+                96.24268692745292
+              ],
+              "losses": 1,
+              "mean": 87.0276,
+              "ties": 0,
+              "wins": 99
+            },
+            "reference": {
+              "ci95": [
+                98.33075087216903,
+                116.47684912783097
+              ],
+              "losses": 1,
+              "mean": 107.4038,
+              "ties": 0,
+              "wins": 99
+            },
+            "staged": {
+              "ci95": [
+                10.35387036248638,
+                20.919129637513624
+              ],
+              "losses": 16,
+              "mean": 15.636500000000002,
+              "ties": 0,
+              "wins": 84
+            },
+            "threshold": {
+              "ci95": [
+                100.3750526933743,
+                118.21274730662572
+              ],
+              "losses": 0,
+              "mean": 109.29390000000001,
+              "ties": 0,
+              "wins": 100
+            }
+          }
+        },
+        "shift": {
+          "indicators": {
+            "baseline": {
+              "backlog": 6.61,
+              "long_wait_count": 240.83,
+              "moved_staff": 0.0,
+              "on_time": 259.62,
+              "repeat_pending": 4.53
+            },
+            "candidate": {
+              "backlog": 2.2,
+              "long_wait_count": 60.39,
+              "moved_staff": 24.0,
+              "on_time": 695.44,
+              "repeat_pending": 1.56
+            },
+            "delayed": {
+              "backlog": 2.16,
+              "long_wait_count": 71.12,
+              "moved_staff": 24.0,
+              "on_time": 663.26,
+              "repeat_pending": 1.5
+            },
+            "old_candidate": {
+              "backlog": 2.8,
+              "long_wait_count": 1.44,
+              "moved_staff": 23.84,
+              "on_time": 704.55,
+              "repeat_pending": 1.76
+            },
+            "reference": {
+              "backlog": 3.16,
+              "long_wait_count": 36.13,
+              "moved_staff": 23.84,
+              "on_time": 712.85,
+              "repeat_pending": 1.95
+            },
+            "staged": {
+              "backlog": 2.35,
+              "long_wait_count": 53.43,
+              "moved_staff": 24.0,
+              "on_time": 706.51,
+              "repeat_pending": 1.6
+            },
+            "threshold": {
+              "backlog": 3.12,
+              "long_wait_count": 35.17,
+              "moved_staff": 24.0,
+              "on_time": 714.7,
+              "repeat_pending": 1.93
+            }
+          },
+          "means": {
+            "baseline": 119.6465,
+            "candidate": 636.5318,
+            "delayed": 600.622,
+            "old_candidate": 671.7869000000001,
+            "reference": 662.6019,
+            "staged": 650.2309,
+            "threshold": 664.8696000000001
+          },
+          "negative_scores": {
+            "baseline": 4,
+            "candidate": 0,
+            "delayed": 0,
+            "old_candidate": 0,
+            "reference": 0,
+            "staged": 0,
+            "threshold": 0
+          },
+          "paired": {
+            "baseline": {
+              "ci95": [
+                506.56401204004817,
+                527.2065879599519
+              ],
+              "losses": 0,
+              "mean": 516.8853,
+              "ties": 0,
+              "wins": 100
+            },
+            "delayed": {
+              "ci95": [
+                32.86891706144157,
+                38.95068293855842
+              ],
+              "losses": 0,
+              "mean": 35.9098,
+              "ties": 0,
+              "wins": 100
+            },
+            "old_candidate": {
+              "ci95": [
+                -40.64829877095347,
+                -29.861901229046527
+              ],
+              "losses": 89,
+              "mean": -35.2551,
+              "ties": 0,
+              "wins": 11
+            },
+            "reference": {
+              "ci95": [
+                -31.218163249579334,
+                -20.922036750420673
+              ],
+              "losses": 89,
+              "mean": -26.070100000000004,
+              "ties": 0,
+              "wins": 11
+            },
+            "staged": {
+              "ci95": [
+                -15.715634058928593,
+                -11.682565941071413
+              ],
+              "losses": 95,
+              "mean": -13.699100000000003,
+              "ties": 0,
+              "wins": 5
+            },
+            "threshold": {
+              "ci95": [
+                -32.781023225816895,
+                -23.894576774183115
+              ],
+              "losses": 90,
+              "mean": -28.337800000000005,
+              "ties": 0,
+              "wins": 10
+            }
+          }
+        }
+      },
+      "scores": 2100,
+      "source": "4d5023b0628946f2170353eb23a22caa855661427cbf5112d1f6bd7479447f98",
+      "tamper_cases_rejected": 2,
+      "unit": "hồ sơ đúng hạn tương đương/ngày",
+      "worst": {
+        "ci95": [
+          98.27203966165668,
+          116.42316033834332
+        ],
+        "losses": 1,
+        "max": 218.62,
+        "mean": 107.3476,
+        "median": 91.34000000000003,
+        "min": -9.129999999999995,
+        "n": 100,
+        "p10": 68.58700000000003,
+        "p_two_sided": 3.080096136643109e-42,
+        "sd": 45.73875014567942,
+        "ties": 0,
+        "wins": 99
+      }
+    }
+  }
+}

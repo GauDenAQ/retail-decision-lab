@@ -1,0 +1,238 @@
+{
+  "disclaimer": "Mô phỏng độc lập • dữ liệu giả lập • chưa được VietinBank xác nhận",
+  "stage": "quarantined_regression",
+  "seed": 135912259,
+  "scenario": "base",
+  "scipy": "1.15.3",
+  "planning_objectives_only": true,
+  "original_audit": [],
+  "programs": {
+    "reference": {
+      "original": {
+        "solver_success": true,
+        "status": 0,
+        "nodes": 0,
+        "reported_gap": 0.0,
+        "incumbent_k": 56190.62082608689,
+        "bound_k": 61857.31990499016,
+        "recomputed_k": 56190.62082608689,
+        "feasible": true,
+        "columns": [
+          7,
+          21,
+          42,
+          51,
+          78,
+          87,
+          102
+        ]
+      },
+      "original_rejection": "Feasible choice exceeds submitted integer objective",
+      "presolve_off": {
+        "solver_success": true,
+        "status": 0,
+        "nodes": 1,
+        "reported_gap": 0.0,
+        "incumbent_k": 61857.31990499017,
+        "bound_k": 61857.31990499017,
+        "recomputed_k": 61857.31990499017,
+        "feasible": true,
+        "columns": [
+          7,
+          16,
+          18,
+          40,
+          51,
+          78,
+          87,
+          102
+        ]
+      },
+      "price_join": {
+        "objective_k": 61857.31990499017,
+        "columns": [
+          7,
+          16,
+          18,
+          40,
+          51,
+          78,
+          87,
+          102
+        ],
+        "groups": [
+          [
+            0,
+            12,
+            20
+          ],
+          [
+            1,
+            12,
+            20
+          ],
+          [
+            2,
+            3,
+            10
+          ],
+          [
+            4,
+            6,
+            20
+          ],
+          [
+            5,
+            12,
+            10
+          ],
+          [
+            8,
+            12,
+            10
+          ],
+          [
+            9,
+            12,
+            10
+          ],
+          [
+            11,
+            6,
+            10
+          ]
+        ],
+        "work": {
+          "bands": 4,
+          "pairs": 579834,
+          "priced": 16258
+        },
+        "original_audit_nodes": 134590,
+        "original_audit_leaves": 10551
+      },
+      "objective_change_k": 5666.699078903279
+    },
+    "candidate": {
+      "original": {
+        "solver_success": true,
+        "status": 0,
+        "nodes": 36,
+        "reported_gap": 0.0,
+        "incumbent_k": 46481.17362789555,
+        "bound_k": 46481.17362789555,
+        "recomputed_k": 46481.173627895536,
+        "feasible": true,
+        "columns": [
+          3,
+          15,
+          27,
+          42,
+          48,
+          54,
+          63,
+          78,
+          87,
+          102
+        ]
+      },
+      "original_rejection": null,
+      "presolve_off": {
+        "solver_success": true,
+        "status": 0,
+        "nodes": 34,
+        "reported_gap": 0.0,
+        "incumbent_k": 46481.17362789871,
+        "bound_k": 46481.17362789871,
+        "recomputed_k": 46481.173627895536,
+        "feasible": true,
+        "columns": [
+          3,
+          15,
+          27,
+          42,
+          48,
+          54,
+          63,
+          78,
+          87,
+          102
+        ]
+      },
+      "price_join": {
+        "objective_k": 46481.173627895536,
+        "columns": [
+          3,
+          15,
+          27,
+          42,
+          48,
+          54,
+          63,
+          78,
+          87,
+          102
+        ],
+        "groups": [
+          [
+            0,
+            6,
+            10
+          ],
+          [
+            1,
+            12,
+            10
+          ],
+          [
+            3,
+            3,
+            10
+          ],
+          [
+            4,
+            12,
+            10
+          ],
+          [
+            5,
+            6,
+            10
+          ],
+          [
+            6,
+            3,
+            10
+          ],
+          [
+            7,
+            3,
+            10
+          ],
+          [
+            8,
+            12,
+            10
+          ],
+          [
+            9,
+            12,
+            10
+          ],
+          [
+            11,
+            6,
+            10
+          ]
+        ],
+        "work": {
+          "bands": 3,
+          "pairs": 189576,
+          "priced": 892
+        },
+        "original_audit_nodes": 34446,
+        "original_audit_leaves": 675
+      },
+      "objective_change_k": 0.0
+    }
+  }
+}

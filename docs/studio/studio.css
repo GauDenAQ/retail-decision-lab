@@ -576,10 +576,14 @@ code {
   nav {
     order: 3;
     flex-basis: 100%;
-    gap: 23px;
+    gap: clamp(8px, 3vw, 20px);
+    flex-wrap: wrap;
+    row-gap: 0;
   }
   nav a {
     height: 38px;
+    font-size: clamp(.8rem, 3.7vw, .95rem);
+    white-space: nowrap;
   }
   .github {
     padding: 5px 10px;

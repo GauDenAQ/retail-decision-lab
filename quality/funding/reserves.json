@@ -1,0 +1,188 @@
+{
+  "decisions": 450,
+  "development_seeds": [
+    4201,
+    4230
+  ],
+  "difference_of_minima": {
+    "losses": 29,
+    "mean": -372.26951215191633,
+    "ties": 0,
+    "wins": 1
+  },
+  "disclaimer": "Mô phỏng độc lập • dữ liệu giả lập • chưa được VietinBank xác nhận",
+  "max_checked_lp_gap_k": 10.16288816650922,
+  "program": {
+    "losses": 12,
+    "mean": 263.24491295994335,
+    "ties": 0,
+    "wins": 18
+  },
+  "runs": 90,
+  "scores": {
+    "base": {
+      "baseline": {
+        "el_breaches": 0,
+        "losses_vs_zero": 0,
+        "mean": 33663.89415356187,
+        "outside": 0,
+        "regional_breaches": 5,
+        "total_breaches": 12,
+        "violations": 0
+      },
+      "candidate": {
+        "el_breaches": 0,
+        "losses_vs_zero": 0,
+        "mean": 34257.894876840604,
+        "outside": 0,
+        "regional_breaches": 0,
+        "total_breaches": 0,
+        "violations": 0
+      },
+      "fixed_10": {
+        "el_breaches": 0,
+        "losses_vs_zero": 0,
+        "mean": 33434.896033299985,
+        "outside": 0,
+        "regional_breaches": 0,
+        "total_breaches": 0,
+        "violations": 0
+      },
+      "reference": {
+        "el_breaches": 0,
+        "losses_vs_zero": 0,
+        "mean": 34682.90272903237,
+        "outside": 0,
+        "regional_breaches": 0,
+        "total_breaches": 4,
+        "violations": 0
+      },
+      "scenario_v2": {
+        "el_breaches": 0,
+        "losses_vs_zero": 0,
+        "mean": 34649.849313188985,
+        "outside": 0,
+        "regional_breaches": 1,
+        "total_breaches": 6,
+        "violations": 0
+      }
+    },
+    "reversal": {
+      "baseline": {
+        "el_breaches": 0,
+        "losses_vs_zero": 0,
+        "mean": 22661.50108019705,
+        "outside": 0,
+        "regional_breaches": 0,
+        "total_breaches": 0,
+        "violations": 0
+      },
+      "candidate": {
+        "el_breaches": 0,
+        "losses_vs_zero": 0,
+        "mean": 21450.812969297407,
+        "outside": 0,
+        "regional_breaches": 0,
+        "total_breaches": 0,
+        "violations": 0
+      },
+      "fixed_10": {
+        "el_breaches": 0,
+        "losses_vs_zero": 0,
+        "mean": 20984.451452469635,
+        "outside": 0,
+        "regional_breaches": 0,
+        "total_breaches": 0,
+        "violations": 0
+      },
+      "reference": {
+        "el_breaches": 0,
+        "losses_vs_zero": 0,
+        "mean": 21823.08248144932,
+        "outside": 0,
+        "regional_breaches": 0,
+        "total_breaches": 0,
+        "violations": 0
+      },
+      "scenario_v2": {
+        "el_breaches": 0,
+        "losses_vs_zero": 0,
+        "mean": 21901.294596449192,
+        "outside": 0,
+        "regional_breaches": 0,
+        "total_breaches": 0,
+        "violations": 0
+      }
+    },
+    "shift": {
+      "baseline": {
+        "el_breaches": 0,
+        "losses_vs_zero": 0,
+        "mean": 34633.671717518526,
+        "outside": 17,
+        "regional_breaches": 16,
+        "total_breaches": 29,
+        "violations": 0
+      },
+      "candidate": {
+        "el_breaches": 0,
+        "losses_vs_zero": 0,
+        "mean": 42287.37283613613,
+        "outside": 16,
+        "regional_breaches": 0,
+        "total_breaches": 14,
+        "violations": 0
+      },
+      "fixed_10": {
+        "el_breaches": 0,
+        "losses_vs_zero": 0,
+        "mean": 43017.0028051726,
+        "outside": 16,
+        "regional_breaches": 0,
+        "total_breaches": 8,
+        "violations": 0
+      },
+      "reference": {
+        "el_breaches": 0,
+        "losses_vs_zero": 0,
+        "mean": 40700.36073291262,
+        "outside": 16,
+        "regional_breaches": 7,
+        "total_breaches": 23,
+        "violations": 0
+      },
+      "scenario_v2": {
+        "el_breaches": 0,
+        "losses_vs_zero": 0,
+        "mean": 40246.186583464805,
+        "outside": 16,
+        "regional_breaches": 9,
+        "total_breaches": 24,
+        "violations": 0
+      }
+    }
+  },
+  "source_hashes": {
+    "pilots/reserves/PROTOCOL.md": "a60cc0b73532595d87f2da1cd4effb85385a0d9ef0868832bad4c099e9a25430",
+    "pilots/reserves/__init__.py": "626275701ba4a5dbf3c253d6ce9d0bd340bb7ff416504ebf209b88e5bc69d580",
+    "pilots/reserves/api.py": "884b5cc158c9a2925c82c1c187c40a411fc8ab813cb26a8302df90256ca21cce",
+    "pilots/reserves/contract.py": "b13c663eae9f161387ee69f1c85ec35435a5b8c44c28620f3a6e24792c25007b",
+    "pilots/reserves/experiment.py": "e7f47dd36d480225ea44bfc45802114fd4994791f3722e73991626a131dc45b3",
+    "pilots/reserves/robust.py": "b1f2a126f503194b3c3d8cff330cd935a73ac0b43316ce1c416e7f66eea5043f",
+    "pilots/reserves/verify.py": "0e7298988edef3036d6119d9c673db64c71f1c8235ba4152e174697784d2d918",
+    "projects/P04/model.py": "d2386b10cac0e3c744f2e4a800a78c767fee9cc8148fd30ed326d2238f298ff6",
+    "quality/funding/__init__.py": "6975cc022bb6b4331d3260282025487898e62a0441f9d83dad48f2a94035bd96",
+    "quality/funding/deposits.py": "07b9ae84a6c7222fccd9de0baf0bb13111f3394bb0c7b074d48726f722ad2c99",
+    "quality/funding/reserves.py": "f040e8e92dde5484619406b47a650a19ccc7e882707b992774aed0c6a4196b32",
+    "quality/funding/review.py": "51f2aa4374d2379d90fd0845aa9e63ddbc0e8da3f62e564a628f34e357297184",
+    "research/p04_audit/audit.py": "1fa7333405509552285f3bb864090e0354d74f8a3a091dee2b629fb3854af0d5",
+    "src/retail_lab/world.py": "0a0edb12fb67788eeabc11394a95f2939a239c1fe9623cdaf662732b1679ff4e",
+    "studies/capital/__init__.py": "7d81bb7d35a4a7141acdaf3e0dcf39c6fb1fb5e79c57ebbd3d1fae38fd54b002",
+    "studies/capital/api.py": "8debd74fb4b130eb7ab9dd7e16f60b76bc40c733e0af0fe901e3e58b8ce12c4d",
+    "studies/capital/contract.py": "03a870c37377d89814f06349a98de26a6bbf6b2e5b289196adb75302f3135f5d",
+    "studies/capital/experiment.py": "d4db17912b72cf79660c9516f604fda38432e6139bb2cda4102a5f0c7880dfe1",
+    "studies/capital/policy.py": "e5e3b88101319c5e90828e8664c39ee82933ed9c4efc6628196e6b9886174b27",
+    "studies/capital/verify.py": "b36621f480211665b98a48f10ea10520f8fc06f3672bdbec528a655d4f50e2f0"
+  },
+  "study": "reserves"
+}

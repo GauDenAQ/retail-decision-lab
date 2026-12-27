@@ -1,0 +1,21 @@
+{
+  "disclaimer": "Mô phỏng độc lập • dữ liệu giả lập • chưa được VietinBank xác nhận",
+  "sha256_lf": {
+    "lab.py": "5817a6555c30c37e2c1947b66c6fa263d09a02f907dc2336e9732471bdb04b96",
+    "pilots/shifts/PROTOCOL.md": "cd9b887bfa174eb76911ef254efdbedda4ee95eadf8b70cc9b4e360addaab228",
+    "pilots/shifts/__init__.py": "0694e0b1a69c5b5bd79a4a5091245241ee666353582a448d112242eb3f0306c1",
+    "pilots/shifts/analysis.py": "20266f76571ac6b58451e2d9bbc6781e2898386ce885aced4d8f99cb3134e19f",
+    "pilots/shifts/api.py": "2661ec1b26670e86caaf33f9138ecc37df0064a9e2bcd42f407133b028a52610",
+    "pilots/shifts/check.py": "bf68ae9f2ae808391ed68e14f54be84d74d931ff09573de8e04842547d5298fb",
+    "pilots/shifts/events.py": "96de9ec828c590e92476bc95894fd5be229f0a23f810d61de7cb6413aafae54f",
+    "pilots/shifts/evidence.py": "57bcd6b60cdd9676d5ec3ef16dac705dca3a0db632f29bb816a6ae5ba017a026",
+    "pilots/shifts/planning.py": "70a3a7f3db3a4eaaa910cb613430d28d53f544952e441179c6c4327e6d4bf89b",
+    "pilots/shifts/test_shifts_pilot.py": "c4d525cf9949e66f53b43ba0d2c2f9b9382487e9f936462d7623ca1dabbcf464",
+    "pilots/shifts/world.py": "cceb4bec5490389d3a92c9a3ff6425c29164331a4437d2dc6c2f8fe8b7949034",
+    "projects/P09/model.py": "ad0bbdf0557fa8c96913d558cfc0e939f53ae37264a5e329a486559b7a989d43",
+    "requirements.lock": "2cc03d4e9469f6ba6d4554a32ff9de267b95e981582ed383f6e8ea88aa1cc277",
+    "src/retail_lab/world.py": "0a0edb12fb67788eeabc11394a95f2939a239c1fe9623cdaf662732b1679ff4e",
+    "studies/queueing/inputs.py": "70ec776e1194af7ef59c864bf2ad85b805060e03e33611b80769c731e2c8b5f3",
+    "studies/queueing/policy.py": "9f108a74ed77ae10754a7e7acebe427bddba7a8d1b079f0274915ea80fcb684f"
+  }
+}

@@ -2,7 +2,7 @@
 
 [![Validation](https://github.com/GauDenAQ/retail-decision-lab/actions/workflows/validation.yml/badge.svg)](https://github.com/GauDenAQ/retail-decision-lab/actions/workflows/validation.yml)
 
-**[Mở Decision Studio](https://gaudenaq.github.io/retail-decision-lab/studio/) · [Tự xếp lịch](https://gaudenaq.github.io/retail-decision-lab/studio/sandbox/) · [16 bài toán](https://gaudenaq.github.io/retail-decision-lab/#results) · [Tải bản phát hành](https://github.com/GauDenAQ/retail-decision-lab/releases)**
+**[Mở Decision Studio](https://gaudenaq.github.io/retail-decision-lab/studio/) · [Thử độ bền](https://gaudenaq.github.io/retail-decision-lab/adaptive/) · [Tự xếp lịch](https://gaudenaq.github.io/retail-decision-lab/studio/sandbox/) · [16 bài toán](https://gaudenaq.github.io/retail-decision-lab/#results) · [Tải bản phát hành](https://github.com/GauDenAQ/retail-decision-lab/releases)**
 
 **Mô phỏng độc lập • dữ liệu giả lập • chưa được VietinBank xác nhận**
 
@@ -10,7 +10,7 @@ Khi nào một thuật toán phức tạp thua một quy tắc đơn giản? Th�
 
 ## Mở và chạy
 
-- **Xem ngay** trên web hoặc tải `Studio-offline.zip` trong [bản phát hành](https://github.com/GauDenAQ/retail-decision-lab/releases). Giải nén rồi mở `index.html`. Hai ví dụ chạy trong trình duyệt, các thí nghiệm lớn đọc số liệu đã lưu.
+- **Xem ngay** trên web hoặc tải `Lab-offline-v2.1.zip` trong [bản phát hành](https://github.com/GauDenAQ/retail-decision-lab/releases). Giải nén rồi mở `index.html`. Hai ví dụ chạy trong trình duyệt, các thí nghiệm lớn đọc số liệu đã lưu.
 - **Tự giải lại trên Windows x64** bằng bản mã nguồn. Giải nén vào thư mục có quyền ghi. Khi chưa có môi trường Python, chạy [Setup_Lab.cmd](Setup_Lab.cmd) một lần với kết nối mạng. Sau đó mở [Open_Lab.cmd](Open_Lab.cmd). Xem [thành phần được tải và giới hạn](tools/windows/README.md).
 - **Học và bảo vệ kết quả** với [Word 10 trang](reports/studio/Decision_Studio.docx), [15 slide có ghi chú](reports/studio/Decision_Studio.pptx), [ba bài tự chấm](training/labs/README.md) và [hướng dẫn thuyết trình](reports/studio/slides/README.md).
 
@@ -24,6 +24,19 @@ py -3.10 -m venv .venv
 ```
 
 Trên Linux chạy `python3.10 -m venv .venv`, `source .venv/bin/activate`, `python -m pip install -r requirements.lock` rồi `python studio.py serve --port 0`. Nếu trình duyệt chưa mở, xem địa chỉ 127.0.0.1 được in ra. Dừng bằng Ctrl+C. Trên Windows thay `python` dưới đây bằng `.\.venv\Scripts\python.exe` hoặc `.\.local\win313\python.exe` tương ứng. Chỉ dùng dữ liệu giả lập.
+
+## Khi dự báo đổi chiều
+
+[Báo cáo Word 10 trang](reports/adaptive/word/Adaptive_Review.docx) · [15 slide có ghi chú thuyết trình](reports/adaptive/slides/Adaptive_Brief.pptx) · [Thực nghiệm bổ sung về thời điểm mở gói](research/menu_option/README.md)
+
+[Thử thay đổi tỷ trọng của ba tình huống](https://gaudenaq.github.io/retail-decision-lab/adaptive/?study=reserves&scenario=shift) và xem phương án nào dễ vượt vốn. Trong 100 nhóm hồ sơ tín dụng mô phỏng, phương án dự phòng theo vùng đạt điểm bình quân cao hơn đệm 5% nhưng **thua cả 100 lần** khi so điểm thấp nhất của mỗi bên. Chọn **Hai cực tiểu** để thấy chênh lệch. Khi dịch chuyển nhu cầu, có 43 lần vượt vốn sau quyết định, so với 76 lần ở đệm 5% và 13 lần ở đệm 10%.
+
+Đợt này có 1.500 lượt thuộc năm bài P02, P03, P04, P09 và P13. Bốn hiệu chính dương, riêng P02 âm. Mọi ước lượng đều phụ thuộc kịch bản mô phỏng. Đọc [báo cáo](adaptive/REPORT.md), [thử ba phản ví dụ](adaptive/README.md), [kiểm lại 8.700 điểm](quality/crosscheck/README.md) hoặc xem [vì sao loại cả đợt P03 đầu tiên](pilots/round1/README.md). Các kết quả này dùng chính sách, mẫu và đơn vị riêng, tách khỏi sáu nghiên cứu dưới đây.
+
+```sh
+python -m workbench.revision verify
+python -m workbench.revision run deposits --seed 135912259 --scenario base --out runs/diagnose-deposits
+```
 
 ## Sáu nghiên cứu của Studio
 

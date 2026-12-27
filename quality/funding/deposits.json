@@ -1,0 +1,211 @@
+{
+  "decisions": 540,
+  "development_seeds": [
+    4501,
+    4530
+  ],
+  "difference_of_minima": {
+    "losses": 0,
+    "mean": 14690.300791514119,
+    "ties": 0,
+    "wins": 30
+  },
+  "disclaimer": "Mô phỏng độc lập • dữ liệu giả lập • chưa được VietinBank xác nhận",
+  "max_checked_lp_gap_k": 1274.4394082345534,
+  "program": {
+    "losses": 0,
+    "mean": 6444.740308978461,
+    "ties": 0,
+    "wins": 30
+  },
+  "runs": 90,
+  "scores": {
+    "base": {
+      "balance": {
+        "cost_k": 86494.40933561513,
+        "losses_vs_zero": 5,
+        "mean": 21983.597214923688,
+        "negative_paths": 1758,
+        "organic_interest_k": 66722.50031152257,
+        "surplus_paths": 3218,
+        "violations": 0
+      },
+      "baseline": {
+        "cost_k": 0.0,
+        "losses_vs_zero": 0,
+        "mean": 0.0,
+        "negative_paths": 0,
+        "organic_interest_k": 0.0,
+        "surplus_paths": 0,
+        "violations": 0
+      },
+      "candidate": {
+        "cost_k": 77832.98059768848,
+        "losses_vs_zero": 0,
+        "mean": 54941.43075562331,
+        "negative_paths": 392,
+        "organic_interest_k": 55828.343080246945,
+        "surplus_paths": 3327,
+        "violations": 0
+      },
+      "marginal": {
+        "cost_k": 76758.16376000007,
+        "losses_vs_zero": 2,
+        "mean": 41712.74267546216,
+        "negative_paths": 802,
+        "organic_interest_k": 57889.85698039344,
+        "surplus_paths": 3575,
+        "violations": 0
+      },
+      "reference": {
+        "cost_k": 76662.85508874591,
+        "losses_vs_zero": 0,
+        "mean": 51927.345001847396,
+        "negative_paths": 371,
+        "organic_interest_k": 54988.9231099665,
+        "surplus_paths": 3524,
+        "violations": 0
+      },
+      "uniform": {
+        "cost_k": 46560.24542290612,
+        "losses_vs_zero": 0,
+        "mean": 13435.209560913374,
+        "negative_paths": 419,
+        "organic_interest_k": 31797.31005984651,
+        "surplus_paths": 6146,
+        "violations": 0
+      }
+    },
+    "reversal": {
+      "balance": {
+        "cost_k": 86996.99556769432,
+        "losses_vs_zero": 30,
+        "mean": -30630.984657985413,
+        "negative_paths": 6361,
+        "organic_interest_k": 66753.5798305575,
+        "surplus_paths": 3396,
+        "violations": 0
+      },
+      "baseline": {
+        "cost_k": 0.0,
+        "losses_vs_zero": 0,
+        "mean": 0.0,
+        "negative_paths": 0,
+        "organic_interest_k": 0.0,
+        "surplus_paths": 0,
+        "violations": 0
+      },
+      "candidate": {
+        "cost_k": 78279.22857570388,
+        "losses_vs_zero": 9,
+        "mean": 2007.2428497255753,
+        "negative_paths": 2996,
+        "organic_interest_k": 55837.87351394706,
+        "surplus_paths": 3580,
+        "violations": 0
+      },
+      "marginal": {
+        "cost_k": 77288.1358291072,
+        "losses_vs_zero": 15,
+        "mean": -2110.8448910882576,
+        "negative_paths": 3545,
+        "organic_interest_k": 57905.254540559516,
+        "surplus_paths": 3856,
+        "violations": 0
+      },
+      "reference": {
+        "cost_k": 77209.4286202508,
+        "losses_vs_zero": 27,
+        "mean": -12683.057941788546,
+        "negative_paths": 4629,
+        "organic_interest_k": 54989.58893892218,
+        "surplus_paths": 3738,
+        "violations": 0
+      },
+      "uniform": {
+        "cost_k": 46923.283225714935,
+        "losses_vs_zero": 4,
+        "mean": 3034.4462894287526,
+        "negative_paths": 3169,
+        "organic_interest_k": 31810.847472118297,
+        "surplus_paths": 5661,
+        "violations": 0
+      }
+    },
+    "shift": {
+      "balance": {
+        "cost_k": 86996.99556769432,
+        "losses_vs_zero": 22,
+        "mean": -11720.550900884184,
+        "negative_paths": 4563,
+        "organic_interest_k": 66753.5798305575,
+        "surplus_paths": 3396,
+        "violations": 0
+      },
+      "baseline": {
+        "cost_k": 0.0,
+        "losses_vs_zero": 0,
+        "mean": 0.0,
+        "negative_paths": 0,
+        "organic_interest_k": 0.0,
+        "surplus_paths": 0,
+        "violations": 0
+      },
+      "candidate": {
+        "cost_k": 78279.22857570388,
+        "losses_vs_zero": 6,
+        "mean": 13113.590914828557,
+        "negative_paths": 2070,
+        "organic_interest_k": 55837.87351394706,
+        "surplus_paths": 3580,
+        "violations": 0
+      },
+      "marginal": {
+        "cost_k": 77288.1358291072,
+        "losses_vs_zero": 9,
+        "mean": 3810.566421634316,
+        "negative_paths": 2974,
+        "organic_interest_k": 57905.254540559516,
+        "surplus_paths": 3856,
+        "violations": 0
+      },
+      "reference": {
+        "cost_k": 77209.4286202508,
+        "losses_vs_zero": 6,
+        "mean": 11483.756533183208,
+        "negative_paths": 2262,
+        "organic_interest_k": 54989.58893892218,
+        "surplus_paths": 3738,
+        "violations": 0
+      },
+      "uniform": {
+        "cost_k": 46923.283225714935,
+        "losses_vs_zero": 30,
+        "mean": -7562.647850147181,
+        "negative_paths": 5337,
+        "organic_interest_k": 31810.847472118297,
+        "surplus_paths": 5661,
+        "violations": 0
+      }
+    }
+  },
+  "source_hashes": {
+    "pilots/deposits/PROTOCOL.md": "a65932127f0611d84c4519be8d0788c99622f374807f724d9c25c12cd7a7d7e1",
+    "pilots/deposits/__init__.py": "8a4f0cc3b96efa5baef882aa1b235b8080ed56d2b5fe8e1bac3dbfd563e2ceab",
+    "pilots/deposits/api.py": "4666da67f4d7341077d1e36a6d8474d88505285f698a313c04aa02d71e54f87c",
+    "pilots/deposits/cash.py": "957a402cd7f25b40a8b726a9eeedddd60dbbfee3e247140460285eb58edce3e3",
+    "pilots/deposits/development.py": "40b37de4c279328828c111e423d1dd138fab00104eb0279cad6168a9c46070c2",
+    "pilots/deposits/paired.py": "54d1d361f38a9a30b7f39c66c8b3f054094423781a9f1ea47706437e6a38e330",
+    "pilots/deposits/planner.py": "c57ed6ec4af3af814b9256527c8830dd363cfff070e1184e5c7aec1507c05423",
+    "pilots/deposits/population.py": "59b730f3e35ee81f2b10af5517d714ae9d51f8d34e5214f86acd38259a26fed3",
+    "pilots/deposits/proof.py": "acbe1db55013e56f790df0d19fd8421e0c3cb57d76c0e6f187a447c6014b9c34",
+    "pilots/deposits/validator.py": "0beadafcca99355663f9fdc7f96bbf2f73d17531f4159ab36a8ff8d73dbddb2b",
+    "projects/P03/funding.py": "cac33457b2555209707e11ebcf7349805d6948e70a860327f5c63b85f26c6355",
+    "quality/funding/__init__.py": "6975cc022bb6b4331d3260282025487898e62a0441f9d83dad48f2a94035bd96",
+    "quality/funding/deposits.py": "07b9ae84a6c7222fccd9de0baf0bb13111f3394bb0c7b074d48726f722ad2c99",
+    "quality/funding/reserves.py": "f040e8e92dde5484619406b47a650a19ccc7e882707b992774aed0c6a4196b32",
+    "quality/funding/review.py": "51f2aa4374d2379d90fd0845aa9e63ddbc0e8da3f62e564a628f34e357297184",
+    "src/retail_lab/world.py": "0a0edb12fb67788eeabc11394a95f2939a239c1fe9623cdaf662732b1679ff4e"
+  },
+  "study": "deposits"
+}

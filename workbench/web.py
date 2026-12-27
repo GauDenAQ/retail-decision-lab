@@ -15,6 +15,12 @@ from .registry import STUDIES, SCENARIOS, canonical
 from .runner import key_valid, one
 
 ASSETS = {
+    "adaptive/index.html",
+    "adaptive/adaptive.css",
+    "adaptive/model.js",
+    "adaptive/app.js",
+    "adaptive/observations.csv",
+    "adaptive/summary.json",
     "studio/index.html",
     "studio/studio.css",
     "studio/studio.js",
@@ -25,6 +31,7 @@ ASSETS = {
     "studio/sandbox/ui.js",
 }
 TYPES = {
+    ".csv": "text/csv",
     ".html": "text/html",
     ".css": "text/css",
     ".js": "text/javascript",
@@ -79,12 +86,12 @@ class StudioHandler(Handler):
             path = urlsplit(self.path).path.removeprefix("/")
         except ValueError:
             return self.respond(400, b"{}")
-        if path in {"studio", "studio/sandbox"}:
+        if path in {"studio", "studio/sandbox", "adaptive"}:
             self.send_response(302)
             self.send_header("Location", "/" + path + "/")
             self.end_headers()
             return
-        if path in {"studio/", "studio/sandbox/"}:
+        if path in {"studio/", "studio/sandbox/", "adaptive/"}:
             path += "index.html"
         if path in ASSETS:
             target = PUBLIC / path

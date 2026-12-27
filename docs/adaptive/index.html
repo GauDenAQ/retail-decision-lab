@@ -1,0 +1,329 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'"
+    />
+    <meta name="referrer" content="no-referrer" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#112c36" />
+    <meta
+      name="description"
+      content="Thử độ bền của năm quyết định mô phỏng qua ba tình huống. Đổi đối chứng, điều chỉnh trọng số và kiểm tra từng hạt mô phỏng."
+    />
+    <title>Khi dự báo đổi chiều · Retail Decision Lab</title>
+    <link rel="icon" href="../mark.svg" />
+    <link rel="stylesheet" href="adaptive.css" />
+    <script defer src="model.js"></script>
+    <script defer src="app.js"></script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Đến nội dung</a>
+    <header>
+      <div class="wrap top">
+        <a class="brand" href="../index.html"
+          ><img src="../mark.svg" width="34" height="34" alt="" />Retail Decision Lab</a
+        >
+        <nav aria-label="Trang dự án">
+          <a href="../studio/index.html"><span aria-hidden="true">← </span>Studio</a>
+          <a class="more" href="../index.html#results">16 bài toán</a>
+          <a
+            class="more"
+            href="https://github.com/GauDenAQ/retail-decision-lab/blob/main/pilots/CONTRACT.md"
+            >Giao thức <span aria-hidden="true">↗</span></a
+          >
+        </nav>
+      </div>
+      <div class="notice">
+        <div class="wrap">Mô phỏng độc lập • dữ liệu giả lập • chưa được VietinBank xác nhận</div>
+      </div>
+    </header>
+    <main id="main" class="wrap" tabindex="-1">
+      <section class="intro" aria-labelledby="title">
+        <div>
+          <h1 id="title">Khi dự báo đổi chiều</h1>
+          <p>
+            Cùng một quyết định ban đầu, ba tình huống. Thử đổi giả định để tìm lúc phương án mới mất lợi
+            thế.
+          </p>
+        </div>
+        <div class="tools" id="tools" hidden>
+          <button type="button" class="line" id="share">Chép liên kết</button>
+          <a class="solid" href="./observations.csv" download="observations.csv"
+            >Tải CSV gốc <span aria-hidden="true">↓</span></a
+          >
+        </div>
+      </section>
+      <noscript
+        >Bật JavaScript để đối chiếu dữ liệu.
+        <a href="https://github.com/GauDenAQ/retail-decision-lab/blob/main/pilots/CONTRACT.md"
+          >Đọc giao thức trên GitHub</a
+        ></noscript
+      >
+      <nav class="switch" aria-label="Chọn nghiên cứu" id="switch"></nav>
+      <div class="compact">
+        <label for="studySelect">Chọn nghiên cứu</label>
+        <select id="studySelect"></select>
+      </div>
+      <section id="protocol" aria-labelledby="question">
+        <div class="prompt">
+          <div class="brief">
+            <p class="eyebrow" id="studyMeta"></p>
+            <h2 id="question"></h2>
+            <p id="idea"></p>
+          </div>
+          <div class="rival">
+            <label for="rival">Đối chứng</label>
+            <select id="rival"></select>
+            <p id="rivalText"></p>
+          </div>
+        </div>
+      </section>
+      <section id="pending" aria-live="polite">
+        <h2 id="loadTitle">Đang đối chiếu hai tệp công bố…</h2>
+        <p id="loadMessage">Kiểm tra cặp điểm, đơn vị và thống kê trước khi vẽ biểu đồ.</p>
+        <button type="button" class="solid" id="retry" hidden>Tải lại</button>
+      </section>
+      <section id="workspace" hidden aria-label="Đối chiếu kết quả">
+        <div class="board" id="board">
+          <article class="plot" aria-labelledby="gainTitle">
+            <div class="row controls">
+              <h3 id="gainTitle">Chênh lệch trung bình</h3>
+              <div role="group" aria-label="Đại lượng so sánh" class="toggle">
+                <button type="button" id="weighted" aria-pressed="true">Theo trọng số</button>
+                <button type="button" id="worst" aria-pressed="false">Hai cực tiểu</button>
+              </div>
+            </div>
+            <div class="scorebar">
+              <div aria-live="polite" aria-atomic="true">
+                <p class="score" id="gain"></p>
+                <p id="unit"></p>
+              </div>
+              <dl class="counts">
+                <div>
+                  <dt>Thắng</dt>
+                  <dd id="wins"></dd>
+                </div>
+                <div>
+                  <dt>Hòa</dt>
+                  <dd id="ties"></dd>
+                </div>
+                <div>
+                  <dt>Thua</dt>
+                  <dd id="losses"></dd>
+                </div>
+              </dl>
+            </div>
+            <p class="rule" id="rule"></p>
+            <div class="chart">
+              <svg
+                id="chart"
+                viewBox="0 0 1000 188"
+                preserveAspectRatio="none"
+                role="img"
+                aria-label="Chênh lệch điểm theo hạt, từ thấp tới cao"
+              ></svg>
+            </div>
+            <div class="ends"><span id="min"></span><span id="median"></span><span id="max"></span></div>
+            <label class="visually-hidden" for="rank"
+              >Chọn hạt theo thứ tự chênh lệch từ thấp đến cao</label
+            >
+            <input
+              id="rank"
+              type="range"
+              min="1"
+              max="100"
+              value="1"
+              step="1"
+              aria-describedby="rankHelp"
+            />
+            <div class="row active">
+              <span id="rankHelp">Mỗi cột là một hạt. Chọn cột hoặc kéo thanh.</span>
+              <a href="#focus" id="focusLink"></a>
+            </div>
+            <div class="inference">
+              <span id="mode"></span>
+              <p id="test"></p>
+            </div>
+          </article>
+          <article class="mix panel" id="mix" aria-labelledby="mixTitle">
+            <div class="row">
+              <h3 id="mixTitle">Tỷ trọng tình huống</h3>
+              <button type="button" class="textButton" id="reset">Đặt lại</button>
+            </div>
+            <p class="note" id="mixHelp">
+              Kéo để đổi tỷ trọng. Hai phần còn lại tự cân bằng. Chọn 100% để xem riêng một tình huống.
+            </p>
+            <div id="scales"></div>
+            <p class="tip" id="mixNote"></p>
+            <a href="#board" class="jump">Xem thay đổi trên biểu đồ ↑</a>
+          </article>
+        </div>
+        <div class="insight" aria-live="polite">
+          <p id="insight"></p>
+          <button type="button" id="restore" class="line" hidden>Về phép so chính</button>
+        </div>
+        <section class="panel detail" id="focus" aria-labelledby="detailTitle">
+          <div class="row detailHead">
+            <div>
+              <p class="eyebrow">Kiểm tra từng trường hợp</p>
+              <h2 id="detailTitle">Theo dấu một hạt</h2>
+            </div>
+            <form id="finder" role="search">
+              <label for="seed" class="visually-hidden">Mã hạt mô phỏng</label>
+              <input
+                id="seed"
+                type="text"
+                inputmode="numeric"
+                autocomplete="off"
+                maxlength="10"
+                placeholder="Nhập mã hạt"
+                required
+                aria-describedby="seedError"
+              />
+              <button type="submit" class="solid">Tìm hạt</button>
+            </form>
+          </div>
+          <p id="seedError" role="alert" hidden></p>
+          <div class="row selection">
+            <div class="picks" role="group" aria-label="Chuyển nhanh theo mức chênh lệch">
+              <button type="button" id="lowest">Thấp nhất</button>
+              <button type="button" id="nextLoss">Ca thua tiếp</button>
+              <button type="button" id="middle">Gần trung vị</button>
+              <button type="button" id="best">Cao nhất</button>
+            </div>
+            <div class="arrows">
+              <button type="button" class="line" id="prev" aria-label="Hạt liền trước">←</button>
+              <span id="position"></span>
+              <button type="button" class="line" id="next" aria-label="Hạt liền sau">→</button>
+            </div>
+          </div>
+          <div class="pair">
+            <div>
+              <p class="note" id="detailUnit"></p>
+              <table class="single" id="single" aria-label="Điểm của hai phương án ở cùng hạt"></table>
+            </div>
+            <div class="lesson">
+              <h3>Hai cách đọc rủi ro</h3>
+              <dl>
+                <div>
+                  <dt>Hiệu hai cực tiểu</dt>
+                  <dd id="worstValue"></dd>
+                </div>
+                <div>
+                  <dt>Hiệu nhỏ nhất</dt>
+                  <dd id="leastValue"></dd>
+                </div>
+              </dl>
+              <p id="lesson"></p>
+            </div>
+          </div>
+          <details>
+            <summary>Kiểm tra hành động và tái lập hạt này</summary>
+            <section class="rerun">
+              <div class="row">
+                <label for="case">Tình huống cần tái lập</label>
+                <select id="case"></select>
+              </div>
+              <p id="caseText"></p>
+              <p id="actionText"></p>
+              <p>
+                CSV chỉ ghi điểm. Để xem quyết định cụ thể, tải bản ghi từ
+                <a href="https://github.com/GauDenAQ/retail-decision-lab/releases">trang phát hành</a> hoặc
+                chạy lệnh sau trong môi trường dự án. Chọn thư mục đầu ra chưa tồn tại.
+              </p>
+              <div class="terminal">
+                <code id="command"></code>
+                <button type="button" id="copy" class="line">Chép lệnh</button>
+              </div>
+              <p id="output"></p>
+              <p>Mã SHA-256 dự kiến của bản ghi JSON chuẩn hóa</p>
+              <code class="digest" id="digest"></code>
+            </section>
+          </details>
+        </section>
+        <section class="panel effects" aria-labelledby="effectTitle">
+          <div>
+            <p class="eyebrow">Trung bình trên 100 hạt</p>
+            <h2 id="effectTitle">Hệ quả sau quyết định</h2>
+            <label for="effectCase">Tình huống</label>
+            <select id="effectCase"></select>
+            <p id="effectContext"></p>
+            <p id="effectCount"></p>
+            <p id="effectNote"></p>
+          </div>
+          <div>
+            <table
+              class="single operations"
+              id="operations"
+              aria-label="Chỉ báo sau quyết định trong tình huống đã chọn"
+            ></table>
+            <p class="note" id="effectFoot"></p>
+          </div>
+        </section>
+        <section class="panel overview" aria-labelledby="overviewTitle">
+          <div class="row">
+            <h2 id="overviewTitle">Phương án mới so với từng đối chứng</h2>
+            <button id="export" type="button" class="line">Xuất 100 hạt đang so ↓</button>
+          </div>
+          <p id="overviewText"></p>
+          <table class="matrix" id="matrix" aria-labelledby="overviewTitle"></table>
+          <p class="note">
+            Chọn tên một đối chứng để đổi biểu đồ. Mỗi ô là chênh lệch điểm trung bình theo hạt. Dấu +
+            nghiêng về phương án mới, dấu − nghiêng về đối chứng.
+          </p>
+        </section>
+      </section>
+      <section class="explain" aria-labelledby="limitsTitle">
+        <div>
+          <p class="eyebrow">Phạm vi thí nghiệm</p>
+          <h2 id="limitsTitle">Đọc kết quả thế nào?</h2>
+          <p id="scoreRule"></p>
+          <p id="limits"></p>
+          <a
+            id="protocolLink"
+            href="https://github.com/GauDenAQ/retail-decision-lab/blob/main/pilots/CONTRACT.md"
+            >Giao thức của nghiên cứu ↗</a
+          >
+        </div>
+        <div>
+          <h3>Ba tình huống dùng chung một hạt</h3>
+          <p>
+            Mỗi nghiên cứu dùng 100 hạt độc lập. Một hạt tạo ra ba tình huống phụ thuộc nhau. Phép so chính
+            lấy trung bình ba chênh lệch so với tham chiếu trong từng hạt, rồi tính trung bình trên 100 hạt.
+            Chênh lệch có độ lớn tối đa 10⁻⁸ được tính là hòa.
+          </p>
+          <p>
+            Chỉ năm phép so chính dùng kiểm định t hai phía, hiệu chỉnh Holm ở mức 5%. Khoảng 95% áp dụng
+            riêng cho từng trung bình. Khi phương sai bằng 0, chỉ mô tả điểm. Các trọng số do bạn chọn chỉ
+            thay phép tổng hợp, giữ nguyên quyết định và điểm đã chấm.
+          </p>
+          <a href="https://github.com/GauDenAQ/retail-decision-lab/blob/main/pilots/CONTRACT.md"
+            >Giao thức chung ↗</a
+          >
+        </div>
+      </section>
+      <details class="evidence" id="evidence" hidden>
+        <summary>Thông tin kiểm tra và dữ liệu nguồn</summary>
+        <p id="timing"></p>
+        <p id="checksum"></p>
+        <code id="tableHash" class="digest"></code>
+        <p>
+          Trang đối chiếu bảng điểm với báo cáo. Việc kiểm nguồn hạt, tính khả thi và nguồn gốc từng hành
+          động cần bản ghi riêng.
+        </p>
+        <a href="./summary.json" download="summary.json">Tải tổng hợp JSON ↓</a>
+        <a href="https://github.com/GauDenAQ/retail-decision-lab/blob/main/adaptive/README.md"
+          >Bằng chứng và giới hạn ↗</a
+        >
+      </details>
+    </main>
+    <footer class="wrap">
+      <span>Mô phỏng độc lập • dữ liệu giả lập • chưa được VietinBank xác nhận</span>
+      <a href="../studio/index.html">Về Studio ↑</a>
+    </footer>
+    <div class="toast" id="toast" role="status" hidden></div>
+  </body>
+</html>
