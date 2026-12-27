@@ -1,0 +1,2022 @@
+{
+  "disclaimer": "Mô phỏng độc lập • dữ liệu giả lập • chưa được VietinBank xác nhận",
+  "pairs": 30,
+  "results": {
+    "base": {
+      "candidate_minus": {
+        "adaptive_edf": {
+          "backlog": {
+            "ci95": [
+              1.0895,
+              3.7105
+            ],
+            "high": 9,
+            "low": -5,
+            "mean": 2.4,
+            "negative": 8,
+            "positive": 19,
+            "sd": 3.50959,
+            "zero": 3
+          },
+          "long_wait_count": {
+            "ci95": [
+              -0.58837,
+              0.58837
+            ],
+            "high": 3,
+            "low": -4,
+            "mean": 0.0,
+            "negative": 10,
+            "positive": 11,
+            "sd": 1.57568,
+            "zero": 9
+          },
+          "on_time": {
+            "ci95": [
+              -4.37206,
+              -1.42794
+            ],
+            "high": 5,
+            "low": -11,
+            "mean": -2.9,
+            "negative": 18,
+            "positive": 5,
+            "sd": 3.94226,
+            "zero": 7
+          },
+          "p95_wait_min": {
+            "ci95": [
+              10.45923,
+              13.8041
+            ],
+            "high": 20.0,
+            "low": 5.0,
+            "mean": 12.13167,
+            "negative": 0,
+            "positive": 30,
+            "sd": 4.47887,
+            "zero": 0
+          }
+        },
+        "baseline": {
+          "backlog": {
+            "ci95": [
+              -118.46769,
+              -113.06565
+            ],
+            "high": -102,
+            "low": -130,
+            "mean": -115.76667,
+            "negative": 30,
+            "positive": 0,
+            "sd": 7.23346,
+            "zero": 0
+          },
+          "long_wait_count": {
+            "ci95": [
+              -60.33572,
+              -53.19761
+            ],
+            "high": -38,
+            "low": -76,
+            "mean": -56.76667,
+            "negative": 30,
+            "positive": 0,
+            "sd": 9.55811,
+            "zero": 0
+          },
+          "on_time": {
+            "ci95": [
+              140.24409,
+              155.55591
+            ],
+            "high": 186,
+            "low": 103,
+            "mean": 147.9,
+            "negative": 0,
+            "positive": 30,
+            "sd": 20.5029,
+            "zero": 0
+          },
+          "p95_wait_min": {
+            "ci95": [
+              -53.92285,
+              -49.30715
+            ],
+            "high": -39.0,
+            "low": -62.1,
+            "mean": -51.615,
+            "negative": 30,
+            "positive": 0,
+            "sd": 6.18053,
+            "zero": 0
+          }
+        },
+        "fifo": {
+          "backlog": {
+            "ci95": [
+              -118.6476,
+              -113.68573
+            ],
+            "high": -100,
+            "low": -129,
+            "mean": -116.16667,
+            "negative": 30,
+            "positive": 0,
+            "sd": 6.64407,
+            "zero": 0
+          },
+          "long_wait_count": {
+            "ci95": [
+              -32.06307,
+              -21.07026
+            ],
+            "high": -3,
+            "low": -66,
+            "mean": -26.56667,
+            "negative": 30,
+            "positive": 0,
+            "sd": 14.71964,
+            "zero": 0
+          },
+          "on_time": {
+            "ci95": [
+              171.55224,
+              183.64776
+            ],
+            "high": 213,
+            "low": 141,
+            "mean": 177.6,
+            "negative": 0,
+            "positive": 30,
+            "sd": 16.19621,
+            "zero": 0
+          },
+          "p95_wait_min": {
+            "ci95": [
+              -31.05803,
+              -26.80197
+            ],
+            "high": -18.0,
+            "low": -40.0,
+            "mean": -28.93,
+            "negative": 30,
+            "positive": 0,
+            "sd": 5.69898,
+            "zero": 0
+          }
+        },
+        "guard120": {
+          "backlog": {
+            "ci95": [
+              -0.23386,
+              1.56719
+            ],
+            "high": 6,
+            "low": -5,
+            "mean": 0.66667,
+            "negative": 10,
+            "positive": 17,
+            "sd": 2.41166,
+            "zero": 3
+          },
+          "long_wait_count": {
+            "ci95": [
+              -4.44421,
+              -2.15579
+            ],
+            "high": 0,
+            "low": -11,
+            "mean": -3.3,
+            "negative": 25,
+            "positive": 0,
+            "sd": 3.06425,
+            "zero": 5
+          },
+          "on_time": {
+            "ci95": [
+              -2.10868,
+              -0.35798
+            ],
+            "high": 4,
+            "low": -6,
+            "mean": -1.23333,
+            "negative": 19,
+            "positive": 7,
+            "sd": 2.34423,
+            "zero": 4
+          },
+          "p95_wait_min": {
+            "ci95": [
+              -1.28884,
+              1.2255
+            ],
+            "high": 6.45,
+            "low": -8.0,
+            "mean": -0.03167,
+            "negative": 13,
+            "positive": 15,
+            "sd": 3.36676,
+            "zero": 2
+          }
+        },
+        "guard60": {
+          "backlog": {
+            "ci95": [
+              -1.29098,
+              1.22431
+            ],
+            "high": 7,
+            "low": -8,
+            "mean": -0.03333,
+            "negative": 11,
+            "positive": 13,
+            "sd": 3.36804,
+            "zero": 6
+          },
+          "long_wait_count": {
+            "ci95": [
+              0.41743,
+              1.1159
+            ],
+            "high": 3,
+            "low": 0,
+            "mean": 0.76667,
+            "negative": 0,
+            "positive": 15,
+            "sd": 0.93526,
+            "zero": 15
+          },
+          "on_time": {
+            "ci95": [
+              -0.3609,
+              2.49424
+            ],
+            "high": 11,
+            "low": -7,
+            "mean": 1.06667,
+            "negative": 11,
+            "positive": 15,
+            "sd": 3.8231,
+            "zero": 4
+          },
+          "p95_wait_min": {
+            "ci95": [
+              20.60755,
+              25.27245
+            ],
+            "high": 29.0,
+            "low": 2.55,
+            "mean": 22.94,
+            "negative": 0,
+            "positive": 30,
+            "sd": 6.24641,
+            "zero": 0
+          }
+        },
+        "p09": {
+          "backlog": {
+            "ci95": [
+              -20.59635,
+              -14.93699
+            ],
+            "high": -1,
+            "low": -29,
+            "mean": -17.76667,
+            "negative": 30,
+            "positive": 0,
+            "sd": 7.57802,
+            "zero": 0
+          },
+          "long_wait_count": {
+            "ci95": [
+              -15.02418,
+              -11.57582
+            ],
+            "high": -6,
+            "low": -24,
+            "mean": -13.3,
+            "negative": 30,
+            "positive": 0,
+            "sd": 4.61743,
+            "zero": 0
+          },
+          "on_time": {
+            "ci95": [
+              15.93959,
+              22.32708
+            ],
+            "high": 33,
+            "low": 1,
+            "mean": 19.13333,
+            "negative": 0,
+            "positive": 30,
+            "sd": 8.55301,
+            "zero": 0
+          },
+          "p95_wait_min": {
+            "ci95": [
+              -10.81442,
+              -7.79224
+            ],
+            "high": 2.45,
+            "low": -17.0,
+            "mean": -9.30333,
+            "negative": 29,
+            "positive": 1,
+            "sd": 4.04677,
+            "zero": 0
+          }
+        },
+        "reference": {
+          "backlog": {
+            "ci95": [
+              1.0895,
+              3.7105
+            ],
+            "high": 9,
+            "low": -5,
+            "mean": 2.4,
+            "negative": 8,
+            "positive": 19,
+            "sd": 3.50959,
+            "zero": 3
+          },
+          "long_wait_count": {
+            "ci95": [
+              -0.58837,
+              0.58837
+            ],
+            "high": 3,
+            "low": -4,
+            "mean": 0.0,
+            "negative": 10,
+            "positive": 11,
+            "sd": 1.57568,
+            "zero": 9
+          },
+          "on_time": {
+            "ci95": [
+              -4.37206,
+              -1.42794
+            ],
+            "high": 5,
+            "low": -11,
+            "mean": -2.9,
+            "negative": 18,
+            "positive": 5,
+            "sd": 3.94226,
+            "zero": 7
+          },
+          "p95_wait_min": {
+            "ci95": [
+              10.45923,
+              13.8041
+            ],
+            "high": 20.0,
+            "low": 5.0,
+            "mean": 12.13167,
+            "negative": 0,
+            "positive": 30,
+            "sd": 4.47887,
+            "zero": 0
+          }
+        },
+        "static_guard": {
+          "backlog": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "high": 0,
+            "low": 0,
+            "mean": 0.0,
+            "negative": 0,
+            "positive": 0,
+            "sd": 0.0,
+            "zero": 30
+          },
+          "long_wait_count": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "high": 0,
+            "low": 0,
+            "mean": 0.0,
+            "negative": 0,
+            "positive": 0,
+            "sd": 0.0,
+            "zero": 30
+          },
+          "on_time": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "high": 0,
+            "low": 0,
+            "mean": 0.0,
+            "negative": 0,
+            "positive": 0,
+            "sd": 0.0,
+            "zero": 30
+          },
+          "p95_wait_min": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "high": 0.0,
+            "low": 0.0,
+            "mean": 0.0,
+            "negative": 0,
+            "positive": 0,
+            "sd": 0.0,
+            "zero": 30
+          }
+        },
+        "threshold24": {
+          "backlog": {
+            "ci95": [
+              1.0895,
+              3.7105
+            ],
+            "high": 9,
+            "low": -5,
+            "mean": 2.4,
+            "negative": 8,
+            "positive": 19,
+            "sd": 3.50959,
+            "zero": 3
+          },
+          "long_wait_count": {
+            "ci95": [
+              -0.58837,
+              0.58837
+            ],
+            "high": 3,
+            "low": -4,
+            "mean": 0.0,
+            "negative": 10,
+            "positive": 11,
+            "sd": 1.57568,
+            "zero": 9
+          },
+          "on_time": {
+            "ci95": [
+              -4.37206,
+              -1.42794
+            ],
+            "high": 5,
+            "low": -11,
+            "mean": -2.9,
+            "negative": 18,
+            "positive": 5,
+            "sd": 3.94226,
+            "zero": 7
+          },
+          "p95_wait_min": {
+            "ci95": [
+              10.45923,
+              13.8041
+            ],
+            "high": 20.0,
+            "low": 5.0,
+            "mean": 12.13167,
+            "negative": 0,
+            "positive": 30,
+            "sd": 4.47887,
+            "zero": 0
+          }
+        },
+        "threshold24_guard": {
+          "backlog": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "high": 0,
+            "low": 0,
+            "mean": 0.0,
+            "negative": 0,
+            "positive": 0,
+            "sd": 0.0,
+            "zero": 30
+          },
+          "long_wait_count": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "high": 0,
+            "low": 0,
+            "mean": 0.0,
+            "negative": 0,
+            "positive": 0,
+            "sd": 0.0,
+            "zero": 30
+          },
+          "on_time": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "high": 0,
+            "low": 0,
+            "mean": 0.0,
+            "negative": 0,
+            "positive": 0,
+            "sd": 0.0,
+            "zero": 30
+          },
+          "p95_wait_min": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "high": 0.0,
+            "low": 0.0,
+            "mean": 0.0,
+            "negative": 0,
+            "positive": 0,
+            "sd": 0.0,
+            "zero": 30
+          }
+        },
+        "trigger": {
+          "backlog": {
+            "ci95": [
+              1.0895,
+              3.7105
+            ],
+            "high": 9,
+            "low": -5,
+            "mean": 2.4,
+            "negative": 8,
+            "positive": 19,
+            "sd": 3.50959,
+            "zero": 3
+          },
+          "long_wait_count": {
+            "ci95": [
+              -0.58837,
+              0.58837
+            ],
+            "high": 3,
+            "low": -4,
+            "mean": 0.0,
+            "negative": 10,
+            "positive": 11,
+            "sd": 1.57568,
+            "zero": 9
+          },
+          "on_time": {
+            "ci95": [
+              -4.37206,
+              -1.42794
+            ],
+            "high": 5,
+            "low": -11,
+            "mean": -2.9,
+            "negative": 18,
+            "positive": 5,
+            "sd": 3.94226,
+            "zero": 7
+          },
+          "p95_wait_min": {
+            "ci95": [
+              10.45923,
+              13.8041
+            ],
+            "high": 20.0,
+            "low": 5.0,
+            "mean": 12.13167,
+            "negative": 0,
+            "positive": 30,
+            "sd": 4.47887,
+            "zero": 0
+          }
+        },
+        "unguarded": {
+          "backlog": {
+            "ci95": [
+              -0.15258,
+              1.81924
+            ],
+            "high": 9,
+            "low": -4,
+            "mean": 0.83333,
+            "negative": 11,
+            "positive": 15,
+            "sd": 2.64032,
+            "zero": 4
+          },
+          "long_wait_count": {
+            "ci95": [
+              -6.61664,
+              -4.11669
+            ],
+            "high": 0,
+            "low": -14,
+            "mean": -5.36667,
+            "negative": 29,
+            "positive": 0,
+            "sd": 3.3475,
+            "zero": 1
+          },
+          "on_time": {
+            "ci95": [
+              -2.31479,
+              -0.41854
+            ],
+            "high": 3,
+            "low": -9,
+            "mean": -1.36667,
+            "negative": 18,
+            "positive": 9,
+            "sd": 2.53912,
+            "zero": 3
+          },
+          "p95_wait_min": {
+            "ci95": [
+              -0.89526,
+              1.65526
+            ],
+            "high": 7.55,
+            "low": -8.0,
+            "mean": 0.38,
+            "negative": 11,
+            "positive": 16,
+            "sd": 3.41522,
+            "zero": 3
+          }
+        }
+      },
+      "means": {
+        "adaptive_edf": {
+          "backlog": 49.63333,
+          "excess_wait_min": 4.33333,
+          "late_completed": 5.53333,
+          "long_jobs": 215.93333,
+          "long_jobs_on_time": 190.63333,
+          "long_jobs_on_time_pct": 88.31323,
+          "long_wait_count": 0.76667,
+          "max_wait_min": 118.83333,
+          "moved_staff": 0.0,
+          "on_time": 694.83333,
+          "on_time_pct": 92.64444,
+          "on_time_per_100h": 170.30229,
+          "p50_wait_min": 7.1,
+          "p95_wait_min": 72.94833,
+          "paid_min": 24480.0,
+          "repeat_done": 105.36667,
+          "repeat_required": 115.2,
+          "service_min": 20484.36667,
+          "utilization_pct": 83.67797
+        },
+        "baseline": {
+          "backlog": 167.8,
+          "excess_wait_min": 1602.1,
+          "late_completed": 38.16667,
+          "long_jobs": 215.93333,
+          "long_jobs_on_time": 145.03333,
+          "long_jobs_on_time_pct": 67.19776,
+          "long_wait_count": 57.53333,
+          "max_wait_min": 189.5,
+          "moved_staff": 0.0,
+          "on_time": 544.03333,
+          "on_time_pct": 72.53778,
+          "on_time_per_100h": 133.3415,
+          "p50_wait_min": 6.93333,
+          "p95_wait_min": 136.695,
+          "paid_min": 24480.0,
+          "repeat_done": 87.63333,
+          "repeat_required": 95.53333,
+          "service_min": 16936.76667,
+          "utilization_pct": 69.18614
+        },
+        "candidate": {
+          "backlog": 52.03333,
+          "excess_wait_min": 4.86667,
+          "late_completed": 6.03333,
+          "long_jobs": 215.93333,
+          "long_jobs_on_time": 183.43333,
+          "long_jobs_on_time_pct": 84.98196,
+          "long_wait_count": 0.76667,
+          "max_wait_min": 121.33333,
+          "moved_staff": 0.0,
+          "on_time": 691.93333,
+          "on_time_pct": 92.25778,
+          "on_time_per_100h": 169.5915,
+          "p50_wait_min": 5.55,
+          "p95_wait_min": 85.08,
+          "paid_min": 24480.0,
+          "repeat_done": 107.23333,
+          "repeat_required": 113.96667,
+          "service_min": 20208.56667,
+          "utilization_pct": 82.55133
+        },
+        "fifo": {
+          "backlog": 168.2,
+          "excess_wait_min": 255.6,
+          "late_completed": 67.46667,
+          "long_jobs": 215.93333,
+          "long_jobs_on_time": 138.43333,
+          "long_jobs_on_time_pct": 64.1519,
+          "long_wait_count": 27.33333,
+          "max_wait_min": 142.23333,
+          "moved_staff": 0.0,
+          "on_time": 514.33333,
+          "on_time_pct": 68.57778,
+          "on_time_per_100h": 126.06209,
+          "p50_wait_min": 16.93333,
+          "p95_wait_min": 114.01,
+          "paid_min": 24480.0,
+          "repeat_done": 80.56667,
+          "repeat_required": 97.23333,
+          "service_min": 17017.0,
+          "utilization_pct": 69.51389
+        },
+        "guard120": {
+          "backlog": 51.36667,
+          "excess_wait_min": 51.53333,
+          "late_completed": 5.46667,
+          "long_jobs": 215.93333,
+          "long_jobs_on_time": 182.66667,
+          "long_jobs_on_time_pct": 84.62762,
+          "long_wait_count": 4.06667,
+          "max_wait_min": 142.96667,
+          "moved_staff": 0.0,
+          "on_time": 693.16667,
+          "on_time_pct": 92.42222,
+          "on_time_per_100h": 169.89379,
+          "p50_wait_min": 5.1,
+          "p95_wait_min": 85.11167,
+          "paid_min": 24480.0,
+          "repeat_done": 107.73333,
+          "repeat_required": 114.16667,
+          "service_min": 20206.1,
+          "utilization_pct": 82.54126
+        },
+        "guard60": {
+          "backlog": 52.06667,
+          "excess_wait_min": 0.0,
+          "late_completed": 7.06667,
+          "long_jobs": 215.93333,
+          "long_jobs_on_time": 186.3,
+          "long_jobs_on_time_pct": 86.31023,
+          "long_wait_count": 0.0,
+          "max_wait_min": 97.93333,
+          "moved_staff": 0.0,
+          "on_time": 690.86667,
+          "on_time_pct": 92.11556,
+          "on_time_per_100h": 169.33007,
+          "p50_wait_min": 7.16667,
+          "p95_wait_min": 62.14,
+          "paid_min": 24480.0,
+          "repeat_done": 106.66667,
+          "repeat_required": 114.23333,
+          "service_min": 20284.03333,
+          "utilization_pct": 82.85961
+        },
+        "p09": {
+          "backlog": 69.8,
+          "excess_wait_min": 284.73333,
+          "late_completed": 7.4,
+          "long_jobs": 215.93333,
+          "long_jobs_on_time": 199.56667,
+          "long_jobs_on_time_pct": 92.43516,
+          "long_wait_count": 14.06667,
+          "max_wait_min": 164.5,
+          "moved_staff": 0.0,
+          "on_time": 672.8,
+          "on_time_pct": 89.70667,
+          "on_time_per_100h": 164.90196,
+          "p50_wait_min": 6.33333,
+          "p95_wait_min": 94.38333,
+          "paid_min": 24480.0,
+          "repeat_done": 99.56667,
+          "repeat_required": 112.93333,
+          "service_min": 20477.1,
+          "utilization_pct": 83.64828
+        },
+        "reference": {
+          "backlog": 49.63333,
+          "excess_wait_min": 4.33333,
+          "late_completed": 5.53333,
+          "long_jobs": 215.93333,
+          "long_jobs_on_time": 190.63333,
+          "long_jobs_on_time_pct": 88.31323,
+          "long_wait_count": 0.76667,
+          "max_wait_min": 118.83333,
+          "moved_staff": 0.0,
+          "on_time": 694.83333,
+          "on_time_pct": 92.64444,
+          "on_time_per_100h": 170.30229,
+          "p50_wait_min": 7.1,
+          "p95_wait_min": 72.94833,
+          "paid_min": 24480.0,
+          "repeat_done": 105.36667,
+          "repeat_required": 115.2,
+          "service_min": 20484.36667,
+          "utilization_pct": 83.67797
+        },
+        "static_guard": {
+          "backlog": 52.03333,
+          "excess_wait_min": 4.86667,
+          "late_completed": 6.03333,
+          "long_jobs": 215.93333,
+          "long_jobs_on_time": 183.43333,
+          "long_jobs_on_time_pct": 84.98196,
+          "long_wait_count": 0.76667,
+          "max_wait_min": 121.33333,
+          "moved_staff": 0.0,
+          "on_time": 691.93333,
+          "on_time_pct": 92.25778,
+          "on_time_per_100h": 169.5915,
+          "p50_wait_min": 5.55,
+          "p95_wait_min": 85.08,
+          "paid_min": 24480.0,
+          "repeat_done": 107.23333,
+          "repeat_required": 113.96667,
+          "service_min": 20208.56667,
+          "utilization_pct": 82.55133
+        },
+        "threshold24": {
+          "backlog": 49.63333,
+          "excess_wait_min": 4.33333,
+          "late_completed": 5.53333,
+          "long_jobs": 215.93333,
+          "long_jobs_on_time": 190.63333,
+          "long_jobs_on_time_pct": 88.31323,
+          "long_wait_count": 0.76667,
+          "max_wait_min": 118.83333,
+          "moved_staff": 0.0,
+          "on_time": 694.83333,
+          "on_time_pct": 92.64444,
+          "on_time_per_100h": 170.30229,
+          "p50_wait_min": 7.1,
+          "p95_wait_min": 72.94833,
+          "paid_min": 24480.0,
+          "repeat_done": 105.36667,
+          "repeat_required": 115.2,
+          "service_min": 20484.36667,
+          "utilization_pct": 83.67797
+        },
+        "threshold24_guard": {
+          "backlog": 52.03333,
+          "excess_wait_min": 4.86667,
+          "late_completed": 6.03333,
+          "long_jobs": 215.93333,
+          "long_jobs_on_time": 183.43333,
+          "long_jobs_on_time_pct": 84.98196,
+          "long_wait_count": 0.76667,
+          "max_wait_min": 121.33333,
+          "moved_staff": 0.0,
+          "on_time": 691.93333,
+          "on_time_pct": 92.25778,
+          "on_time_per_100h": 169.5915,
+          "p50_wait_min": 5.55,
+          "p95_wait_min": 85.08,
+          "paid_min": 24480.0,
+          "repeat_done": 107.23333,
+          "repeat_required": 113.96667,
+          "service_min": 20208.56667,
+          "utilization_pct": 82.55133
+        },
+        "trigger": {
+          "backlog": 49.63333,
+          "excess_wait_min": 4.33333,
+          "late_completed": 5.53333,
+          "long_jobs": 215.93333,
+          "long_jobs_on_time": 190.63333,
+          "long_jobs_on_time_pct": 88.31323,
+          "long_wait_count": 0.76667,
+          "max_wait_min": 118.83333,
+          "moved_staff": 0.0,
+          "on_time": 694.83333,
+          "on_time_pct": 92.64444,
+          "on_time_per_100h": 170.30229,
+          "p50_wait_min": 7.1,
+          "p95_wait_min": 72.94833,
+          "paid_min": 24480.0,
+          "repeat_done": 105.36667,
+          "repeat_required": 115.2,
+          "service_min": 20484.36667,
+          "utilization_pct": 83.67797
+        },
+        "unguarded": {
+          "backlog": 51.2,
+          "excess_wait_min": 136.36667,
+          "late_completed": 5.5,
+          "long_jobs": 215.93333,
+          "long_jobs_on_time": 182.13333,
+          "long_jobs_on_time_pct": 84.38815,
+          "long_wait_count": 6.13333,
+          "max_wait_min": 163.16667,
+          "moved_staff": 0.0,
+          "on_time": 693.3,
+          "on_time_pct": 92.44,
+          "on_time_per_100h": 169.92647,
+          "p50_wait_min": 5.05,
+          "p95_wait_min": 84.7,
+          "paid_min": 24480.0,
+          "repeat_done": 107.73333,
+          "repeat_required": 114.3,
+          "service_min": 20206.26667,
+          "utilization_pct": 82.54194
+        }
+      },
+      "penalized": {
+        "adaptive_edf": {
+          "0": 694.83333,
+          "0.5": 694.45,
+          "1": 694.06667,
+          "2": 693.3
+        },
+        "baseline": {
+          "0": 544.03333,
+          "0.5": 515.26667,
+          "1": 486.5,
+          "2": 428.96667
+        },
+        "candidate": {
+          "0": 691.93333,
+          "0.5": 691.55,
+          "1": 691.16667,
+          "2": 690.4
+        },
+        "fifo": {
+          "0": 514.33333,
+          "0.5": 500.66667,
+          "1": 487.0,
+          "2": 459.66667
+        },
+        "guard120": {
+          "0": 693.16667,
+          "0.5": 691.13333,
+          "1": 689.1,
+          "2": 685.03333
+        },
+        "guard60": {
+          "0": 690.86667,
+          "0.5": 690.86667,
+          "1": 690.86667,
+          "2": 690.86667
+        },
+        "p09": {
+          "0": 672.8,
+          "0.5": 665.76667,
+          "1": 658.73333,
+          "2": 644.66667
+        },
+        "reference": {
+          "0": 694.83333,
+          "0.5": 694.45,
+          "1": 694.06667,
+          "2": 693.3
+        },
+        "static_guard": {
+          "0": 691.93333,
+          "0.5": 691.55,
+          "1": 691.16667,
+          "2": 690.4
+        },
+        "threshold24": {
+          "0": 694.83333,
+          "0.5": 694.45,
+          "1": 694.06667,
+          "2": 693.3
+        },
+        "threshold24_guard": {
+          "0": 691.93333,
+          "0.5": 691.55,
+          "1": 691.16667,
+          "2": 690.4
+        },
+        "trigger": {
+          "0": 694.83333,
+          "0.5": 694.45,
+          "1": 694.06667,
+          "2": 693.3
+        },
+        "unguarded": {
+          "0": 693.3,
+          "0.5": 690.23333,
+          "1": 687.16667,
+          "2": 681.03333
+        }
+      }
+    },
+    "shift": {
+      "candidate_minus": {
+        "adaptive_edf": {
+          "backlog": {
+            "ci95": [
+              -0.1614,
+              0.02807
+            ],
+            "high": 0,
+            "low": -1,
+            "mean": -0.06667,
+            "negative": 2,
+            "positive": 0,
+            "sd": 0.25371,
+            "zero": 28
+          },
+          "long_wait_count": {
+            "ci95": [
+              -5.82698,
+              -1.50635
+            ],
+            "high": 0,
+            "low": -26,
+            "mean": -3.66667,
+            "negative": 16,
+            "positive": 0,
+            "sd": 5.78544,
+            "zero": 14
+          },
+          "on_time": {
+            "ci95": [
+              -3.05115,
+              -0.28218
+            ],
+            "high": 3,
+            "low": -17,
+            "mean": -1.66667,
+            "negative": 18,
+            "positive": 10,
+            "sd": 3.70771,
+            "zero": 2
+          },
+          "p95_wait_min": {
+            "ci95": [
+              -8.00435,
+              -3.23231
+            ],
+            "high": 8.65,
+            "low": -17.55,
+            "mean": -5.61833,
+            "negative": 25,
+            "positive": 3,
+            "sd": 6.38988,
+            "zero": 2
+          }
+        },
+        "baseline": {
+          "backlog": {
+            "ci95": [
+              -0.54318,
+              -0.05682
+            ],
+            "high": 0,
+            "low": -3,
+            "mean": -0.3,
+            "negative": 7,
+            "positive": 0,
+            "sd": 0.65126,
+            "zero": 23
+          },
+          "long_wait_count": {
+            "ci95": [
+              -28.17865,
+              -16.68801
+            ],
+            "high": 0,
+            "low": -54,
+            "mean": -22.43333,
+            "negative": 28,
+            "positive": 0,
+            "sd": 15.38625,
+            "zero": 2
+          },
+          "on_time": {
+            "ci95": [
+              3.29691,
+              8.43642
+            ],
+            "high": 25,
+            "low": -4,
+            "mean": 5.86667,
+            "negative": 4,
+            "positive": 24,
+            "sd": 6.88193,
+            "zero": 2
+          },
+          "p95_wait_min": {
+            "ci95": [
+              -25.51348,
+              -19.83652
+            ],
+            "high": -8.65,
+            "low": -38.0,
+            "mean": -22.675,
+            "negative": 30,
+            "positive": 0,
+            "sd": 7.6016,
+            "zero": 0
+          }
+        },
+        "fifo": {
+          "backlog": {
+            "ci95": [
+              -0.25033,
+              0.05033
+            ],
+            "high": 1,
+            "low": -1,
+            "mean": -0.1,
+            "negative": 4,
+            "positive": 1,
+            "sd": 0.40258,
+            "zero": 25
+          },
+          "long_wait_count": {
+            "ci95": [
+              -3.6728,
+              -0.3272
+            ],
+            "high": 0,
+            "low": -22,
+            "mean": -2.0,
+            "negative": 8,
+            "positive": 0,
+            "sd": 4.47984,
+            "zero": 22
+          },
+          "on_time": {
+            "ci95": [
+              71.13816,
+              87.19517
+            ],
+            "high": 123,
+            "low": 41,
+            "mean": 79.16667,
+            "negative": 0,
+            "positive": 30,
+            "sd": 21.50074,
+            "zero": 0
+          },
+          "p95_wait_min": {
+            "ci95": [
+              12.52171,
+              18.71829
+            ],
+            "high": 33.0,
+            "low": -6.55,
+            "mean": 15.62,
+            "negative": 2,
+            "positive": 28,
+            "sd": 8.29737,
+            "zero": 0
+          }
+        },
+        "guard120": {
+          "backlog": {
+            "ci95": [
+              -0.10151,
+              0.03484
+            ],
+            "high": 0,
+            "low": -1,
+            "mean": -0.03333,
+            "negative": 1,
+            "positive": 0,
+            "sd": 0.18257,
+            "zero": 29
+          },
+          "long_wait_count": {
+            "ci95": [
+              -6.57643,
+              -2.22357
+            ],
+            "high": 0,
+            "low": -30,
+            "mean": -4.4,
+            "negative": 26,
+            "positive": 0,
+            "sd": 5.82859,
+            "zero": 4
+          },
+          "on_time": {
+            "ci95": [
+              -3.18766,
+              -0.21234
+            ],
+            "high": 3,
+            "low": -20,
+            "mean": -1.7,
+            "negative": 18,
+            "positive": 8,
+            "sd": 3.98402,
+            "zero": 4
+          },
+          "p95_wait_min": {
+            "ci95": [
+              -8.96512,
+              -3.74822
+            ],
+            "high": 5.0,
+            "low": -25.55,
+            "mean": -6.35667,
+            "negative": 25,
+            "positive": 4,
+            "sd": 6.98556,
+            "zero": 1
+          }
+        },
+        "guard60": {
+          "backlog": {
+            "ci95": [
+              -0.38082,
+              -0.01918
+            ],
+            "high": 0,
+            "low": -2,
+            "mean": -0.2,
+            "negative": 5,
+            "positive": 0,
+            "sd": 0.48423,
+            "zero": 25
+          },
+          "long_wait_count": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "high": 0,
+            "low": 0,
+            "mean": 0.0,
+            "negative": 0,
+            "positive": 0,
+            "sd": 0.0,
+            "zero": 30
+          },
+          "on_time": {
+            "ci95": [
+              5.1886,
+              9.87807
+            ],
+            "high": 26,
+            "low": -1,
+            "mean": 7.53333,
+            "negative": 2,
+            "positive": 26,
+            "sd": 6.27932,
+            "zero": 2
+          },
+          "p95_wait_min": {
+            "ci95": [
+              23.23718,
+              26.05615
+            ],
+            "high": 29.0,
+            "low": 13.0,
+            "mean": 24.64667,
+            "negative": 0,
+            "positive": 30,
+            "sd": 3.77466,
+            "zero": 0
+          }
+        },
+        "p09": {
+          "backlog": {
+            "ci95": [
+              -0.68757,
+              -0.11243
+            ],
+            "high": 1,
+            "low": -3,
+            "mean": -0.4,
+            "negative": 10,
+            "positive": 1,
+            "sd": 0.77013,
+            "zero": 19
+          },
+          "long_wait_count": {
+            "ci95": [
+              -203.1337,
+              -184.53297
+            ],
+            "high": -151,
+            "low": -256,
+            "mean": -193.83333,
+            "negative": 30,
+            "positive": 0,
+            "sd": 24.90684,
+            "zero": 0
+          },
+          "on_time": {
+            "ci95": [
+              314.46819,
+              369.33181
+            ],
+            "high": 481,
+            "low": 211,
+            "mean": 341.9,
+            "negative": 0,
+            "positive": 30,
+            "sd": 73.46374,
+            "zero": 0
+          },
+          "p95_wait_min": {
+            "ci95": [
+              -81.36719,
+              -76.46614
+            ],
+            "high": -66.0,
+            "low": -98.1,
+            "mean": -78.91667,
+            "negative": 30,
+            "positive": 0,
+            "sd": 6.56262,
+            "zero": 0
+          }
+        },
+        "reference": {
+          "backlog": {
+            "ci95": [
+              -0.83927,
+              -0.2274
+            ],
+            "high": 0,
+            "low": -3,
+            "mean": -0.53333,
+            "negative": 11,
+            "positive": 0,
+            "sd": 0.81931,
+            "zero": 19
+          },
+          "long_wait_count": {
+            "ci95": [
+              -190.72011,
+              -173.47989
+            ],
+            "high": -140,
+            "low": -244,
+            "mean": -182.1,
+            "negative": 30,
+            "positive": 0,
+            "sd": 23.08508,
+            "zero": 0
+          },
+          "on_time": {
+            "ci95": [
+              279.35411,
+              326.17923
+            ],
+            "high": 427,
+            "low": 181,
+            "mean": 302.76667,
+            "negative": 0,
+            "positive": 30,
+            "sd": 62.69999,
+            "zero": 0
+          },
+          "p95_wait_min": {
+            "ci95": [
+              -73.86338,
+              -68.19996
+            ],
+            "high": -58.0,
+            "low": -97.0,
+            "mean": -71.03167,
+            "negative": 30,
+            "positive": 0,
+            "sd": 7.58346,
+            "zero": 0
+          }
+        },
+        "static_guard": {
+          "backlog": {
+            "ci95": [
+              -0.98731,
+              -0.21269
+            ],
+            "high": 0,
+            "low": -4,
+            "mean": -0.6,
+            "negative": 11,
+            "positive": 0,
+            "sd": 1.03724,
+            "zero": 19
+          },
+          "long_wait_count": {
+            "ci95": [
+              -121.12173,
+              -97.2116
+            ],
+            "high": -58,
+            "low": -170,
+            "mean": -109.16667,
+            "negative": 30,
+            "positive": 0,
+            "sd": 32.01625,
+            "zero": 0
+          },
+          "on_time": {
+            "ci95": [
+              275.5825,
+              315.2175
+            ],
+            "high": 385,
+            "low": 173,
+            "mean": 295.4,
+            "negative": 0,
+            "positive": 30,
+            "sd": 53.07223,
+            "zero": 0
+          },
+          "p95_wait_min": {
+            "ci95": [
+              -54.39829,
+              -49.20171
+            ],
+            "high": -36.0,
+            "low": -63.55,
+            "mean": -51.8,
+            "negative": 30,
+            "positive": 0,
+            "sd": 6.95834,
+            "zero": 0
+          }
+        },
+        "threshold24": {
+          "backlog": {
+            "ci95": [
+              -0.1614,
+              0.02807
+            ],
+            "high": 0,
+            "low": -1,
+            "mean": -0.06667,
+            "negative": 2,
+            "positive": 0,
+            "sd": 0.25371,
+            "zero": 28
+          },
+          "long_wait_count": {
+            "ci95": [
+              -5.94483,
+              -1.65517
+            ],
+            "high": 0,
+            "low": -26,
+            "mean": -3.8,
+            "negative": 17,
+            "positive": 0,
+            "sd": 5.74396,
+            "zero": 13
+          },
+          "on_time": {
+            "ci95": [
+              -3.02526,
+              -0.2414
+            ],
+            "high": 3,
+            "low": -17,
+            "mean": -1.63333,
+            "negative": 18,
+            "positive": 11,
+            "sd": 3.72765,
+            "zero": 1
+          },
+          "p95_wait_min": {
+            "ci95": [
+              -7.7504,
+              -2.65627
+            ],
+            "high": 8.65,
+            "low": -17.55,
+            "mean": -5.20333,
+            "negative": 24,
+            "positive": 4,
+            "sd": 6.82116,
+            "zero": 2
+          }
+        },
+        "threshold24_guard": {
+          "backlog": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "high": 0,
+            "low": 0,
+            "mean": 0.0,
+            "negative": 0,
+            "positive": 0,
+            "sd": 0.0,
+            "zero": 30
+          },
+          "long_wait_count": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "high": 0,
+            "low": 0,
+            "mean": 0.0,
+            "negative": 0,
+            "positive": 0,
+            "sd": 0.0,
+            "zero": 30
+          },
+          "on_time": {
+            "ci95": [
+              -0.03484,
+              0.10151
+            ],
+            "high": 1,
+            "low": 0,
+            "mean": 0.03333,
+            "negative": 0,
+            "positive": 1,
+            "sd": 0.18257,
+            "zero": 29
+          },
+          "p95_wait_min": {
+            "ci95": [
+              -0.31357,
+              0.91357
+            ],
+            "high": 9.0,
+            "low": 0.0,
+            "mean": 0.3,
+            "negative": 0,
+            "positive": 1,
+            "sd": 1.64317,
+            "zero": 29
+          }
+        },
+        "trigger": {
+          "backlog": {
+            "ci95": [
+              -0.02807,
+              0.1614
+            ],
+            "high": 1,
+            "low": 0,
+            "mean": 0.06667,
+            "negative": 0,
+            "positive": 2,
+            "sd": 0.25371,
+            "zero": 28
+          },
+          "long_wait_count": {
+            "ci95": [
+              -13.52382,
+              -4.27618
+            ],
+            "high": 0,
+            "low": -46,
+            "mean": -8.9,
+            "negative": 18,
+            "positive": 0,
+            "sd": 12.38283,
+            "zero": 12
+          },
+          "on_time": {
+            "ci95": [
+              -1.05841,
+              4.32508
+            ],
+            "high": 14,
+            "low": -27,
+            "mean": 1.63333,
+            "negative": 9,
+            "positive": 20,
+            "sd": 7.20863,
+            "zero": 1
+          },
+          "p95_wait_min": {
+            "ci95": [
+              -18.41129,
+              -13.09871
+            ],
+            "high": -2.45,
+            "low": -32.0,
+            "mean": -15.755,
+            "negative": 30,
+            "positive": 0,
+            "sd": 7.11369,
+            "zero": 0
+          }
+        },
+        "unguarded": {
+          "backlog": {
+            "ci95": [
+              -0.10151,
+              0.03484
+            ],
+            "high": 0,
+            "low": -1,
+            "mean": -0.03333,
+            "negative": 1,
+            "positive": 0,
+            "sd": 0.18257,
+            "zero": 29
+          },
+          "long_wait_count": {
+            "ci95": [
+              -8.78005,
+              -3.75329
+            ],
+            "high": 0,
+            "low": -28,
+            "mean": -6.26667,
+            "negative": 28,
+            "positive": 0,
+            "sd": 6.73095,
+            "zero": 2
+          },
+          "on_time": {
+            "ci95": [
+              -3.53897,
+              -0.26103
+            ],
+            "high": 2,
+            "low": -22,
+            "mean": -1.9,
+            "negative": 18,
+            "positive": 9,
+            "sd": 4.38925,
+            "zero": 3
+          },
+          "p95_wait_min": {
+            "ci95": [
+              -8.07926,
+              -3.37074
+            ],
+            "high": 4.1,
+            "low": -20.55,
+            "mean": -5.725,
+            "negative": 22,
+            "positive": 4,
+            "sd": 6.30481,
+            "zero": 4
+          }
+        }
+      },
+      "means": {
+        "adaptive_edf": {
+          "backlog": 0.16667,
+          "excess_wait_min": 24.73333,
+          "late_completed": 7.96667,
+          "long_jobs": 215.93333,
+          "long_jobs_on_time": 208.8,
+          "long_jobs_on_time_pct": 96.72718,
+          "long_wait_count": 3.7,
+          "max_wait_min": 120.46667,
+          "moved_staff": 23.86667,
+          "on_time": 741.86667,
+          "on_time_pct": 98.91556,
+          "on_time_per_100h": 181.83007,
+          "p50_wait_min": 8.46667,
+          "p95_wait_min": 94.88333,
+          "paid_min": 24480.0,
+          "repeat_done": 121.8,
+          "repeat_required": 121.96667,
+          "service_min": 22002.26667,
+          "utilization_pct": 89.87854
+        },
+        "baseline": {
+          "backlog": 0.4,
+          "excess_wait_min": 206.9,
+          "late_completed": 15.26667,
+          "long_jobs": 215.93333,
+          "long_jobs_on_time": 204.33333,
+          "long_jobs_on_time_pct": 94.70963,
+          "long_wait_count": 22.46667,
+          "max_wait_min": 134.4,
+          "moved_staff": 0.0,
+          "on_time": 734.33333,
+          "on_time_pct": 97.91111,
+          "on_time_per_100h": 179.98366,
+          "p50_wait_min": 13.58333,
+          "p95_wait_min": 111.94,
+          "paid_min": 24480.0,
+          "repeat_done": 121.56667,
+          "repeat_required": 121.96667,
+          "service_min": 21996.93333,
+          "utilization_pct": 89.85675
+        },
+        "candidate": {
+          "backlog": 0.1,
+          "excess_wait_min": 0.56667,
+          "late_completed": 9.7,
+          "long_jobs": 215.93333,
+          "long_jobs_on_time": 208.13333,
+          "long_jobs_on_time_pct": 96.43248,
+          "long_wait_count": 0.03333,
+          "max_wait_min": 97.9,
+          "moved_staff": 23.86667,
+          "on_time": 740.2,
+          "on_time_pct": 98.69333,
+          "on_time_per_100h": 181.42157,
+          "p50_wait_min": 8.41667,
+          "p95_wait_min": 89.265,
+          "paid_min": 24480.0,
+          "repeat_done": 121.9,
+          "repeat_required": 121.96667,
+          "service_min": 22002.46667,
+          "utilization_pct": 89.87936
+        },
+        "fifo": {
+          "backlog": 0.2,
+          "excess_wait_min": 10.73333,
+          "late_completed": 88.76667,
+          "long_jobs": 215.93333,
+          "long_jobs_on_time": 178.46667,
+          "long_jobs_on_time_pct": 82.76386,
+          "long_wait_count": 2.03333,
+          "max_wait_min": 112.13333,
+          "moved_staff": 0.0,
+          "on_time": 661.03333,
+          "on_time_pct": 88.13778,
+          "on_time_per_100h": 162.01797,
+          "p50_wait_min": 27.05,
+          "p95_wait_min": 73.645,
+          "paid_min": 24480.0,
+          "repeat_done": 121.76667,
+          "repeat_required": 121.96667,
+          "service_min": 22001.03333,
+          "utilization_pct": 89.8735
+        },
+        "guard120": {
+          "backlog": 0.13333,
+          "excess_wait_min": 11.16667,
+          "late_completed": 7.96667,
+          "long_jobs": 215.93333,
+          "long_jobs_on_time": 208.86667,
+          "long_jobs_on_time_pct": 96.75439,
+          "long_wait_count": 4.43333,
+          "max_wait_min": 123.56667,
+          "moved_staff": 23.86667,
+          "on_time": 741.9,
+          "on_time_pct": 98.92,
+          "on_time_per_100h": 181.83824,
+          "p50_wait_min": 7.96667,
+          "p95_wait_min": 95.62167,
+          "paid_min": 24480.0,
+          "repeat_done": 121.86667,
+          "repeat_required": 121.96667,
+          "service_min": 22001.86667,
+          "utilization_pct": 89.87691
+        },
+        "guard60": {
+          "backlog": 0.3,
+          "excess_wait_min": 0.06667,
+          "late_completed": 17.03333,
+          "long_jobs": 215.93333,
+          "long_jobs_on_time": 204.86667,
+          "long_jobs_on_time_pct": 94.94079,
+          "long_wait_count": 0.03333,
+          "max_wait_min": 74.53333,
+          "moved_staff": 23.86667,
+          "on_time": 732.66667,
+          "on_time_pct": 97.68889,
+          "on_time_per_100h": 179.57516,
+          "p50_wait_min": 10.71667,
+          "p95_wait_min": 64.61833,
+          "paid_min": 24480.0,
+          "repeat_done": 121.7,
+          "repeat_required": 121.96667,
+          "service_min": 21998.66667,
+          "utilization_pct": 89.86383
+        },
+        "p09": {
+          "backlog": 0.5,
+          "excess_wait_min": 6299.43333,
+          "late_completed": 351.2,
+          "long_jobs": 215.93333,
+          "long_jobs_on_time": 120.56667,
+          "long_jobs_on_time_pct": 56.18473,
+          "long_wait_count": 193.86667,
+          "max_wait_min": 223.7,
+          "moved_staff": 0.0,
+          "on_time": 398.3,
+          "on_time_pct": 53.10667,
+          "on_time_per_100h": 97.62255,
+          "p50_wait_min": 85.78333,
+          "p95_wait_min": 168.18167,
+          "paid_min": 24480.0,
+          "repeat_done": 121.46667,
+          "repeat_required": 121.96667,
+          "service_min": 21996.36667,
+          "utilization_pct": 89.85444
+        },
+        "reference": {
+          "backlog": 0.63333,
+          "excess_wait_min": 5384.63333,
+          "late_completed": 311.93333,
+          "long_jobs": 215.93333,
+          "long_jobs_on_time": 91.73333,
+          "long_jobs_on_time_pct": 42.89023,
+          "long_wait_count": 182.13333,
+          "max_wait_min": 214.56667,
+          "moved_staff": 0.0,
+          "on_time": 437.43333,
+          "on_time_pct": 58.32444,
+          "on_time_per_100h": 107.21405,
+          "p50_wait_min": 80.96667,
+          "p95_wait_min": 160.29667,
+          "paid_min": 24480.0,
+          "repeat_done": 121.33333,
+          "repeat_required": 121.96667,
+          "service_min": 21992.7,
+          "utilization_pct": 89.83946
+        },
+        "static_guard": {
+          "backlog": 0.7,
+          "excess_wait_min": 1918.6,
+          "late_completed": 304.5,
+          "long_jobs": 215.93333,
+          "long_jobs_on_time": 106.2,
+          "long_jobs_on_time_pct": 49.45129,
+          "long_wait_count": 109.2,
+          "max_wait_min": 157.03333,
+          "moved_staff": 0.0,
+          "on_time": 444.8,
+          "on_time_pct": 59.30667,
+          "on_time_per_100h": 109.01961,
+          "p50_wait_min": 92.7,
+          "p95_wait_min": 141.065,
+          "paid_min": 24480.0,
+          "repeat_done": 121.3,
+          "repeat_required": 121.96667,
+          "service_min": 21990.23333,
+          "utilization_pct": 89.82938
+        },
+        "threshold24": {
+          "backlog": 0.16667,
+          "excess_wait_min": 24.9,
+          "late_completed": 8.0,
+          "long_jobs": 215.93333,
+          "long_jobs_on_time": 208.76667,
+          "long_jobs_on_time_pct": 96.70945,
+          "long_wait_count": 3.83333,
+          "max_wait_min": 120.93333,
+          "moved_staff": 24.0,
+          "on_time": 741.83333,
+          "on_time_pct": 98.91111,
+          "on_time_per_100h": 181.8219,
+          "p50_wait_min": 8.43333,
+          "p95_wait_min": 94.46833,
+          "paid_min": 24480.0,
+          "repeat_done": 121.8,
+          "repeat_required": 121.96667,
+          "service_min": 22002.26667,
+          "utilization_pct": 89.87854
+        },
+        "threshold24_guard": {
+          "backlog": 0.1,
+          "excess_wait_min": 0.56667,
+          "late_completed": 9.73333,
+          "long_jobs": 215.93333,
+          "long_jobs_on_time": 208.1,
+          "long_jobs_on_time_pct": 96.41475,
+          "long_wait_count": 0.03333,
+          "max_wait_min": 97.76667,
+          "moved_staff": 24.0,
+          "on_time": 740.16667,
+          "on_time_pct": 98.68889,
+          "on_time_per_100h": 181.4134,
+          "p50_wait_min": 8.38333,
+          "p95_wait_min": 88.965,
+          "paid_min": 24480.0,
+          "repeat_done": 121.9,
+          "repeat_required": 121.96667,
+          "service_min": 22002.46667,
+          "utilization_pct": 89.87936
+        },
+        "trigger": {
+          "backlog": 0.03333,
+          "excess_wait_min": 66.7,
+          "late_completed": 11.4,
+          "long_jobs": 215.93333,
+          "long_jobs_on_time": 206.56667,
+          "long_jobs_on_time_pct": 95.7077,
+          "long_wait_count": 8.93333,
+          "max_wait_min": 125.13333,
+          "moved_staff": 20.0,
+          "on_time": 738.56667,
+          "on_time_pct": 98.47556,
+          "on_time_per_100h": 181.02124,
+          "p50_wait_min": 16.7,
+          "p95_wait_min": 105.02,
+          "paid_min": 24480.0,
+          "repeat_done": 121.93333,
+          "repeat_required": 121.96667,
+          "service_min": 22004.96667,
+          "utilization_pct": 89.88957
+        },
+        "unguarded": {
+          "backlog": 0.13333,
+          "excess_wait_min": 170.9,
+          "late_completed": 7.76667,
+          "long_jobs": 215.93333,
+          "long_jobs_on_time": 208.93333,
+          "long_jobs_on_time_pct": 96.77898,
+          "long_wait_count": 6.3,
+          "max_wait_min": 184.4,
+          "moved_staff": 23.86667,
+          "on_time": 742.1,
+          "on_time_pct": 98.94667,
+          "on_time_per_100h": 181.88725,
+          "p50_wait_min": 7.96667,
+          "p95_wait_min": 94.99,
+          "paid_min": 24480.0,
+          "repeat_done": 121.86667,
+          "repeat_required": 121.96667,
+          "service_min": 22001.86667,
+          "utilization_pct": 89.87691
+        }
+      },
+      "penalized": {
+        "adaptive_edf": {
+          "0": 741.86667,
+          "0.5": 740.01667,
+          "1": 738.16667,
+          "2": 734.46667
+        },
+        "baseline": {
+          "0": 734.33333,
+          "0.5": 723.1,
+          "1": 711.86667,
+          "2": 689.4
+        },
+        "candidate": {
+          "0": 740.2,
+          "0.5": 740.18333,
+          "1": 740.16667,
+          "2": 740.13333
+        },
+        "fifo": {
+          "0": 661.03333,
+          "0.5": 660.01667,
+          "1": 659.0,
+          "2": 656.96667
+        },
+        "guard120": {
+          "0": 741.9,
+          "0.5": 739.68333,
+          "1": 737.46667,
+          "2": 733.03333
+        },
+        "guard60": {
+          "0": 732.66667,
+          "0.5": 732.65,
+          "1": 732.63333,
+          "2": 732.6
+        },
+        "p09": {
+          "0": 398.3,
+          "0.5": 301.36667,
+          "1": 204.43333,
+          "2": 10.56667
+        },
+        "reference": {
+          "0": 437.43333,
+          "0.5": 346.36667,
+          "1": 255.3,
+          "2": 73.16667
+        },
+        "static_guard": {
+          "0": 444.8,
+          "0.5": 390.2,
+          "1": 335.6,
+          "2": 226.4
+        },
+        "threshold24": {
+          "0": 741.83333,
+          "0.5": 739.91667,
+          "1": 738.0,
+          "2": 734.16667
+        },
+        "threshold24_guard": {
+          "0": 740.16667,
+          "0.5": 740.15,
+          "1": 740.13333,
+          "2": 740.1
+        },
+        "trigger": {
+          "0": 738.56667,
+          "0.5": 734.1,
+          "1": 729.63333,
+          "2": 720.7
+        },
+        "unguarded": {
+          "0": 742.1,
+          "0.5": 738.95,
+          "1": 735.8,
+          "2": 729.5
+        }
+      }
+    }
+  },
+  "traces": 780,
+  "violations": 0
+}

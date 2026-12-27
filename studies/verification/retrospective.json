@@ -1,0 +1,279 @@
+{
+  "disclaimer": "Mô phỏng độc lập • dữ liệu giả lập • chưa được VietinBank xác nhận",
+  "source": "cf895f0a443b0f7b3d21d0da7c7e2c739ef6038f2702c838a4a1b03e2515d0a1",
+  "release": "v1.1.0",
+  "policy_count": 335,
+  "runs": 100,
+  "verified": {
+    "P01": {
+      "seeds": [
+        3127,
+        9001,
+        62,
+        207,
+        954,
+        7401,
+        102,
+        811,
+        9037,
+        661
+      ],
+      "source_hash": "ef93174f8c6c83ea9eae6f085f9c38e95a1db49d2331178f1d4445183ccb5957",
+      "runs": 10
+    },
+    "P02": {
+      "seeds": [
+        3127,
+        9001,
+        62,
+        207,
+        954,
+        7401,
+        102,
+        811,
+        9037,
+        661
+      ],
+      "source_hash": "8fc43eed4f27f21e12ce675d04510bd162df78fe91773487cbf736c64efdcd22",
+      "runs": 10
+    },
+    "P03": {
+      "seeds": [
+        3127,
+        9001,
+        62,
+        207,
+        954,
+        7401,
+        102,
+        811,
+        9037,
+        661
+      ],
+      "source_hash": "3e8419e1a9944036fd48afed0f721b1b553cbae47229ec15b7db67e6a76ebb44",
+      "runs": 10
+    },
+    "P04": {
+      "seeds": [
+        3127,
+        9001,
+        62,
+        207,
+        954,
+        7401,
+        102,
+        811,
+        9037,
+        661
+      ],
+      "source_hash": "ce76bd26bae93980c3859445ae9c13070e321bb407f29f71a51020114c8ab9cd",
+      "runs": 10
+    },
+    "P05": {
+      "seeds": [
+        3127,
+        9001,
+        62,
+        207,
+        954
+      ],
+      "source_hash": "72d6b333f3bb9c0af7cf787e7b12c47b9dd203c0f9429e6d2389367c6bc2dbd2",
+      "runs": 5
+    },
+    "P06": {
+      "seeds": [
+        3127,
+        9001,
+        62,
+        207,
+        954
+      ],
+      "source_hash": "cc4ccd19f567aec7a1a014abf4228160bd411c1071cfb6f91be2661a1b90de65",
+      "runs": 5
+    },
+    "P07": {
+      "seeds": [
+        3127,
+        9001,
+        62,
+        207,
+        954
+      ],
+      "source_hash": "d4f0c7ce16ee4cb1062967aa01dc8e4edd303cc2b21a50b98df8a99f7a75a271",
+      "runs": 5
+    },
+    "P08": {
+      "seeds": [
+        3127,
+        9001,
+        62,
+        207,
+        954
+      ],
+      "source_hash": "89cfeaf06ab390b54d04304d41bbdcd42a186e0a4300d71ac98d0bf3e18e4e4e",
+      "runs": 5
+    },
+    "P09": {
+      "seeds": [
+        3127,
+        9001,
+        62,
+        207,
+        954
+      ],
+      "source_hash": "387d12d86a17995580d825518b081bc7a8724f52cf39988ac73a1c5ce3b85424",
+      "runs": 5
+    },
+    "P10": {
+      "seeds": [
+        3127,
+        9001,
+        62,
+        207,
+        954
+      ],
+      "source_hash": "5d34761c882a797314e3537781d2712364cab056a0da13e16f0bda5b269d180d",
+      "runs": 5
+    },
+    "P11": {
+      "seeds": [
+        3127,
+        9001,
+        62,
+        207,
+        954
+      ],
+      "source_hash": "7245763f6900eda37c88fd96b3e76cb74a127b04949f7c35ffa5a51f869b41b5",
+      "runs": 5
+    },
+    "P12": {
+      "seeds": [
+        3127,
+        9001,
+        62,
+        207,
+        954
+      ],
+      "source_hash": "a1e4b96841e05ea5a0c69bdf77faba3de88faad4492bf2d8119df52a0299bbdf",
+      "runs": 5
+    },
+    "P13": {
+      "seeds": [
+        3127,
+        9001,
+        62,
+        207,
+        954
+      ],
+      "source_hash": "8d88cdf16fcd20a6c6f9ec5f9aea90cd9058849c14fd8c6f1a40483daa224c23",
+      "runs": 5
+    },
+    "P14": {
+      "seeds": [
+        3127,
+        9001,
+        62,
+        207,
+        954
+      ],
+      "source_hash": "6d2857585c8852d48ea07f7e86115dd403d79b1f1b3c79f0c723eab0e38c7c13",
+      "runs": 5
+    },
+    "P15": {
+      "seeds": [
+        3127,
+        9001,
+        62,
+        207,
+        954
+      ],
+      "source_hash": "6021c25c2b09804d3f49f957e8e2bdef12cff7edc612d32fb3c374c20e1be00a",
+      "runs": 5
+    },
+    "P16": {
+      "seeds": [
+        3127,
+        9001,
+        62,
+        207,
+        954
+      ],
+      "source_hash": "eed07676c0c79035e9a0e55ad931f9b4555654113178eb09a21c336dbef8d992",
+      "runs": 5
+    }
+  },
+  "integration": [
+    {
+      "disclaimer": "Mô phỏng độc lập • dữ liệu giả lập • chưa được VietinBank xác nhận",
+      "verified": true,
+      "project": "integrated",
+      "seed": 42,
+      "n": 1000,
+      "preferred": "joint",
+      "settlement": "RECOMPUTED",
+      "unit": "nghìn đồng / 30 ngày",
+      "scores": {
+        "joint": 1138.1037676728747,
+        "repaired": 762.3609036388805
+      }
+    },
+    {
+      "disclaimer": "Mô phỏng độc lập • dữ liệu giả lập • chưa được VietinBank xác nhận",
+      "verified": true,
+      "project": "integrated",
+      "seed": 43,
+      "n": 1000,
+      "preferred": "joint",
+      "settlement": "RECOMPUTED",
+      "unit": "nghìn đồng / 30 ngày",
+      "scores": {
+        "joint": 1321.8845183082024,
+        "repaired": 1095.0266868598642
+      }
+    },
+    {
+      "disclaimer": "Mô phỏng độc lập • dữ liệu giả lập • chưa được VietinBank xác nhận",
+      "verified": true,
+      "project": "integrated",
+      "seed": 43,
+      "n": 1000,
+      "preferred": "joint",
+      "settlement": "RECOMPUTED",
+      "unit": "nghìn đồng / 30 ngày",
+      "scores": {
+        "joint": 869.8542264330581,
+        "repaired": 618.42910556203
+      }
+    },
+    {
+      "disclaimer": "Mô phỏng độc lập • dữ liệu giả lập • chưa được VietinBank xác nhận",
+      "verified": true,
+      "project": "integrated",
+      "seed": 42,
+      "n": 1000,
+      "preferred": "joint",
+      "settlement": "RECOMPUTED",
+      "unit": "nghìn đồng / 30 ngày",
+      "scores": {
+        "joint": 1034.9807855906242,
+        "repaired": 381.1991905363311
+      }
+    },
+    {
+      "disclaimer": "Mô phỏng độc lập • dữ liệu giả lập • chưa được VietinBank xác nhận",
+      "verified": true,
+      "project": "integrated",
+      "seed": 42,
+      "n": 80,
+      "preferred": "joint",
+      "settlement": "RECOMPUTED",
+      "unit": "nghìn đồng / 30 ngày",
+      "scores": {
+        "joint": 209.15956804010523,
+        "repaired": 209.15956804010523
+      }
+    }
+  ],
+  "finding": "NO_CONTRADICTION_FOUND",
+  "global_optimality_proven": false
+}

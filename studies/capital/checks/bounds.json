@@ -1,0 +1,269 @@
+{
+  "disclaimer": "Mô phỏng độc lập • dữ liệu giả lập • chưa được VietinBank xác nhận",
+  "unit": "nghìn đồng / 12 tháng",
+  "scope": "Kiểm tra bổ sung sau phát triển. Chỉ áp dụng cho phân phối rời rạc giả định.",
+  "summary": {
+    "expected_proxy_k": {
+      "mean": 330.0762115112534,
+      "maximum": 476.60647914889034
+    },
+    "jensen_upper_k": {
+      "mean": 332.78667590571456,
+      "maximum": 451.31742997048894
+    },
+    "integer_gap_k": {
+      "mean": 13.84609108469255,
+      "maximum": 67.70385420482489
+    },
+    "combined_upper_k": {
+      "mean": 346.6327669904071,
+      "maximum": 460.7877273785679
+    },
+    "combined_pct": {
+      "mean": 0.9808748700952554,
+      "maximum": 1.3439550960270128
+    }
+  },
+  "trace": [
+    {
+      "seed": 3301,
+      "expected_proxy_k": 301.5243698455032,
+      "jensen_upper_k": 318.08542859131313,
+      "integer_gap_k": 1.1130221550556598,
+      "combined_upper_k": 319.1984507463688,
+      "combined_pct": 0.9302310302022692
+    },
+    {
+      "seed": 3302,
+      "expected_proxy_k": 324.29036148940503,
+      "jensen_upper_k": 318.5674127608184,
+      "integer_gap_k": 12.146567230251094,
+      "combined_upper_k": 330.7139799910695,
+      "combined_pct": 0.974788018061754
+    },
+    {
+      "seed": 3303,
+      "expected_proxy_k": 301.27697227386875,
+      "jensen_upper_k": 370.90255341823513,
+      "integer_gap_k": 2.0955195223650662,
+      "combined_upper_k": 372.9980729406002,
+      "combined_pct": 1.0416016186780648
+    },
+    {
+      "seed": 3304,
+      "expected_proxy_k": 316.907940407914,
+      "jensen_upper_k": 316.85043844535204,
+      "integer_gap_k": 8.394677575444803,
+      "combined_upper_k": 325.24511602079684,
+      "combined_pct": 0.9009234059428576
+    },
+    {
+      "seed": 3305,
+      "expected_proxy_k": 298.13228090594464,
+      "jensen_upper_k": 274.5771580651229,
+      "integer_gap_k": 1.8364230397273786,
+      "combined_upper_k": 276.41358110485027,
+      "combined_pct": 0.7965507943132072
+    },
+    {
+      "seed": 3306,
+      "expected_proxy_k": 302.75962627647795,
+      "jensen_upper_k": 291.4592706206878,
+      "integer_gap_k": 0.5508965183762484,
+      "combined_upper_k": 292.01016713906404,
+      "combined_pct": 0.8360812085543625
+    },
+    {
+      "seed": 3307,
+      "expected_proxy_k": 322.1290247795207,
+      "jensen_upper_k": 276.2765480304107,
+      "integer_gap_k": 11.350399161776295,
+      "combined_upper_k": 287.626947192187,
+      "combined_pct": 0.8220022116037242
+    },
+    {
+      "seed": 3308,
+      "expected_proxy_k": 320.7025808440597,
+      "jensen_upper_k": 360.82422584098356,
+      "integer_gap_k": 8.393572163098725,
+      "combined_upper_k": 369.2177980040823,
+      "combined_pct": 0.9760476976222889
+    },
+    {
+      "seed": 3309,
+      "expected_proxy_k": 299.641723269755,
+      "jensen_upper_k": 347.42163989563034,
+      "integer_gap_k": 0.6288798995083198,
+      "combined_upper_k": 348.05051979513865,
+      "combined_pct": 0.9685642225560096
+    },
+    {
+      "seed": 3310,
+      "expected_proxy_k": 296.3496796869562,
+      "jensen_upper_k": 303.4045411399069,
+      "integer_gap_k": 1.1759795719772228,
+      "combined_upper_k": 304.5805207118841,
+      "combined_pct": 0.8342401218300884
+    },
+    {
+      "seed": 3311,
+      "expected_proxy_k": 305.4554895610042,
+      "jensen_upper_k": 331.4783286449889,
+      "integer_gap_k": 2.6444721739317174,
+      "combined_upper_k": 334.1228008189206,
+      "combined_pct": 0.9577847499640251
+    },
+    {
+      "seed": 3312,
+      "expected_proxy_k": 389.06755525177925,
+      "jensen_upper_k": 308.9641170948679,
+      "integer_gap_k": 41.77076394785399,
+      "combined_upper_k": 350.7348810427219,
+      "combined_pct": 1.0099027614468596
+    },
+    {
+      "seed": 3313,
+      "expected_proxy_k": 296.3249806497566,
+      "jensen_upper_k": 297.38837973234405,
+      "integer_gap_k": 0.8883444458333543,
+      "combined_upper_k": 298.2767241781774,
+      "combined_pct": 0.8688787026991927
+    },
+    {
+      "seed": 3314,
+      "expected_proxy_k": 311.93245262321494,
+      "jensen_upper_k": 342.8333420242507,
+      "integer_gap_k": 8.32240213170735,
+      "combined_upper_k": 351.1557441559581,
+      "combined_pct": 1.0256072844416526
+    },
+    {
+      "seed": 3315,
+      "expected_proxy_k": 308.212989302217,
+      "jensen_upper_k": 360.9100791819375,
+      "integer_gap_k": 3.0797278773388825,
+      "combined_upper_k": 363.98980705927636,
+      "combined_pct": 1.0085789438519626
+    },
+    {
+      "seed": 3316,
+      "expected_proxy_k": 311.0988480439171,
+      "jensen_upper_k": 386.59816812641276,
+      "integer_gap_k": 4.488955131702824,
+      "combined_upper_k": 391.0871232581156,
+      "combined_pct": 1.1276793517225994
+    },
+    {
+      "seed": 3317,
+      "expected_proxy_k": 378.41652994452625,
+      "jensen_upper_k": 298.4359184877346,
+      "integer_gap_k": 34.41390109973145,
+      "combined_upper_k": 332.8498195874661,
+      "combined_pct": 0.9115059620330169
+    },
+    {
+      "seed": 3318,
+      "expected_proxy_k": 300.4547534320329,
+      "jensen_upper_k": 279.03971351309013,
+      "integer_gap_k": 3.9568281971514807,
+      "combined_upper_k": 282.9965417102416,
+      "combined_pct": 0.8082907519006258
+    },
+    {
+      "seed": 3319,
+      "expected_proxy_k": 476.60647914889034,
+      "jensen_upper_k": 319.0132885929827,
+      "integer_gap_k": 67.70385420482489,
+      "combined_upper_k": 386.7171427978076,
+      "combined_pct": 1.0018215148760625
+    },
+    {
+      "seed": 3320,
+      "expected_proxy_k": 300.6005521854828,
+      "jensen_upper_k": 288.5678858508859,
+      "integer_gap_k": 0.568334129973664,
+      "combined_upper_k": 289.13621998085955,
+      "combined_pct": 0.8305141113871705
+    },
+    {
+      "seed": 3321,
+      "expected_proxy_k": 410.1690414282773,
+      "jensen_upper_k": 297.7505114560336,
+      "integer_gap_k": 46.14759994845372,
+      "combined_upper_k": 343.89811140448734,
+      "combined_pct": 0.9556504923840432
+    },
+    {
+      "seed": 3322,
+      "expected_proxy_k": 316.1492289838573,
+      "jensen_upper_k": 307.50380611272453,
+      "integer_gap_k": 7.243451063710381,
+      "combined_upper_k": 314.7472571764349,
+      "combined_pct": 0.937169861139096
+    },
+    {
+      "seed": 3323,
+      "expected_proxy_k": 351.41318439054186,
+      "jensen_upper_k": 422.3411950039667,
+      "integer_gap_k": 23.552017950576555,
+      "combined_upper_k": 445.89321295454323,
+      "combined_pct": 1.3102896751292128
+    },
+    {
+      "seed": 3324,
+      "expected_proxy_k": 319.6035259207513,
+      "jensen_upper_k": 437.88865864256167,
+      "integer_gap_k": 8.42951508533588,
+      "combined_upper_k": 446.31817372789754,
+      "combined_pct": 1.2514320189368489
+    },
+    {
+      "seed": 3325,
+      "expected_proxy_k": 309.09620924988934,
+      "jensen_upper_k": 451.31742997048894,
+      "integer_gap_k": 9.331771779914561,
+      "combined_upper_k": 460.6492017504035,
+      "combined_pct": 1.2642997665142541
+    },
+    {
+      "seed": 3326,
+      "expected_proxy_k": 348.05194516403196,
+      "jensen_upper_k": 300.978620625624,
+      "integer_gap_k": 20.373373821705172,
+      "combined_upper_k": 321.35199444732916,
+      "combined_pct": 0.8768042667279891
+    },
+    {
+      "seed": 3327,
+      "expected_proxy_k": 334.81175403869247,
+      "jensen_upper_k": 359.86611843216645,
+      "integer_gap_k": 14.797807837014261,
+      "combined_upper_k": 374.6639262691807,
+      "combined_pct": 1.0344005280825475
+    },
+    {
+      "seed": 3328,
+      "expected_proxy_k": 343.85374683261733,
+      "jensen_upper_k": 311.5743438751104,
+      "integer_gap_k": 19.289429728560208,
+      "combined_upper_k": 330.8637736036706,
+      "combined_pct": 0.9589897490754353
+    },
+    {
+      "seed": 3329,
+      "expected_proxy_k": 309.50765122701875,
+      "jensen_upper_k": 285.9186506047541,
+      "integer_gap_k": 6.769022159358428,
+      "combined_upper_k": 292.6876727641125,
+      "combined_pct": 0.8616601851534305
+    },
+    {
+      "seed": 3330,
+      "expected_proxy_k": 397.7448681796988,
+      "jensen_upper_k": 416.862504390051,
+      "integer_gap_k": 43.92522298851691,
+      "combined_upper_k": 460.7877273785679,
+      "combined_pct": 1.3439550960270128
+    }
+  ]
+}

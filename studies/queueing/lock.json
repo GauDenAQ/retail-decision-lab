@@ -1,0 +1,24 @@
+{
+  "disclaimer": "Mô phỏng độc lập • dữ liệu giả lập • chưa được VietinBank xác nhận",
+  "evidence": {
+    "days.csv": "52e141b926d78a9c45a22933d9e9cd8d872b2a081bd77ae77b6450f98c0fc080",
+    "summary.json": "3edd749af7802ef3f07eab56c08bf6478d1e85b30a4aa783077befd07949f2ec"
+  },
+  "source": {
+    "projects/P09/audit.py": "a13855bfa0871e9b52114e4617895a93f289f621cf314b0bf12e2511fee71f68",
+    "projects/P09/model.py": "ad0bbdf0557fa8c96913d558cfc0e939f53ae37264a5e329a486559b7a989d43",
+    "projects/P09/queueing.py": "8a2519e398ec7d7169243f93ae4c602659cfd2dffb2f07f769e1d01bdc3080ea",
+    "requirements.lock": "2cc03d4e9469f6ba6d4554a32ff9de267b95e981582ed383f6e8ea88aa1cc277",
+    "src/retail_lab/world.py": "0a0edb12fb67788eeabc11394a95f2939a239c1fe9623cdaf662732b1679ff4e",
+    "studies/queueing/PROTOCOL.md": "67b61a6f078ee7fa79e506493beb17812ce7150d635bcd8ae7f20b066005b6da",
+    "studies/queueing/__init__.py": "ab26f98137d5bbc1b76f1e9fc0ca393244090eb00111667426e7ec674d3d0979",
+    "studies/queueing/api.py": "062831181600f0559adb5fc4ff64cd6d997287e417027265700a823858cec4c0",
+    "studies/queueing/check.py": "ba57ae57bb6199577b7e5e66910e0dc8c332d22b7fd5ad208a0dafa773992a3a",
+    "studies/queueing/events.py": "eb26ab129220852898c36403d1c10cd5f796b51631f7ae3b3f8bc5e3ac84b084",
+    "studies/queueing/evidence.py": "c93cb4e9f036821e556687d74554ece7b650a86aaeacacd9a76a466fd7a32ec6",
+    "studies/queueing/inputs.py": "70ec776e1194af7ef59c864bf2ad85b805060e03e33611b80769c731e2c8b5f3",
+    "studies/queueing/policy.py": "9f108a74ed77ae10754a7e7acebe427bddba7a8d1b079f0274915ea80fcb684f",
+    "studies/queueing/test_queueing.py": "a9b5ba6a97c0a35cdc490a35861b07f734068ef2b406a7f634e0ed689f4b1293"
+  },
+  "version": "RDL-22.1"
+}

@@ -1,0 +1,1146 @@
+{
+  "disclaimer": "Mô phỏng độc lập • dữ liệu giả lập • chưa được VietinBank xác nhận",
+  "unit": "nghìn đồng / 14 ngày",
+  "pairs": [
+    {
+      "seed": 3501,
+      "input_hash": "011caf3eeb317505082c99d5cedf18af7fc2acf8e41097c52b54d209e2752cbd",
+      "decision_hashes": {
+        "baseline": "0aa1dee3050bf10ad5cfe4b405b07dd9fe156e66ad00e72d8556e43b9f707b42",
+        "reference": "f54a84554744185d6f4c2463b1fc256da28de49fb8139a6bc37b7f834f9c8b28",
+        "candidate": "f83d9f6915518b799761acdc405c41c4f122e3cf9023aff930d374b4a221d07a",
+        "periodic": "3d41b9cc50e1248024bef2e65b6d836a063ae2df4767663b7683704a26345a67",
+        "mean_plus2": "d02f78c5cd0d5a1ae80c7d7e8c5f8b5355676b312d2d055af78cc80001c61236",
+        "pooled": "d14953d5fb690567f8d87b9d4c3e2b099530bb6afb50b277d418babaa5aaf414"
+      },
+      "scores": {
+        "base": {
+          "baseline": -57640.0,
+          "reference": -54468.0,
+          "candidate": -52498.0,
+          "periodic": -58887.0,
+          "mean_plus2": -53955.0,
+          "pooled": -52437.0
+        },
+        "shift": {
+          "baseline": -45822.0,
+          "reference": -48061.0,
+          "candidate": -49453.0,
+          "periodic": -54868.0,
+          "mean_plus2": -48008.0,
+          "pooled": -49401.0
+        },
+        "high": {
+          "baseline": -118878.0,
+          "reference": -109252.0,
+          "candidate": -103362.0,
+          "periodic": -111773.0,
+          "mean_plus2": -108496.0,
+          "pooled": -103320.0
+        }
+      }
+    },
+    {
+      "seed": 3502,
+      "input_hash": "55166de390c023cff4bd4390be09603d8f4b5998c47b7cd26d2773b858196310",
+      "decision_hashes": {
+        "baseline": "a6593b122638322403d00acfbbb87c519d29d403f6ae2f0d8c4483ddbbb63cc4",
+        "reference": "7d4276dce985c53d068e55029a406e7378b15b3e28c4ef72628e11c065916348",
+        "candidate": "a2e1c151a83af184cf9868d70644d8e9a3fb40d8089beabd4b95fe1d6ad93fcf",
+        "periodic": "4fb876ba587134baab346aabeca54a4218df86e6967698a5b17f9421479daa45",
+        "mean_plus2": "1c79e3453390631403cba27c8af0d1b6238d7e3567030f17e0207491b230a905",
+        "pooled": "f8886d3dd4aeb01dd63cac706aac8c4c8369d5919c3833620774eb08364012ac"
+      },
+      "scores": {
+        "base": {
+          "baseline": -56750.0,
+          "reference": -54248.0,
+          "candidate": -52759.0,
+          "periodic": -59468.0,
+          "mean_plus2": -53504.0,
+          "pooled": -52665.0
+        },
+        "shift": {
+          "baseline": -45350.0,
+          "reference": -48104.0,
+          "candidate": -48944.0,
+          "periodic": -55060.0,
+          "mean_plus2": -47770.0,
+          "pooled": -48963.0
+        },
+        "high": {
+          "baseline": -128771.0,
+          "reference": -119011.0,
+          "candidate": -114806.0,
+          "periodic": -119840.0,
+          "mean_plus2": -118577.0,
+          "pooled": -114643.0
+        }
+      }
+    },
+    {
+      "seed": 3503,
+      "input_hash": "e0c13dade6a8813e11553906c1765e5c29b811c5dbcda4470a02252b83bfaad9",
+      "decision_hashes": {
+        "baseline": "4d75581d0fffeb6ff42248a33a68a870f127adcca88f1257f53561f47880d5e9",
+        "reference": "58718f5ab597808d99282727c356b12e0deca50dafb7731001d9837791c5b98a",
+        "candidate": "b45ea0df9d1240c87116cfa5e0c49b6daef61a1d7b5bad6e4c1e284bbe9ac99b",
+        "periodic": "01431942d4d05849cd9f1773f32fb2a948117eef6b4b84025ea34630d17e13b4",
+        "mean_plus2": "5f342f976dc86494222d274fe301a35bba02b6fbf41e5791a6352fe777fc0bb1",
+        "pooled": "d641960086797519eeccb81f757fb38891d2db2c8fd77dc3743b952cda7c3cc1"
+      },
+      "scores": {
+        "base": {
+          "baseline": -55134.0,
+          "reference": -53220.0,
+          "candidate": -51117.0,
+          "periodic": -57829.0,
+          "mean_plus2": -52258.0,
+          "pooled": -50947.0
+        },
+        "shift": {
+          "baseline": -45702.0,
+          "reference": -48612.0,
+          "candidate": -49462.0,
+          "periodic": -54919.0,
+          "mean_plus2": -48880.0,
+          "pooled": -49504.0
+        },
+        "high": {
+          "baseline": -120245.0,
+          "reference": -111491.0,
+          "candidate": -106715.0,
+          "periodic": -112156.0,
+          "mean_plus2": -110063.0,
+          "pooled": -106533.0
+        }
+      }
+    },
+    {
+      "seed": 3504,
+      "input_hash": "217dcc95f4a1fd63133f40d8ad9833e7c14271f57949fce1825723ead1140fdf",
+      "decision_hashes": {
+        "baseline": "17cd0042064391610cecae0e088f6bf74e3ed5009100215f4fd97ff551fb731a",
+        "reference": "ff3cb085a63a180ff0c6170325ddf366b6fd7626672bfa9efe54ad840ce0264a",
+        "candidate": "7c13160e92d27d76c49a5b6eca69119fba7e8536564446bc517919d14d9a7e04",
+        "periodic": "fd1589f03ff1baa9b0f62df0cf9e52d27829a8fb22b4f46c9f02206748269b2b",
+        "mean_plus2": "9b93fe63162f7efaa51fd119a45a8eefab3cfcb0999b4a871df18d2389e19c07",
+        "pooled": "5276f9e04e040f26085c81f6cb2ebb7350c5a8363f0b62c15e2d3f703bb2d9e9"
+      },
+      "scores": {
+        "base": {
+          "baseline": -48347.0,
+          "reference": -47330.0,
+          "candidate": -46698.0,
+          "periodic": -53280.0,
+          "mean_plus2": -46862.0,
+          "pooled": -46827.0
+        },
+        "shift": {
+          "baseline": -45588.0,
+          "reference": -48762.0,
+          "candidate": -50124.0,
+          "periodic": -57457.0,
+          "mean_plus2": -48739.0,
+          "pooled": -50105.0
+        },
+        "high": {
+          "baseline": -98525.0,
+          "reference": -89253.0,
+          "candidate": -85209.0,
+          "periodic": -92251.0,
+          "mean_plus2": -89153.0,
+          "pooled": -85256.0
+        }
+      }
+    },
+    {
+      "seed": 3505,
+      "input_hash": "a10f3fdd76613dcab4e2d6df6bfd508533dda9ea7b2ed62e1601f73f3bd000ea",
+      "decision_hashes": {
+        "baseline": "5b34f6ec65317e8efa3026b50496082f2cb7078ea7c57297e76f5cc2963afbd9",
+        "reference": "da4662a464eeeb6fe944ce1423e83d6113326df058b0c5673f2b8a128dd0d568",
+        "candidate": "562d9751f5056b0ee6af98b42ff62405a73d09915144d57cae139aec85785288",
+        "periodic": "0a75e26e24c1059eb913fb8226c2bf5025406210c4f504067adff7a05b034fb4",
+        "mean_plus2": "df15798f75f0b84e65f3dabc3c952e39c9aea6ec37deb73c40897ddabbc884e2",
+        "pooled": "e1e5e1e3e94947bcd1970934f28e8be980936051fef3ad54782945e04271b510"
+      },
+      "scores": {
+        "base": {
+          "baseline": -52716.0,
+          "reference": -51030.0,
+          "candidate": -49714.0,
+          "periodic": -57296.0,
+          "mean_plus2": -49851.0,
+          "pooled": -49485.0
+        },
+        "shift": {
+          "baseline": -45387.0,
+          "reference": -48426.0,
+          "candidate": -49618.0,
+          "periodic": -56359.0,
+          "mean_plus2": -48232.0,
+          "pooled": -49623.0
+        },
+        "high": {
+          "baseline": -113096.0,
+          "reference": -103777.0,
+          "candidate": -99157.0,
+          "periodic": -105985.0,
+          "mean_plus2": -103411.0,
+          "pooled": -99046.0
+        }
+      }
+    },
+    {
+      "seed": 3506,
+      "input_hash": "ddb2c7bf98aaedaacfb5762b184fa14bae3c4562bfc85f85d7a0ab449fd075c5",
+      "decision_hashes": {
+        "baseline": "cf6018cc804701639372030f288b72c8c8ba0b24f404fd5b7d28870c219ff66c",
+        "reference": "87f8a6429701a80cd889bcf8aa073f02113cf5a8a36a7c56db6c4e6baabd27d2",
+        "candidate": "8e1c2114672fd89b71f6b3b0c057658a74389f50fc0010fb7f8c345cc7e9a0e7",
+        "periodic": "7caa7a34be9542dc6c328d506dd31832ce8fd61d62cf2eb58ce7660e2c79f8fd",
+        "mean_plus2": "24ad05f2f793215675cfc6bf79288671b3b46b6e34fd49e6b718ff097392157c",
+        "pooled": "0715d3318d561d134c7463c0a6f5668a84cafb1b00b8fe0d287c041b71601604"
+      },
+      "scores": {
+        "base": {
+          "baseline": -51133.0,
+          "reference": -49348.0,
+          "candidate": -47907.0,
+          "periodic": -55650.0,
+          "mean_plus2": -48708.0,
+          "pooled": -47829.0
+        },
+        "shift": {
+          "baseline": -44692.0,
+          "reference": -47879.0,
+          "candidate": -48614.0,
+          "periodic": -55322.0,
+          "mean_plus2": -47594.0,
+          "pooled": -48661.0
+        },
+        "high": {
+          "baseline": -107916.0,
+          "reference": -98656.0,
+          "candidate": -94277.0,
+          "periodic": -100941.0,
+          "mean_plus2": -97869.0,
+          "pooled": -94119.0
+        }
+      }
+    },
+    {
+      "seed": 3507,
+      "input_hash": "cb5555b01d5f992975d0378389592d5b1b4ca2333bd812713250a255d8f36c2a",
+      "decision_hashes": {
+        "baseline": "01f678793acec5276d0c75ad789be4da44c004467c30cfeeda32ed3da6790eb7",
+        "reference": "0ff3e74448ce92882a8ca296a5b15bc1c030ee3da4a2d0e4a11835c1a5edd801",
+        "candidate": "937dc4df45a6c830859ec803ffe2bffeeaf3946b4d1f12cdc97b044e76b63c9f",
+        "periodic": "bb98f0680a37ea0a2b5e4b06f3ee9d39d754ca1b040f2949f67e690b997bfc47",
+        "mean_plus2": "86e6e4710e555fb5c33029a4fa9c7fb41283e2832bf389a7180b48bb2fd4bea0",
+        "pooled": "b104845d9c18c5382f12786759b2849263e90dfb588d13f5cd8a30253aeb4675"
+      },
+      "scores": {
+        "base": {
+          "baseline": -51429.0,
+          "reference": -49529.0,
+          "candidate": -49255.0,
+          "periodic": -55967.0,
+          "mean_plus2": -49269.0,
+          "pooled": -49253.0
+        },
+        "shift": {
+          "baseline": -45621.0,
+          "reference": -48753.0,
+          "candidate": -50051.0,
+          "periodic": -56668.0,
+          "mean_plus2": -48902.0,
+          "pooled": -50060.0
+        },
+        "high": {
+          "baseline": -106028.0,
+          "reference": -97090.0,
+          "candidate": -92513.0,
+          "periodic": -98901.0,
+          "mean_plus2": -95976.0,
+          "pooled": -92444.0
+        }
+      }
+    },
+    {
+      "seed": 3508,
+      "input_hash": "bee123601b1817d836ccb06182c60feb61c140568519ef47cd8ba2e6140cfbe7",
+      "decision_hashes": {
+        "baseline": "30bd6ff492e9e03d0e7c3c68d0eb7737ede3c5543ce3c1c2cc30fd8331d0b0fb",
+        "reference": "fb9bb0fca86fa734158bca9ec04a377118d901a46e0d2720a0375d67a5bcc163",
+        "candidate": "06aa524cec61263fcad6813934f34313bb4df0fdd1897b0e7942923c0437e697",
+        "periodic": "d663c20938960b5f9213ae60c5d74bc69d0e1e99502389b678cad9862afa1061",
+        "mean_plus2": "c26544da694517dd47bfbe0549559a2fb121b05131cd19f4bb2e9bb0b546dd4e",
+        "pooled": "5150a130580501e0e192bb37fb84dd750d4be45b6494bfd44de13a25f12722c3"
+      },
+      "scores": {
+        "base": {
+          "baseline": -48501.0,
+          "reference": -48103.0,
+          "candidate": -46791.0,
+          "periodic": -53816.0,
+          "mean_plus2": -46857.0,
+          "pooled": -46994.0
+        },
+        "shift": {
+          "baseline": -45656.0,
+          "reference": -48865.0,
+          "candidate": -50301.0,
+          "periodic": -56480.0,
+          "mean_plus2": -48801.0,
+          "pooled": -50276.0
+        },
+        "high": {
+          "baseline": -96347.0,
+          "reference": -87796.0,
+          "candidate": -82651.0,
+          "periodic": -91371.0,
+          "mean_plus2": -87347.0,
+          "pooled": -82892.0
+        }
+      }
+    },
+    {
+      "seed": 3509,
+      "input_hash": "acb1acc595115817392eb747833cc6c5166731ae7d76d60a55f5734fb8dbbf5a",
+      "decision_hashes": {
+        "baseline": "483617ba009cbcea4ca4f61f65d0b76a39f15271e0a9d736a71f1a991a37a17c",
+        "reference": "5404417bf2b007d433d90632f95409ba79057c56e73709ee11ac0eaf75651242",
+        "candidate": "ae6219aa2a1507c8eb373fb8ff3a372c43c9fb7beb43a4aa4f81e0bd142583e4",
+        "periodic": "fd016db769537dc51c84ab0ac182243eeea119a70eb4b060b755b19af34ec3a5",
+        "mean_plus2": "8b6a8a9e4e98a48ac9adee800094df9e5a6ec9be18b71ec2aef147ae8e0ecfbe",
+        "pooled": "bcb365b0b4b547c91b77da8ee9c6292f23f57b3ccaafd9f6246d91282e947d4e"
+      },
+      "scores": {
+        "base": {
+          "baseline": -49658.0,
+          "reference": -48349.0,
+          "candidate": -47420.0,
+          "periodic": -54134.0,
+          "mean_plus2": -48410.0,
+          "pooled": -47360.0
+        },
+        "shift": {
+          "baseline": -45267.0,
+          "reference": -48261.0,
+          "candidate": -49109.0,
+          "periodic": -56249.0,
+          "mean_plus2": -48109.0,
+          "pooled": -49153.0
+        },
+        "high": {
+          "baseline": -107082.0,
+          "reference": -98383.0,
+          "candidate": -94420.0,
+          "periodic": -100662.0,
+          "mean_plus2": -98520.0,
+          "pooled": -94361.0
+        }
+      }
+    },
+    {
+      "seed": 3510,
+      "input_hash": "821bece8be1545e739abcbc3b82b9ab74a1abcd469ab9c24f60ca8ae80f605ae",
+      "decision_hashes": {
+        "baseline": "a63a2cf668c241c5653edce61711b5e74d63a23287a3c293ce88d23ee6113d64",
+        "reference": "c7672bb43a0caee735104dba67abda8f4c8190fa1585f4a08aec091869ae04fc",
+        "candidate": "9c4751cb2fcfe33f5bc5411a95ceea43a609c76bad530c2ca889299a6dc96d7f",
+        "periodic": "33e5855c0294e4a285edaf4c38937277e68a0b87ad4828c9c976bcc8d2aa1fd0",
+        "mean_plus2": "4acfd3f046a038ba2d7916bf40dfa4da3e53446b962b5bd1b329a63582fcbf4a",
+        "pooled": "059cfd3a0d81c037fa692dc2032844792cddfbe183e1a779a5ca141b25441f8b"
+      },
+      "scores": {
+        "base": {
+          "baseline": -49276.0,
+          "reference": -47966.0,
+          "candidate": -47138.0,
+          "periodic": -53985.0,
+          "mean_plus2": -47417.0,
+          "pooled": -47147.0
+        },
+        "shift": {
+          "baseline": -46723.0,
+          "reference": -50020.0,
+          "candidate": -50940.0,
+          "periodic": -57827.0,
+          "mean_plus2": -49993.0,
+          "pooled": -50980.0
+        },
+        "high": {
+          "baseline": -99301.0,
+          "reference": -90612.0,
+          "candidate": -86191.0,
+          "periodic": -90887.0,
+          "mean_plus2": -89682.0,
+          "pooled": -86137.0
+        }
+      }
+    },
+    {
+      "seed": 3511,
+      "input_hash": "165a2e5ccd28e8076928285537e6e612fb65121695a42b8d4aed6d16584e3c57",
+      "decision_hashes": {
+        "baseline": "5561de819df97f62cc934781446f02d99b5709a68e7e07e3d9fe8a4a9288ef10",
+        "reference": "fb860363c434b85c2e5d0af2bfce411a79c88038355ac4070d51e32afc33ed40",
+        "candidate": "ee38f55c0cf3edaf62c41ef2f723e82efbd462efadcb5e67effa52e0655b5879",
+        "periodic": "b667bd6176e346c2bd528c88f103a6248e16c5cb04a0ead7f53885569d10caab",
+        "mean_plus2": "7e4381db458c0726829f5f0d8aefeadc4d241abfce78ec39ece2daa4ad0b45a7",
+        "pooled": "100a8e64acb738d86aaa4fa8739284889e5c48dec52d1b3dbc6abfb85014936b"
+      },
+      "scores": {
+        "base": {
+          "baseline": -48839.0,
+          "reference": -48190.0,
+          "candidate": -46664.0,
+          "periodic": -54481.0,
+          "mean_plus2": -47359.0,
+          "pooled": -46670.0
+        },
+        "shift": {
+          "baseline": -45159.0,
+          "reference": -48415.0,
+          "candidate": -49935.0,
+          "periodic": -57483.0,
+          "mean_plus2": -48887.0,
+          "pooled": -49960.0
+        },
+        "high": {
+          "baseline": -105801.0,
+          "reference": -96775.0,
+          "candidate": -91123.0,
+          "periodic": -98554.0,
+          "mean_plus2": -95469.0,
+          "pooled": -91141.0
+        }
+      }
+    },
+    {
+      "seed": 3512,
+      "input_hash": "1777e2088222c2913cffb254ec9754d68b9617e1d5db206169844b86c89b545c",
+      "decision_hashes": {
+        "baseline": "7991bac875e462b5eea153d138b3d46a9ff1bfb4f74fb9516c37023ca2b7b1aa",
+        "reference": "a3579fbbad9a63fda5080860ef802cba468455b6e21a972d376f426679d760e3",
+        "candidate": "7c9d1b959ed8e16bbf125bea6df4709ded0026205b64607a67d898dc459b14a6",
+        "periodic": "c65974e96df497913134a9437b1c735e337bd1f11a80e2f7e9ea61f06a9f7c62",
+        "mean_plus2": "fc2f9ec65759e8d8b42c2e42d518e522c67ed5c6e25dbff6956f5a575332c97e",
+        "pooled": "e65fec243fdb9ab6d61bc9febecc03c8984f913d566d67d0f698ebdcd1507316"
+      },
+      "scores": {
+        "base": {
+          "baseline": -52723.0,
+          "reference": -50714.0,
+          "candidate": -50382.0,
+          "periodic": -54992.0,
+          "mean_plus2": -50306.0,
+          "pooled": -50282.0
+        },
+        "shift": {
+          "baseline": -45858.0,
+          "reference": -48608.0,
+          "candidate": -49466.0,
+          "periodic": -55380.0,
+          "mean_plus2": -48360.0,
+          "pooled": -49542.0
+        },
+        "high": {
+          "baseline": -117090.0,
+          "reference": -108261.0,
+          "candidate": -105073.0,
+          "periodic": -108351.0,
+          "mean_plus2": -108408.0,
+          "pooled": -105008.0
+        }
+      }
+    },
+    {
+      "seed": 3513,
+      "input_hash": "12f580ba8e777e3b836e38cceaa534375f36b4951f40f9eeaa6a59cebaff7cf3",
+      "decision_hashes": {
+        "baseline": "58e2a61f3a55039004b50ef52c7a8a7fcf614d9d996aa3622fb1060a62090f85",
+        "reference": "013fe9e1101849fc073a37668a1a84076d6222917153781ff16a32ecfbae8140",
+        "candidate": "f152d7fabf3e2135a2b40bbd236db7eb1a156bbeca9f1b9f23702c0f37828223",
+        "periodic": "dd5c037fefddeefa4f47c18f69da8e583f67e26d37f0440df2220742d6d986b6",
+        "mean_plus2": "de6a6d71c6f75fe947789b34b85a07f3ae9a510c88b1fb4545cb0b09630227a7",
+        "pooled": "19bfdb36688ab8c67c4d5d397fcd6272fc223c21bd5ad2896a7445aee59243d3"
+      },
+      "scores": {
+        "base": {
+          "baseline": -53449.0,
+          "reference": -51163.0,
+          "candidate": -49799.0,
+          "periodic": -56686.0,
+          "mean_plus2": -51214.0,
+          "pooled": -49793.0
+        },
+        "shift": {
+          "baseline": -45136.0,
+          "reference": -48099.0,
+          "candidate": -49057.0,
+          "periodic": -56330.0,
+          "mean_plus2": -47775.0,
+          "pooled": -48970.0
+        },
+        "high": {
+          "baseline": -120099.0,
+          "reference": -110247.0,
+          "candidate": -104843.0,
+          "periodic": -111533.0,
+          "mean_plus2": -110245.0,
+          "pooled": -105253.0
+        }
+      }
+    },
+    {
+      "seed": 3514,
+      "input_hash": "3867785af756dec02581543614887c8a17d90422c7eb6aebfac3b98d216f3cc6",
+      "decision_hashes": {
+        "baseline": "a64ff6acba8d8aa6efc5d61eb02a0f0378ce45806b69e7c3eedcd3a57e524e9f",
+        "reference": "4f78fb02e13651ae75cf02ed2615202e34998fed9ff8a8145215a440e881617e",
+        "candidate": "55ed8a86917c94e83d12a16976e14021e82504d62c68ae78426b959bc2d9d214",
+        "periodic": "f071469e13a6b69a75ca4da806dbcb0c4912ee0de07856eefc61ffeaa8fb8987",
+        "mean_plus2": "5fc5831beeb65fb512ae36a4f7d34fecc0356403e7e2cc19ad327990ba8bd48c",
+        "pooled": "6a02b24a66f393efa64750629043b6e6205cf607e927c3d75927bf1172b63811"
+      },
+      "scores": {
+        "base": {
+          "baseline": -50242.0,
+          "reference": -49497.0,
+          "candidate": -48536.0,
+          "periodic": -55372.0,
+          "mean_plus2": -49710.0,
+          "pooled": -48593.0
+        },
+        "shift": {
+          "baseline": -46341.0,
+          "reference": -49485.0,
+          "candidate": -50378.0,
+          "periodic": -57394.0,
+          "mean_plus2": -49127.0,
+          "pooled": -50328.0
+        },
+        "high": {
+          "baseline": -107541.0,
+          "reference": -98823.0,
+          "candidate": -94163.0,
+          "periodic": -100538.0,
+          "mean_plus2": -98345.0,
+          "pooled": -93996.0
+        }
+      }
+    },
+    {
+      "seed": 3515,
+      "input_hash": "322fe90b06d6405af5c39d031c4ded13a88f9c7f16cf08a8fbff09e69dafe317",
+      "decision_hashes": {
+        "baseline": "24c11335f8c84909019dbab2ac1946b78e0baeac1be725ecfcdc211f92b15721",
+        "reference": "d540bd1fc0f15253d0de334283cbd3f207247218181c6208d59b938fa0bdbb31",
+        "candidate": "4158489d92e9137c83ff6eab91d5eb0262b3305f506f1f9710bd2bcc5743ce50",
+        "periodic": "8c2675f9170a5fb3029f4d4522f1ac1b78e52c9f22c04550cec8dd03aec19083",
+        "mean_plus2": "0017c516b44bcdfae8e322fdc82ab0b2baf28f1dc8faf010c1392b665b5ead49",
+        "pooled": "6f54fd1c4a50c4d85f8476049a9f2b93de70d8c076a74ac20e3f308101f09d33"
+      },
+      "scores": {
+        "base": {
+          "baseline": -51773.0,
+          "reference": -50545.0,
+          "candidate": -49843.0,
+          "periodic": -56021.0,
+          "mean_plus2": -49733.0,
+          "pooled": -49643.0
+        },
+        "shift": {
+          "baseline": -47701.0,
+          "reference": -50541.0,
+          "candidate": -51360.0,
+          "periodic": -57685.0,
+          "mean_plus2": -50392.0,
+          "pooled": -51339.0
+        },
+        "high": {
+          "baseline": -111303.0,
+          "reference": -102827.0,
+          "candidate": -97846.0,
+          "periodic": -103048.0,
+          "mean_plus2": -101837.0,
+          "pooled": -97894.0
+        }
+      }
+    },
+    {
+      "seed": 3516,
+      "input_hash": "4c46d3cbffd80a34c32c4df7f493501ac699250513401beb31329f1e1b354e1a",
+      "decision_hashes": {
+        "baseline": "045af05f56d292a71286b53e8393ce4a76f4397c9761954bc2e40f0f072444bf",
+        "reference": "fbfcf5a952e2e14c1d5f6c902454127c261ecf546afd4e62833ebb9bf8376479",
+        "candidate": "94f50196547e457ee487760c6c194317013f0f1b98675f2cfd2d580a68065e03",
+        "periodic": "ac98ad2e6c835cede8faf369372bbe2ab6ca8e063738523cf4f1aaa5c5f048c9",
+        "mean_plus2": "a81455fcb291904209e89cc04d6e6f37926d465db00aca2a4ea1fc18582b7b5a",
+        "pooled": "a86165df1cba1f714b3c61322c0eb2181278fc8faabeca3b578da086a71176e9"
+      },
+      "scores": {
+        "base": {
+          "baseline": -47750.0,
+          "reference": -47499.0,
+          "candidate": -47402.0,
+          "periodic": -53497.0,
+          "mean_plus2": -47284.0,
+          "pooled": -47365.0
+        },
+        "shift": {
+          "baseline": -47036.0,
+          "reference": -50248.0,
+          "candidate": -51519.0,
+          "periodic": -57426.0,
+          "mean_plus2": -50351.0,
+          "pooled": -51541.0
+        },
+        "high": {
+          "baseline": -93936.0,
+          "reference": -85985.0,
+          "candidate": -82010.0,
+          "periodic": -90227.0,
+          "mean_plus2": -85067.0,
+          "pooled": -82076.0
+        }
+      }
+    },
+    {
+      "seed": 3517,
+      "input_hash": "fba1b2f8d0e2bd657fd1ed8a733d9cfdbbdf505a133001fdbb2f7642e148f687",
+      "decision_hashes": {
+        "baseline": "9d314d17f1bffff63126b49627e68b0230212cef06c0af5eb198c2a96fe46afd",
+        "reference": "918fb7806c4e2d7f6ddbdba696a14e65e364d5c5c3632159ae8cecfa3ad5ecdf",
+        "candidate": "b90f6e99ef48ea92318e7fc4e1a33abdf43a5d2f9084ce3218cdf709fa845de7",
+        "periodic": "30da0cc771ffe4d424f045bb9d8ca29dc51842ff8f52b72c0c324f57f278635f",
+        "mean_plus2": "fd8bd9937c309e2c3d7224c9f2e77cc6f96d67976640d480da6f5b46bb47429c",
+        "pooled": "788ed2515ab54e6623eb0438e5e0158f7fdb30a4f75ad8a3fd1d82046d5225ef"
+      },
+      "scores": {
+        "base": {
+          "baseline": -50896.0,
+          "reference": -49571.0,
+          "candidate": -48293.0,
+          "periodic": -55153.0,
+          "mean_plus2": -48531.0,
+          "pooled": -48163.0
+        },
+        "shift": {
+          "baseline": -46332.0,
+          "reference": -49405.0,
+          "candidate": -50049.0,
+          "periodic": -56495.0,
+          "mean_plus2": -49235.0,
+          "pooled": -50053.0
+        },
+        "high": {
+          "baseline": -105362.0,
+          "reference": -96968.0,
+          "candidate": -91564.0,
+          "periodic": -99740.0,
+          "mean_plus2": -95297.0,
+          "pooled": -91595.0
+        }
+      }
+    },
+    {
+      "seed": 3518,
+      "input_hash": "8abd98c7be58bc99a0df1fc7c60d6790f47c76d27639bcffa16f22016345904c",
+      "decision_hashes": {
+        "baseline": "ec292ea43f0b72c24c6bde6f0ec7642599015aae94f8d98c2f8dce8857c3196d",
+        "reference": "5e15aa2e3d2951defcb5d5dc07d78dc970ee1ef3ddba0d5be95517a0ddf0cec1",
+        "candidate": "a6665c5040db943582114ac286aa634e952941354f95a0ead17ae73d31ad99d7",
+        "periodic": "a6e679da18b16dbec52ca6886bb85014960ef2767d7023e2ef1d1811e57b5831",
+        "mean_plus2": "442459f80856aa6af40da6dcedfcd3af0ee696072ae02ef0e252aa39be69e6de",
+        "pooled": "415da81854997ee9f1686c21365769f5672bdefb7288d15892c11e8e7a44ae67"
+      },
+      "scores": {
+        "base": {
+          "baseline": -51269.0,
+          "reference": -49091.0,
+          "candidate": -46937.0,
+          "periodic": -54986.0,
+          "mean_plus2": -47962.0,
+          "pooled": -46786.0
+        },
+        "shift": {
+          "baseline": -44580.0,
+          "reference": -47597.0,
+          "candidate": -48660.0,
+          "periodic": -56108.0,
+          "mean_plus2": -47342.0,
+          "pooled": -48673.0
+        },
+        "high": {
+          "baseline": -108284.0,
+          "reference": -98528.0,
+          "candidate": -92564.0,
+          "periodic": -100289.0,
+          "mean_plus2": -97789.0,
+          "pooled": -92511.0
+        }
+      }
+    },
+    {
+      "seed": 3519,
+      "input_hash": "de1930b384563275510e1d72ec78c4b9c5fc017317241b146002a2456a525192",
+      "decision_hashes": {
+        "baseline": "cd4307f41b54db4f4e5078dc9b87f35c3b3c43fed058ec065755f46a12947c61",
+        "reference": "99da698808393480aa37a8ca900c738bfcd04041dc2c2c149dec146658f61db9",
+        "candidate": "2d18579d0986f4c1464029f8cf57ea2efae9f4a39490a77f09b487fa2c3a23bc",
+        "periodic": "101fc1273bb4959b1c75b666ee9b362457c3a57f87e9c28e4c25aa7b2887ae77",
+        "mean_plus2": "5b68e6000dba8686d3d46b39f3a8e08154b7e8b4e7ad06b0030d3ae661d8ec5a",
+        "pooled": "9c79994779bc40cc5afcb5b5e66827de96fa3edbc82c7dbdddc9f11eeacbaa6b"
+      },
+      "scores": {
+        "base": {
+          "baseline": -50665.0,
+          "reference": -49566.0,
+          "candidate": -49015.0,
+          "periodic": -55340.0,
+          "mean_plus2": -49421.0,
+          "pooled": -48967.0
+        },
+        "shift": {
+          "baseline": -46407.0,
+          "reference": -49539.0,
+          "candidate": -49965.0,
+          "periodic": -56864.0,
+          "mean_plus2": -49146.0,
+          "pooled": -49948.0
+        },
+        "high": {
+          "baseline": -105933.0,
+          "reference": -97248.0,
+          "candidate": -93939.0,
+          "periodic": -97175.0,
+          "mean_plus2": -97121.0,
+          "pooled": -94002.0
+        }
+      }
+    },
+    {
+      "seed": 3520,
+      "input_hash": "c89d116b0e1f82857fd454b1ae8f274212611848a7014f9ecfc727e1f30bb20d",
+      "decision_hashes": {
+        "baseline": "eda39e6937e65011701247311681ffa811042d73a5b8a85a016cef514f0abf74",
+        "reference": "85832d1a34c666519e78bd8b504be8c31e996badcca1acbd3f2d536c1d4b0e62",
+        "candidate": "7f160543e31304493c984bf30ece71d82e918a6763204ef94bbe5a36debcc620",
+        "periodic": "14645ea660b12f2465bab559ecd0dd8d84a763c78703ae4849b2634ef4a19a81",
+        "mean_plus2": "e458ccc65028d2281b2046c6878af2636f6d0f1bb4b0c74c8c12cd85df7841c6",
+        "pooled": "20d9227bb6eb399c3e60c0bd88504991ab2b417fb20fe8a71de94526c9e2304d"
+      },
+      "scores": {
+        "base": {
+          "baseline": -52425.0,
+          "reference": -50376.0,
+          "candidate": -49126.0,
+          "periodic": -56850.0,
+          "mean_plus2": -49801.0,
+          "pooled": -49299.0
+        },
+        "shift": {
+          "baseline": -46015.0,
+          "reference": -48998.0,
+          "candidate": -49784.0,
+          "periodic": -56945.0,
+          "mean_plus2": -48832.0,
+          "pooled": -49817.0
+        },
+        "high": {
+          "baseline": -111417.0,
+          "reference": -101983.0,
+          "candidate": -98157.0,
+          "periodic": -103969.0,
+          "mean_plus2": -101764.0,
+          "pooled": -98100.0
+        }
+      }
+    },
+    {
+      "seed": 3521,
+      "input_hash": "b66cccd2dee6d75c43c7917722ac25846e043546098563fd6863e8477fe2b829",
+      "decision_hashes": {
+        "baseline": "9203624920d4176ed4138c1c41e638eedf41af99a6c54b7b867fbe211cbc060e",
+        "reference": "6dad4ce32d89f36626ccf7f62fe97ccdb3e703b33a7c530a6247001506743496",
+        "candidate": "f75800497a76cff457463ff3d32c86bcf2ae603012f64c48d43d7448f9fc00b0",
+        "periodic": "ba607a26d4a3f97cec433f193e3d74010eaf22b11cb8fab5a4bcc0c9b393802d",
+        "mean_plus2": "f4fc7b00734013ac22dd48cc1c906932af45a373b684dc598a6e707f92c3142c",
+        "pooled": "a03e52f389277edbca53e8a7c5ead10428915344fd8c3a22a143ad0eba9e3e59"
+      },
+      "scores": {
+        "base": {
+          "baseline": -54132.0,
+          "reference": -52016.0,
+          "candidate": -49700.0,
+          "periodic": -56788.0,
+          "mean_plus2": -50168.0,
+          "pooled": -49625.0
+        },
+        "shift": {
+          "baseline": -44961.0,
+          "reference": -47858.0,
+          "candidate": -48822.0,
+          "periodic": -54612.0,
+          "mean_plus2": -47973.0,
+          "pooled": -48700.0
+        },
+        "high": {
+          "baseline": -120837.0,
+          "reference": -111741.0,
+          "candidate": -106394.0,
+          "periodic": -112890.0,
+          "mean_plus2": -110605.0,
+          "pooled": -106471.0
+        }
+      }
+    },
+    {
+      "seed": 3522,
+      "input_hash": "6f9d63e9b90309baef17539dda99955c0b7fd2116f980941058be6ee5285aeb3",
+      "decision_hashes": {
+        "baseline": "6f3446f799a350ab0c0819941c90e35c33599aec639150edc5d73689f932641c",
+        "reference": "9dc9bf402aab258fe43f0c8c24c2aca0c23d8e9b075ea01076ee7c447b4d82b3",
+        "candidate": "331c56db30f345e95e6c97ea332c6fa8b53386cc4b88e6ee40d96fce31ddca5e",
+        "periodic": "dc8fe282cccbb5ae4a47de83ec31bf7618210e0d1e77edd10b8d545d0228e1c6",
+        "mean_plus2": "697553cdd13c25f1b7efc077ca55a48c2e61ce18344d10ffaa3a5dd0f2e94adb",
+        "pooled": "c697d01bbbb39768569b2ca69bfb22e085427d854d5ecce0ade44a3ee02b63d9"
+      },
+      "scores": {
+        "base": {
+          "baseline": -50183.0,
+          "reference": -48724.0,
+          "candidate": -47133.0,
+          "periodic": -55548.0,
+          "mean_plus2": -47925.0,
+          "pooled": -47212.0
+        },
+        "shift": {
+          "baseline": -45336.0,
+          "reference": -48462.0,
+          "candidate": -49602.0,
+          "periodic": -56809.0,
+          "mean_plus2": -48320.0,
+          "pooled": -49546.0
+        },
+        "high": {
+          "baseline": -106071.0,
+          "reference": -96652.0,
+          "candidate": -91135.0,
+          "periodic": -100402.0,
+          "mean_plus2": -96287.0,
+          "pooled": -91123.0
+        }
+      }
+    },
+    {
+      "seed": 3523,
+      "input_hash": "95afaf9273a5ad03edf2d8e0fa7f9f8dbe2427a0e6be52278e1e1c00338b6fb5",
+      "decision_hashes": {
+        "baseline": "fd0e41164a77bce863fdc0ebdf90e7ecbc393b2b6b0390121deb18a6301a6da6",
+        "reference": "92cd5ecadd5c096b39c3d5aed45138db06a85086789fbb321dca3fcc6da31e29",
+        "candidate": "032edb2bed1a2cca1a810e899f11e66fa35454b584b11b1f39ac226e4d32ed95",
+        "periodic": "0d7ea724345f183d2665ad6c79d54bcfb235f6a114dc0fadd3966f037f68b00b",
+        "mean_plus2": "c667148ac389db81fc85201f57f08b3aded5a3e69f8cea7b1f189dce1e5fa7e7",
+        "pooled": "8e93800af1e8e93c45b0c588f1131a902af9124e7e147eb9a8a76b8ebf457178"
+      },
+      "scores": {
+        "base": {
+          "baseline": -53390.0,
+          "reference": -50994.0,
+          "candidate": -49862.0,
+          "periodic": -57071.0,
+          "mean_plus2": -50495.0,
+          "pooled": -49879.0
+        },
+        "shift": {
+          "baseline": -44701.0,
+          "reference": -47569.0,
+          "candidate": -48092.0,
+          "periodic": -55028.0,
+          "mean_plus2": -47322.0,
+          "pooled": -48040.0
+        },
+        "high": {
+          "baseline": -116565.0,
+          "reference": -106932.0,
+          "candidate": -102927.0,
+          "periodic": -109208.0,
+          "mean_plus2": -106385.0,
+          "pooled": -103070.0
+        }
+      }
+    },
+    {
+      "seed": 3524,
+      "input_hash": "e5417ad8b34e93e4a0e6b6c60b5aa5a3195413f1db7c144d8f9f23a6aaf44dca",
+      "decision_hashes": {
+        "baseline": "57abb431d4d9e8ae2a3e3e45d752c66ab48238d35723b9127d09079070f46134",
+        "reference": "201101a47d7a2964f8cff3734218ede861c192349e92a9eb018fba91f4c613a3",
+        "candidate": "a938d233dd93584c56ba1c2bf1107525956b02de4ab5092566ff6c7bb5fdce02",
+        "periodic": "aec81ebf7f5ae0a2e6a8ae6c134fe6889bc1ed7db30e0cee10545311a1e43050",
+        "mean_plus2": "cce616d03b127ca60c5a0e8933b0cd808265d0616d531e4774e500f495bd5a72",
+        "pooled": "2ecb58711d98417bdc0165bcb36e5326b725cbc4f70b28cdf5ea0209007da2f5"
+      },
+      "scores": {
+        "base": {
+          "baseline": -53132.0,
+          "reference": -51103.0,
+          "candidate": -49606.0,
+          "periodic": -56572.0,
+          "mean_plus2": -50149.0,
+          "pooled": -49672.0
+        },
+        "shift": {
+          "baseline": -44994.0,
+          "reference": -47813.0,
+          "candidate": -48638.0,
+          "periodic": -54089.0,
+          "mean_plus2": -47590.0,
+          "pooled": -48602.0
+        },
+        "high": {
+          "baseline": -114708.0,
+          "reference": -105271.0,
+          "candidate": -100695.0,
+          "periodic": -108813.0,
+          "mean_plus2": -104631.0,
+          "pooled": -100793.0
+        }
+      }
+    },
+    {
+      "seed": 3525,
+      "input_hash": "37763507f83ac5322bc7e0c0621a218a556890665a5f25d855af056096b38ca0",
+      "decision_hashes": {
+        "baseline": "f2431ca14110cd1b9d9cc7545aeb1051c3b87b826880c18cc504390ed6499b84",
+        "reference": "056426453fa8816d1e940813e1f78ea27a0f40b7828d9bcdf39370c89ca7687e",
+        "candidate": "8a07952998f852c41a71a284e04016ca7b902e59e1ce8cd612d035e1502252bf",
+        "periodic": "edfb7e0d6a49e8e5730a06113d8e7fe9f2c7fd768a40a76e374d074b62eadfd0",
+        "mean_plus2": "9a7afef8437b8330f072ce2833cc03c6558063c139c83b277185035f69d710dd",
+        "pooled": "c46d39ff41f84d7fb0272134802e459fc66e6efc46fc65414c180ced0643c4e3"
+      },
+      "scores": {
+        "base": {
+          "baseline": -51391.0,
+          "reference": -50072.0,
+          "candidate": -49220.0,
+          "periodic": -56470.0,
+          "mean_plus2": -49185.0,
+          "pooled": -49064.0
+        },
+        "shift": {
+          "baseline": -47613.0,
+          "reference": -50655.0,
+          "candidate": -51467.0,
+          "periodic": -58184.0,
+          "mean_plus2": -50164.0,
+          "pooled": -51465.0
+        },
+        "high": {
+          "baseline": -108895.0,
+          "reference": -99990.0,
+          "candidate": -95765.0,
+          "periodic": -101687.0,
+          "mean_plus2": -99593.0,
+          "pooled": -95570.0
+        }
+      }
+    },
+    {
+      "seed": 3526,
+      "input_hash": "5d9169ef229993ceb67a8f9d9dad93aec4912d68d949e9fc77a62d3fca363a1e",
+      "decision_hashes": {
+        "baseline": "5c436a12248cf3b01b5a8a92e4bd2b7ff58a8bc49393a1579c37284056af3881",
+        "reference": "e7e895545f668af5d59bd524c85037b0af219c7781b7cd908825826d379fbc66",
+        "candidate": "3f96731d461670d2c4e61803acf1ddfafbe47bb1f18921acd89396c849633f4f",
+        "periodic": "b26c93a867bd3095487e249569f1f8b7d20952a69b9a062fa4aa956950cbcca2",
+        "mean_plus2": "2e6f5f1a3f95bfe11793f57c01eb5b2451329e059943221cb165f1f3c821eeba",
+        "pooled": "121b51a7011ae2d40f269f5f31e1636751d852acf04440f9c9837ac1217fd785"
+      },
+      "scores": {
+        "base": {
+          "baseline": -54636.0,
+          "reference": -51825.0,
+          "candidate": -50340.0,
+          "periodic": -56503.0,
+          "mean_plus2": -52149.0,
+          "pooled": -50132.0
+        },
+        "shift": {
+          "baseline": -46069.0,
+          "reference": -48731.0,
+          "candidate": -49357.0,
+          "periodic": -55699.0,
+          "mean_plus2": -48642.0,
+          "pooled": -49475.0
+        },
+        "high": {
+          "baseline": -117796.0,
+          "reference": -108459.0,
+          "candidate": -104541.0,
+          "periodic": -109927.0,
+          "mean_plus2": -108230.0,
+          "pooled": -104466.0
+        }
+      }
+    },
+    {
+      "seed": 3527,
+      "input_hash": "4abb302711305ab623f601f41b6e0a5fdd3c2b0a6b53d8574cb82df07affd4c9",
+      "decision_hashes": {
+        "baseline": "008ffa60e04b0064e0cb4cdca8a203a29ef100fb148f6a25ef136cf6bdc3969b",
+        "reference": "b7a8fd991af220acc2486e808684309e4adc4d98a2c3c08fc0248c5352164fa0",
+        "candidate": "6e3113afc6aff738338672ab7bd2413e04aee5659bdfe091f831f2dbc41338bb",
+        "periodic": "23993ec6e66f2e24007f34534decc7fbc1df907904d3a6743ef415c407844eef",
+        "mean_plus2": "e829c5ec3b2fa14e58cec948f3f79fde3391bc3f10375a41e7fc8221193c572b",
+        "pooled": "5fc5dda235e28b0ad9e1f1a65ae4466b48633739576e08da5773adc7b433afac"
+      },
+      "scores": {
+        "base": {
+          "baseline": -47155.0,
+          "reference": -46585.0,
+          "candidate": -45953.0,
+          "periodic": -52112.0,
+          "mean_plus2": -46034.0,
+          "pooled": -45880.0
+        },
+        "shift": {
+          "baseline": -46523.0,
+          "reference": -49604.0,
+          "candidate": -50838.0,
+          "periodic": -57284.0,
+          "mean_plus2": -49534.0,
+          "pooled": -50908.0
+        },
+        "high": {
+          "baseline": -91539.0,
+          "reference": -83037.0,
+          "candidate": -78749.0,
+          "periodic": -84962.0,
+          "mean_plus2": -82688.0,
+          "pooled": -78613.0
+        }
+      }
+    },
+    {
+      "seed": 3528,
+      "input_hash": "9558f3879dc4014c5d630f6fd7d5322e8f600a4b8aeda77dbf807ed193630c85",
+      "decision_hashes": {
+        "baseline": "3ba219d7ae5bb86ee614977c6905db59465e66b9113b3f4a69fe1bef30dd7984",
+        "reference": "c44880b73f4290d6024f7be795369cd74b33bd3d8a17d98193593a377e16eac2",
+        "candidate": "071235ebeb8241cae1f8c81cee9a7ba388f414c90ebf54c8209b6745bcdd2c28",
+        "periodic": "6d23514c07d7fab05bc07d57af25fb4137aeec18119da942b252a0a994d6e70e",
+        "mean_plus2": "af7495e4948d9434e6a049d6e1fd29da5c9a52b7354d01c09d3a002b0c41c4a3",
+        "pooled": "40651ff5289a27bb81d553f327565f5c0a22a55b92508d21a41dc8fc2c71d68b"
+      },
+      "scores": {
+        "base": {
+          "baseline": -59896.0,
+          "reference": -56627.0,
+          "candidate": -54764.0,
+          "periodic": -59684.0,
+          "mean_plus2": -55846.0,
+          "pooled": -55015.0
+        },
+        "shift": {
+          "baseline": -45721.0,
+          "reference": -48262.0,
+          "candidate": -48704.0,
+          "periodic": -54849.0,
+          "mean_plus2": -47893.0,
+          "pooled": -48586.0
+        },
+        "high": {
+          "baseline": -135414.0,
+          "reference": -126030.0,
+          "candidate": -121390.0,
+          "periodic": -122944.0,
+          "mean_plus2": -125196.0,
+          "pooled": -121604.0
+        }
+      }
+    },
+    {
+      "seed": 3529,
+      "input_hash": "ec734e6ab3187602604804d0f3b61a6d5ef8649d9ee213f8118ca34abe6451e0",
+      "decision_hashes": {
+        "baseline": "5c985d5b7153c6a2972bfec4bc3d4b009cf571cbbe9b097d6b66d41cc8d6f74e",
+        "reference": "8b7723f91a86dc818097803bc10919188d647fb00a0eff609732c10fa059bda0",
+        "candidate": "4def8aa46b03384a3d08db0a5a7d5c39e3d4179f44300d90ec0fc7caa24a07e3",
+        "periodic": "3b58322e505ba5d0c73c1394a0cee9c7a8713f4e1440a380f5c3c3a7c59e2866",
+        "mean_plus2": "1d8ad467773e2f2dca89d9a59c6db2d76d18a908a2f497e69e090234ad05a103",
+        "pooled": "d9574d83274f62cd762e000937472d5d844eee2bda78f7f77238b868d9845e05"
+      },
+      "scores": {
+        "base": {
+          "baseline": -46143.0,
+          "reference": -45340.0,
+          "candidate": -45559.0,
+          "periodic": -51986.0,
+          "mean_plus2": -45083.0,
+          "pooled": -45525.0
+        },
+        "shift": {
+          "baseline": -44624.0,
+          "reference": -47818.0,
+          "candidate": -48689.0,
+          "periodic": -56396.0,
+          "mean_plus2": -47508.0,
+          "pooled": -48744.0
+        },
+        "high": {
+          "baseline": -95137.0,
+          "reference": -86425.0,
+          "candidate": -82667.0,
+          "periodic": -89145.0,
+          "mean_plus2": -86394.0,
+          "pooled": -82730.0
+        }
+      }
+    },
+    {
+      "seed": 3530,
+      "input_hash": "3119d78883591d2841cb01d269a5618ffbe7e556212f853ef1f2d79a19b90de7",
+      "decision_hashes": {
+        "baseline": "866b2494fbac894b17df734583ca44552df8a310751ba221c5d1f4500bc51093",
+        "reference": "54ee57af8c0bb08f065e9fe4e788ae1ed8204fb83ee68e76b54524586f11a11e",
+        "candidate": "c2218a81a6c5a0a3aeb979784fe14016fc24d55bc76851b39c048ed7c85a0e4c",
+        "periodic": "61daae36a6414145a1e9cd807216e245411628b896e099837c85c0aac18c20c7",
+        "mean_plus2": "0d2812f3e68e22fb3d91a00360a266699e0b55088b7df065c60f00df48310739",
+        "pooled": "4c812b82258cfa50244f8f64e1bf8ab15d6c9f0c2b572cd09b9322642add38dc"
+      },
+      "scores": {
+        "base": {
+          "baseline": -47749.0,
+          "reference": -47047.0,
+          "candidate": -46694.0,
+          "periodic": -53113.0,
+          "mean_plus2": -46771.0,
+          "pooled": -46604.0
+        },
+        "shift": {
+          "baseline": -45403.0,
+          "reference": -48626.0,
+          "candidate": -49724.0,
+          "periodic": -57733.0,
+          "mean_plus2": -48604.0,
+          "pooled": -49629.0
+        },
+        "high": {
+          "baseline": -100696.0,
+          "reference": -91888.0,
+          "candidate": -87105.0,
+          "periodic": -91973.0,
+          "mean_plus2": -91014.0,
+          "pooled": -87116.0
+        }
+      }
+    }
+  ]
+}

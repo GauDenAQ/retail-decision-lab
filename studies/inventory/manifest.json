@@ -1,0 +1,82 @@
+{
+  "disclaimer": "Mô phỏng độc lập • dữ liệu giả lập • chưa được VietinBank xác nhận",
+  "unit": "nghìn đồng / 14 ngày",
+  "phase": "development",
+  "code": {
+    "studies/inventory/__init__.py": "722a68f29aa05d2c84bfd067916dce8e5bcc31eecae22e58be8c3011309a38c2",
+    "studies/inventory/api.py": "2cc177417e5e7a509255cd5c70b2665c71ebaa66f8c7896436c66f8968e699e5",
+    "studies/inventory/audit.py": "55ebb74ce413d3eba4e30679c17fb0925ac8d22332e013669b61649e2013c7e4",
+    "studies/inventory/forecast.py": "65969f55734712d9c329cf4cfa8c9df2ef73675ff79a31d0bc4501b9c3b03e83",
+    "studies/inventory/policy.py": "6e27d4e09fe563a0b4b06232e2e30141d0f24bfaf869c00d71fe64a247db269a",
+    "studies/inventory/spec.py": "edda91e743dd2df4bc0ef6c003c10f5b38c6db505f9fe0529d563e88d950da9a",
+    "studies/inventory/study.py": "443a9b17f55b4d649c25b52ec374e51bb34d954243981ee7bdbc3ff5907659df",
+    "studies/inventory/test_api.py": "25eb10854f3e8aacd458b23384208dc42ead9a65429eacab329e0436d939ebab",
+    "studies/inventory/test_policy.py": "8faf477e052de48c968d4390baee458dfd6777c1172e3e172c33361ff1902994",
+    "studies/inventory/PROTOCOL.md": "5ff5662c44e28e3b9b99306ba68318104919420b4fe447f84051d0ce74510e11",
+    "requirements.lock": "2cc03d4e9469f6ba6d4554a32ff9de267b95e981582ed383f6e8ea88aa1cc277",
+    "projects/P13/model.py": "e9b8d26decf9b219ef86ec07a5a74997537e8ab1f1fa73661ac6a50fbe02c59c",
+    "src/retail_lab/world.py": "0a0edb12fb67788eeabc11394a95f2939a239c1fe9623cdaf662732b1679ff4e",
+    "src/retail_lab/__init__.py": "f60712e8518818559778818ccb89eee40521564ed88b661a7544281e32249c72"
+  },
+  "config": {
+    "n": 180,
+    "profile": "standard",
+    "visits_pct": 24,
+    "trip_cost": 25,
+    "holding": 1,
+    "penalty": 12
+  },
+  "scenarios": {
+    "base": 100,
+    "shift": 60,
+    "high": 160
+  },
+  "seeds": [
+    3501,
+    3530
+  ],
+  "command": "python -m studies.inventory.study",
+  "state": "SELF_CHECKED",
+  "api_records": 60,
+  "hard_violations": 0,
+  "ledger_checks": 540,
+  "timing": {
+    "api_ms": {
+      "first": 168.74019999522716,
+      "median": 154.4427499975427,
+      "mean": 154.81344000048315,
+      "maximum": 196.00070000160486
+    },
+    "audit_ms": {
+      "first": 14.446200002566911,
+      "median": 15.618450001056772,
+      "mean": 16.17345000001175,
+      "maximum": 22.77150000736583
+    },
+    "json_roundtrip_ms": {
+      "first": 2.666000000317581,
+      "median": 2.5352000011480413,
+      "mean": 3.094293333075863,
+      "maximum": 7.999000008567236
+    },
+    "record_bytes": {
+      "first": 57815,
+      "median": 57746.5,
+      "mean": 57749.78333333333,
+      "maximum": 57815
+    }
+  },
+  "wall_s": 21.93775040000037,
+  "cpu_s": 21.609375,
+  "peak_mib": 53.984375,
+  "numeric_threads": [
+    1
+  ],
+  "os": "Windows",
+  "python": "3.10.7",
+  "numpy": "2.2.6",
+  "files": {
+    "summary.json": "c12b0074554a8e498eda5c09067fa16b42c0ec516745ca5cb73af4b571e89863",
+    "pairs.json": "8dc61cf66541e5cb7010d5a564d5045536d3a3f26857ad84480557bcfbabd3f7"
+  }
+}
