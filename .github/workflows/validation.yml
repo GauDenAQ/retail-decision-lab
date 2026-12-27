@@ -115,6 +115,12 @@ jobs:
           cache-dependency-path: requirements.lock
       - run: python -m pip install -r requirements.lock
       - run: python lab.py doctor
+      - run: python -B -S -X utf8 -m quality.acceptance
+      - run: python -B -X utf8 -m quality.settlement_review --diagnose
+      - run: python -B -X utf8 -m quality.roster_review --check
+      - run: python -B -S -X utf8 -m roster_view.build --check
+      - run: python -B -m pytest -q roster_view
+      - run: node --test roster_view/test_model.cjs
       - run: python -m publication.evidence --check
       - run: python -m publication.claims --check --replay-examples
       - run: python -m publication.portal

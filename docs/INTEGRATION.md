@@ -4,6 +4,18 @@ Mô phỏng độc lập • dữ liệu giả lập • chưa được VietinBa
 
 Chạy `python lab.py integrated --profile small --seed 42`. Xem `input.json` để kiểm tra nguồn đề xuất, `decisions.json` để truy theo mã khách, `validator.json` để xem vi phạm và `metrics.json` để so kết quả. Mã nguồn nằm ở [integrated.py](../src/retail_lab/integrated.py).
 
+## Kiểm cả số tiền đã lưu
+
+Ghi lại đường dẫn của chính lần chạy vừa rồi, ví dụ `runs/<mã_lượt>/integrated`. Mở [bộ kiểm quyết toán](../quality/settlement_review/README.md) bằng lệnh sau, thay phần giữa dấu ngoặc nhọn bằng mã thật.
+
+```sh
+python -B -X utf8 -m quality.settlement_review "runs/<mã_lượt>/integrated" --expect-seed 42
+```
+
+Nhãn `VERIFIED` ở lần chạy gốc xác nhận các ràng buộc đã kiểm khi lập kế hoạch. Nếu muốn kiểm số tiền đã lưu sau đó, cần đối chiếu tiếp cả mô phỏng chi, điểm ròng, số xung đột và phương án được chọn. Khi đổi hạt, đổi cả `--expect-seed`. Mã thoát khác 0 nghĩa là cần dừng và xem lại hồ sơ đó.
+
+Tùy chọn `--public` chỉ có thể tái tính từ đầu vào và hai lịch đã công bố. Bộ mẫu cũ thiếu sổ trước gỡ trùng, kết quả thanh toán gốc và lựa chọn lưu cuối. Ba cờ kiểm tương ứng trong bản công khai có giá trị `false`. Những lần chạy mới giữ đủ dữ liệu để đối chiếu riêng.
+
 ## Cùng kỳ đo, ghi nhận một lần
 
 Đề xuất P02 là chênh lệch so với giữ dịch vụ cũ khi giới thiệu một gói. Phân bổ đều giá trị năm trên 12 tháng quy ước. Chi phí triển khai danh mục đã phát sinh như nhau ở hai phương án. P03 phân bổ giá trị cả kỳ theo 30 ngày trên số ngày hợp đồng, loại tiền chuyển nội bộ. P04 chỉ chuyển chi phí và giá trị kiểm tra hồ sơ một lần ở tháng đầu. Không tiếp thị khoản tín dụng, không cộng giá trị cấp vốn. Đây là kịch bản tháng chuẩn hóa sau khi chấp nhận, không chiết khấu hiện giá.

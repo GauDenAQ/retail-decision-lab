@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src '@@STYLE_HASH@@'; script-src '@@SCRIPT_HASH@@'; base-uri 'none'; form-action 'none'">
+<title>Chọn ca khi giờ đến thay đổi · P09</title>
+<style>@@CSS@@</style>
+</head>
+<body>
+<header><div class="row"><a id="home" href="https://gaudenaq.github.io/retail-decision-lab/">← Retail Decision Lab</a><span>P09 &nbsp; / &nbsp; Vận hành</span></div></header>
+<main>
+<p class="tag">Nghiên cứu phát triển &nbsp; / &nbsp; 20 ngày giả lập</p>
+<h1>Bao nhiêu người nên vào ca sớm?</h1>
+<p class="intro">Mỗi ngày có 750 hồ sơ và 68 chuyên viên. Lịch 27 người vào sớm đứng thứ hai trong cả năm tình huống, nhưng lại dẫn đầu khi năm tình huống được coi trọng như nhau.</p>
+<p class="disclaimer">Mô phỏng độc lập • dữ liệu giả lập • chưa được VietinBank xác nhận</p>
+<noscript>Hãy bật JavaScript để đọc số liệu và thay đổi trọng số.</noscript>
+<section class="hero">
+<div class="controls">
+<h2><label for="weight">Nếu hồ sơ đến sớm 2 giờ</label></h2>
+<p>Bạn đặt bao nhiêu trọng số cho rủi ro này?</p>
+<output for="weight" id="weightText"></output>
+<input id="weight" type="range" min="0" max="1000" step="1" value="200">
+<div class="ends"><span>0%</span><span>100%</span></div>
+<p id="others"></p>
+<button type="button" id="equal">Chia đều 5 tình huống</button>
+</div>
+<div class="result">
+<p class="tag">Số hồ sơ đúng hạn bình quân mỗi ngày</p>
+<h2 id="lead" aria-live="polite"></h2>
+<div id="bars"></div>
+<p class="small">Mỗi thanh biểu diễn từ 0 đến 750 hồ sơ. Thay trọng số chỉ thay phép tính bình quân trên những ngày đã đo.</p>
+</div>
+</section>
+<section class="explain">
+<h2>Khi nào lịch dẫn đầu thay đổi?</h2>
+<p>Lịch dự báo dẫn đầu ở dưới 13,59%. Lịch cân bằng dẫn đầu ở khoảng giữa. Trên 57,72%, lịch cố định vươn lên. Hai mốc đã làm tròn, bạn có thể xem chính xác tại điểm hòa.</p>
+<div class="buttons"><button id="lo">Hòa tại 1459/10739</button><button id="hi">Hòa tại 5237/9073</button></div>
+<p class="small">Bốn tình huống còn lại chia đều phần trọng số còn lại. Đây là giả định thăm dò sau khi xem dữ liệu. Tần suất thực tế chưa biết.</p>
+</section>
+<section>
+<p class="tag">Đối chiếu từng tình huống</p>
+<h2>Đúng hạn, xong muộn hay còn tồn?</h2>
+<div class="buttons">
+<label>Hồ sơ đến <select id="time"><option value="0">Sớm 2 giờ</option><option value="1">Sớm 1 giờ</option><option value="2">Đúng dự báo</option><option value="3">Muộn 1 giờ</option><option value="4" selected>Muộn 2 giờ</option></select></label>
+<label>Ngày mô phỏng <select id="day"><option value="-1">Trung bình 20 ngày</option></select></label></div>
+<div class="scroll" tabindex="0" role="region" aria-label="Kết quả ba lịch">
+<table>
+<thead><tr><th scope="col">Lịch</th><th scope="col">Đúng hạn</th><th scope="col">Xong muộn</th><th scope="col">Còn tồn</th><th scope="col">Chờ trên 120 phút</th></tr></thead>
+<tbody id="ledger"></tbody>
+</table>
+</div>
+<p class="tip" id="tip" aria-live="polite"></p>
+<p class="small">Ba cột đầu cộng lại bằng 750 trước làm tròn. Cột cuối chỉ đếm hồ sơ được phục vụ. Khi nhiều hồ sơ còn tồn, số chờ lâu thấp có thể gây hiểu nhầm.</p>
+</section>
+<details>
+<summary>Ba lịch được so sánh thế nào?</summary>
+<p>Các lịch có cùng 68 người, 4 nhóm kỹ năng, mỗi người làm 360 phút. Ca muộn bắt đầu sau ca sớm 240 phút. Trong các hồ sơ phù hợp, ưu tiên hạn gần nhất. Mỗi lịch dùng cùng ngày giả lập và cùng quy tắc nhận việc.</p>
+<p>Lịch cân bằng xét đủ 104.976 cách phân bổ số người theo nhóm và giảm thiểu mức mất phủ lớn nhất tính bằng phút dự báo. Một hồ sơ thực thi cần thời gian liên tục. Phép tối ưu theo phút không đảm bảo nhiều hồ sơ đúng hạn nhất.</p>
+<p>Đây là 20 hạt đã dùng để phát triển phương pháp, mỗi hạt được chạy dưới 5 tình huống. Chưa có phép thử xác nhận trên mẫu mới.</p>
+</details>
+<footer><a href="https://github.com/GauDenAQ/retail-decision-lab/tree/main/research/roster_balance">Phương pháp và dữ liệu</a><a href="https://github.com/GauDenAQ/retail-decision-lab/tree/main/quality/roster_review">Đối chiếu độc lập</a></footer>
+</main>
+<script>@@JS@@</script>
+</body>
+</html>

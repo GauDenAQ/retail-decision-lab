@@ -1,0 +1,72 @@
+{
+  "disclaimer": "Mô phỏng độc lập • dữ liệu giả lập • chưa được VietinBank xác nhận",
+  "exit_mutations": 1,
+  "exit_original": 0,
+  "public": {
+    "budget": 560,
+    "disclaimer": "Mô phỏng độc lập • dữ liệu giả lập • chưa được VietinBank xác nhận",
+    "figures": {
+      "delta": 0.9856219893579805,
+      "joint": {
+        "channel_load": [
+          8,
+          12,
+          13
+        ],
+        "contacts": 33,
+        "expected_cost": 180.26551244015397,
+        "iteration": 1,
+        "net": 158.3479120540856,
+        "peak_load": 0.8666666666666667,
+        "remaining_conflicts": 0,
+        "reserve": 269.28252073358993,
+        "simulated_net": 241.78807200724603,
+        "simulated_spend": 177.38786297387296
+      },
+      "preferred": "joint",
+      "preferred_net": 158.3479120540856,
+      "repaired": {
+        "channel_load": [
+          8,
+          12,
+          13
+        ],
+        "contacts": 33,
+        "expected_cost": 177.63470172053158,
+        "net": 157.36229006472763,
+        "peak_load": 0.8666666666666667,
+        "remaining_conflicts": 0,
+        "reserve": 264.897836200886,
+        "simulated_net": 245.00213030747338,
+        "simulated_spend": 170.20867162009657
+      }
+    },
+    "independent_checked": false,
+    "limitation": "Bản lưu chỉ có đầu vào và hai lịch. Quyết toán và preferred được tính mới. Không có sổ trước gỡ trùng để kiểm.",
+    "mode": "public_reconstruction",
+    "n": 80,
+    "ok": true,
+    "params": {
+      "budget_each": 7,
+      "staff_pct": 10
+    },
+    "profile": "smoke",
+    "saved_preferred_checked": false,
+    "saved_settlement_checked": false,
+    "seed": 98001,
+    "unit": "nghìn đồng / chiến dịch 30 ngày"
+  },
+  "rejected": {
+    "joint.remaining_conflicts": "joint.remaining_conflicts",
+    "joint.simulated_net": "joint.simulated_net",
+    "joint.simulated_spend": "joint.simulated_spend",
+    "repaired.remaining_conflicts": "repaired.remaining_conflicts",
+    "repaired.simulated_net": "repaired.simulated_net",
+    "repaired.simulated_spend": "repaired.simulated_spend"
+  },
+  "run": {
+    "params": {},
+    "profile": "smoke",
+    "seed": 42
+  }
+}
