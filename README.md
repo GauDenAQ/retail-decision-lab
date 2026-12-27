@@ -12,7 +12,14 @@ Mở [P13](https://gaudenaq.github.io/retail-decision-lab/#evidence/P13/9001/bas
 
 **Mô phỏng độc lập • dữ liệu giả lập • chưa được VietinBank xác nhận**
 
-**[Tải bản ngoại tuyến 1,81 MB](https://github.com/GauDenAQ/retail-decision-lab/releases/download/v2.4.1/Lab-offline-v2.4.1.zip)**. Giải nén trọn gói và mở `index.html` để tra 16 đề tài, đổi đối chứng và đọc bảng 335 dòng. Không cần cài Python. [Hướng dẫn và phạm vi](tools/portable_catalog/README.md) · [Đính chính](research/ERRATA.md)
+## Chọn cách bắt đầu
+
+| Bạn muốn | Mở ở đâu | Cách kiểm |
+|---|---|---|
+| Xem trong ba phút | [Máy 65 và 180 máy ATM](https://gaudenaq.github.io/retail-decision-lab/refill/) | So 57/77 bó tại máy 65 với 11.453/11.683 bó toàn mạng. Tải CSV và cộng lại. |
+| Tự học, có thể ngắt mạng | [Tải bộ học ngoại tuyến 2.7.0 · 1,92 MB](https://github.com/GauDenAQ/retail-decision-lab/releases/download/v2.7.0/Lab-offline-v2.7.0.zip) | Giải nén cả thư mục rồi mở `index.html`. Gói này dừng ở 12 bài bảo vệ, chưa có trang kiểm 1.000 danh mục vốn và trang máy 65. [Phạm vi](tools/portable_course/README.md) |
+| Giải bài mới | [Cài trên Windows](tools/windows/README.md) hoặc dùng Python như dưới đây | Vào phòng lập lại lịch. Thay ngân sách và kiểm số vi phạm. |
+| Kiểm số đã báo cáo | [Sổ 100 cặp](publication/evidence/README.md) · [Căn cứ P13](reports/refill/README.md) | Đọc đúng hạt, đơn vị, đối chứng và giới hạn của từng nghiên cứu. [Đính chính](research/ERRATA.md) |
 
 ## Chạy trên máy
 
@@ -23,7 +30,7 @@ Nếu đã có Python, tạo môi trường ở gốc kho bằng `python -m venv
 ```sh
 python -m pip install -r requirements.lock
 python lab.py doctor
-python studio.py serve --port 0
+python studio.py serve --port 0 --start home
 ```
 
 Bản kiểm thử dùng Python 3.10. Nhấn Ctrl+C để dừng. [Sổ tay](GUIDE.md) có lệnh chạy không cần kích hoạt môi trường, cách dùng từng ứng dụng và các gói ngoại tuyến.
@@ -32,6 +39,7 @@ Bản kiểm thử dùng Python 3.10. Nhấn Ctrl+C để dừng. [Sổ tay](GUI
 
 | Tình huống | Thao tác | Kết quả để kiểm |
 |---|---|---|
+| [Tiếp quỹ ATM](https://gaudenaq.github.io/retail-decision-lab/refill/) | Kỳ 1, máy 65, chọn ngày 12 rồi ngày 13 | Mạng đạt 98,031% nhưng máy 65 chỉ giao 74,026%. [Đối chiếu 32 kỳ phát triển](reports/refill/README.md) |
 | [Dự phòng theo vùng](https://gaudenaq.github.io/retail-decision-lab/reserve/) | Đặt phí giả định cho mỗi đồng thiếu ở đuôi bằng 0,30 | Trên 1.000 danh mục, chênh lệch điểm từ +106,14 còn −0,39 nghìn đồng. [Hai phép kiểm và giới hạn](reports/reserve/README.md) |
 | [Bảo vệ quyết định](https://gaudenaq.github.io/retail-decision-lab/practice/#P10) | Chọn một liên hệ rồi mở xác suất dùng để kiểm | Sai số dự báo nhỏ hơn có thể dẫn tới lợi ích thấp hơn. [12 bài tự kiểm](training/defense/README.md) |
 | [Đổi giả định](https://gaudenaq.github.io/retail-decision-lab/stress/#P03) | Đổi từ Cơ sở sang Cần vốn từ ngày 31 | Lợi thế của lịch tái tục theo ngày từ +2.416,15 thành −816,36 nghìn đồng mỗi danh mục. [Xem ba bài](quality/stress_release/README.md) |
@@ -81,6 +89,7 @@ python -m publication.portal
 | Decision Studio | [Word](reports/studio/Decision_Studio.docx) | [PowerPoint](reports/studio/Decision_Studio.pptx) | [1.200 lượt](evidence/REPORT.md) |
 | Độ bền khi dự báo sai | [Word](reports/adaptive/word/Adaptive_Review.docx) | [PowerPoint](reports/adaptive/slides/Adaptive_Brief.pptx) | [1.500 lượt](adaptive/REPORT.md) |
 | Điều phối lại | [Word](reports/dispatch/word/Dispatch_Review.docx) | [PowerPoint](reports/dispatch/slides/Dispatch_Brief.pptx) | [400 tình huống](dispatch/evidence/REPORT.md) |
+| Đổi lịch tiếp quỹ ATM | [Word](reports/refill/word/Refill_Review.docx) | [PowerPoint](reports/refill/slides/Refill_Brief.pptx) | [23 lịch trên 32 kỳ](reports/refill/README.md) |
 | Dự phòng vốn theo vùng | [Word](reports/reserve/word/Reserve_Review.docx) | [PowerPoint](reports/reserve/slides/Reserve_Brief.pptx) | [1.000 danh mục](reports/reserve/README.md) |
 | Tập bảo vệ quyết định | [Word](reports/practice/word/Defense_Workbook.docx) | [PowerPoint](reports/practice/slides/Defense_Brief.pptx) | [12 đề, 4 phiếu mở, 62 kết quả số](training/defense/README.md) |
 | Khi giả định thay đổi | [Word](reports/stress/word/Stress_Review.docx) | [PowerPoint](reports/stress/slides/Stress_Brief.pptx) | [Gói dịch vụ, tái tục và tiếp quỹ](quality/stress_claims/README.md) |

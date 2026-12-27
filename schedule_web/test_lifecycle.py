@@ -96,6 +96,6 @@ def test_home_and_studio_entries(monkeypatch):
         studio.main(["serve", "--no-browser", "--port", "0", "--start", name])
     studio.main(["serve"])
     assert opened == [(0, False, "home"), (0, False, "scheduling"), (8766, True, "studio")]
-    assert server.Handler.workspaces == ("studio", "adaptive", "desk", "impact", "scheduling", "stress", "practice", "reserve")
+    assert server.Handler.workspaces == ("studio", "adaptive", "desk", "impact", "scheduling", "stress", "practice", "reserve", "refill")
     assert (server.ROOT / "Open_Lab.cmd").read_text(encoding="ascii").count("--start home") == 2
     publish.publish()

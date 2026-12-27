@@ -1,0 +1,800 @@
+{
+  "notice": "Mô phỏng độc lập • dữ liệu giả lập • chưa được VietinBank xác nhận",
+  "phase": "development",
+  "docx_sha256": "04d0b22f25b1f965baa0125649fc64e4da1b50f7cd2e37f46c91ac0614b1c71c",
+  "units": "bó giả định 5 triệu đồng, chi phí nghìn đồng toàn mạng 14 ngày, trung bình 32 kỳ trừ khi ghi khác",
+  "scene_order": [
+    "base",
+    "reversal",
+    "shift"
+  ],
+  "old_pair": [
+    "menu-72-150",
+    "locked-72-150"
+  ],
+  "main_pair": [
+    "p180-w75-c1-s1",
+    "p180-w75-c0-s0"
+  ],
+  "difference": "phương án thứ nhất trừ phương án thứ hai",
+  "hashes": "SHA-256 sau giải nén .gz, tệp văn bản chuẩn hóa CRLF thành LF",
+  "sources": {
+    "quality/contingent_review/README.md": "232b6c52e1cb080a1aa9baf5aea4d73e18c563155f3477be45697f64fcb29515",
+    "quality/contingent_review/case.py": "25a8fff324e3f766a38bdae7868f6c90572ee4563d3547a2202dd0be10d5fd1f",
+    "quality/contingent_review/days.csv": "30137fcd0f52998420b11e5ba648b0d81210b05067f3752e806477757a0f3550",
+    "quality/contingent_review/findings.json": "fb9c24b6ec0a19d3a64021a0b3b3f4f9aeacb00d2833f1bfaea8e90b2bd35199",
+    "quality/early_review/findings.json": "08186573f96b043473cbc6a3f957062947f506b0c921fa841c138890bfed606f",
+    "research/contingent_refill/GRID.md": "d7a7053a85f26362e135d1e1a96124080ddeaabbaca526de40d242c5e31f376a",
+    "research/contingent_refill/METHODS.md": "2550360d176ef8e56e11066d5c4aafc98b44071a95c137d1e957b5c6d82bbb0e",
+    "research/contingent_refill/PILOT.md": "356aed4a5cd352e0344b150dc908199e07f9b91fb9aca4c2d992bec624e0c28f",
+    "research/contingent_refill/README.md": "aa7dbdf2363febcc464a64cf37a49fc8317cb9e483c46bd3058ee940ad886f24",
+    "research/contingent_refill/development.json.gz": "2584480f9fa1ad0a1be03dc0f0e50519f6d7efff8b4cb548db4b572a8d940fe9",
+    "research/contingent_refill/diagnostics.json": "7afa2416e092a4bea96078a9f6d8b781fed2b4d619a3e3b24c4162554364cc01",
+    "research/contingent_refill/limits.py": "4b29f035ce8da3fd037a76344c1540b7253711cf98361e975740aa19398c0509",
+    "research/contingent_refill/observations.csv": "ee5d05c1a4b3250e034c2b7f1e1ee3b188949c7ec38c5437ab4e7280bfeea343",
+    "research/contingent_refill/summary.json": "d8b0baf78cb65351249964ed223b685b76ca9b2d280338f6e6a5ce5834042525",
+    "research/early_service/README.md": "bffbcf569af49a0a7ae17edb7bcdd8c858e7a3da708c0adf8379485111cd7b4f",
+    "research/early_service/oracle.py": "577004299d8f48a467be1ad48437dc392bb9f10ebab0c0708e8962279105625e",
+    "research/early_service/summary.json": "c0b59025019cb271eb55a0ba179b862c087fe1703a88ab7ba71b789a7fcba8ca"
+  },
+  "pages": [
+    {
+      "page": 1,
+      "heading": "Tiếp quỹ ATM khi cầu đổi chiều",
+      "sources": [
+        "quality/contingent_review/case.py",
+        "research/contingent_refill/PILOT.md",
+        "quality/contingent_review/findings.json"
+      ],
+      "locator": "network.fill_rate, fill, panel_totals.*.prior_passed, passed, gained, cost_delta_k / 32. Ngưỡng ≥ 29 trên mỗi hướng.",
+      "tables": [
+        [
+          [
+            "Hướng cầu",
+            "Bỏ cả hai",
+            "Lịch chính",
+            "Thêm kỳ đạt",
+            "Chi thêm"
+          ],
+          [
+            "Gốc",
+            "20/32",
+            "26/32",
+            "+6",
+            "+119,59"
+          ],
+          [
+            "Bật tăng",
+            "20/32",
+            "23/32",
+            "+3",
+            "+2.647,00"
+          ],
+          [
+            "Giảm kéo dài",
+            "32/32",
+            "32/32",
+            "0",
+            "+1.680,75"
+          ]
+        ]
+      ]
+    },
+    {
+      "page": 2,
+      "heading": "Máy 65 cạn tiền trong hai ngày cuối",
+      "sources": [
+        "quality/contingent_review/case.py",
+        "research/contingent_refill/development.json.gz"
+      ],
+      "locator": "position=1, reversal, history[0:14]. Cộng loaded, requested, served và lost. Tồn đầu và cuối lấy theo biên từng đoạn. fill = served/requested.",
+      "tables": [
+        [
+          [
+            "Ngày",
+            "Tồn đầu",
+            "Nạp",
+            "Yêu cầu",
+            "Giao",
+            "Thiếu",
+            "Tồn cuối"
+          ],
+          [
+            "0–8",
+            "28",
+            "0",
+            "24",
+            "24",
+            "0",
+            "4"
+          ],
+          [
+            "9",
+            "4",
+            "29",
+            "4",
+            "4",
+            "0",
+            "29"
+          ],
+          [
+            "10–11",
+            "29",
+            "0",
+            "27",
+            "27",
+            "0",
+            "2"
+          ],
+          [
+            "12",
+            "2",
+            "0",
+            "15",
+            "2",
+            "13",
+            "0"
+          ],
+          [
+            "13",
+            "0",
+            "0",
+            "7",
+            "0",
+            "7",
+            "0"
+          ]
+        ]
+      ],
+      "chart": {
+        "title": "Máy 65, số bó theo ngày trong tuần thứ hai, kỳ 1 khi cầu bật tăng",
+        "categories": [
+          "7",
+          "8",
+          "9",
+          "10",
+          "11",
+          "12",
+          "13"
+        ],
+        "series": {
+          "Yêu cầu": [
+            5,
+            8,
+            4,
+            14,
+            13,
+            15,
+            7
+          ],
+          "Đã giao": [
+            5,
+            8,
+            4,
+            14,
+            13,
+            2,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "page": 3,
+      "heading": "Đến ngày nào mới được đổi lịch?",
+      "sources": [
+        "quality/contingent_review/case.py",
+        "research/contingent_refill/METHODS.md",
+        "research/contingent_refill/development.json.gz"
+      ],
+      "locator": "position=1, reversal và shift. Dùng trace theo panels[method][scene].trace. Cộng daily.visits theo [0,4), [4,7), [7,10), [10,14). Tín hiệu cuối từ signals[-1].",
+      "tables": [
+        [
+          [
+            "Đầu ngày",
+            "Thông tin được dùng thêm",
+            "Chốt ngày",
+            "Chuyến còn",
+            "Đã đặt"
+          ],
+          [
+            "0",
+            "Lịch sử 42 ngày, tồn và sức chứa",
+            "0–3",
+            "604",
+            "147"
+          ],
+          [
+            "4",
+            "Khả dụng và số giao ngày 0–3",
+            "4–6",
+            "457",
+            "3"
+          ],
+          [
+            "7",
+            "Thêm ngày 4–6",
+            "7–9",
+            "454",
+            "170"
+          ],
+          [
+            "10",
+            "Thêm ngày 7–9",
+            "10–13",
+            "284",
+            "284"
+          ]
+        ]
+      ]
+    },
+    {
+      "page": 4,
+      "heading": "Vì sao phải thử lại cách lập lịch?",
+      "sources": [
+        "research/early_service/README.md",
+        "research/early_service/summary.json",
+        "quality/early_review/findings.json",
+        "research/contingent_refill/GRID.md",
+        "research/contingent_refill/summary.json"
+      ],
+      "locator": "across_periods.*.achieved, no_load, cost_mean_k, cost_with_terminal_mean_k. Bảng dùng cặp cũ. Đồ thị dùng cặp mới, trường attained.",
+      "tables": [
+        [
+          [
+            "Hướng cầu",
+            "Khóa đầu kỳ",
+            "Chọn lại",
+            "Hiệu phí chính",
+            "Kể cả hụt sàn"
+          ],
+          [
+            "Gốc",
+            "9/32",
+            "19/32",
+            "+251,56",
+            "+527,19"
+          ],
+          [
+            "Bật tăng",
+            "7/32",
+            "4/32",
+            "−117,06",
+            "+176,56"
+          ],
+          [
+            "Giảm kéo dài",
+            "32/32",
+            "32/32",
+            "+34,53",
+            "+33,03"
+          ]
+        ]
+      ],
+      "chart": {
+        "title": "Số kỳ đạt ít nhất 98% lượng yêu cầu trên toàn mạng trong 32 kỳ phát triển",
+        "categories": [
+          "Gốc",
+          "Bật tăng",
+          "Giảm kéo dài"
+        ],
+        "series": {
+          "Bỏ cả hai": [
+            20,
+            20,
+            32
+          ],
+          "Lịch chính": [
+            26,
+            23,
+            32
+          ]
+        }
+      }
+    },
+    {
+      "page": 5,
+      "heading": "Giá trị của một bó tiền để lại qua đêm",
+      "sources": [
+        "research/contingent_refill/METHODS.md"
+      ],
+      "locator": "Ví dụ minh họa. Với một bó mỗi ngày và một suất ghé, chi phí bằng 25 × số chuyến + tồn cộng dồn + giá × số bó thiếu. Dùng 72 khi tìm, 12 khi chấm.",
+      "tables": [
+        [
+          [
+            "Quyết định hôm nay",
+            "Giá tìm hôm nay",
+            "Giá tìm hai ngày",
+            "Phí chấm hai ngày"
+          ],
+          [
+            "Không ghé cả hai ngày",
+            "72",
+            "144",
+            "24"
+          ],
+          [
+            "Nạp một bó hôm nay",
+            "25",
+            "97",
+            "37"
+          ],
+          [
+            "Nạp hai bó hôm nay",
+            "26",
+            "26",
+            "26"
+          ]
+        ]
+      ]
+    },
+    {
+      "page": 6,
+      "heading": "Thay đổi nào giúp thêm kỳ đạt?",
+      "sources": [
+        "research/contingent_refill/summary.json",
+        "research/contingent_refill/observations.csv",
+        "research/contingent_refill/GRID.md"
+      ],
+      "locator": "all32.scenes.*.scores, attained, metrics.[trips4,shortage_bundles,operating_k], stock_after_day3. Hiệu bảng sau lấy c1-s1 trừ c1-s0.",
+      "tables": [
+        [
+          [
+            "Thay đổi được bật",
+            "Đạt ở mức gốc",
+            "Đạt khi bật tăng",
+            "Bó thiếu",
+            "Phí khi bật tăng",
+            "Phí khi vẫn thấp"
+          ],
+          [
+            "Không bật",
+            "20",
+            "20",
+            "222,97",
+            "52.871,78",
+            "52.427,44"
+          ],
+          [
+            "Chỉ ghép hướng",
+            "20",
+            "19",
+            "222,91",
+            "52.740,72",
+            "51.894,72"
+          ],
+          [
+            "Chỉ định giá tồn",
+            "26",
+            "23",
+            "209,34",
+            "55.605,41",
+            "54.499,63"
+          ],
+          [
+            "Bật cả hai",
+            "26",
+            "23",
+            "209,81",
+            "55.518,78",
+            "54.108,19"
+          ]
+        ],
+        [
+          [
+            "Hướng sau tuần thấp",
+            "Hiệu chi phí chính",
+            "Hiệu bó thiếu"
+          ],
+          [
+            "Bật tăng",
+            "−86,625",
+            "+0,469"
+          ],
+          [
+            "Giảm kéo dài",
+            "−391,438",
+            "+0,125"
+          ]
+        ]
+      ]
+    },
+    {
+      "page": 7,
+      "heading": "Đạt thêm ba kỳ bật tăng phải chi bao nhiêu?",
+      "sources": [
+        "research/contingent_refill/PILOT.md",
+        "research/contingent_refill/summary.json",
+        "research/contingent_refill/observations.csv",
+        "quality/contingent_review/findings.json"
+      ],
+      "locator": "Hiệu metrics giữa hai lịch mới. Giá hòa vốn = (Δoperating_k − Δshortage_cost_k) / (−Δshortage_bundles). Chi mỗi kỳ cứu được = cost_delta_k / gained nếu gained > 0.",
+      "tables": [
+        [
+          [
+            "Hiệu bình quân mỗi kỳ",
+            "Gốc",
+            "Bật tăng",
+            "Giảm kéo dài"
+          ],
+          [
+            "Phí chuyến",
+            "0,000",
+            "0,000",
+            "−221,875"
+          ],
+          [
+            "Phí giữ tồn",
+            "+824,969",
+            "+2.804,875",
+            "+1.927,375"
+          ],
+          [
+            "Phạt thiếu cầu",
+            "−705,375",
+            "−157,875",
+            "−24,750"
+          ],
+          [
+            "Phí sửa lịch",
+            "0,000",
+            "0,000",
+            "0,000"
+          ],
+          [
+            "Chi phí chính",
+            "+119,594",
+            "+2.647,000",
+            "+1.680,750"
+          ],
+          [
+            "Phạt hụt sàn cuối kỳ",
+            "−34,875",
+            "−94,875",
+            "+10,125"
+          ],
+          [
+            "Chi phí gồm hụt sàn",
+            "+84,719",
+            "+2.552,125",
+            "+1.690,875"
+          ]
+        ],
+        [
+          [
+            "Hướng cầu",
+            "Bó thiếu tránh được",
+            "Giá hòa vốn mỗi bó",
+            "Chi thêm mỗi kỳ cứu được"
+          ],
+          [
+            "Gốc",
+            "58,7813",
+            "14,03",
+            "637,83"
+          ],
+          [
+            "Bật tăng",
+            "13,1563",
+            "213,20",
+            "28.234,67"
+          ],
+          [
+            "Giảm kéo dài",
+            "2,0625",
+            "826,91",
+            "Không thêm kỳ đạt"
+          ]
+        ]
+      ]
+    },
+    {
+      "page": 8,
+      "heading": "Chi phí phát sinh vào những ngày nào?",
+      "sources": [
+        "quality/contingent_review/days.csv",
+        "quality/contingent_review/findings.json",
+        "quality/contingent_review/case.py"
+      ],
+      "locator": "reversal. Cộng visits, closing, lost, operating_k theo ngày trên 32 kỳ. Ngày 3 tính 25 × visits + closing + 12 × lost. Đối soát riêng network của kỳ 1.",
+      "tables": [
+        [
+          [
+            "Ngày",
+            "Chuyến",
+            "Tồn, bó-ngày",
+            "Bó thiếu",
+            "Phí chính"
+          ],
+          [
+            "0–3",
+            "+836",
+            "+35.417",
+            "−3",
+            "+56.281"
+          ],
+          [
+            "4–6",
+            "−224",
+            "+63.545",
+            "−80",
+            "+56.985"
+          ],
+          [
+            "7–9",
+            "−901",
+            "−11.338",
+            "−108",
+            "−35.159"
+          ],
+          [
+            "10–13",
+            "+289",
+            "+2.132",
+            "−230",
+            "+6.597"
+          ],
+          [
+            "Cả kỳ",
+            "0",
+            "+89.756",
+            "−421",
+            "+84.704"
+          ]
+        ]
+      ]
+    },
+    {
+      "page": 9,
+      "heading": "Có lịch nào khác đáng chọn hơn?",
+      "sources": [
+        "research/contingent_refill/summary.json",
+        "quality/contingent_review/findings.json",
+        "research/contingent_refill/PILOT.md"
+      ],
+      "locator": "all32.scenes.*.scores, attained và metrics.operating_k, below90. all32.ordering, service và charge_k. panel_totals, pass_with_weak_machines và pass_with_repeated_shortages chia passed.",
+      "tables": [
+        [
+          [
+            "Lịch",
+            "Gốc",
+            "Bật tăng",
+            "Giảm kéo dài"
+          ],
+          [
+            "Premium cũ",
+            "0 / 46.117",
+            "0 / 59.937",
+            "32 / 39.514"
+          ],
+          [
+            "Lập chung 14 ngày",
+            "29 / 50.297",
+            "12 / 55.790",
+            "32 / 54.600"
+          ],
+          [
+            "Bỏ cả hai",
+            "20 / 51.474",
+            "20 / 52.872",
+            "32 / 52.427"
+          ],
+          [
+            "Lịch chính",
+            "26 / 51.594",
+            "23 / 55.519",
+            "32 / 54.108"
+          ],
+          [
+            "Đứng đầu lưới",
+            "26 / 52.343",
+            "23 / 56.070",
+            "32 / 54.447"
+          ]
+        ],
+        [
+          [
+            "Hướng cầu",
+            "Máy dưới 90%",
+            "Kỳ đạt có máy dưới 90%",
+            "Thiếu từ 3 ngày"
+          ],
+          [
+            "Gốc",
+            "4,28",
+            "24/26",
+            "17/26"
+          ],
+          [
+            "Bật tăng",
+            "6,84",
+            "23/23",
+            "18/23"
+          ],
+          [
+            "Giảm kéo dài",
+            "0,66",
+            "13/32",
+            "0/32"
+          ]
+        ]
+      ]
+    },
+    {
+      "page": 10,
+      "heading": "Nếu biết trước nhu cầu từ ngày 10 thì sao?",
+      "sources": [
+        "research/contingent_refill/diagnostics.json",
+        "research/contingent_refill/limits.py",
+        "research/early_service/oracle.py",
+        "research/contingent_refill/observations.csv"
+      ],
+      "locator": "counts.*.remaining_possible. records[position−1].observations.reversal, required_loss_at_most, minimum_lost, spent, least_total_visits. 8 = 31 − 23, 9 = 32 − 23.",
+      "tables": [
+        [
+          [
+            "Hướng cầu",
+            "Ngày 0",
+            "Ngày 4",
+            "Ngày 7",
+            "Ngày 10",
+            "Đã đạt"
+          ],
+          [
+            "Gốc",
+            "32",
+            "30",
+            "27",
+            "27",
+            "26"
+          ],
+          [
+            "Bật tăng",
+            "32",
+            "31",
+            "31",
+            "31",
+            "23"
+          ],
+          [
+            "Giảm kéo dài",
+            "32",
+            "32",
+            "32",
+            "32",
+            "32"
+          ]
+        ],
+        [
+          [
+            "Kỳ bật tăng",
+            "Cho phép thiếu",
+            "Ít nhất sau 4 ngày",
+            "Ít nhất sau 10 ngày",
+            "Thực hiện"
+          ],
+          [
+            "23",
+            "268",
+            "327",
+            "486",
+            "684"
+          ],
+          [
+            "5",
+            "234",
+            "41",
+            "106",
+            "348"
+          ]
+        ]
+      ]
+    },
+    {
+      "page": 11,
+      "heading": "Kiểm chéo 3.456 đoạn xác minh được điều gì?",
+      "sources": [
+        "quality/contingent_review/README.md",
+        "quality/contingent_review/findings.json",
+        "research/contingent_refill/summary.json",
+        "research/contingent_refill/GRID.md"
+      ],
+      "locator": "32 × 3 × 23 lượt. Bốn mốc mỗi lượt. Chỉ 9 lịch mới tái giải, tổng 3.456 đoạn. Số bài khác nhau từ biên bản --solve. first4 và rest28 không độc lập.",
+      "tables": [
+        [
+          [
+            "Phạm vi",
+            "Số lượng",
+            "Đã kiểm"
+          ],
+          [
+            "Lượt chấm toàn kỳ",
+            "2.208",
+            "32 kỳ × 3 hướng × 23 lịch, gồm 14 lịch cũ được chấm lại."
+          ],
+          [
+            "Ngày trên từng máy",
+            "5.564.160",
+            "Tồn đầu + nạp = giao + tồn cuối. Kiểm cả chuyến trống."
+          ],
+          [
+            "Mốc quyết định",
+            "8.832",
+            "Đối chiếu dấu chốt và thông tin có trước từng mốc."
+          ],
+          [
+            "Đoạn giải lại",
+            "3.456",
+            "32 kỳ × 3 hướng × 9 lịch mới × 4 đoạn. So máy, ngày, đích và hạn mức."
+          ]
+        ],
+        [
+          [
+            "Hướng cầu",
+            "Bỏ cả hai",
+            "Lịch chính",
+            "Chênh số kỳ"
+          ],
+          [
+            "Gốc",
+            "16/28",
+            "22/28",
+            "+6"
+          ],
+          [
+            "Bật tăng",
+            "16/28",
+            "19/28",
+            "+3"
+          ],
+          [
+            "Giảm kéo dài",
+            "28/28",
+            "28/28",
+            "0"
+          ]
+        ]
+      ]
+    },
+    {
+      "page": 12,
+      "heading": "Cần đo gì trước khi thử rộng hơn?",
+      "sources": [
+        "research/contingent_refill/PILOT.md",
+        "research/contingent_refill/METHODS.md",
+        "research/contingent_refill/README.md",
+        "quality/contingent_review/case.py",
+        "research/contingent_refill/diagnostics.json"
+      ],
+      "locator": "Đề xuất đo tiếp, chưa thử trên dữ liệu khác. Ví dụ đối chiếu lại trang 2 và 10.",
+      "tables": [
+        [
+          [
+            "Câu hỏi vận hành",
+            "Thiết kế đề nghị cho lần thử tiếp theo"
+          ],
+          [
+            "Máy nào thiếu lặp lại?",
+            "Chốt cách tính tỷ lệ theo máy có cầu. Báo thêm số ngày thiếu và nhóm 10% máy phục vụ thấp nhất. Đặt ngưỡng dừng cục bộ trước khi đo."
+          ],
+          [
+            "Tín hiệu có đến quá muộn?",
+            "Thử ngày đổi cầu khác ngày 7, mức tăng khác 160% và các nhóm máy đổi khác lúc. So với dự báo đơn giản dùng cùng quan sát."
+          ],
+          [
+            "Nếu không còn tiền, biết cầu bằng cách nào?",
+            "Phân biệt yêu cầu thất bại do hết tiền với lỗi kỹ thuật. Xác minh độ phủ của nhật ký tổng hợp được phép dùng, kể cả lúc máy ngừng phục vụ."
+          ],
+          [
+            "Lịch có đi được không?",
+            "Bổ sung thời gian tuyến, ca làm, cơ cấu mệnh giá, sức chở và kiểm soát an toàn. Định phí theo nguồn đã kiểm trước khi chấm."
+          ],
+          [
+            "Khi nào được cân nhắc tiếp?",
+            "Khóa lịch, đối chứng, thước đo và quy tắc dừng trước khi mở mẫu mới độc lập. Đánh giá đồng thời dịch vụ, chi phí và độ bất định."
+          ]
+        ]
+      ]
+    }
+  ]
+}
