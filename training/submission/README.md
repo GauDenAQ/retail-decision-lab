@@ -8,13 +8,24 @@ Bài tập hai kênh chỉ xét công suất gọi và nhắn. Người học t�
 
 ## Tạo đúng bản
 
+Windows PowerShell 5.1 có thể đọc sai dấu tiếng Việt khi chuyển kết quả Python qua `ConvertFrom-Json`. Hai khối tạo bài và chấm bài dùng UTF-8 trong lúc nhận JSON rồi khôi phục bảng mã ban đầu, kể cả khi có lỗi. Chạy trọn khối. Mã bài và dấu biên nhận vẫn do bộ chấm gốc tạo.
+
 Chạy PowerShell từ gốc kho đã cài. Với bộ cài nhúng Windows, dùng `$py = ".\.local\win313\python.exe"`. Trên hệ điều hành khác, dùng Python của môi trường dự án thay `& $py`, truyền đường dẫn và mã bài dạng chuỗi.
 
 ```powershell
 $py = ".\.venv\Scripts\python.exe"
 $work = "Bài tự làm/P01"
-$job = & $py -B -X utf8 -m training.submission new $work | ConvertFrom-Json
-if ($LASTEXITCODE -ne 0) { throw "Chưa tạo được bài mới" }
+$prior = [Console]::OutputEncoding
+try {
+    [Console]::OutputEncoding = [Text.UTF8Encoding]::new($false)
+    $job = & $py -B -X utf8 -m training.submission new $work | ConvertFrom-Json -ErrorAction Stop
+    if ($LASTEXITCODE -ne 0) { throw "Chưa tạo được bài mới" }
+    if (!(Test-Path -LiteralPath $job.edit) -or !(Test-Path -LiteralPath $job.tests)) {
+        throw "Không tìm thấy hai tệp của bài vừa tạo"
+    }
+} finally {
+    [Console]::OutputEncoding = $prior
+}
 $job | Format-List
 ```
 
@@ -39,9 +50,18 @@ Hãy tự thay số và bối cảnh. Bộ kiểm loại ca trùng, kể cả kh
 
 ```powershell
 $proof = "Hồ sơ nộp/P01 lần 1"
-$r = & $py -B -X utf8 -m training.submission grade $work --id $job.id --own-code --out $proof | ConvertFrom-Json
-$code = $LASTEXITCODE
-if ($code -notin 0,1) { throw "Chưa tạo được biên nhận" }
+$prior = [Console]::OutputEncoding
+try {
+    [Console]::OutputEncoding = [Text.UTF8Encoding]::new($false)
+    $r = & $py -B -X utf8 -m training.submission grade $work --id $job.id --own-code --out $proof | ConvertFrom-Json -ErrorAction Stop
+    $code = $LASTEXITCODE
+    if ($code -notin 0,1) { throw "Chưa tạo được biên nhận" }
+    if ($r.graded -ne $job.edit -or !(Test-Path -LiteralPath $r.packet -PathType Container)) {
+        throw "Kiểm lại bài đã chấm và thư mục biên nhận"
+    }
+} finally {
+    [Console]::OutputEncoding = $prior
+}
 $r | Format-List
 & $py -B -X utf8 -m training.submission check $proof --id $job.id --seal $r.seal --source $work
 ```
@@ -109,10 +129,12 @@ Bản sao thêm đúng một lần lựa chọn đầu tiên vào `solve.json`, 
 
 ## Đối chứng dành cho người dạy
 
+[Bộ kiểm đường dẫn](test_powershell.py) xác nhận hai hướng dẫn dùng cùng khối lệnh và Python xuất đúng JSON tiếng Việt. Trên Windows, bộ kiểm chạy thêm trong PowerShell 5.1 với bốn bảng mã 437, 850, 1252 và 65001. Nó tự tạo bài sai, kiểm lại mã bài, thư mục, dấu của lần chưa đạt và việc khôi phục bảng mã ban đầu.
+
 Chạy sau khi học viên đã nộp. Đây là kiểm thử công cụ và hai bài giả lập, tách biệt với biên nhận của học viên.
 
 ```powershell
-& $py -B -X utf8 -m pytest -q -p no:cacheprovider tests/test_submission.py tests/test_training.py tests/independent/test_p01.py
+& $py -B -X utf8 -m pytest -q -p no:cacheprovider training/submission/test_powershell.py tests/test_submission.py tests/test_training.py tests/independent/test_p01.py
 ```
 
 Trong [ca hai thư mục cùng tên](../../tests/test_submission.py), chương trình tự viết dùng quy hoạch động tiến qua từng khách đạt 30/30 và 5/5 ca thêm. Quy tắc gọi trước chỉ đạt 15/30 nhưng vẫn qua bốn ca tự viết đầu tiên. Ca thứ năm buộc nó chỉ đạt 13 thay vì 21. Bài học cần rút ra là một bộ thử tự chọn có thể bỏ sót đúng kiểu sai mà ta đang tìm. Cùng bộ thử kiểm lại dấu sau sửa, trộn mã bài, tệp thừa, tráo biên nhận và chạy `lab.py audit` trên bản sao lỗi.

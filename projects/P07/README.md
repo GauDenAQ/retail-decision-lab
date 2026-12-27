@@ -2,6 +2,8 @@
 
 Mô phỏng độc lập • dữ liệu giả lập • chưa được VietinBank xác nhận
 
+**[Tự phản biện · Gói thêm phút nào cho lãi cao nhất?](../../training/defense/questions.md#p07)**
+
 Chạy `.\.venv\Scripts\python.exe lab.py run P07 --profile small --seed 42` tại thư mục gốc.
 
 **[Bài tự chấm · Phân công dưới ràng buộc](../../training/labs/p07/README.md)**

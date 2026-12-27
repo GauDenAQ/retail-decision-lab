@@ -7,6 +7,8 @@
 
 Mô phỏng độc lập • dữ liệu giả lập • chưa được VietinBank xác nhận
 
+**[Tự phản biện · Chi bình quân có đủ để quyết định mở thử?](../../training/defense/questions.md#p12)**
+
 ## Kiến thức cần biết
 
 Nhóm thử sản phẩm quyết định trước khi có kết quả về số cặp thử–đối chứng, thời lượng và số lượt xem tại mỗi phân khúc. Mỗi khách chỉ tham gia một lần. Có thể giữ chính sách ban đầu mà không thử. Ngân sách cam kết tổng của cả ba phân khúc phải đủ cả khi không dừng sớm. Mỗi phân khúc có thể thử một lần hoặc dùng hai đợt độc lập với điều kiện dừng đã chốt. Mục tiêu là lãi tăng thêm kỳ vọng trong 90 ngày, nghìn đồng, sau chi phí thử và thời gian chờ. So chia đều, phân bổ theo độ lệch chuẩn và chính sách dừng sớm.

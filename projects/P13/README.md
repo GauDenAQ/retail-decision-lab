@@ -2,6 +2,8 @@
 
 Mô phỏng độc lập • dữ liệu giả lập • chưa được VietinBank xác nhận
 
+**[Tự phản biện · Dự báo cầu bằng 0 vẫn cần một chuyến?](../../training/defense/questions.md#p13)**
+
 ~~~powershell
 python extended.py run P13 --profile small --seed 42
 python -m pytest projects/P13 -q

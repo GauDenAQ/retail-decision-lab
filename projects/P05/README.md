@@ -2,6 +2,8 @@
 
 Mô phỏng độc lập • dữ liệu giả lập • chưa được VietinBank xác nhận
 
+**[Tự phản biện · Khi tới lượt, còn bao nhiêu người cần hỗ trợ?](../../training/defense/questions.md#p05)**
+
 Chạy `.\.venv\Scripts\python.exe lab.py run P05 --profile small --seed 42`.
 
 ## Kiến thức cần biết

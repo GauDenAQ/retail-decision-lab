@@ -8,6 +8,8 @@ python -m pytest projects/P16 -q
 
 Mô phỏng độc lập • dữ liệu giả lập • chưa được VietinBank xác nhận
 
+**[Tự phản biện · Nên dời dự án lãi cao hay thấp?](../../training/defense/questions.md#p16)**
+
 ## Kiến thức cần biết
 
 Đầu năm, hội đồng danh mục giả định chọn các sáng kiến có thể hoàn thành trong bốn quý. Có thể không đầu tư. Không được vượt ngân sách, ngày công phát triển, ngày công phân tích của từng quý hoặc khởi động khi dự án tiền nhiệm chưa hoàn tất. Đo tổng lợi ích trong sáu quý trừ toàn bộ chi phí triển khai, triệu đồng. So với thứ tự theo tỷ suất lợi ích ròng trên chi phí (ROI) và thứ tự theo lợi ích ròng. Cả ba cách dùng cùng thông tin.

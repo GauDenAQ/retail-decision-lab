@@ -2,6 +2,8 @@
 
 Mô phỏng độc lập • dữ liệu giả lập • chưa được VietinBank xác nhận
 
+**[Tự phản biện · Bảng tổng chi có đủ để ký quỹ hoàn tiền?](../../training/defense/questions.md#p06)**
+
 Chạy `.\.venv\Scripts\python.exe lab.py run P06 --profile small --seed 42`.
 
 ## Kiến thức cần biết
