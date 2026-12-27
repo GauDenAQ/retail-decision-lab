@@ -58,12 +58,14 @@ jobs:
           from numpy._core._multiarray_umath import __cpu_features__ as flags
           if not all(flags.get(f) for f in ("AVX2", "FMA3")):
               sys.exit("This runner does not support the Haswell reference kernel")
-          env = dict(os.environ, OPENBLAS_CORETYPE="Haswell")
+          import json
+          prior = {k: os.environ.get(k) for k in ("OPENBLAS_CORETYPE","NPY_DISABLE_CPU_FEATURES")}
+          env = dict(os.environ, OPENBLAS_CORETYPE="Haswell", RDL_KERNEL_SCOPE=json.dumps(prior))
           from numpy._core._multiarray_umath import __cpu_dispatch__ as dispatch
           extra = [k for k in dispatch if k.startswith("AVX512") and flags.get(k)]
           if extra:
               env["NPY_DISABLE_CPU_FEATURES"] = ",".join(extra)
-          print("Overriding OpenBLAS to Haswell, limiting NumPy SIMD to AVX2:", extra, flush=True)
+          print("P01 only: selecting Haswell and limiting NumPy SIMD to AVX2:", extra, flush=True)
           suite = "${{ matrix.suite }}"
           if sys.platform == "linux":
               subprocess.run([sys.executable, "-m", "quality.scale_portability.linux", suite],
