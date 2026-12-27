@@ -1,0 +1,28 @@
+{
+  "disclaimer": "Mô phỏng độc lập • dữ liệu giả lập • chưa được VietinBank xác nhận",
+  "scope": "withdrawn coordination round 1, pair 87, shift only",
+  "unit": "nghìn đồng / 30 ngày",
+  "snapshot_sha256": "14f10de7c62049a9401bbdfa234098a2031254f2cdd12f0108f13bade0e8534f",
+  "old_audit": [
+    "invalid termination"
+  ],
+  "old_bound": 1492.0211829787934,
+  "old_mip_gap": 7.013213689788245e-07,
+  "new_audit": [],
+  "new_bound": 1492.021182277472,
+  "new_mip_gap": 0.0,
+  "dual_gap": 0.03426400185117018,
+  "decision_and_methods_unchanged": true,
+  "old_bound_restored_rejected": true,
+  "exact_check": {
+    "customers": 656,
+    "fixed": 593,
+    "free": 63,
+    "transitions": 797853,
+    "peak_states": 92597,
+    "bound_relaxed_budget": 1492.0554462853893,
+    "evaluated_forecast": 1492.021182277472,
+    "exact_difference": "0",
+    "matches": true
+  }
+}
