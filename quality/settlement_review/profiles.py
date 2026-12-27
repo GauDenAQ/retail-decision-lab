@@ -15,10 +15,18 @@ HERE = Path(__file__).resolve().parent
 HIDDEN = "84920295d2b46d6d56dc808983d50afe984e20b959df4545a7336dfe276e1d0e"
 LINUX_HIDDEN = "e81145b102d342abdc89258dc6d3f4522bcb24965eab617f33046986ffb401bc"
 DRAW = "86f2272b833b0409f2155cd1602939e4fdebde7df49f0ea2bdd042fd56c4003b"
+LINUX_AVX2 = "f32d098638e369d90d04dc8ad4479289fca66a62a2d639e1f96d7421dbd2dbfa"
+AVX2_SHA = "e477392f902b96082721235d70a3de1f111d2197c979cc2a8357aa4d4ff9f040"
 WINDOWS_DATA = {"default": {75: 1}}
 # Measured on two Linux interpreters in run 52109340300, relative to 90-digit exp.
 LINUX_DATA = {"demand": {0:-1,44:-1,54:-1,58:-1,59:-1,75:-1},
               "sensitivity": {65:-1,67:-1}, "default": {25:-1,38:-1,51:-1}}
+
+
+def avx2():
+    fixture = decode(public_file(HERE/"linux_avx2.json", AVX2_SHA), "AVX2 measurements")
+    same(fixture["disclaimer"], DISCLAIMER, "AVX2 notice")
+    return fixture
 
 
 def matrix():
@@ -66,7 +74,10 @@ def compare_truth(original, fresh, claimed):
     same(digest(candidate),claimed,"numeric truth mismatch")
     same(digest(original),HIDDEN,"archived truth")
     same(digest(candidate["u"]),DRAW,"reimbursements")
-    need(claimed in (HIDDEN,LINUX_HIDDEN),"unregistered settlement stream")
+    need(claimed in (HIDDEN,LINUX_HIDDEN,LINUX_AVX2),"unregistered settlement stream")
+    if claimed == LINUX_AVX2:
+        # The two 3.10/3.13 runs had zero offsets vs 90-digit exp rounded to double.
+        same(dump(numerical_reference()),dump(candidate),"AVX2 settlement stream")
     if claimed == LINUX_HIDDEN:
         known = with_offsets(numerical_reference(),LINUX_DATA,LINUX_HIDDEN)
         same(dump(known),dump(candidate),"unmeasured changes")
