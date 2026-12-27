@@ -7,6 +7,8 @@
 
 Mô phỏng độc lập • dữ liệu giả lập • chưa được VietinBank xác nhận
 
+**[Bài tự chấm · Đánh giá chính sách theo lô](../../training/impact/README.md)**
+
 ## Kiến thức cần biết
 
 Nhóm giữ chân chốt danh sách sau ngày cuối kỳ. Mỗi khách có thể không được liên hệ, nhận hướng dẫn giao dịch số ngày 1 hoặc được hẹn hỗ trợ ngày 7. Chỉ khách đồng ý, đã giảm hoạt động ít nhất mức cấu hình, hoạt động hiện tại không quá 0,65 và ít hơn hai lần tiếp cận gần đây mới được xét. Mỗi can thiệp trọn gói tốn cùng một mức phí giả lập. Tối đa hóa lãi tăng thêm sau 90 ngày, đơn vị nghìn đồng. Thành công bền vững nghĩa là còn hoạt động ở cả ngày 60 và 90, được mô hình hóa bằng một nhãn nhị phân chung.

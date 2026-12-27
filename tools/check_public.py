@@ -47,7 +47,7 @@ def links():
         ROOT / f for f in ["README.md", "GUIDE.md", "FINAL.md", "NOTICE.md", "RESEARCH.md", "CONTRACT.md"]
     ]
     for directory in ["commercial", "projects", "training", "reports", "research", "docs", "runs",
-                      "studies", "quality", "evidence", "pilots", "adaptive", "repair", "dispatch", "desk", "impact", "publication", "tools/offline", "tools/windows"]:
+                      "studies", "quality", "evidence", "pilots", "adaptive", "repair", "dispatch", "desk", "impact", "publication", "tools/offline", "tools/portable_catalog", "tools/windows"]:
         sources += [
             p
             for p in (ROOT / directory).rglob("*.md")

@@ -20,11 +20,11 @@ Trên 100 danh mục mới, ưu tiên nguy cơ cao làm mất trung bình 1,23 t
 
 [Tải báo cáo Word](reports/impact/word/Impact_Review.docx) · [Tải slide](reports/impact/slides/Impact_Brief.pptx) · [Từ số liệu tới mã và lệnh kiểm](reports/impact/README.md)
 
-Chạy `python -m impact.web` để huấn luyện lại và thử đủ 32 danh mục phát triển trên máy. Bản web công khai và gói [ngoại tuyến](tools/portable_impact.py) có ba danh mục với dự báo tính sẵn. [Cách thử trong 5 phút](impact/README.md) · [Mã giao diện](docs/impact) · [Kiểm tra trên hai phiên bản Python](quality/impact/REPLAY.md).
+Chạy `python -m impact.web` để huấn luyện lại và thử đủ 32 danh mục phát triển trên máy. Bản web công khai và gói [ngoại tuyến](tools/portable_catalog/README.md) có ba danh mục với dự báo tính sẵn. [Cách thử trong 5 phút](impact/README.md) · [Mã giao diện](docs/impact) · [Kiểm tra trên hai phiên bản Python](quality/impact/REPLAY.md).
 
 ## Mở và chạy
 
-- **Xem ngay** trên web hoặc tải `Lab-offline-v2.3.zip` trong [bản phát hành](https://github.com/GauDenAQ/retail-decision-lab/releases). Giải nén rồi mở `index.html`. Bạn có thể chọn và đối chiếu sáu lịch trên 12 tình huống. Các thí nghiệm lớn dùng số liệu đã lưu.
+- **Xem ngay** trên web hoặc tải [Lab-offline-v2.4.1.zip](https://github.com/GauDenAQ/retail-decision-lab/releases/download/v2.4.1/Lab-offline-v2.4.1.zip). Giải nén rồi mở `index.html`. Bạn có thể chọn và đối chiếu sáu lịch trên 12 tình huống. Các thí nghiệm lớn dùng số liệu đã lưu.
 - **Tự giải lại trên Windows x64** bằng bản mã nguồn. Giải nén vào thư mục có quyền ghi. Khi chưa có môi trường Python, chạy [Setup_Lab.cmd](Setup_Lab.cmd) một lần với kết nối mạng. Sau đó mở [Open_Lab.cmd](Open_Lab.cmd). Xem [thành phần được tải và giới hạn](tools/windows/README.md).
 - **Học và bảo vệ kết quả** với [Word 10 trang](reports/studio/Decision_Studio.docx), [15 slide có ghi chú](reports/studio/Decision_Studio.pptx), [ba bài tự chấm](training/labs/README.md) và [hướng dẫn thuyết trình](reports/studio/slides/README.md).
 
