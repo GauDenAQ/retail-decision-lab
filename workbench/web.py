@@ -62,6 +62,7 @@ def fields(request):
 
 
 class StudioHandler(Handler):
+    workspaces = ("studio", "adaptive")
     server_version = "RetailDecisionLab"
     sys_version = ""
     timeout = 8
@@ -102,7 +103,8 @@ class StudioHandler(Handler):
             return self.respond(
                 200,
                 canonical(
-                    dict(local=True, studio=True, studies=list(STUDIES), scenarios=SCENARIOS)
+                    dict(local=True, studio=True, studies=list(STUDIES), scenarios=SCENARIOS,
+                         workspaces=list(self.workspaces))
                 ),
             )
         match = ARTIFACT.fullmatch(path)

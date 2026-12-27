@@ -52,6 +52,11 @@ jobs:
           cache-dependency-path: requirements.lock
       - run: python -m pip install -r requirements.lock
       - run: python lab.py doctor
+      - run: python -m publication.evidence --check
+      - run: python -m publication.claims --check --replay-examples
+      - run: python -m publication.portal
+      - run: python -m pytest -q publication
+      - run: node --test publication/portal/test_directory.cjs
       - run: python -m research.uplift check-freeze
       - run: python -m quality.uplift_confirmation.forecasts
       - run: python -m quality.uplift_confirmation.diagnose

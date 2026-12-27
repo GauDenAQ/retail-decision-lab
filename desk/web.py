@@ -22,6 +22,8 @@ MUTATE = {"/api/desk/start", "/api/desk/decide"}
 
 
 class Handler(StudioHandler):
+    workspaces = StudioHandler.workspaces + ("desk",)
+
     def allowed(self):
         sites = self.headers.get_all("Sec-Fetch-Site", [])
         return (

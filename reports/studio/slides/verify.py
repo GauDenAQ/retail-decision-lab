@@ -88,6 +88,27 @@ def p_t99(deltas):
     return 2 * tail * gamma(50) / (gamma(49.5) * sqrt(pi))
 
 
+def input_pairs(rows):
+    """Pair by study and seed. A shared seed need not imply equal input hashes."""
+    paired = {}
+    for row in rows:
+        key = row["study"], int(row["seed"])
+        phase, digest = row["scenario"], row["input_hash"]
+        slot = paired.setdefault(key, {})
+        check(key[0] in GROUPS and phase in ("base", "shift") and phase not in slot,
+              "Invalid or duplicate pair member")
+        check(re.fullmatch("[0-9a-f]{64}", digest), "Invalid input hash")
+        slot[phase] = digest
+    check(len(paired) == 600 and all(len(p) == 2 for p in paired.values()), "Incomplete pairs")
+    matches = {key: sum(pair["base"] == pair["shift"]
+                        for (group, _), pair in paired.items() if group == key)
+               for key in GROUPS}
+    expected = {k: 0 if k in ("queueing", "coordination") else 100 for k in GROUPS}
+    check(matches == expected, "Unexpected input pairing")
+    matched = sum(matches.values())
+    return dict(seeds=len(paired), matched=matched, changed=len(paired)-matched)
+
+
 def evidence():
     summary = read_json("evidence/summary.json")
     check(
@@ -200,7 +221,7 @@ def evidence():
             check(
                 isclose(adjusted, previous, rel_tol=1e-10, abs_tol=0), "Holm correction"
             )
-    return dict(disclaimer=NOTICE, studies=summary["studies"], rows=rows)
+    return dict(disclaimer=NOTICE, studies=summary["studies"], rows=rows, pairing=input_pairs(rows))
 
 
 METHODS = ("baseline", "reference", "candidate")
@@ -413,13 +434,27 @@ def verify(path, data):
                 len(s.findall(".//{*}chart")) == int(i in {2, 6, 7, 9, 11}),
                 f"Chart {i}",
             )
-        check("600" in slides[3] and "1.200" in slides[3], "Sampling plan")
+            combined = text + "\n" + content(notes)
+            check("600 bộ dữ liệu" not in combined and "được chấm hai lần" not in combined,
+                  f"Conflated seeds and datasets on slide {i}")
+            if i == 3:
+                pairing = data["pairing"]
+                check("Mỗi nghiên cứu dùng 100 hạt giống" in text
+                      and "Mỗi hạt tạo một cặp tình huống" in text
+                      and f"{pairing['seeds']} hạt, tương ứng {vi(len(data['rows']))} lượt chấm" in text,
+                      "Sampling plan")
+                check(f"{pairing['matched']} cặp trùng dấu đầu vào và {pairing['changed']} cặp khác dấu"
+                      in content(notes) and "input_hash" in content(notes)
+                      and "P09 thay giờ hồ sơ đến" in content(notes)
+                      and "P01 và P07 thay số chuyên viên từ 40 xuống 4" in content(notes),
+                      "Pairing explanation")
         review_tables(ppt, data["studies"], data["rows"])
         review_charts(ppt, data["studies"])
     print(NOTICE)
     print(
         "1200 observations, 600 paired seeds, 6 studies, intervals, t tests and Holm rechecked"
     )
+    print("Input hashes across scenarios:", data["pairing"])
     print("15 slides with notes, 8 native tables, 5 charts with matching workbooks")
     print(f"SHA-256 {hashlib.sha256(path.read_bytes()).hexdigest()}")
 

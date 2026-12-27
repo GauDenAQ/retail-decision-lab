@@ -2,162 +2,89 @@
 
 [![Validation](https://github.com/GauDenAQ/retail-decision-lab/actions/workflows/validation.yml/badge.svg)](https://github.com/GauDenAQ/retail-decision-lab/actions/workflows/validation.yml)
 
-**[Giữ chân khách hàng](https://gaudenaq.github.io/retail-decision-lab/impact/) · [Điều phối lại](https://gaudenaq.github.io/retail-decision-lab/desk/) · [Mở Decision Studio](https://gaudenaq.github.io/retail-decision-lab/studio/) · [Thử độ bền](https://gaudenaq.github.io/retail-decision-lab/adaptive/) · [Tự xếp lịch](https://gaudenaq.github.io/retail-decision-lab/studio/sandbox/) · [16 bài toán](https://gaudenaq.github.io/retail-decision-lab/#results) · [Tải bản phát hành](https://github.com/GauDenAQ/retail-decision-lab/releases)**
+**[Mở phòng thực hành](https://gaudenaq.github.io/retail-decision-lab/) · [Tra cứu 16 dự án](https://gaudenaq.github.io/retail-decision-lab/#projects) · [Tải dữ liệu](https://github.com/GauDenAQ/retail-decision-lab/releases/download/v2.4.0/portfolio-100.zip) · [Đọc sổ tay](GUIDE.md) · [English](#english)**
+
+Mở [P13](https://gaudenaq.github.io/retail-decision-lab/#evidence/P13/9001/baseline) và đổi lịch định kỳ sang lịch nạp có dự phòng. Cùng 180 máy ATM, cùng nhu cầu, cùng phương án đề xuất. Vì sao từ thắng cả năm lượt lại thành thua cả năm?
+
+[![So với lịch định kỳ, phương án tăng trung bình 4.383,4 nghìn đồng mỗi kỳ. So với lịch dự phòng, giảm 1.822,8 nghìn đồng.](publication/portal/atm.svg)](https://gaudenaq.github.io/retail-decision-lab/#evidence/P13/9001/buffered)
+
+Điểm bằng số đối của tổng chi phí. Ở hạt 9001, chi phí của ba lịch định kỳ, đề xuất và dự phòng lần lượt là 53.611, 48.557 và 47.668 nghìn đồng. So với lịch dự phòng, đề xuất tốn thêm **889 nghìn đồng**. [Đối chiếu từng lượt](reports/extended/P13.json) hoặc xem [mô hình tồn quỹ](projects/P13/README.md).
 
 **Mô phỏng độc lập • dữ liệu giả lập • chưa được VietinBank xác nhận**
 
-Khi nào một thuật toán phức tạp thua một quy tắc đơn giản? Thử đổi ca khi hồ sơ đến sớm hai giờ. Trên 100 ngày giả lập, phương án mới xử lý đúng hạn thêm **310,48 hồ sơ/ngày** so với lịch tối ưu cũ. Thay đối chứng bằng lịch cố định, lợi thế còn **5,42**. Cho phép đối chứng đổi ca và ưu tiên hạn gần nhất, phương án mới **kém 1,13**. Đổi lại, nó giảm số hồ sơ chờ quá 120 phút. [Xem từng ngày](https://gaudenaq.github.io/retail-decision-lab/studio/#queueing/shift/reference) và [kiểm lại cách chấm](studies/queueing/PROTOCOL.md).
+## Chạy trên máy
 
-## Phòng thực hành giữ chân khách hàng
+Trên Windows x64, tải [mã nguồn từ GitHub Releases](https://github.com/GauDenAQ/retail-decision-lab/releases), giải nén vào thư mục có quyền ghi, chạy [Setup_Lab.cmd](Setup_Lab.cmd) một lần với kết nối mạng rồi mở [Open_Lab.cmd](Open_Lab.cmd). [Hướng dẫn Windows](tools/windows/README.md) ghi rõ thành phần tải về.
 
-[Chạy ngay trong trình duyệt](https://gaudenaq.github.io/retail-decision-lab/impact/) · [Tự viết bộ ước lượng và chấm bài](training/impact/README.md) · [Kiểm kết quả 100 danh mục](research/uplift/README.md)
-
-Một khách dễ rời đi chưa chắc sẽ đổi ý khi được hỗ trợ. Với ngân sách 3.072.000 đồng, hãy chọn giữa hướng dẫn số, hẹn hỗ trợ và không tiếp cận. Hai mô hình ước lượng tác động theo từng hồ sơ. Phần mềm xếp lại toàn bộ danh sách bằng quy hoạch động khi bạn điều chỉnh quỹ. Sau khi chốt, thử giảm hiệu quả của cả hai cách tiếp cận để xem khoản phí ảnh hưởng thế nào.
-
-Trên 100 danh mục mới, ưu tiên nguy cơ cao làm mất trung bình 1,23 triệu đồng so với không hỗ trợ. Ba hồi quy riêng cho kết quả dương 10,55 triệu đồng mỗi danh mục trong 90 ngày. Mô hình phần dư phức tạp hơn lại kém khoảng 66.854 đồng. Các số này dùng xác suất ẩn của mô phỏng. [Nếu chỉ có nhật ký quan sát](quality/uplift_confirmation/README.md), độ bất định còn lớn đến mức chưa phân biệt được hai mô hình.
-
-**Thử tăng quỹ đúng 4.000 đồng.** Trong danh mục 8801, chọn T, ghim mốc ở quỹ gốc rồi nhấn **+4.000**. Dự báo tăng 1.621 đồng. Lọc hồ sơ thay đổi và chốt để biết vì sao kỳ vọng lại giảm 11.417 đồng. [Đối chiếu 1.537 mức quỹ](quality/impact_frontier/README.md) trên 32 danh mục phát triển cho thấy hiệu ứng này lặp lại. Đây là phân tích sau thí nghiệm.
-
-[Tải báo cáo Word](reports/impact/word/Impact_Review.docx) · [Tải slide](reports/impact/slides/Impact_Brief.pptx) · [Từ số liệu tới mã và lệnh kiểm](reports/impact/README.md)
-
-Chạy `python -m impact.web` để huấn luyện lại và thử đủ 32 danh mục phát triển trên máy. Bản web công khai và gói [ngoại tuyến](tools/portable_impact.py) có ba danh mục với dự báo tính sẵn. [Cách thử trong 5 phút](impact/README.md) · [Mã giao diện](docs/impact) · [Kiểm tra trên hai phiên bản Python](quality/impact/REPLAY.md).
-
-## Mở và chạy
-
-- **Xem ngay** trên web hoặc tải `Lab-offline-v2.2.zip` trong [bản phát hành](https://github.com/GauDenAQ/retail-decision-lab/releases). Giải nén rồi mở `index.html`. Bạn có thể chọn và đối chiếu sáu lịch trên 12 tình huống. Các thí nghiệm lớn dùng số liệu đã lưu.
-- **Tự giải lại trên Windows x64** bằng bản mã nguồn. Giải nén vào thư mục có quyền ghi. Khi chưa có môi trường Python, chạy [Setup_Lab.cmd](Setup_Lab.cmd) một lần với kết nối mạng. Sau đó mở [Open_Lab.cmd](Open_Lab.cmd). Xem [thành phần được tải và giới hạn](tools/windows/README.md).
-- **Học và bảo vệ kết quả** với [Word 10 trang](reports/studio/Decision_Studio.docx), [15 slide có ghi chú](reports/studio/Decision_Studio.pptx), [ba bài tự chấm](training/labs/README.md) và [hướng dẫn thuyết trình](reports/studio/slides/README.md).
-
-Dùng Python có sẵn cũng được. Từ gốc kho, tạo môi trường ảo theo phiên bản dùng để xác nhận.
-
-```powershell
-py -3.10 -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -r requirements.lock
-.\.venv\Scripts\python.exe lab.py doctor
-.\.venv\Scripts\python.exe studio.py serve --port 0
-```
-
-Trên Linux chạy `python3.10 -m venv .venv`, `source .venv/bin/activate`, `python -m pip install -r requirements.lock` rồi `python studio.py serve --port 0`. Nếu trình duyệt chưa mở, xem địa chỉ 127.0.0.1 được in ra. Dừng bằng Ctrl+C. Trên Windows thay `python` dưới đây bằng `.\.venv\Scripts\python.exe` hoặc `.\.local\win313\python.exe` tương ứng. Chỉ dùng dữ liệu giả lập.
-
-## Điều phối lại một lịch 30 ngày
-
-[Word 10 trang](reports/dispatch/word/Dispatch_Review.docx) · [PowerPoint 16 trang có ghi chú](reports/dispatch/slides/Dispatch_Brief.pptx) · [So kết quả giữa hai phiên bản Python](quality/dispatch_portability/README.md)
-
-[Thử chốt hoặc dừng lịch](https://gaudenaq.github.io/retail-decision-lab/desk/) · [Hướng dẫn ba phút](desk/README.md) · [Kiểm lại 2.400 kết quả](dispatch/README.md)
-
-Mở danh mục **3701**, chọn **Kết hợp**. Một người vắng, quỹ giảm 20% và kịch bản đưa 60 mã vào danh sách chặn. Có 16 mã đang có lịch phải hủy. So sánh sáu lịch trước khi mở kết quả cuối kỳ. Lịch tính phí thay đổi hơn lịch xây lại **8.422 đồng** theo dự báo, rồi kém **7.277 đồng** sau chấm. Bản cài trên máy cho phép tự đặt tình huống và mở lại những lượt đã lưu.
-
-Ở [thí nghiệm riêng trên 100 danh mục](dispatch/evidence/REPORT.md), chênh lệch trung bình so với đối chứng mạnh nhất chọn trước khi chấm là **+6.995,57 đồng cho cả 1.000 khách trong 30 ngày**. Khoảng tin cậy 95% từ +3.274,73 đến +10.716,41 đồng. Trong 138/400 tình huống, điểm kế hoạch tăng nhưng kết quả cuối kỳ giảm. Giá trị trung bình đổi dấu khi thay giả định phí. Đây là lý do cần kiểm chứng chi phí trước khi thử ngoài mô phỏng.
+Nếu đã có Python, tạo môi trường ở gốc kho bằng `python -m venv .venv`. Kích hoạt bằng `.\.venv\Scripts\Activate.ps1` trên PowerShell hoặc `source .venv/bin/activate` trên Linux.
 
 ```sh
-python -m desk
-python -m desk.receipt rdl-3701-combined-candidate.json
-python -m dispatch.publication verify
-```
-
-Dừng máy chủ bằng Ctrl+C trước lệnh tiếp theo. Thay tên biên nhận bằng đường dẫn tới tệp JSON đã tải. Lệnh kiểm công bố ở trên đọc bảng tổng hợp. [Hướng dẫn phát lại](dispatch/README.md) mô tả cách dùng kho quyết định gốc.
-
-## Đọc lại các kết quả đã được sửa
-
-[Sổ đính chính](research/ERRATA.md) tách lỗi đo lường khỏi kết quả thua đối chứng. Xem [phiếu dừng lô P09](commercial/operations/REPORT.md), tìm lý do [thay đổi cách ghép dòng tiền P11](research/customer_revision/README.md) hoặc chạy `python -m tools.trial --seed 42` để kiểm tra cả tính khả thi lẫn tuyên bố tối ưu của P12.
-
-## Khi dự báo đổi chiều
-
-[Báo cáo Word 10 trang](reports/adaptive/word/Adaptive_Review.docx) · [15 slide có ghi chú thuyết trình](reports/adaptive/slides/Adaptive_Brief.pptx) · [Thực nghiệm bổ sung về thời điểm mở gói](research/menu_option/README.md)
-
-[Thử thay đổi tỷ trọng của ba tình huống](https://gaudenaq.github.io/retail-decision-lab/adaptive/?study=reserves&scenario=shift) và xem phương án nào dễ vượt vốn. Trong 100 nhóm hồ sơ tín dụng mô phỏng, phương án dự phòng theo vùng đạt điểm bình quân cao hơn đệm 5% nhưng **thua cả 100 lần** khi so điểm thấp nhất của mỗi bên. Chọn **Hai cực tiểu** để thấy chênh lệch. Khi dịch chuyển nhu cầu, có 43 lần vượt vốn sau quyết định, so với 76 lần ở đệm 5% và 13 lần ở đệm 10%.
-
-Đợt này có 1.500 lượt thuộc năm bài P02, P03, P04, P09 và P13. Bốn hiệu chính dương, riêng P02 âm. Mọi ước lượng đều phụ thuộc kịch bản mô phỏng. Đọc [báo cáo](adaptive/REPORT.md), [thử ba phản ví dụ](adaptive/README.md), [kiểm lại 8.700 điểm](quality/crosscheck/README.md) hoặc xem [vì sao loại cả đợt P03 đầu tiên](pilots/round1/README.md). Các kết quả này dùng chính sách, mẫu và đơn vị riêng, tách khỏi sáu nghiên cứu dưới đây.
-
-```sh
-python -m workbench.revision verify
-python -m workbench.revision run deposits --seed 135912259 --scenario base --out runs/diagnose-deposits
-```
-
-## Sáu nghiên cứu của Studio
-
-[1.200 lượt đánh giá](evidence/REPORT.md) dùng 600 hạt độc lập giữa các nhóm. Mỗi nhóm chấm hai tình huống trên cùng 100 hạt. So sánh chính là điểm mới trừ đối chứng đã chốt ở điều kiện cơ sở. Bảng dưới làm tròn số, không cộng các đơn vị khác nhau.
-
-| Bài | Chênh trung bình cơ sở | Kết quả cần chú ý |
-|---|---:|---|
-| [P04 · Dự phòng](studies/capital/README.md) | +55,93 nghìn đồng/năm | Thắng 82 lần nhưng p sau hiệu chỉnh bằng 0,0627. Khi sử dụng tăng, chênh lệch âm. |
-| [P08 · Danh mục](studies/portfolio/README.md) | +2,665 triệu đồng quy đổi/năm | Phạt rủi ro giảm nhiều hơn phần lợi nhuận mất đi. |
-| [P09 · Xếp ca](studies/queueing/README.md) | −1,80 hồ sơ đúng hạn/ngày | Tác động phụ thuộc giờ cao điểm và quyền đổi ca. |
-| [P10 · Hỗ trợ](studies/retention/README.md) | +120,67 nghìn đồng/90 ngày | Nếu hỗ trợ kém hiệu quả thì 99 trong 100 lượt có điểm âm. |
-| [P13 · Tiếp quỹ](studies/inventory/README.md) | +1.128,62 nghìn đồng/14 ngày | Chi phí giảm ở mức cầu gốc, tăng khi cầu giảm còn 60%. |
-| [P01 + P07 · Liên thông](studies/coordination/README.md) | +0,032 nghìn đồng/30 ngày | Chênh chưa rõ khi đủ người. Tăng 7,20 nghìn đồng khi chỉ còn bốn người. |
-
-Sau hiệu chỉnh Holm ở mức 5%, ba phương án P08, P10 và P13 vượt đối chứng chính, P09 kém hơn. P04 và liên thông chưa có bằng chứng đủ rõ. Xem [quy tắc chốt trước](studies/CONTRACT.md), [lỗi cận buộc phải chạy lại một nhóm](evidence/round1/README.md), [bộ kiểm thống kê](quality/paired/README.md) và [đối chiếu 5.200 điểm](quality/decisions/README.md). [Thí điểm giữ chân](pilots/retention/README.md) là nghiên cứu riêng về khi nào thử trước vẫn có thể dẫn tới mở rộng nhầm.
-
-```sh
-python studio.py list
-python studio.py run queueing --seed 1532191479 --scenario shift
-python -m workbench.publication verify
-python -m quality.paired.verify --folder evidence
-```
-
-Lượt mẫu cho ba điểm 741, 434 và 736 theo thứ tự phương án mới, lịch tối ưu cũ và lịch cố định. Hai lệnh kiểm bảng không cần ZIP. Để tính lại từ quyết định, tải `decisions-1200.zip` đúng phiên bản và chạy `python -m workbench.publication verify --archive decisions-1200.zip`. Xem [sổ tay kiểm định](evidence/README.md).
-
-## Danh mục ban đầu
-
-**16 bài toán, 100 lượt so sánh ghép cặp.** Trước khi phát triển Studio, so với đối chứng có điểm trung bình cao nhất trong từng bài, 11 phương án có trung bình cao hơn, 2 bằng nhau và 3 thấp hơn (P08, P09, P13). [Bản nghiệm thu](FINAL.md) và [335 tệp quyết định được tái lập](reports/reproduction.json) giữ riêng số cũ. [Word](reports/Retail_Decision_Lab.docx) và [slide](reports/Retail_Decision_Lab.pptx) của vòng đầu trình bày hướng thử P07 và P01.
-
-## What is being measured?
-
-An independent engineering portfolio for retail banking. The original twelve simulations compare feasible decisions on synthetic populations. Eight proposed methods beat their strongest comparator on average, two tied and two underperformed. Four additional studies cover inventory, facility location, cash-flow alerts and portfolio scheduling. The repository includes a local Python application, an interactive static preview, holdout results, decision validators and separate reviewer tests. No customer data or live banking integrations are used.
-
-## Từ một cuộc gọi tới phân bổ nhiều kênh
-
-Ba khách có giá trị ròng khi gọi hoặc nhắn lần lượt (100, 95), (90, 10), (65, 40) nghìn đồng. Chỉ được gọi một người và nhắn hai người. Gọi người có giá trị cao nhất thu về 150. Chuyển cuộc gọi sang người thứ hai, nhắn hai người còn lại thu về 225. Trong dữ liệu có nhiễu, tối ưu trên dự báo vẫn có thể thua khi chấm ngoài mẫu.
-
-**Bắt đầu với [P01](projects/P01/README.md)** để thử bài phân bổ. **Mở [P07](projects/P07/README.md)** để xem kỹ năng, thời gian và hàng chờ quyết định ai có thể tiếp nhận hồ sơ. **Đọc [P03](projects/P03/README.md)** để kiểm tra vì sao tiền dịch chuyển từ tài khoản khác trong cùng ngân hàng không tạo thêm nguồn vốn.
-
-| Câu hỏi | Nơi xem |
-|---|---|
-| Phí dịch vụ, hoàn tiền và ưu đãi nào có ích? | [P02](projects/P02/README.md) · [P06](projects/P06/README.md) · [P11](projects/P11/README.md) |
-| Hỗ trợ ai để thay đổi hành vi? | [P05](projects/P05/README.md) · [P10](projects/P10/README.md) |
-| Rủi ro nào tăng khi phán đoán sai? | [P04](projects/P04/README.md) · [P08](projects/P08/README.md) |
-| Khi nào đổi ca hoặc đổi cách thử nghiệm? | [P09](projects/P09/README.md) · [P12](projects/P12/README.md) |
-| Các phòng cùng đề xuất một khách thì xử lý ra sao? | [Quy tắc liên thông](docs/INTEGRATION.md) · [Tệp bằng chứng](reports/acceptance.json) |
-
-## Kiểm tra kết quả
-
-```sh
+python -m pip install -r requirements.lock
 python lab.py doctor
-python lab.py list
-python lab.py run P01 --profile small --seed 42
-python lab.py verify P01 --profile small
-python lab.py verify all --profile smoke
-python lab.py benchmark P01 --profile standard --seed 42
-python lab.py integrated --profile small --seed 42
-python lab.py report
-python lab.py exercise P01 --new
-python lab.py demo
+python studio.py serve --port 0
 ```
 
-Lần chạy mới sinh thư mục riêng dưới `runs/`. Mở `metrics.json`, `validator.json`, `solve.json` rồi xem phiên bản trong `run_manifest.json`. Lệnh report ghi `runs/latest.csv` theo những lượt chạy cục bộ của 12 bài chính. [Bảng nghiệm thu](runs/summary.csv) gồm 16 bài với 100 lượt đánh giá. Xem [cách tái tạo](docs/REPRODUCE.md) để kiểm tra thí nghiệm, tệp quyết định và tải 10 triệu.
+Bản kiểm thử dùng Python 3.10. Nhấn Ctrl+C để dừng. [Sổ tay](GUIDE.md) có lệnh chạy không cần kích hoạt môi trường, cách dùng từng ứng dụng và các gói ngoại tuyến.
 
-**11/12 phương án** vượt quy tắc ban đầu về điểm trung bình. Chọn đối chứng có trung bình cao nhất trong từng bài thì còn **8 cao hơn, 2 hòa, 2 thấp hơn**. P08 và P09 thấp hơn. P04 đáp ứng giới hạn lúc lập phương án nhưng vượt vốn trong 6/10 kịch bản ẩn. Không suy diễn kết quả thành doanh thu, mức tiết kiệm hay quyết định tín dụng.
+## Bốn quyết định có thể thử ngay
 
-## Bốn bài mở rộng
+| Tình huống | Thao tác | Kết quả để kiểm |
+|---|---|---|
+| [Giữ chân](https://gaudenaq.github.io/retail-decision-lab/impact/) | Chọn 8801, mô hình T, ghim rồi tăng quỹ 4.000 đồng | Dự báo tăng 1.621 đồng nhưng kỳ vọng theo mô phỏng giảm 11.417 đồng. [Cách chấm](quality/impact_frontier/README.md) |
+| [Điều phối](https://gaudenaq.github.io/retail-decision-lab/desk/) | Chọn 3701 và Kết hợp | 60 mã vào danh sách chặn. 16 việc đã xếp phải hủy. [Ai thực sự còn quyền liên hệ?](desk/README.md) |
+| [Xếp ca](https://gaudenaq.github.io/retail-decision-lab/studio/#queueing/shift/reference) | Chuyển đỉnh nhu cầu sớm hai giờ rồi đổi lịch đối chứng | Kết quả bình quân so với lịch tối ưu cũ là +310,48 hồ sơ đúng hạn/ngày. Với đối chứng cũng được đổi ca, mức chênh còn −1,13. [Thiết kế](studies/queueing/PROTOCOL.md) |
+| [Dự phòng](https://gaudenaq.github.io/retail-decision-lab/adaptive/?study=reserves&scenario=shift) | Chọn hai cực tiểu | Bình quân tốt hơn đệm 5% nhưng thua 100/100 lần khi so hai mức thấp nhất. [Bảng kiểm](adaptive/REPORT.md) |
 
-Mở thẻ **Đối chiếu** để chọn từng bài và đổi quy tắc so sánh. Bốn biểu đồ đầu bổ sung thời gian giải và nguồn lực trên mẫu phát triển riêng. Bốn bài mới có 20 lượt đánh giá, tách khỏi 80 lượt gốc. Dùng `python extended.py list`, `python extended.py verify all --profile smoke` và `python extended.py report`. Chạy lại một trường hợp bằng `python extended.py run P16 --profile standard --seed 43 --set cut_pct=50`.
+## 16 bài toán và mã nguồn
 
-[P13 · Tồn quỹ](projects/P13/README.md) · [P14 · Điểm phục vụ](projects/P14/README.md) · [P15 · Cảnh báo sớm](projects/P15/README.md) · [P16 · Lịch đầu tư](projects/P16/README.md) · [Bảng kết quả](reports/extended/summary.csv) · [Kiểm định](research/EXTENDED_QA.md)
+Bộ gốc gồm **100 cặp đề tài và hạt mô phỏng**, với 335 quyết định. Lấy đối chứng có điểm trung bình cao nhất trong mỗi bài sau khi xem mẫu, 11 đề xuất có điểm trung bình cao hơn, 2 hòa và 3 thấp hơn. Chỉ 6 đề xuất thắng mọi đối chứng trên từng hạt. Không cộng điểm giữa các bài khác đơn vị. [Bảng đầy đủ](publication/evidence/README.md) ghi cả mẫu nhỏ, sai số và giới hạn.
 
-## Vì sao phương án đề xuất có thể thua?
+| Nghiệp vụ | Đề bài, thuật toán và kiểm thử |
+|---|---|
+| Phân bổ nguồn lực | [P01 Sản phẩm và kênh](projects/P01) · [P07 Phân công chuyên viên](projects/P07) · [P09 Hàng đợi và ca làm](projects/P09) · [P12 Ngân sách thử nghiệm](projects/P12) |
+| Thiết kế dịch vụ | [P02 Gói phí](projects/P02) · [P06 Hoàn tiền](projects/P06) · [P11 Hộ kinh doanh](projects/P11) · [P16 Danh mục sáng kiến](projects/P16) |
+| Dòng tiền và vốn | [P03 Tái tục tiền gửi](projects/P03) · [P04 Hạn mức mô phỏng](projects/P04) · [P08 Rủi ro đuôi](projects/P08) · [P15 Cảnh báo thiếu hụt](projects/P15) |
+| Hành vi và mạng lưới | [P05 Hành trình số](projects/P05) · [P10 Giữ chân](projects/P10) · [P13 Tiếp quỹ](projects/P13) · [P14 Điểm phục vụ](projects/P14) |
 
-Sau khi khóa điểm, nhóm dùng 20 hạt cho mỗi câu hỏi dưới đây. Hạt 2301 của P04 cũng có trong phép rà riêng, chỉ tính một lần. Các thí nghiệm này tách khỏi 100 lượt công bố ban đầu.
+### Tự kiểm số liệu
 
-- [P04](research/p04_buffer/README.md) · Dành bao nhiêu vốn dự phòng khi mức sử dụng thay đổi?
-- [P08](research/p08_followup/README.md) · Tăng số kịch bản huấn luyện có giúp kiểm soát tổn thất ở phần đuôi phân phối?
-- [P09](research/p09_followup/README.md) · Kết quả phụ thuộc vào lịch ca hay thứ tự nhận hồ sơ?
-- [P13](research/p13_followup/README.md) · Khi nào thêm hai bó dự trữ làm tăng chi phí?
+Giải lại một đề, kiểm kết quả và chạy luồng liên thông. Các lượt mới được ghi riêng dưới `runs/`.
 
-## Tài liệu cho từng người đọc
+```sh
+python lab.py run P01 --profile small --seed 42
+python lab.py verify all --profile smoke
+python extended.py verify all --profile smoke
+python lab.py integrated --profile small --seed 42
+```
 
-- **Người học** có [lộ trình bốn tuần](training/README.md), [bài tập tự chấm](training/starter/README.md) và [cách bảo vệ dự án trên CV](training/PORTFOLIO.md).
-- **Kỹ sư** xem [từ điển 14 bảng](docs/DATA.md), [bộ sinh](src/retail_lab/world.py), [giao diện mô hình](CONTRACT.md), [luồng chạy](src/retail_lab/engine.py), [kiểm định độc lập](research/QA.md) và [các ca phản biện](research/CHALLENGE.md).
-- **Người đánh giá thử nghiệm** xem [căn cứ và giới hạn](RESEARCH.md), [kịch bản 10 phút](commercial/DEMO.md), [ba đề xuất ngoại tuyến](commercial/README.md) và [ước tính giá](commercial/COSTS.md). Báo cáo Word vòng đầu ưu tiên P07 khi sẵn nhật ký ca làm. Slide minh họa cách thử P01 khi có dữ liệu quyền liên hệ và nhóm đối chứng.
+Tải [portfolio-100.zip](https://github.com/GauDenAQ/retail-decision-lab/releases/download/v2.4.0/portfolio-100.zip) cạnh `lab.py`, giữ nguyên ZIP. Đối chiếu [dấu băm từng đầu vào và quyết định](publication/evidence/index.json), chấm lại 335 phương án và kiểm các số nêu trong báo cáo.
 
-Dự án cá nhân phát triển với trợ lý AI và các agent lập trình, kiểm định riêng. Chưa có bên kiểm toán hoặc khách hàng xác nhận. [Phạm vi sử dụng và thành phần bên ngoài](NOTICE.md).
+```sh
+python -m publication.evidence --check --archive portfolio-100.zip
+python -m publication.claims --check --replay-examples
+python -m publication.portal
+```
+
+[Quy trình tái lập](publication/evidence/README.md) tách việc chấm quyết định đã lưu khỏi sinh lại đầu vào. [Sổ đính chính](research/ERRATA.md) lưu các lỗi phát hiện sau công bố. [Kiểm báo cáo](publication/claims/README.md) chỉ rõ bảng và trường được đối chiếu. Các vòng nghiên cứu tiếp theo có mẫu, mục tiêu và đối chứng riêng.
+
+## Báo cáo và tài liệu thực hành
+
+| Bộ hồ sơ | Báo cáo | Trình bày | Bằng chứng |
+|---|---|---|---|
+| Danh mục gốc | [Word](reports/Retail_Decision_Lab.docx) | [PowerPoint](reports/Retail_Decision_Lab.pptx) | [100 lượt](FINAL.md) |
+| Decision Studio | [Word](reports/studio/Decision_Studio.docx) | [PowerPoint](reports/studio/Decision_Studio.pptx) | [1.200 lượt](evidence/REPORT.md) |
+| Độ bền khi dự báo sai | [Word](reports/adaptive/word/Adaptive_Review.docx) | [PowerPoint](reports/adaptive/slides/Adaptive_Brief.pptx) | [1.500 lượt](adaptive/REPORT.md) |
+| Điều phối lại | [Word](reports/dispatch/word/Dispatch_Review.docx) | [PowerPoint](reports/dispatch/slides/Dispatch_Brief.pptx) | [400 tình huống](dispatch/evidence/REPORT.md) |
+| Giữ chân khách hàng | [Word](reports/impact/word/Impact_Review.docx) | [PowerPoint](reports/impact/slides/Impact_Brief.pptx) | [100 danh mục mới](research/uplift/README.md) |
+
+- **Học và trình bày** theo [lộ trình bốn tuần](training/README.md), [bài tự chấm](training/starter/README.md) và [hướng dẫn ghi CV](training/PORTFOLIO.md).
+- **Đọc mã** từ [bộ sinh dữ liệu](src/retail_lab/world.py), [từ điển dữ liệu](docs/DATA.md), [hợp đồng thuật toán](CONTRACT.md) tới [quy tắc liên thông](docs/INTEGRATION.md).
+- **Đánh giá một thử nghiệm** bằng [căn cứ nghiên cứu](RESEARCH.md), [phạm vi và điều kiện dừng](commercial/README.md) và [giả định chi phí](commercial/COSTS.md).
+
+## English
+
+Retail Decision Lab is an independent portfolio of 16 retail banking simulations. It combines constrained optimization, uplift models, discrete-event simulation and out-of-sample scoring. [Try a decision](https://gaudenaq.github.io/retail-decision-lab/impact/), [inspect the underlying cases](https://gaudenaq.github.io/retail-decision-lab/#projects) or [replay the original decisions](publication/evidence/README.md).
+
+The initial evaluation covers 100 project–seed pairs and 335 decisions. Against the best baseline by sample mean within each study, 11 proposals scored higher on average, two tied and three scored lower. Baseline selection was retrospective. Only six proposals beat every comparator on every seed. All outcomes are synthetic.
+
+This personal project was developed with AI assistance and separate coding and review agents. It has no bank endorsement, independent external audit or production deployment. No customer data or live banking connections are used. [Scope and third-party components](NOTICE.md).
