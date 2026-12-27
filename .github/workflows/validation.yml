@@ -171,6 +171,13 @@ jobs:
       - run: node --test tools/portable_course/test_zip.cjs
         env:
           RDL_COURSE_ZIP: .cache/Lab-offline-v2.7.0.zip
+      - run: python -B -S -X utf8 -m tools.portable_studies --with-scale --out .cache/Chuyen-de-01.zip
+      - run: python -B -S -X utf8 -m tools.portable_studies --with-scale --out .cache/Chuyen-de-01.zip --check
+      - run: python -B -S -m unittest tools.portable_studies.test_studies
+      - run: node --test tools/portable_studies/test_zip.cjs
+        env:
+          RDL_STUDIES_SCALE: '1'
+          RDL_STUDIES_ZIP: .cache/Chuyen-de-01.zip
       - run: python -m research.uplift check-freeze
       - run: python -m quality.uplift_confirmation.forecasts
       - run: python -m quality.uplift_confirmation.diagnose
