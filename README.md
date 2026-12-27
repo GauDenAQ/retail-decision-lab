@@ -1,5 +1,9 @@
 # Retail Decision Lab
 
+**[94 câu hỏi nghiên cứu ngành ngân hàng](atlas/README.md)** · [Đối chiếu nguồn VietinBank](atlas/VIETINBANK.md) · [Ghép đơn với khoản thu](atlas/receipts/README.md) · [Tài trợ hóa đơn](atlas/invoices/README.md)
+
+Danh mục nghiên cứu tách khỏi 16 bài đã kiểm thử. Mô phỏng độc lập • dữ liệu giả lập • chưa được VietinBank xác nhận
+
 [![Validation](https://github.com/GauDenAQ/retail-decision-lab/actions/workflows/validation.yml/badge.svg)](https://github.com/GauDenAQ/retail-decision-lab/actions/workflows/validation.yml)
 
 **[Mở phòng thực hành](https://gaudenaq.github.io/retail-decision-lab/) · [Thử điểm hòa](https://gaudenaq.github.io/retail-decision-lab/replay/) · [Tập bảo vệ](https://gaudenaq.github.io/retail-decision-lab/practice/) · [Đổi giả định](https://gaudenaq.github.io/retail-decision-lab/stress/) · [Lập lại lịch P01](https://gaudenaq.github.io/retail-decision-lab/scheduling/) · [Tra cứu 16 dự án](https://gaudenaq.github.io/retail-decision-lab/#projects) · [Tải dữ liệu](https://github.com/GauDenAQ/retail-decision-lab/releases/download/v2.4.0/portfolio-100.zip) · [Đọc sổ tay](GUIDE.md) · [English](#english)**

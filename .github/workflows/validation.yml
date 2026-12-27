@@ -118,6 +118,12 @@ jobs:
       - run: python -m pip install -r requirements.lock
       - name: Match every tracked pytest file to a single test suite
         run: python -B -X utf8 -c "from quality.scale_portability.batches import check_checkout; check_checkout()"
+      - run: python -B -I -S -X utf8 atlas/team.py --check
+      - run: python -B -I -S -X utf8 atlas/ratios.py --check
+      - run: python -B -I -S -X utf8 atlas/receipts/check.py
+      - run: python -B -I -S -X utf8 atlas/invoices/study.py --check
+      - run: python -B -I -S -X utf8 atlas/invoices/check.py
+      - run: python -B -I -S -X utf8 atlas/invoices/oracle.py --check
       - run: python lab.py doctor
       - run: python -B -S -X utf8 -m quality.acceptance
       - run: python -B -S -X utf8 -m quality.comparator_selection --check
