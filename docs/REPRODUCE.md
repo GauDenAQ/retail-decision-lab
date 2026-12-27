@@ -80,7 +80,9 @@ Giữ nguyên kho thứ nhất. Trong bản sao thứ hai đã cài cùng phụ 
 
 Trong [lần chạy kiểm chứng](../reports/reproduction.json) trên cùng máy Windows, hai môi trường Python 3.10.7 dùng cùng bản khóa. Cả 100 kịch bản và 335 tệp quyết định khớp. Khác biệt thời gian và RAM không được tính vào kiểm tra này. Kết quả này chưa kiểm tra khả năng tái lập từng byte giữa các hệ điều hành.
 
-## Kiểm tra 10 triệu khách theo khối
+## Kiểm tra 10 triệu khách theo khối ở danh mục gốc
+
+Các lệnh bên dưới dùng [lượt P01 ban đầu](../reports/scale/ten-million.json) với hạt 42 và 178.689.244 đề xuất hợp lệ. Để kiểm con số **0,0052732%** của lịch hai lượt, dùng [thí nghiệm riêng với 178.662.840 đề xuất](../reports/scale_study/README.md) và `scale-10m.zip` ở bảng tải phía trên. Cùng số hồ sơ nhưng hai mẫu khác nhau. Không lấy hiệu điểm hay tỷ số thời gian giữa hai mẫu để đo cải tiến thuật toán.
 
 Trên PowerShell đặt `$env:PYTHONPATH = "src"`. Trên Linux đặt `export PYTHONPATH=src`. Để kiểm một khối cùng toàn sổ của bản phát hành, chạy lệnh đầu bên dưới. Các lệnh sau tạo lượt hoàn toàn mới theo thứ tự tăng tải.
 
