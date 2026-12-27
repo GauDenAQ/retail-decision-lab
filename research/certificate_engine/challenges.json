@@ -1,0 +1,940 @@
+{
+  "disclaimer": "Mô phỏng độc lập • dữ liệu giả lập • chưa được VietinBank xác nhận",
+  "pinned_one_cpu": true,
+  "rows": [
+    {
+      "bytes": 1451,
+      "case": "independent_call",
+      "certificate_sha256": "43ebfbfc1eec74509d6aa7bda9c440f562d897dec93360704d8fe7c89c628553",
+      "known_optimum": 10075000,
+      "limits": {
+        "actions": 120000,
+        "dp_states": 4096,
+        "half_states": 450000,
+        "mip_nodes": 4096,
+        "nodes": 127,
+        "operations": 40000000,
+        "seconds": 30
+      },
+      "method": "dp",
+      "n": 602,
+      "peak_to_date_mib": 68.2266,
+      "problem_sha256": "5b21f53da982dc622d01e2908d691ba2e366d7590b144fef6ebe55c68419cc7d",
+      "schedule_sha256": "02542cffa4c0a58ab026bbd7430af8cbadeb0942a3d92442e17e2055fa6d5a6e",
+      "search": {
+        "dp_peak": 5,
+        "events": [],
+        "expanded": 1204,
+        "half_peak": 0,
+        "lp_calls": 0,
+        "mip": null,
+        "nodes": 0,
+        "obstructions": 0,
+        "open": false,
+        "operations": 12,
+        "residual_actions": 6,
+        "residual_groups": 3,
+        "warm": false
+      },
+      "source": "v0",
+      "summary": {
+        "affected": 3,
+        "after": {
+          "channels": [
+            1,
+            2,
+            0
+          ],
+          "contacts": 3,
+          "events": [
+            0,
+            0,
+            0
+          ],
+          "gross": 10075000,
+          "minutes": 12,
+          "penalty": 0,
+          "reserve": 101000000,
+          "score": 10075000
+        },
+        "before": {
+          "channels": [
+            1,
+            1,
+            0
+          ],
+          "contacts": 2,
+          "events": [
+            0,
+            0,
+            0
+          ],
+          "gross": 5200001,
+          "minutes": 12,
+          "penalty": 0,
+          "reserve": 52000000,
+          "score": 5200001
+        },
+        "best_score": 10075000,
+        "breakdown": {
+          "added": 2,
+          "changed": 0,
+          "dropped": 1,
+          "moved": 0
+        },
+        "certified_best": true,
+        "gain": 4874999,
+        "open_gap": 0,
+        "original_score": 5200001,
+        "original_status": "beaten",
+        "original_upper": 10100001,
+        "row_edits": 3,
+        "upper": 10075000
+      },
+      "time": {
+        "check_cpu_s": 0.0,
+        "check_s": 0.0123982,
+        "check_threads_after": 4,
+        "planner_cpu_s": 0.015625,
+        "planner_s": 0.0234211,
+        "planner_threads_after": 4,
+        "proof_cpu_s": 0.0,
+        "proof_s": 0.0114116,
+        "proof_threads_after": 4
+      }
+    },
+    {
+      "bytes": 1979,
+      "case": "linked",
+      "certificate_sha256": "ed4e2eca3093739e007053bd6b4c804f8c988ae8f6202aaf4c2e54d02da992a9",
+      "known_optimum": 10111158,
+      "limits": {
+        "actions": 120000,
+        "dp_states": 4096,
+        "half_states": 450000,
+        "mip_nodes": 4096,
+        "nodes": 127,
+        "operations": 40000000,
+        "seconds": 30
+      },
+      "method": "tree",
+      "n": 613,
+      "peak_to_date_mib": 69.5195,
+      "problem_sha256": "560f77a4279e8e9261dc5ce1e0542d1580e21ccc6b188333226a0000826ed33d",
+      "schedule_sha256": "21b5a4684a1b371bb515f2300c72b187758c395dbe043bc6a646cfc9bda52152",
+      "search": {
+        "dp_peak": 0,
+        "events": [
+          "dp_width"
+        ],
+        "expanded": 1224,
+        "half_peak": 96,
+        "lp_calls": 3,
+        "mip": {
+          "nodes": 1,
+          "status": 0
+        },
+        "nodes": 3,
+        "obstructions": 2,
+        "open": false,
+        "operations": 5536,
+        "residual_actions": 25,
+        "residual_groups": 12,
+        "warm": false
+      },
+      "source": "v0",
+      "summary": {
+        "affected": 4,
+        "after": {
+          "channels": [
+            3,
+            2,
+            0
+          ],
+          "contacts": 5,
+          "events": [
+            1,
+            1,
+            1
+          ],
+          "gross": 10112008,
+          "minutes": 52,
+          "penalty": 850,
+          "reserve": 101000011,
+          "score": 10111158
+        },
+        "before": {
+          "channels": [
+            3,
+            2,
+            1
+          ],
+          "contacts": 6,
+          "events": [
+            1,
+            2,
+            0
+          ],
+          "gross": 10112006,
+          "minutes": 52,
+          "penalty": 1000,
+          "reserve": 101000011,
+          "score": 10111006
+        },
+        "best_score": 10111158,
+        "breakdown": {
+          "added": 1,
+          "changed": 1,
+          "dropped": 2,
+          "moved": 0
+        },
+        "certified_best": true,
+        "gain": 152,
+        "open_gap": 0,
+        "original_score": 10111006,
+        "original_status": "beaten",
+        "original_upper": 10164809,
+        "row_edits": 5,
+        "upper": 10111158
+      },
+      "time": {
+        "check_cpu_s": 0.015625,
+        "check_s": 0.0149083,
+        "check_threads_after": 4,
+        "planner_cpu_s": 0.03125,
+        "planner_s": 0.0274975,
+        "planner_threads_after": 4,
+        "proof_cpu_s": 0.03125,
+        "proof_s": 0.0278079,
+        "proof_threads_after": 4
+      }
+    },
+    {
+      "bytes": 2182,
+      "case": "ragged_16",
+      "certificate_sha256": "d0e9a57d3c101590d9f06903ed7e8f4d4bf50fd0073510aa83abeffc7b20c76f",
+      "known_optimum": 10210788,
+      "limits": {
+        "actions": 120000,
+        "dp_states": 4096,
+        "half_states": 450000,
+        "mip_nodes": 4096,
+        "nodes": 127,
+        "operations": 40000000,
+        "seconds": 30
+      },
+      "method": "halves",
+      "n": 617,
+      "peak_to_date_mib": 70.2969,
+      "problem_sha256": "5c828c5c5b614f4e03d00cd64b01f9d28eec426a11ff739a507c65336910cbe7",
+      "schedule_sha256": "5bedd2d1b34b14010ebd88b06c45983f506092d44f377fb2a3d9cc6792b47a58",
+      "search": {
+        "dp_peak": 4096,
+        "events": [
+          "dp_states"
+        ],
+        "expanded": 1234,
+        "half_peak": 768,
+        "lp_calls": 0,
+        "mip": null,
+        "nodes": 0,
+        "obstructions": 0,
+        "open": false,
+        "operations": 14076,
+        "residual_actions": 38,
+        "residual_groups": 19,
+        "warm": false
+      },
+      "source": "v0",
+      "summary": {
+        "affected": 11,
+        "after": {
+          "channels": [
+            8,
+            2,
+            0
+          ],
+          "contacts": 10,
+          "events": [
+            0,
+            0,
+            0
+          ],
+          "gross": 10210788,
+          "minutes": 124,
+          "penalty": 0,
+          "reserve": 101135789,
+          "score": 10210788
+        },
+        "before": {
+          "channels": [
+            16,
+            1,
+            0
+          ],
+          "contacts": 17,
+          "events": [
+            0,
+            0,
+            0
+          ],
+          "gross": 5443094,
+          "minutes": 248,
+          "penalty": 0,
+          "reserve": 52243094,
+          "score": 5443094
+        },
+        "best_score": 10210788,
+        "breakdown": {
+          "added": 2,
+          "changed": 0,
+          "dropped": 9,
+          "moved": 0
+        },
+        "certified_best": true,
+        "gain": 4767694,
+        "open_gap": 0,
+        "original_score": 5443094,
+        "original_status": "beaten",
+        "original_upper": 10332363,
+        "row_edits": 11,
+        "upper": 10210788
+      },
+      "time": {
+        "check_cpu_s": 0.0,
+        "check_s": 0.0128111,
+        "check_threads_after": 4,
+        "planner_cpu_s": 0.03125,
+        "planner_s": 0.0224546,
+        "planner_threads_after": 4,
+        "proof_cpu_s": 0.015625,
+        "proof_s": 0.0184117,
+        "proof_threads_after": 4
+      }
+    },
+    {
+      "bytes": 3002,
+      "case": "ragged_36",
+      "certificate_sha256": "dccd771086b51853c6289bd4dffefdd562841b60f028de2fe6783481aeec4529",
+      "known_optimum": 10346829,
+      "limits": {
+        "actions": 120000,
+        "dp_states": 4096,
+        "half_states": 450000,
+        "mip_nodes": 4096,
+        "nodes": 127,
+        "operations": 40000000,
+        "seconds": 30
+      },
+      "method": "halves",
+      "n": 637,
+      "peak_to_date_mib": 202.5664,
+      "problem_sha256": "83dd9cdd539d8a5b8554121dcb7655e36010450025492a4c4a01a0189631a94e",
+      "schedule_sha256": "f19f6f500b516e9b414c72069ec0e15f66b1bead1a56602e6873b5149cf0e5b3",
+      "search": {
+        "dp_peak": 4096,
+        "events": [
+          "dp_states"
+        ],
+        "expanded": 1274,
+        "half_peak": 327474,
+        "lp_calls": 0,
+        "mip": null,
+        "nodes": 0,
+        "obstructions": 0,
+        "open": false,
+        "operations": 2482456,
+        "residual_actions": 78,
+        "residual_groups": 39,
+        "warm": false
+      },
+      "source": "v0",
+      "summary": {
+        "affected": 20,
+        "after": {
+          "channels": [
+            19,
+            2,
+            0
+          ],
+          "contacts": 21,
+          "events": [
+            0,
+            0,
+            0
+          ],
+          "gross": 10346829,
+          "minutes": 316,
+          "penalty": 0,
+          "reserve": 101271830,
+          "score": 10346829
+        },
+        "before": {
+          "channels": [
+            36,
+            1,
+            0
+          ],
+          "contacts": 37,
+          "events": [
+            0,
+            0,
+            0
+          ],
+          "gross": 5712020,
+          "minutes": 576,
+          "penalty": 0,
+          "reserve": 52512020,
+          "score": 5712020
+        },
+        "best_score": 10346829,
+        "breakdown": {
+          "added": 2,
+          "changed": 0,
+          "dropped": 18,
+          "moved": 0
+        },
+        "certified_best": true,
+        "gain": 4634809,
+        "open_gap": 0,
+        "original_score": 5712020,
+        "original_status": "beaten",
+        "original_upper": 10588001,
+        "row_edits": 20,
+        "upper": 10346829
+      },
+      "time": {
+        "check_cpu_s": 1.03125,
+        "check_s": 1.1111222,
+        "check_threads_after": 4,
+        "planner_cpu_s": 0.015625,
+        "planner_s": 0.0216709,
+        "planner_threads_after": 4,
+        "proof_cpu_s": 1.21875,
+        "proof_s": 1.270802,
+        "proof_threads_after": 4
+      }
+    },
+    {
+      "bytes": 2603,
+      "case": "mixed_7402",
+      "certificate_sha256": "c569a05dd3f7d77072980c1de3b688ff0a17a18f04d3381c338a0516c1ec1696",
+      "known_optimum": null,
+      "limits": {
+        "actions": 120000,
+        "dp_states": 4096,
+        "half_states": 450000,
+        "mip_nodes": 4096,
+        "nodes": 127,
+        "operations": 40000000,
+        "seconds": 30
+      },
+      "method": "tree",
+      "n": 184,
+      "peak_to_date_mib": 202.5664,
+      "problem_sha256": "1676f0e4ad8c19b0876849b923e5497109b169429c3fa953b4f4cab9c966c57c",
+      "schedule_sha256": "79ee28725844086d7920965c0022d4bb12b1d5baa91b636f242af173f601e65a",
+      "search": {
+        "dp_peak": 0,
+        "events": [
+          "dp_width"
+        ],
+        "expanded": 546,
+        "half_peak": 16128,
+        "lp_calls": 1,
+        "mip": {
+          "nodes": 1,
+          "status": 0
+        },
+        "nodes": 1,
+        "obstructions": 1,
+        "open": false,
+        "operations": 106546,
+        "residual_actions": 542,
+        "residual_groups": 169,
+        "warm": false
+      },
+      "source": "v0",
+      "summary": {
+        "affected": 0,
+        "after": {
+          "channels": [
+            15,
+            37,
+            22
+          ],
+          "contacts": 74,
+          "events": [
+            27,
+            24,
+            0
+          ],
+          "gross": 342804,
+          "minutes": 212,
+          "penalty": 21000,
+          "reserve": 224690,
+          "score": 321804
+        },
+        "before": {
+          "channels": [
+            15,
+            37,
+            22
+          ],
+          "contacts": 74,
+          "events": [
+            27,
+            24,
+            0
+          ],
+          "gross": 342804,
+          "minutes": 212,
+          "penalty": 21000,
+          "reserve": 224690,
+          "score": 321804
+        },
+        "best_score": 321804,
+        "breakdown": {
+          "added": 0,
+          "changed": 0,
+          "dropped": 0,
+          "moved": 0
+        },
+        "certified_best": true,
+        "gain": 0,
+        "open_gap": 0,
+        "original_score": 321804,
+        "original_status": "optimal",
+        "original_upper": 325109,
+        "row_edits": 0,
+        "upper": 321804
+      },
+      "time": {
+        "check_cpu_s": 0.0625,
+        "check_s": 0.0538358,
+        "check_threads_after": 4,
+        "planner_cpu_s": 0.140625,
+        "planner_s": 0.1411036,
+        "planner_threads_after": 4,
+        "proof_cpu_s": 0.265625,
+        "proof_s": 0.2733633,
+        "proof_threads_after": 4
+      }
+    },
+    {
+      "bytes": 3725,
+      "case": "mixed_7403",
+      "certificate_sha256": "0f4d3b8336cf8dc6a001a632b98f45ca084df9f92b9b30b20ff8b54f0abdb2ca",
+      "known_optimum": null,
+      "limits": {
+        "actions": 120000,
+        "dp_states": 4096,
+        "half_states": 450000,
+        "mip_nodes": 4096,
+        "nodes": 127,
+        "operations": 40000000,
+        "seconds": 30
+      },
+      "method": "tree",
+      "n": 184,
+      "peak_to_date_mib": 202.5664,
+      "problem_sha256": "d8ae27ac633558fd2b723e358cf233822602698c75108ee490adf13d4f284542",
+      "schedule_sha256": "8daa04acf4197a1b355a85e20acfd3fcc52a55ead48ec509f43eef7d95f2bf9c",
+      "search": {
+        "dp_peak": 0,
+        "events": [
+          "dp_width",
+          "half_states"
+        ],
+        "expanded": 509,
+        "half_peak": 450000,
+        "lp_calls": 3,
+        "mip": {
+          "nodes": 5,
+          "status": 0
+        },
+        "nodes": 3,
+        "obstructions": 3,
+        "open": false,
+        "operations": 3091292,
+        "residual_actions": 501,
+        "residual_groups": 165,
+        "warm": false
+      },
+      "source": "v0",
+      "summary": {
+        "affected": 0,
+        "after": {
+          "channels": [
+            15,
+            37,
+            22
+          ],
+          "contacts": 74,
+          "events": [
+            30,
+            18,
+            0
+          ],
+          "gross": 350580,
+          "minutes": 220,
+          "penalty": 21600,
+          "reserve": 224361,
+          "score": 328980
+        },
+        "before": {
+          "channels": [
+            15,
+            37,
+            22
+          ],
+          "contacts": 74,
+          "events": [
+            30,
+            18,
+            0
+          ],
+          "gross": 350580,
+          "minutes": 220,
+          "penalty": 21600,
+          "reserve": 224361,
+          "score": 328980
+        },
+        "best_score": 328980,
+        "breakdown": {
+          "added": 0,
+          "changed": 0,
+          "dropped": 0,
+          "moved": 0
+        },
+        "certified_best": true,
+        "gain": 0,
+        "open_gap": 0,
+        "original_score": 328980,
+        "original_status": "optimal",
+        "original_upper": 331883,
+        "row_edits": 0,
+        "upper": 328980
+      },
+      "time": {
+        "check_cpu_s": 0.734375,
+        "check_s": 0.7819514,
+        "check_threads_after": 4,
+        "planner_cpu_s": 0.1875,
+        "planner_s": 0.1977459,
+        "planner_threads_after": 4,
+        "proof_cpu_s": 1.1875,
+        "proof_s": 1.3223163,
+        "proof_threads_after": 4
+      }
+    },
+    {
+      "bytes": 5559,
+      "case": "mixed_7404",
+      "certificate_sha256": "af9ea2bbc7a26ed147fb72780de69d8c87eb4f52488080a683b2f160af2a8d10",
+      "known_optimum": null,
+      "limits": {
+        "actions": 120000,
+        "dp_states": 4096,
+        "half_states": 450000,
+        "mip_nodes": 4096,
+        "nodes": 127,
+        "operations": 40000000,
+        "seconds": 30
+      },
+      "method": "tree",
+      "n": 184,
+      "peak_to_date_mib": 202.5664,
+      "problem_sha256": "8ebdcaaa86f7f4cabf775550f0707765c5238f419110567a9fd9aa0983b2f2a2",
+      "schedule_sha256": "e919ed58751626061a82c94a1f7af558b1f88e6c9298e81381f7dcabc25e1dc8",
+      "search": {
+        "dp_peak": 0,
+        "events": [
+          "dp_width",
+          "waste"
+        ],
+        "expanded": 356,
+        "half_peak": 165120,
+        "lp_calls": 9,
+        "mip": {
+          "nodes": 3,
+          "status": 0
+        },
+        "nodes": 9,
+        "obstructions": 7,
+        "open": false,
+        "operations": 6977355,
+        "residual_actions": 296,
+        "residual_groups": 121,
+        "warm": false
+      },
+      "source": "v0",
+      "summary": {
+        "affected": 0,
+        "after": {
+          "channels": [
+            15,
+            37,
+            22
+          ],
+          "contacts": 74,
+          "events": [
+            25,
+            22,
+            0
+          ],
+          "gross": 350359,
+          "minutes": 204,
+          "penalty": 19400,
+          "reserve": 224518,
+          "score": 330959
+        },
+        "before": {
+          "channels": [
+            15,
+            37,
+            22
+          ],
+          "contacts": 74,
+          "events": [
+            25,
+            22,
+            0
+          ],
+          "gross": 350359,
+          "minutes": 204,
+          "penalty": 19400,
+          "reserve": 224518,
+          "score": 330959
+        },
+        "best_score": 330959,
+        "breakdown": {
+          "added": 0,
+          "changed": 0,
+          "dropped": 0,
+          "moved": 0
+        },
+        "certified_best": true,
+        "gain": 0,
+        "open_gap": 0,
+        "original_score": 330959,
+        "original_status": "optimal",
+        "original_upper": 332126,
+        "row_edits": 0,
+        "upper": 330959
+      },
+      "time": {
+        "check_cpu_s": 0.75,
+        "check_s": 1.0871801,
+        "check_threads_after": 4,
+        "planner_cpu_s": 0.203125,
+        "planner_s": 0.238453,
+        "planner_threads_after": 4,
+        "proof_cpu_s": 1.09375,
+        "proof_s": 1.1008581,
+        "proof_threads_after": 4
+      }
+    },
+    {
+      "bytes": 2551,
+      "case": "many_qualified",
+      "certificate_sha256": "f011cb3d75244a6a1abded24dfd61de549670b37b1bc226b029fa86387919d62",
+      "known_optimum": 120,
+      "limits": {
+        "actions": 120000,
+        "dp_states": 4096,
+        "half_states": 450000,
+        "mip_nodes": 4096,
+        "nodes": 127,
+        "operations": 40000000,
+        "seconds": 30
+      },
+      "method": "price",
+      "n": 1000,
+      "peak_to_date_mib": 202.5664,
+      "problem_sha256": "4b202f578dfc9dcc037c2721de66d7716cc637e5be33ba21e4e3bb0fbda219c9",
+      "schedule_sha256": "ad84ecad82c3a377dd77d4621608ab8c4dd05eacde149e0bc4a3ce6bfcbb6cd8",
+      "search": {
+        "dp_peak": 0,
+        "events": [
+          "actions"
+        ],
+        "expanded": 119911,
+        "half_peak": 0,
+        "lp_calls": 0,
+        "mip": null,
+        "nodes": 0,
+        "obstructions": 0,
+        "open": true,
+        "operations": 0,
+        "residual_actions": 0,
+        "residual_groups": 0,
+        "warm": true
+      },
+      "source": "rows",
+      "summary": {
+        "affected": 0,
+        "after": {
+          "channels": [
+            120,
+            0,
+            0
+          ],
+          "contacts": 120,
+          "events": [
+            0,
+            0,
+            0
+          ],
+          "gross": 120,
+          "minutes": 1440,
+          "penalty": 0,
+          "reserve": 0,
+          "score": 120
+        },
+        "before": {
+          "channels": [
+            120,
+            0,
+            0
+          ],
+          "contacts": 120,
+          "events": [
+            0,
+            0,
+            0
+          ],
+          "gross": 120,
+          "minutes": 1440,
+          "penalty": 0,
+          "reserve": 0,
+          "score": 120
+        },
+        "best_score": 120,
+        "breakdown": {
+          "added": 0,
+          "changed": 0,
+          "dropped": 0,
+          "moved": 0
+        },
+        "certified_best": false,
+        "gain": 0,
+        "open_gap": 50,
+        "original_score": 120,
+        "original_status": "open",
+        "original_upper": 1000,
+        "row_edits": 0,
+        "upper": 170
+      },
+      "time": {
+        "check_cpu_s": 0.015625,
+        "check_s": 0.0078414,
+        "check_threads_after": 4,
+        "proof_cpu_s": 0.359375,
+        "proof_s": 0.3603972,
+        "proof_threads_after": 4
+      }
+    },
+    {
+      "bytes": 921,
+      "case": "interruption",
+      "certificate_sha256": "ed04c398861e192554438cf1c7e0fce95b9ecb519801831fe8f01227dc4028ef",
+      "known_optimum": 10075000,
+      "limits": {
+        "actions": 120000,
+        "dp_states": 4096,
+        "half_states": 450000,
+        "mip_nodes": 4096,
+        "nodes": 127,
+        "operations": 40000000,
+        "seconds": 0
+      },
+      "method": "price",
+      "n": 602,
+      "peak_to_date_mib": 202.5664,
+      "problem_sha256": "5b21f53da982dc622d01e2908d691ba2e366d7590b144fef6ebe55c68419cc7d",
+      "schedule_sha256": "35bd437b4ad8199057ad391bf13d61136ffbcade5a50637d0d058ac7b521ef2e",
+      "search": {
+        "dp_peak": 0,
+        "events": [
+          "time"
+        ],
+        "expanded": 0,
+        "half_peak": 0,
+        "lp_calls": 0,
+        "mip": null,
+        "nodes": 0,
+        "obstructions": 0,
+        "open": true,
+        "operations": 0,
+        "residual_actions": 0,
+        "residual_groups": 0,
+        "warm": false
+      },
+      "source": "rows",
+      "summary": {
+        "affected": 0,
+        "after": {
+          "channels": [
+            1,
+            1,
+            0
+          ],
+          "contacts": 2,
+          "events": [
+            0,
+            0,
+            0
+          ],
+          "gross": 5200001,
+          "minutes": 12,
+          "penalty": 0,
+          "reserve": 52000000,
+          "score": 5200001
+        },
+        "before": {
+          "channels": [
+            1,
+            1,
+            0
+          ],
+          "contacts": 2,
+          "events": [
+            0,
+            0,
+            0
+          ],
+          "gross": 5200001,
+          "minutes": 12,
+          "penalty": 0,
+          "reserve": 52000000,
+          "score": 5200001
+        },
+        "best_score": 5200001,
+        "breakdown": {
+          "added": 0,
+          "changed": 0,
+          "dropped": 0,
+          "moved": 0
+        },
+        "certified_best": false,
+        "gain": 0,
+        "open_gap": 3059695300,
+        "original_score": 5200001,
+        "original_status": "open",
+        "original_upper": 3064895301,
+        "row_edits": 0,
+        "upper": 3064895301
+      },
+      "time": {
+        "check_cpu_s": 0.0,
+        "check_s": 0.0034859,
+        "check_threads_after": 4,
+        "proof_cpu_s": 0.0,
+        "proof_s": 0.0023784,
+        "proof_threads_after": 4
+      }
+    }
+  ],
+  "unit": "đồng dự báo trong 30 ngày"
+}

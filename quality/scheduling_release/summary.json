@@ -1,0 +1,104 @@
+{
+  "campaign": {
+    "auxiliary_only_v3": 24,
+    "certificates": {
+      "open": 6,
+      "portfolio": 24
+    },
+    "contract_v3": 0,
+    "hits": {
+      "v0": 26,
+      "v1": 28,
+      "v2": 28,
+      "v3": 28
+    },
+    "later_better": 2,
+    "later_equal": 4,
+    "n": 30,
+    "opened": 6,
+    "remaining_unknown": 0,
+    "seconds": {
+      "v0": 34.136287,
+      "v2": 45.574078,
+      "v3": 70.404322
+    },
+    "vs_v2": {
+      "losses": 0,
+      "ties": 30,
+      "wins": 0
+    }
+  },
+  "constructed": {
+    "auxiliary_only_v3": 23,
+    "certificates": {
+      "open": 10,
+      "portfolio": 1,
+      "separation": 22
+    },
+    "contract_v3": 0,
+    "hits": {
+      "v0": 11,
+      "v1": 10,
+      "v2": 12,
+      "v3": 33
+    },
+    "later_better": 0,
+    "later_equal": 10,
+    "n": 33,
+    "opened": 10,
+    "remaining_unknown": 0,
+    "seconds": {
+      "v0": 1.263094,
+      "v2": 6.910791,
+      "v3": 18.344054
+    },
+    "vs_v2": {
+      "losses": 0,
+      "ties": 12,
+      "wins": 21
+    }
+  },
+  "development_sha256": "dd216d0ae79eaa9dd44609e2ad41cbc5acce26765d5ed61fd6b462126a364d21",
+  "disclaimer": "Mô phỏng độc lập • dữ liệu giả lập • chưa được VietinBank xác nhận",
+  "history": {
+    "author_rows": {
+      "first": 30,
+      "main": 63,
+      "second": 51
+    },
+    "by_panel": {
+      "campaign": 90,
+      "constructed": 52
+    },
+    "raw": 144,
+    "repeated": [
+      {
+        "case": "last_48",
+        "problem_sha256": "882a0570946fc7b1a1f8fc5a48169186a4d1b38891568f285b588d314d2da4ff"
+      },
+      {
+        "case": "last_64",
+        "problem_sha256": "74c0409a206f53ab80b20c1c76420c2585987b52c2e9b072e1516684d8baf95c"
+      }
+    ],
+    "reviewer_rows_added": 0,
+    "unique": 142
+  },
+  "inputs_sha256": "4f44552ee7f31b8838b43f3b32a52858731787c63e578da69d934c545c6402f9",
+  "partition": {
+    "auxiliary_only_v3": 47,
+    "certificates": {
+      "open": 16,
+      "portfolio": 25,
+      "separation": 22
+    },
+    "contract_v3": 0,
+    "later_better": 2,
+    "later_equal": 14,
+    "n": 63,
+    "opened": 16,
+    "remaining_unknown": 0
+  },
+  "unit": "đồng dự báo trong 30 ngày",
+  "v1_sha256": "7c1dcf8b98fe6f101db02e4f5bcdf1d9b659eccadcae33ae478ab7660cadbd0b"
+}

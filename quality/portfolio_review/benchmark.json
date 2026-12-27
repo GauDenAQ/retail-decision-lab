@@ -1,0 +1,3615 @@
+{
+  "disclaimer": "Mô phỏng độc lập • dữ liệu giả lập • chưa được VietinBank xác nhận",
+  "source_sha256": "ff34a77d228dccfd8a557d3e1c030251a74b2cb6798d3f869a8480e29fcdf0c9",
+  "unit": "đồng dự báo trong 30 ngày",
+  "environment": {
+    "os": "Windows",
+    "python": "3.10.7",
+    "numpy": "2.2.6",
+    "scipy": "1.15.3",
+    "blas_threads": [
+      1,
+      1
+    ],
+    "elapsed_s": 370.4926,
+    "cpu_s": 292.5625,
+    "peak_rss_mib": 204.95
+  },
+  "summary": {
+    "smoke": {
+      "v0": {
+        "original": {
+          "wins": 0,
+          "ties": 10,
+          "losses": 0,
+          "min_delta": 0,
+          "max_delta": 0,
+          "median_ratio": 1.0,
+          "slower": 0,
+          "median_s": 0.046824,
+          "max_s": 0.2905168,
+          "median_external_s": 0.000631
+        },
+        "ratio": 1.0,
+        "slower": 0,
+        "ratio_checked": 1.0,
+        "slower_checked": 0,
+        "median_s": 0.087836,
+        "max_s": 0.489184,
+        "median_external_s": 0.000961
+      },
+      "v1": {
+        "original": {
+          "wins": 0,
+          "ties": 10,
+          "losses": 0,
+          "min_delta": 0,
+          "max_delta": 0,
+          "median_ratio": 6.76329,
+          "slower": 0,
+          "median_s": 0.009215,
+          "max_s": 0.0187594,
+          "median_external_s": 0.000544
+        },
+        "ratio": 7.62654,
+        "slower": 0,
+        "ratio_checked": 6.85164,
+        "slower_checked": 0,
+        "median_s": 0.016383,
+        "max_s": 0.0379397,
+        "median_external_s": 0.001112
+      },
+      "guard": {
+        "original": {
+          "wins": 0,
+          "ties": 10,
+          "losses": 0,
+          "min_delta": 0,
+          "max_delta": 0,
+          "median_ratio": 3.9956,
+          "slower": 0,
+          "median_s": 0.013429,
+          "max_s": 0.0307689,
+          "median_external_s": 0.004611,
+          "proved": 10,
+          "v0_called": 0,
+          "specialists": 0
+        },
+        "ratio": 3.90739,
+        "slower": 0,
+        "ratio_checked": 2.98903,
+        "slower_checked": 1,
+        "median_s": 0.024654,
+        "max_s": 0.0672934,
+        "median_external_s": 0.008744,
+        "unresolved_proofs": []
+      },
+      "compare": {
+        "original": {
+          "wins": 0,
+          "ties": 10,
+          "losses": 0,
+          "min_delta": 0,
+          "max_delta": 0,
+          "median_ratio": 0.77006,
+          "slower": 10,
+          "median_s": 0.05978,
+          "max_s": 0.3188906,
+          "median_external_s": 0.00492,
+          "proved": 10,
+          "v0_called": 10,
+          "specialists": 0
+        },
+        "ratio": 0.84731,
+        "slower": 10,
+        "ratio_checked": 0.78716,
+        "slower_checked": 10,
+        "median_s": 0.101573,
+        "max_s": 0.5719154,
+        "median_external_s": 0.008883,
+        "unresolved_proofs": []
+      }
+    },
+    "small": {
+      "v0": {
+        "original": {
+          "wins": 0,
+          "ties": 10,
+          "losses": 0,
+          "min_delta": 0,
+          "max_delta": 0,
+          "median_ratio": 1.0,
+          "slower": 0,
+          "median_s": 0.191643,
+          "max_s": 0.6570358,
+          "median_external_s": 0.007881
+        },
+        "ratio": 1.0,
+        "slower": 0,
+        "ratio_checked": 1.0,
+        "slower_checked": 0,
+        "median_s": 0.374483,
+        "max_s": 1.1334795,
+        "median_external_s": 0.013607
+      },
+      "v1": {
+        "original": {
+          "wins": 1,
+          "ties": 9,
+          "losses": 0,
+          "min_delta": 0,
+          "max_delta": 2,
+          "median_ratio": 2.25892,
+          "slower": 2,
+          "median_s": 0.068841,
+          "max_s": 0.439008,
+          "median_external_s": 0.008074
+        },
+        "ratio": 1.73232,
+        "slower": 2,
+        "ratio_checked": 1.68242,
+        "slower_checked": 2,
+        "median_s": 0.122927,
+        "max_s": 0.8306065,
+        "median_external_s": 0.013833
+      },
+      "guard": {
+        "original": {
+          "wins": 1,
+          "ties": 9,
+          "losses": 0,
+          "min_delta": 0,
+          "max_delta": 2,
+          "median_ratio": 1.1041,
+          "slower": 4,
+          "median_s": 0.130605,
+          "max_s": 1.0288519,
+          "median_external_s": 0.058464,
+          "proved": 8,
+          "v0_called": 2,
+          "specialists": 0
+        },
+        "ratio": 0.87266,
+        "slower": 7,
+        "ratio_checked": 0.66175,
+        "slower_checked": 8,
+        "median_s": 0.264111,
+        "max_s": 2.2230595,
+        "median_external_s": 0.106354,
+        "unresolved_proofs": []
+      },
+      "compare": {
+        "original": {
+          "wins": 1,
+          "ties": 9,
+          "losses": 0,
+          "min_delta": 0,
+          "max_delta": 2,
+          "median_ratio": 0.46332,
+          "slower": 10,
+          "median_s": 0.376865,
+          "max_s": 1.0452292,
+          "median_external_s": 0.058727,
+          "proved": 8,
+          "v0_called": 10,
+          "specialists": 0
+        },
+        "ratio": 0.45358,
+        "slower": 10,
+        "ratio_checked": 0.39435,
+        "slower_checked": 10,
+        "median_s": 0.789085,
+        "max_s": 1.9952042,
+        "median_external_s": 0.122398,
+        "unresolved_proofs": []
+      }
+    },
+    "standard": {
+      "v0": {
+        "original": {
+          "wins": 0,
+          "ties": 10,
+          "losses": 0,
+          "min_delta": 0,
+          "max_delta": 0,
+          "median_ratio": 1.0,
+          "slower": 0,
+          "median_s": 2.004829,
+          "max_s": 2.9269181,
+          "median_external_s": 0.085955
+        },
+        "ratio": 1.0,
+        "slower": 0,
+        "ratio_checked": 1.0,
+        "slower_checked": 0,
+        "median_s": 3.45148,
+        "max_s": 5.1541024,
+        "median_external_s": 0.158425
+      },
+      "v1": {
+        "original": {
+          "wins": 2,
+          "ties": 8,
+          "losses": 0,
+          "min_delta": 0,
+          "max_delta": 2,
+          "median_ratio": 2.7855,
+          "slower": 0,
+          "median_s": 0.754788,
+          "max_s": 2.3230405,
+          "median_external_s": 0.090182
+        },
+        "ratio": 2.63648,
+        "slower": 0,
+        "ratio_checked": 2.51121,
+        "slower_checked": 0,
+        "median_s": 1.419031,
+        "max_s": 4.237199,
+        "median_external_s": 0.156215
+      },
+      "guard": {
+        "original": {
+          "wins": 2,
+          "ties": 8,
+          "losses": 0,
+          "min_delta": 0,
+          "max_delta": 2,
+          "median_ratio": 0.98649,
+          "slower": 5,
+          "median_s": 2.903923,
+          "max_s": 5.9855031,
+          "median_external_s": 0.905886,
+          "proved": 6,
+          "v0_called": 4,
+          "specialists": 0
+        },
+        "ratio": 0.98036,
+        "slower": 5,
+        "ratio_checked": 0.74697,
+        "slower_checked": 6,
+        "median_s": 5.014939,
+        "max_s": 8.6327796,
+        "median_external_s": 1.617889,
+        "unresolved_proofs": []
+      },
+      "compare": {
+        "original": {
+          "wins": 2,
+          "ties": 8,
+          "losses": 0,
+          "min_delta": 0,
+          "max_delta": 2,
+          "median_ratio": 0.48156,
+          "slower": 10,
+          "median_s": 4.546856,
+          "max_s": 6.8595316,
+          "median_external_s": 0.910483,
+          "proved": 6,
+          "v0_called": 10,
+          "specialists": 0
+        },
+        "ratio": 0.48044,
+        "slower": 10,
+        "ratio_checked": 0.4127,
+        "slower_checked": 10,
+        "median_s": 7.656636,
+        "max_s": 11.5869816,
+        "median_external_s": 1.719894,
+        "unresolved_proofs": []
+      }
+    },
+    "stress": {
+      "v0": {
+        "original": {
+          "wins": 0,
+          "ties": 21,
+          "losses": 0,
+          "min_delta": 0,
+          "max_delta": 0,
+          "median_ratio": 1.0,
+          "slower": 0,
+          "median_s": 0.028629,
+          "max_s": 0.5939776,
+          "median_external_s": 0.002123,
+          "matches": 4
+        },
+        "ratio": 1.0,
+        "slower": 0,
+        "ratio_checked": 1.0,
+        "slower_checked": 0,
+        "median_s": 0.046079,
+        "max_s": 1.0642868,
+        "median_external_s": 0.003242
+      },
+      "v1": {
+        "original": {
+          "wins": 4,
+          "ties": 16,
+          "losses": 1,
+          "min_delta": -4874999,
+          "max_delta": 98,
+          "median_ratio": 0.77038,
+          "slower": 12,
+          "median_s": 0.057984,
+          "max_s": 0.2533317,
+          "median_external_s": 0.002089,
+          "matches": 7
+        },
+        "ratio": 0.73175,
+        "slower": 13,
+        "ratio_checked": 0.73941,
+        "slower_checked": 13,
+        "median_s": 0.08495,
+        "max_s": 0.669856,
+        "median_external_s": 0.003667
+      },
+      "guard": {
+        "original": {
+          "wins": 15,
+          "ties": 6,
+          "losses": 0,
+          "min_delta": 0,
+          "max_delta": 4874999,
+          "median_ratio": 0.35053,
+          "slower": 17,
+          "median_s": 0.129526,
+          "max_s": 0.3576968,
+          "median_external_s": 0.0188,
+          "proved": 18,
+          "v0_called": 3,
+          "specialists": 12,
+          "matches": 19
+        },
+        "ratio": 0.39463,
+        "slower": 17,
+        "ratio_checked": 0.33773,
+        "slower_checked": 20,
+        "median_s": 0.155247,
+        "max_s": 0.5818112,
+        "median_external_s": 0.029901,
+        "unresolved_proofs": []
+      },
+      "compare": {
+        "original": {
+          "wins": 15,
+          "ties": 6,
+          "losses": 0,
+          "min_delta": 0,
+          "max_delta": 4874999,
+          "median_ratio": 0.31997,
+          "slower": 21,
+          "median_s": 0.132488,
+          "max_s": 0.9107258,
+          "median_external_s": 0.022478,
+          "proved": 18,
+          "v0_called": 21,
+          "specialists": 12,
+          "matches": 19
+        },
+        "ratio": 0.22849,
+        "slower": 21,
+        "ratio_checked": 0.20959,
+        "slower_checked": 21,
+        "median_s": 0.236491,
+        "max_s": 1.5227176,
+        "median_external_s": 0.034643,
+        "unresolved_proofs": []
+      }
+    }
+  },
+  "rows": [
+    {
+      "profile": "smoke",
+      "seed": 7201,
+      "case": "initial",
+      "input_sha256": "3947a709029e337463cba2a208bb2065062c4e0946129d8b623f3a67cb0fa217",
+      "score": {
+        "v0": 94713,
+        "v1": 94713,
+        "guard": 94713,
+        "compare": 94713
+      },
+      "dp": {
+        "compare": {
+          "independent_upper": 94713,
+          "supported": true,
+          "capped": 0,
+          "transitions": 628
+        },
+        "guard": {
+          "independent_upper": 94713,
+          "supported": true,
+          "capped": 0,
+          "transitions": 628
+        }
+      },
+      "calls": {
+        "v0": 1,
+        "compare": 1,
+        "guard": 0,
+        "v1": 0
+      },
+      "solve_s": {
+        "v0": 0.0840295,
+        "compare": 0.098416,
+        "guard": 0.0267813,
+        "v1": 0.0171608
+      },
+      "external_s": {
+        "v0": 0.0008853,
+        "compare": 0.0071306,
+        "guard": 0.0066697,
+        "v1": 0.0009275
+      },
+      "proof": {
+        "compare": {
+          "winner": "v0",
+          "price": "v0",
+          "basis": "optimal",
+          "upper": 94713,
+          "v0_called": true,
+          "record_sha256": "189744253c0e08a2513f3325deed5253a87d3567fb0f1cdef1f00d15ecee8806"
+        },
+        "guard": {
+          "winner": "v1",
+          "price": "v1",
+          "basis": "optimal",
+          "upper": 94713,
+          "v0_called": false,
+          "record_sha256": "149191a5403b76e7e189f5df6e9f69b67435bf99bcee64ada41552f9f6830118"
+        }
+      },
+      "known": null
+    },
+    {
+      "profile": "smoke",
+      "seed": 7201,
+      "case": "combined",
+      "input_sha256": "9f193a1690a7b2c62d21c783025f6f22f316ac8713fee1f6ed3dce3bae57fe11",
+      "score": {
+        "v0": 81993,
+        "v1": 81993,
+        "guard": 81993,
+        "compare": 81993
+      },
+      "dp": {
+        "compare": {
+          "independent_upper": 81993,
+          "supported": true,
+          "capped": 0,
+          "transitions": 3878
+        },
+        "guard": {
+          "independent_upper": 81993,
+          "supported": true,
+          "capped": 0,
+          "transitions": 3878
+        }
+      },
+      "calls": {
+        "v1": 0,
+        "v0": 1,
+        "compare": 1,
+        "guard": 0
+      },
+      "solve_s": {
+        "v1": 0.0105311,
+        "v0": 0.0564856,
+        "compare": 0.0819497,
+        "guard": 0.0197507
+      },
+      "external_s": {
+        "v1": 0.0010291,
+        "v0": 0.0010072,
+        "compare": 0.0085362,
+        "guard": 0.0086004
+      },
+      "proof": {
+        "compare": {
+          "winner": "v0",
+          "price": "v0",
+          "basis": "optimal",
+          "upper": 81993,
+          "v0_called": true,
+          "record_sha256": "3784db9eb7bc1cb4c1ed9970db769e44c67cac7377ebed3472fa8a8cb5493b3b"
+        },
+        "guard": {
+          "winner": "v1",
+          "price": "v1",
+          "basis": "optimal",
+          "upper": 81993,
+          "v0_called": false,
+          "record_sha256": "b384d48ed7c5ea36678caa531588897641a5d13e98fcdd794d1a9345dd8ce919"
+        }
+      },
+      "known": null
+    },
+    {
+      "profile": "smoke",
+      "seed": 7202,
+      "case": "initial",
+      "input_sha256": "d2c29e0343c4ae20c934dc5a139302c779120a6057ae4c0a1c0304588311bf8a",
+      "score": {
+        "v0": 94927,
+        "v1": 94927,
+        "guard": 94927,
+        "compare": 94927
+      },
+      "dp": {
+        "compare": {
+          "independent_upper": 94927,
+          "supported": true,
+          "capped": 0,
+          "transitions": 241
+        },
+        "guard": {
+          "independent_upper": 94927,
+          "supported": true,
+          "capped": 0,
+          "transitions": 241
+        }
+      },
+      "calls": {
+        "v1": 0,
+        "v0": 1,
+        "compare": 1,
+        "guard": 0
+      },
+      "solve_s": {
+        "v1": 0.0078362,
+        "v0": 0.0797421,
+        "compare": 0.0948396,
+        "guard": 0.0159415
+      },
+      "external_s": {
+        "v1": 0.0014116,
+        "v0": 0.0009906,
+        "compare": 0.0100361,
+        "guard": 0.0067827
+      },
+      "proof": {
+        "compare": {
+          "winner": "v0",
+          "price": "v0",
+          "basis": "optimal",
+          "upper": 94927,
+          "v0_called": true,
+          "record_sha256": "7d804c4efae82580355cfbe3f79fd99e1944d7837ee5fa42ceaff186d0dff7cf"
+        },
+        "guard": {
+          "winner": "v1",
+          "price": "v1",
+          "basis": "optimal",
+          "upper": 94927,
+          "v0_called": false,
+          "record_sha256": "e4855d898aefe42248e0687e0324ecfa244c018bc7a90d64c369a5a26ac225aa"
+        }
+      },
+      "known": null
+    },
+    {
+      "profile": "smoke",
+      "seed": 7202,
+      "case": "combined",
+      "input_sha256": "af0ce39e471d992d55bcab6e62afb88761d1a142bbfd9fba38e08974d0103f0f",
+      "score": {
+        "v0": 82222,
+        "v1": 82222,
+        "guard": 82222,
+        "compare": 82222
+      },
+      "dp": {
+        "guard": {
+          "independent_upper": 82222,
+          "supported": true,
+          "capped": 0,
+          "transitions": 28217
+        },
+        "compare": {
+          "independent_upper": 82222,
+          "supported": true,
+          "capped": 0,
+          "transitions": 28217
+        }
+      },
+      "calls": {
+        "guard": 0,
+        "v1": 0,
+        "v0": 1,
+        "compare": 1
+      },
+      "solve_s": {
+        "guard": 0.0672934,
+        "v1": 0.0379397,
+        "v0": 0.489184,
+        "compare": 0.5719154
+      },
+      "external_s": {
+        "guard": 0.0270874,
+        "v1": 0.0011007,
+        "v0": 0.0010835,
+        "compare": 0.0239137
+      },
+      "proof": {
+        "guard": {
+          "winner": "v1",
+          "price": "v1",
+          "basis": "optimal",
+          "upper": 82222,
+          "v0_called": false,
+          "record_sha256": "4a2221873065f86f169aa1b17a0653a52ab892e679875084b18d898ae6265882"
+        },
+        "compare": {
+          "winner": "v0",
+          "price": "v0",
+          "basis": "optimal",
+          "upper": 82222,
+          "v0_called": true,
+          "record_sha256": "b5ff2cb8d6e0e0fc5c70edf979f64d8994c37a13d7d00da669c8c84ab79329ba"
+        }
+      },
+      "known": null
+    },
+    {
+      "profile": "smoke",
+      "seed": 7203,
+      "case": "initial",
+      "input_sha256": "3d2ce35f7dd44151dd9a9b9e7879ffb23fe10e4468afa152b6ae8a441b24e385",
+      "score": {
+        "v0": 163453,
+        "v1": 163453,
+        "guard": 163453,
+        "compare": 163453
+      },
+      "dp": {
+        "guard": {
+          "independent_upper": 163453,
+          "supported": true,
+          "capped": 0,
+          "transitions": 1366
+        },
+        "compare": {
+          "independent_upper": 163453,
+          "supported": true,
+          "capped": 0,
+          "transitions": 1366
+        }
+      },
+      "calls": {
+        "guard": 0,
+        "v1": 0,
+        "v0": 1,
+        "compare": 1
+      },
+      "solve_s": {
+        "guard": 0.0197342,
+        "v1": 0.0092668,
+        "v0": 0.091643,
+        "compare": 0.1047308
+      },
+      "external_s": {
+        "guard": 0.0073658,
+        "v1": 0.0010547,
+        "v0": 0.0009612,
+        "compare": 0.0074811
+      },
+      "proof": {
+        "guard": {
+          "winner": "v1",
+          "price": "v1",
+          "basis": "optimal",
+          "upper": 163453,
+          "v0_called": false,
+          "record_sha256": "2a9be73cfcce75b40f2650077dfa9305d952e30993985f8eeeeecb2b801f087e"
+        },
+        "compare": {
+          "winner": "v0",
+          "price": "v0",
+          "basis": "optimal",
+          "upper": 163453,
+          "v0_called": true,
+          "record_sha256": "35b66e3fc414e65f1c0588925d3b02576358e32a9cc17bc33ba634f2c197ad7d"
+        }
+      },
+      "known": null
+    },
+    {
+      "profile": "smoke",
+      "seed": 7203,
+      "case": "combined",
+      "input_sha256": "55c37ef12177ad9b061a4f8fb2b2fa9c1af38f35f3f310276b3a2af8f193be5d",
+      "score": {
+        "v0": 137280,
+        "v1": 137280,
+        "guard": 137280,
+        "compare": 137280
+      },
+      "dp": {
+        "compare": {
+          "independent_upper": 137280,
+          "supported": true,
+          "capped": 0,
+          "transitions": 671
+        },
+        "guard": {
+          "independent_upper": 137280,
+          "supported": true,
+          "capped": 0,
+          "transitions": 671
+        }
+      },
+      "calls": {
+        "compare": 1,
+        "guard": 0,
+        "v1": 0,
+        "v0": 1
+      },
+      "solve_s": {
+        "compare": 0.0672343,
+        "guard": 0.0361503,
+        "v1": 0.0174888,
+        "v0": 0.0439346
+      },
+      "external_s": {
+        "compare": 0.0079667,
+        "guard": 0.0088886,
+        "v1": 0.0010559,
+        "v0": 0.0009545
+      },
+      "proof": {
+        "compare": {
+          "winner": "v0",
+          "price": "v0",
+          "basis": "optimal",
+          "upper": 137280,
+          "v0_called": true,
+          "record_sha256": "7d83677ba69e2a33d0c1efbd96aef967b1d5cccc309598dd57cb4a79b01790fc"
+        },
+        "guard": {
+          "winner": "v1",
+          "price": "v1",
+          "basis": "optimal",
+          "upper": 137280,
+          "v0_called": false,
+          "record_sha256": "28af137da8ee0792977eb3c1f759d7db12b33862b318ee905a1d6c83f61ad52a"
+        }
+      },
+      "known": null
+    },
+    {
+      "profile": "smoke",
+      "seed": 7204,
+      "case": "initial",
+      "input_sha256": "341a5dc445462a1e072141daf43dd76d57a17c72a22367f4b06a61814e790451",
+      "score": {
+        "v0": 112015,
+        "v1": 112015,
+        "guard": 112015,
+        "compare": 112015
+      },
+      "dp": {
+        "compare": {
+          "independent_upper": 112015,
+          "supported": true,
+          "capped": 0,
+          "transitions": 11166
+        },
+        "guard": {
+          "independent_upper": 112015,
+          "supported": true,
+          "capped": 0,
+          "transitions": 11166
+        }
+      },
+      "calls": {
+        "compare": 1,
+        "guard": 0,
+        "v1": 0,
+        "v0": 1
+      },
+      "solve_s": {
+        "compare": 0.2074807,
+        "guard": 0.0445695,
+        "v1": 0.028903,
+        "v0": 0.1413257
+      },
+      "external_s": {
+        "compare": 0.0120994,
+        "guard": 0.0109565,
+        "v1": 0.0012505,
+        "v0": 0.000872
+      },
+      "proof": {
+        "compare": {
+          "winner": "v0",
+          "price": "v0",
+          "basis": "optimal",
+          "upper": 112015,
+          "v0_called": true,
+          "record_sha256": "1221266177d5af2e30fcf3ae3903307c71af2ba0ccb11af1f99c8fbcc885b42b"
+        },
+        "guard": {
+          "winner": "v1",
+          "price": "v1",
+          "basis": "optimal",
+          "upper": 112015,
+          "v0_called": false,
+          "record_sha256": "5565eee4fc73a728b658033d01a709c0f9f2032e805f4c7ecb2c207d15c54d17"
+        }
+      },
+      "known": null
+    },
+    {
+      "profile": "smoke",
+      "seed": 7204,
+      "case": "combined",
+      "input_sha256": "5f53a4459255a19dca7359367a718168bc6cf981be3e209c399628bf42f37e0a",
+      "score": {
+        "v0": 94968,
+        "v1": 94968,
+        "guard": 94968,
+        "compare": 94968
+      },
+      "dp": {
+        "compare": {
+          "independent_upper": 94968,
+          "supported": true,
+          "capped": 0,
+          "transitions": 4933
+        },
+        "guard": {
+          "independent_upper": 94968,
+          "supported": true,
+          "capped": 0,
+          "transitions": 4933
+        }
+      },
+      "calls": {
+        "v0": 1,
+        "compare": 1,
+        "guard": 0,
+        "v1": 0
+      },
+      "solve_s": {
+        "v0": 0.2273327,
+        "compare": 0.2658133,
+        "guard": 0.0242641,
+        "v1": 0.0105462
+      },
+      "external_s": {
+        "v0": 0.0010925,
+        "compare": 0.0087137,
+        "guard": 0.0072492,
+        "v1": 0.0011234
+      },
+      "proof": {
+        "compare": {
+          "winner": "v0",
+          "price": "v0",
+          "basis": "optimal",
+          "upper": 94968,
+          "v0_called": true,
+          "record_sha256": "c27e75e9301a7e9cf832877ff81566c0be07e0f85f23b16f9b6dcbc2c303eee3"
+        },
+        "guard": {
+          "winner": "v1",
+          "price": "v1",
+          "basis": "optimal",
+          "upper": 94968,
+          "v0_called": false,
+          "record_sha256": "61d66c7dd20f599c4a1b48437f6844621109cede4ca11fb37295bf65826893c9"
+        }
+      },
+      "known": null
+    },
+    {
+      "profile": "smoke",
+      "seed": 7205,
+      "case": "initial",
+      "input_sha256": "e8e2518128bf5de8d384bf3aae49899f54152c918a8dc98a228880454991a7d9",
+      "score": {
+        "v0": 104053,
+        "v1": 104053,
+        "guard": 104053,
+        "compare": 104053
+      },
+      "dp": {
+        "compare": {
+          "independent_upper": 104053,
+          "supported": true,
+          "capped": 0,
+          "transitions": 17374
+        },
+        "guard": {
+          "independent_upper": 104053,
+          "supported": true,
+          "capped": 0,
+          "transitions": 17374
+        }
+      },
+      "calls": {
+        "v0": 1,
+        "compare": 1,
+        "guard": 0,
+        "v1": 0
+      },
+      "solve_s": {
+        "v0": 0.1702881,
+        "compare": 0.1840282,
+        "guard": 0.0250445,
+        "v1": 0.015606
+      },
+      "external_s": {
+        "v0": 0.0009604,
+        "compare": 0.0090524,
+        "guard": 0.0103388,
+        "v1": 0.0012565
+      },
+      "proof": {
+        "compare": {
+          "winner": "v0",
+          "price": "v0",
+          "basis": "optimal",
+          "upper": 104053,
+          "v0_called": true,
+          "record_sha256": "d2743d2e06c67a1caebc4aa322eee7c24a2761bab406b7fce87b6659c984ae8d"
+        },
+        "guard": {
+          "winner": "v1",
+          "price": "v1",
+          "basis": "optimal",
+          "upper": 104053,
+          "v0_called": false,
+          "record_sha256": "7082ac6f4e5096cc4cfa1bad23ea663ca9ae6943c90577bc16e97d783c6846ff"
+        }
+      },
+      "known": null
+    },
+    {
+      "profile": "smoke",
+      "seed": 7205,
+      "case": "combined",
+      "input_sha256": "3ac6e10590ed1ecc80b116bc67837e6ab2f0a406308089d4d8e66700909c7704",
+      "score": {
+        "v0": 89751,
+        "v1": 89751,
+        "guard": 89751,
+        "compare": 89751
+      },
+      "dp": {
+        "compare": {
+          "independent_upper": 89751,
+          "supported": true,
+          "capped": 0,
+          "transitions": 10121
+        },
+        "guard": {
+          "independent_upper": 89751,
+          "supported": true,
+          "capped": 0,
+          "transitions": 10121
+        }
+      },
+      "calls": {
+        "v1": 0,
+        "v0": 1,
+        "compare": 1,
+        "guard": 0
+      },
+      "solve_s": {
+        "v1": 0.0181709,
+        "v0": 0.0481016,
+        "compare": 0.071014,
+        "guard": 0.0220119
+      },
+      "external_s": {
+        "v1": 0.0011941,
+        "v0": 0.0009332,
+        "compare": 0.0096093,
+        "guard": 0.0097632
+      },
+      "proof": {
+        "compare": {
+          "winner": "v0",
+          "price": "v0",
+          "basis": "optimal",
+          "upper": 89751,
+          "v0_called": true,
+          "record_sha256": "5531d23881aaf601391e377d5a728092c86cfe1f43dc768bb1f94ab8163bc82b"
+        },
+        "guard": {
+          "winner": "v1",
+          "price": "v1",
+          "basis": "optimal",
+          "upper": 89751,
+          "v0_called": false,
+          "record_sha256": "0110ecb1ef27fb2ce25758e8ae24ba5fe98be6a88c69b9bec6c8d0579e005038"
+        }
+      },
+      "known": null
+    },
+    {
+      "profile": "small",
+      "seed": 7201,
+      "case": "initial",
+      "input_sha256": "afa228fe0ae8745c7a20c7f9eb7a0244a349fcdbd60ab5caf995803b66ecfcb5",
+      "score": {
+        "v0": 1367126,
+        "v1": 1367126,
+        "guard": 1367126,
+        "compare": 1367126
+      },
+      "dp": {
+        "compare": {
+          "independent_upper": 1367521,
+          "supported": true,
+          "capped": 1,
+          "transitions": 750001
+        },
+        "guard": {
+          "independent_upper": 1367521,
+          "supported": true,
+          "capped": 1,
+          "transitions": 750001
+        }
+      },
+      "calls": {
+        "v1": 0,
+        "v0": 1,
+        "compare": 1,
+        "guard": 1
+      },
+      "solve_s": {
+        "v1": 0.7047567,
+        "v0": 0.7249107,
+        "compare": 1.3791165,
+        "guard": 1.4550073
+      },
+      "external_s": {
+        "v1": 0.0141785,
+        "v0": 0.0115686,
+        "compare": 0.088871,
+        "guard": 0.0862988
+      },
+      "proof": {
+        "compare": {
+          "winner": "v0",
+          "price": "v0",
+          "basis": "compared",
+          "upper": 1367521,
+          "v0_called": true,
+          "record_sha256": "e99a5e00967ac15980883651c5f302b3548c825c8c0f62457ef46b6b6a3ee6d0"
+        },
+        "guard": {
+          "winner": "v0",
+          "price": "v0",
+          "basis": "compared",
+          "upper": 1367521,
+          "v0_called": true,
+          "record_sha256": "decb89cb87d4f7054b1c0422f82abb1291466cfec1d916d3ed540beb29e34b44"
+        }
+      },
+      "known": null
+    },
+    {
+      "profile": "small",
+      "seed": 7201,
+      "case": "combined",
+      "input_sha256": "27f803fd746b5a539f41354bfec97abbd1a9b9483fe696d1afd5cf898f6c6543",
+      "score": {
+        "v0": 1144240,
+        "v1": 1144240,
+        "guard": 1144240,
+        "compare": 1144240
+      },
+      "dp": {
+        "guard": {
+          "independent_upper": 1144240,
+          "supported": true,
+          "capped": 0,
+          "transitions": 38761
+        },
+        "compare": {
+          "independent_upper": 1144240,
+          "supported": true,
+          "capped": 0,
+          "transitions": 38761
+        }
+      },
+      "calls": {
+        "guard": 0,
+        "v1": 0,
+        "v0": 1,
+        "compare": 1
+      },
+      "solve_s": {
+        "guard": 0.7728583,
+        "v1": 0.6118809,
+        "v0": 0.3505664,
+        "compare": 1.036225
+      },
+      "external_s": {
+        "guard": 0.1349497,
+        "v1": 0.018029,
+        "v0": 0.0146594,
+        "compare": 0.1433538
+      },
+      "proof": {
+        "guard": {
+          "winner": "v1",
+          "price": "v1",
+          "basis": "optimal",
+          "upper": 1144240,
+          "v0_called": false,
+          "record_sha256": "55b9e8da1979ff7539b05fbda6f98a6a31db5a5315ae16c1dab1d4c914717ecd"
+        },
+        "compare": {
+          "winner": "v0",
+          "price": "v0",
+          "basis": "optimal",
+          "upper": 1144240,
+          "v0_called": true,
+          "record_sha256": "6e0b146d2b69a2d1ec9c1610193373fb914a785aa76b2fa23d10af3f850e0aaa"
+        }
+      },
+      "known": null
+    },
+    {
+      "profile": "small",
+      "seed": 7202,
+      "case": "initial",
+      "input_sha256": "29691df0ba8e6d97f7248866413adb71a75b5925cda365f6200cea86a2018546",
+      "score": {
+        "v0": 1471714,
+        "v1": 1471714,
+        "guard": 1471714,
+        "compare": 1471714
+      },
+      "dp": {
+        "guard": {
+          "independent_upper": 1471714,
+          "supported": true,
+          "capped": 0,
+          "transitions": 105572
+        },
+        "compare": {
+          "independent_upper": 1471714,
+          "supported": true,
+          "capped": 0,
+          "transitions": 105572
+        }
+      },
+      "calls": {
+        "guard": 0,
+        "v1": 0,
+        "v0": 1,
+        "compare": 1
+      },
+      "solve_s": {
+        "guard": 0.5061071,
+        "v1": 0.2391213,
+        "v0": 0.4257888,
+        "compare": 0.9599189
+      },
+      "external_s": {
+        "guard": 0.1473222,
+        "v1": 0.0138641,
+        "v0": 0.0173349,
+        "compare": 0.1439848
+      },
+      "proof": {
+        "guard": {
+          "winner": "v1",
+          "price": "v1",
+          "basis": "optimal",
+          "upper": 1471714,
+          "v0_called": false,
+          "record_sha256": "8d25acdcf3a4b207f0cb81ff4c1dbacf303f0949975511f0acd017289027b15a"
+        },
+        "compare": {
+          "winner": "v0",
+          "price": "v0",
+          "basis": "optimal",
+          "upper": 1471714,
+          "v0_called": true,
+          "record_sha256": "e59533d94722e4f43ce09f87535bb6a3f691e948fb3ce5deae4d6c44cc744dfa"
+        }
+      },
+      "known": null
+    },
+    {
+      "profile": "small",
+      "seed": 7202,
+      "case": "combined",
+      "input_sha256": "9c255d06f5ee6467c2479c6b8632e71c3e72281c27d9e5e13f4eb696a504cae4",
+      "score": {
+        "v0": 1243896,
+        "v1": 1243896,
+        "guard": 1243896,
+        "compare": 1243896
+      },
+      "dp": {
+        "compare": {
+          "independent_upper": 1243896,
+          "supported": true,
+          "capped": 0,
+          "transitions": 43684
+        },
+        "guard": {
+          "independent_upper": 1243896,
+          "supported": true,
+          "capped": 0,
+          "transitions": 43684
+        }
+      },
+      "calls": {
+        "compare": 1,
+        "guard": 0,
+        "v1": 0,
+        "v0": 1
+      },
+      "solve_s": {
+        "compare": 0.44791,
+        "guard": 0.2250336,
+        "v1": 0.1222961,
+        "v0": 0.205947
+      },
+      "external_s": {
+        "compare": 0.1189812,
+        "guard": 0.1134985,
+        "v1": 0.0137948,
+        "v0": 0.0136045
+      },
+      "proof": {
+        "compare": {
+          "winner": "v0",
+          "price": "v0",
+          "basis": "optimal",
+          "upper": 1243896,
+          "v0_called": true,
+          "record_sha256": "ce3d4ae6581d44a9a4ff22c048741b796b62a235c36674abe3e5284ce0180ce8"
+        },
+        "guard": {
+          "winner": "v1",
+          "price": "v1",
+          "basis": "optimal",
+          "upper": 1243896,
+          "v0_called": false,
+          "record_sha256": "e39088d66f79b30fb4ae15770af9b30d9cee2c598811dbb92f9ab9f68b98c159"
+        }
+      },
+      "known": null
+    },
+    {
+      "profile": "small",
+      "seed": 7203,
+      "case": "initial",
+      "input_sha256": "5fe07e8768fd648260b04b51e9f96c5c505d42b49d4db648f53db609d9b6ba94",
+      "score": {
+        "v0": 1603921,
+        "v1": 1603921,
+        "guard": 1603921,
+        "compare": 1603921
+      },
+      "dp": {
+        "compare": {
+          "independent_upper": 1603921,
+          "supported": true,
+          "capped": 0,
+          "transitions": 40414
+        },
+        "guard": {
+          "independent_upper": 1603921,
+          "supported": true,
+          "capped": 0,
+          "transitions": 40414
+        }
+      },
+      "calls": {
+        "compare": 1,
+        "guard": 0,
+        "v1": 0,
+        "v0": 1
+      },
+      "solve_s": {
+        "compare": 0.4764368,
+        "guard": 0.2357718,
+        "v1": 0.0659435,
+        "v0": 0.2131407
+      },
+      "external_s": {
+        "compare": 0.1258147,
+        "guard": 0.0992093,
+        "v1": 0.0146276,
+        "v0": 0.0129613
+      },
+      "proof": {
+        "compare": {
+          "winner": "v0",
+          "price": "v0",
+          "basis": "optimal",
+          "upper": 1603921,
+          "v0_called": true,
+          "record_sha256": "61d6e594169170842deff57546195201db1e44f851859716d1c4cd4afcca5814"
+        },
+        "guard": {
+          "winner": "v1",
+          "price": "v1",
+          "basis": "optimal",
+          "upper": 1603921,
+          "v0_called": false,
+          "record_sha256": "3e15e64bbb0e2eac52d5d1d6edede61a695e9511737de03f872301ab34c2e6f7"
+        }
+      },
+      "known": null
+    },
+    {
+      "profile": "small",
+      "seed": 7203,
+      "case": "combined",
+      "input_sha256": "0ae79ff56c9a47169724d3201c7c5d7d47eacaf19cbacc62313b12d02190b240",
+      "score": {
+        "v0": 1360191,
+        "v1": 1360191,
+        "guard": 1360191,
+        "compare": 1360191
+      },
+      "dp": {
+        "compare": {
+          "independent_upper": 1360281,
+          "supported": true,
+          "capped": 2,
+          "transitions": 1001325
+        },
+        "guard": {
+          "independent_upper": 1360281,
+          "supported": true,
+          "capped": 2,
+          "transitions": 1001325
+        }
+      },
+      "calls": {
+        "v0": 1,
+        "compare": 1,
+        "guard": 1,
+        "v1": 0
+      },
+      "solve_s": {
+        "v0": 0.5624944,
+        "compare": 1.9952042,
+        "guard": 2.2230595,
+        "v1": 0.8306065
+      },
+      "external_s": {
+        "v0": 0.0164673,
+        "compare": 0.51286,
+        "guard": 0.5328822,
+        "v1": 0.0138024
+      },
+      "proof": {
+        "compare": {
+          "winner": "v0",
+          "price": "v0",
+          "basis": "compared",
+          "upper": 1360281,
+          "v0_called": true,
+          "record_sha256": "e7b4830afe289545d333851ef46ea77b33bd6f04f9afab2aeda85f55b3a09d80"
+        },
+        "guard": {
+          "winner": "v0",
+          "price": "v0",
+          "basis": "compared",
+          "upper": 1360281,
+          "v0_called": true,
+          "record_sha256": "3b4e44fec2d7efe61b36d21b457bce04bcbb4bb9faaddcbb494cf006ff8d045a"
+        }
+      },
+      "known": null
+    },
+    {
+      "profile": "small",
+      "seed": 7204,
+      "case": "initial",
+      "input_sha256": "ef2cd2fef21b51c447c7d73b07d0e1badc8620877619650abb6504bf90e974ea",
+      "score": {
+        "v0": 1589630,
+        "v1": 1589630,
+        "guard": 1589630,
+        "compare": 1589630
+      },
+      "dp": {
+        "compare": {
+          "independent_upper": 1589630,
+          "supported": true,
+          "capped": 0,
+          "transitions": 21408
+        },
+        "guard": {
+          "independent_upper": 1589630,
+          "supported": true,
+          "capped": 0,
+          "transitions": 21408
+        }
+      },
+      "calls": {
+        "v0": 1,
+        "compare": 1,
+        "guard": 0,
+        "v1": 0
+      },
+      "solve_s": {
+        "v0": 0.3984,
+        "compare": 0.6182508,
+        "guard": 0.1686754,
+        "v1": 0.0792656
+      },
+      "external_s": {
+        "v0": 0.011267,
+        "compare": 0.0951475,
+        "guard": 0.0838102,
+        "v1": 0.012226
+      },
+      "proof": {
+        "compare": {
+          "winner": "v0",
+          "price": "v0",
+          "basis": "optimal",
+          "upper": 1589630,
+          "v0_called": true,
+          "record_sha256": "ed22d504b57176d79bb6bc3eeada7e7165079fda76e5f06c6012af4c0743f2bc"
+        },
+        "guard": {
+          "winner": "v1",
+          "price": "v1",
+          "basis": "optimal",
+          "upper": 1589630,
+          "v0_called": false,
+          "record_sha256": "4cecde5ac6a18b2ef1f84037b090aaa473bc828cb99c7d0dd0f81c91a75a1640"
+        }
+      },
+      "known": null
+    },
+    {
+      "profile": "small",
+      "seed": 7204,
+      "case": "combined",
+      "input_sha256": "990033a2b10cfb1a7523d47a08e358a98135e240d95a80cdb3650159a7913806",
+      "score": {
+        "v0": 1362846,
+        "v1": 1362846,
+        "guard": 1362846,
+        "compare": 1362846
+      },
+      "dp": {
+        "compare": {
+          "independent_upper": 1362846,
+          "supported": true,
+          "capped": 0,
+          "transitions": 8602
+        },
+        "guard": {
+          "independent_upper": 1362846,
+          "supported": true,
+          "capped": 0,
+          "transitions": 8602
+        }
+      },
+      "calls": {
+        "v1": 0,
+        "v0": 1,
+        "compare": 1,
+        "guard": 0
+      },
+      "solve_s": {
+        "v1": 0.0866468,
+        "v0": 0.1020488,
+        "compare": 0.3376005,
+        "guard": 0.156317
+      },
+      "external_s": {
+        "v1": 0.0123695,
+        "v0": 0.0204894,
+        "compare": 0.1069703,
+        "guard": 0.0953906
+      },
+      "proof": {
+        "compare": {
+          "winner": "v0",
+          "price": "v0",
+          "basis": "optimal",
+          "upper": 1362846,
+          "v0_called": true,
+          "record_sha256": "6f71bd9e07c31dcc1aec99205c0ecca64911b3469aaccbfad26d272b7dcb0aec"
+        },
+        "guard": {
+          "winner": "v1",
+          "price": "v1",
+          "basis": "optimal",
+          "upper": 1362846,
+          "v0_called": false,
+          "record_sha256": "d3c2c1173a5f7e8618c670ec8f414486fe3ceccc5fd74d20fef03d7266588e41"
+        }
+      },
+      "known": null
+    },
+    {
+      "profile": "small",
+      "seed": 7205,
+      "case": "initial",
+      "input_sha256": "2010198c998f6e808d6351ea82b61eb49a048b89c66393980ec7a42f401c6b2d",
+      "score": {
+        "v0": 1515871,
+        "v1": 1515871,
+        "guard": 1515871,
+        "compare": 1515871
+      },
+      "dp": {
+        "compare": {
+          "independent_upper": 1515871,
+          "supported": true,
+          "capped": 0,
+          "transitions": 257432
+        },
+        "guard": {
+          "independent_upper": 1515871,
+          "supported": true,
+          "capped": 0,
+          "transitions": 257432
+        }
+      },
+      "calls": {
+        "v1": 0,
+        "v0": 1,
+        "compare": 1,
+        "guard": 0
+      },
+      "solve_s": {
+        "v1": 0.1235581,
+        "v0": 1.1334795,
+        "compare": 1.2839285,
+        "guard": 0.2924502
+      },
+      "external_s": {
+        "v1": 0.0114313,
+        "v0": 0.0136099,
+        "compare": 0.1630415,
+        "guard": 0.1347003
+      },
+      "proof": {
+        "compare": {
+          "winner": "v0",
+          "price": "v0",
+          "basis": "optimal",
+          "upper": 1515871,
+          "v0_called": true,
+          "record_sha256": "6125230e14bf8ca6b29f5ed325ceecb022de4a428c0ad5f57eafc0978efec8df"
+        },
+        "guard": {
+          "winner": "v1",
+          "price": "v1",
+          "basis": "optimal",
+          "upper": 1515871,
+          "v0_called": false,
+          "record_sha256": "2555a2dc9a14f3c91b6fe294fd3773a962a777e8a31bc7b13e04bbbceb4c7129"
+        }
+      },
+      "known": null
+    },
+    {
+      "profile": "small",
+      "seed": 7205,
+      "case": "combined",
+      "input_sha256": "64dd8fcb77879731697704f06c2c363cab68e4576f3d973ad22c798d337579c3",
+      "score": {
+        "v0": 1274202,
+        "v1": 1274204,
+        "guard": 1274204,
+        "compare": 1274204
+      },
+      "dp": {
+        "guard": {
+          "independent_upper": 1274204,
+          "supported": true,
+          "capped": 0,
+          "transitions": 20236
+        },
+        "compare": {
+          "independent_upper": 1274204,
+          "supported": true,
+          "capped": 0,
+          "transitions": 20236
+        }
+      },
+      "calls": {
+        "guard": 0,
+        "v1": 0,
+        "v0": 1,
+        "compare": 1
+      },
+      "solve_s": {
+        "guard": 0.155789,
+        "v1": 0.0493738,
+        "v0": 0.2055389,
+        "compare": 0.4037508
+      },
+      "external_s": {
+        "guard": 0.0848121,
+        "v1": 0.0182538,
+        "v0": 0.0125278,
+        "compare": 0.1096391
+      },
+      "proof": {
+        "guard": {
+          "winner": "v1",
+          "price": "v1",
+          "basis": "optimal",
+          "upper": 1274204,
+          "v0_called": false,
+          "record_sha256": "fce103477cb35a2adbc70d0aa29b63b78e7b71291e11c003314d0e9d4f61bf0a"
+        },
+        "compare": {
+          "winner": "v1",
+          "price": "v0",
+          "basis": "optimal",
+          "upper": 1274204,
+          "v0_called": true,
+          "record_sha256": "8553b4a5293df93f719e98e12521488e478be89a1f75ba7d19bd56e0b551e855"
+        }
+      },
+      "known": null
+    },
+    {
+      "profile": "standard",
+      "seed": 7201,
+      "case": "initial",
+      "input_sha256": "d1cd4fe0cd62b25abd3368741976e72afee7c92d35f8a1567dd54517aeb17890",
+      "score": {
+        "v0": 16721543,
+        "v1": 16721543,
+        "guard": 16721543,
+        "compare": 16721543
+      },
+      "dp": {
+        "guard": {
+          "independent_upper": 16721543,
+          "supported": true,
+          "capped": 0,
+          "transitions": 13160
+        },
+        "compare": {
+          "independent_upper": 16721543,
+          "supported": true,
+          "capped": 0,
+          "transitions": 13160
+        }
+      },
+      "calls": {
+        "guard": 0,
+        "v1": 0,
+        "v0": 1,
+        "compare": 1
+      },
+      "solve_s": {
+        "guard": 1.8641674,
+        "v1": 0.8989762,
+        "v0": 3.4552143,
+        "compare": 5.8865626
+      },
+      "external_s": {
+        "guard": 1.0416364,
+        "v1": 0.136399,
+        "v0": 0.1460316,
+        "compare": 1.1548384
+      },
+      "proof": {
+        "guard": {
+          "winner": "v1",
+          "price": "v1",
+          "basis": "optimal",
+          "upper": 16721543,
+          "v0_called": false,
+          "record_sha256": "9d9a2e801c78f75f0afb66378565104796747cdfc34db029aa10b1bbc5bba3b6"
+        },
+        "compare": {
+          "winner": "v0",
+          "price": "v0",
+          "basis": "optimal",
+          "upper": 16721543,
+          "v0_called": true,
+          "record_sha256": "764d1208525a775c301717865fa8886ffbd39a975393ea8ca5c2403c58276db8"
+        }
+      },
+      "known": null
+    },
+    {
+      "profile": "standard",
+      "seed": 7201,
+      "case": "combined",
+      "input_sha256": "ded8d08ed8b4f5daf8a449cc7cebb06022af058065c6efaa2c06118db54dc74d",
+      "score": {
+        "v0": 14400349,
+        "v1": 14400349,
+        "guard": 14400349,
+        "compare": 14400349
+      },
+      "dp": {
+        "compare": {
+          "independent_upper": 14400357,
+          "supported": true,
+          "capped": 2,
+          "transitions": 702527
+        },
+        "guard": {
+          "independent_upper": 14400357,
+          "supported": true,
+          "capped": 2,
+          "transitions": 702527
+        }
+      },
+      "calls": {
+        "compare": 1,
+        "guard": 1,
+        "v1": 0,
+        "v0": 1
+      },
+      "solve_s": {
+        "compare": 8.3840877,
+        "guard": 8.309209,
+        "v1": 1.3924967,
+        "v0": 3.1902149
+      },
+      "external_s": {
+        "compare": 3.0702465,
+        "guard": 3.1077787,
+        "v1": 0.1581945,
+        "v0": 0.1637868
+      },
+      "proof": {
+        "compare": {
+          "winner": "v0",
+          "price": "v0",
+          "basis": "compared",
+          "upper": 14400357,
+          "v0_called": true,
+          "record_sha256": "6ef07f1982d628f4092cef8e22d05bb73dd500386fffe0ed9f88a2a07741cdc2"
+        },
+        "guard": {
+          "winner": "v0",
+          "price": "v0",
+          "basis": "compared",
+          "upper": 14400357,
+          "v0_called": true,
+          "record_sha256": "b6d1c79e9309b76454df335d5f571778fa22bbb30c9760355b6eca031b518b1d"
+        }
+      },
+      "known": null
+    },
+    {
+      "profile": "standard",
+      "seed": 7202,
+      "case": "initial",
+      "input_sha256": "3873a6032c30b5bc83dba4e65bf87663f6132b81f12546d43b1040596432d3b7",
+      "score": {
+        "v0": 16594217,
+        "v1": 16594217,
+        "guard": 16594217,
+        "compare": 16594217
+      },
+      "dp": {
+        "compare": {
+          "independent_upper": 16594217,
+          "supported": true,
+          "capped": 0,
+          "transitions": 107119
+        },
+        "guard": {
+          "independent_upper": 16594217,
+          "supported": true,
+          "capped": 0,
+          "transitions": 107119
+        }
+      },
+      "calls": {
+        "compare": 1,
+        "guard": 0,
+        "v1": 0,
+        "v0": 1
+      },
+      "solve_s": {
+        "compare": 8.637772,
+        "guard": 3.7519915,
+        "v1": 2.2911473,
+        "v0": 4.2762519
+      },
+      "external_s": {
+        "compare": 1.6276942,
+        "guard": 1.6551572,
+        "v1": 0.1434394,
+        "v0": 0.1463841
+      },
+      "proof": {
+        "compare": {
+          "winner": "v0",
+          "price": "v0",
+          "basis": "optimal",
+          "upper": 16594217,
+          "v0_called": true,
+          "record_sha256": "03fdb77ac7bfa2bc2fc8c6a0f1251238f7500063611af6a303082039b42489f4"
+        },
+        "guard": {
+          "winner": "v1",
+          "price": "v1",
+          "basis": "optimal",
+          "upper": 16594217,
+          "v0_called": false,
+          "record_sha256": "2b3df71ca99f36b4fdc0f44ff094313550abc4864ef008251f425d4fe3f78560"
+        }
+      },
+      "known": null
+    },
+    {
+      "profile": "standard",
+      "seed": 7202,
+      "case": "combined",
+      "input_sha256": "ab2ec692352c34fa398597e1cbcc8db807b3be2d5b2c9e36ededa729564a5205",
+      "score": {
+        "v0": 14308113,
+        "v1": 14308113,
+        "guard": 14308113,
+        "compare": 14308113
+      },
+      "dp": {
+        "compare": {
+          "independent_upper": 14308124,
+          "supported": true,
+          "capped": 2,
+          "transitions": 865108
+        },
+        "guard": {
+          "independent_upper": 14308124,
+          "supported": true,
+          "capped": 2,
+          "transitions": 865108
+        }
+      },
+      "calls": {
+        "v0": 1,
+        "compare": 1,
+        "guard": 1,
+        "v1": 0
+      },
+      "solve_s": {
+        "v0": 3.4477448,
+        "compare": 10.4062488,
+        "guard": 8.6327796,
+        "v1": 1.1058395
+      },
+      "external_s": {
+        "v0": 0.1719738,
+        "compare": 3.7300266,
+        "guard": 4.092569,
+        "v1": 0.160012
+      },
+      "proof": {
+        "compare": {
+          "winner": "v0",
+          "price": "v0",
+          "basis": "compared",
+          "upper": 14308124,
+          "v0_called": true,
+          "record_sha256": "41c735c91507294a12f4af6ae355b7b4e43b812a652f57d0ed6904d0b6ef694e"
+        },
+        "guard": {
+          "winner": "v0",
+          "price": "v0",
+          "basis": "compared",
+          "upper": 14308124,
+          "v0_called": true,
+          "record_sha256": "b0ca9be92516285df7d5bdcc153b59a89b8c7add67b5092c50a7418a32f1c52b"
+        }
+      },
+      "known": null
+    },
+    {
+      "profile": "standard",
+      "seed": 7203,
+      "case": "initial",
+      "input_sha256": "620798bf4fd064634756f293d427dda907df55586c8f7eca18b2232ce2818938",
+      "score": {
+        "v0": 16681496,
+        "v1": 16681496,
+        "guard": 16681496,
+        "compare": 16681496
+      },
+      "dp": {
+        "compare": {
+          "independent_upper": 16681496,
+          "supported": true,
+          "capped": 0,
+          "transitions": 15404
+        },
+        "guard": {
+          "independent_upper": 16681496,
+          "supported": true,
+          "capped": 0,
+          "transitions": 15404
+        }
+      },
+      "calls": {
+        "v0": 1,
+        "compare": 1,
+        "guard": 0,
+        "v1": 0
+      },
+      "solve_s": {
+        "v0": 3.0730084,
+        "compare": 5.341717,
+        "guard": 1.9517758,
+        "v1": 0.6458891
+      },
+      "external_s": {
+        "v0": 0.1492779,
+        "compare": 1.1708029,
+        "guard": 0.966309,
+        "v1": 0.1884115
+      },
+      "proof": {
+        "compare": {
+          "winner": "v0",
+          "price": "v0",
+          "basis": "optimal",
+          "upper": 16681496,
+          "v0_called": true,
+          "record_sha256": "008536e429ea08f236ec3a142ea164310a4ecaae97b35b86b28bfc038aa3bddf"
+        },
+        "guard": {
+          "winner": "v1",
+          "price": "v1",
+          "basis": "optimal",
+          "upper": 16681496,
+          "v0_called": false,
+          "record_sha256": "2976f16e37f59603d95b721a489ba049463a96917758497a53c2b177c00ebfaf"
+        }
+      },
+      "known": null
+    },
+    {
+      "profile": "standard",
+      "seed": 7203,
+      "case": "combined",
+      "input_sha256": "dbfc986acc0bee19d32df32110fb12c5632229420cae75a575668e3204998a8d",
+      "score": {
+        "v0": 14303179,
+        "v1": 14303179,
+        "guard": 14303179,
+        "compare": 14303179
+      },
+      "dp": {
+        "compare": {
+          "independent_upper": 14303179,
+          "supported": true,
+          "capped": 0,
+          "transitions": 57919
+        },
+        "guard": {
+          "independent_upper": 14303179,
+          "supported": true,
+          "capped": 0,
+          "transitions": 57919
+        }
+      },
+      "calls": {
+        "v1": 0,
+        "v0": 1,
+        "compare": 1,
+        "guard": 0
+      },
+      "solve_s": {
+        "v1": 0.811537,
+        "v0": 3.0688065,
+        "compare": 5.5085903,
+        "guard": 2.0538641
+      },
+      "external_s": {
+        "v1": 0.1542346,
+        "v0": 0.1484367,
+        "compare": 1.1593406,
+        "guard": 1.0717884
+      },
+      "proof": {
+        "compare": {
+          "winner": "v0",
+          "price": "v0",
+          "basis": "optimal",
+          "upper": 14303179,
+          "v0_called": true,
+          "record_sha256": "57b5edb473a4f93d535b71742da4381cefe8c8ab369ef773566e5d0b1c5704c8"
+        },
+        "guard": {
+          "winner": "v1",
+          "price": "v1",
+          "basis": "optimal",
+          "upper": 14303179,
+          "v0_called": false,
+          "record_sha256": "4c415ee95b0b9a2294f88acd7b64a210b1293f3ee0fc8b08a84e72b86473b88a"
+        }
+      },
+      "known": null
+    },
+    {
+      "profile": "standard",
+      "seed": 7204,
+      "case": "initial",
+      "input_sha256": "07ced3eafa7bdbe51ce2b1df741865965c592e015b3bca770bd2473d2ca2a717",
+      "score": {
+        "v0": 16412721,
+        "v1": 16412722,
+        "guard": 16412722,
+        "compare": 16412722
+      },
+      "dp": {
+        "compare": {
+          "independent_upper": 16412722,
+          "supported": true,
+          "capped": 0,
+          "transitions": 288128
+        },
+        "guard": {
+          "independent_upper": 16412722,
+          "supported": true,
+          "capped": 0,
+          "transitions": 288128
+        }
+      },
+      "calls": {
+        "v1": 0,
+        "v0": 1,
+        "compare": 1,
+        "guard": 0
+      },
+      "solve_s": {
+        "v1": 4.237199,
+        "v0": 5.1541024,
+        "compare": 11.5869816,
+        "guard": 6.2778873
+      },
+      "external_s": {
+        "v1": 0.1435248,
+        "v0": 0.1583942,
+        "compare": 1.8770618,
+        "guard": 1.5806202
+      },
+      "proof": {
+        "compare": {
+          "winner": "v1",
+          "price": "v0",
+          "basis": "optimal",
+          "upper": 16412722,
+          "v0_called": true,
+          "record_sha256": "055ab21779dfd18731dc793e535fb5191679720cc078326cb1b9e55aa5d21f5e"
+        },
+        "guard": {
+          "winner": "v1",
+          "price": "v1",
+          "basis": "optimal",
+          "upper": 16412722,
+          "v0_called": false,
+          "record_sha256": "bc2b99bca6de7022ab9f4977b811165a8cb4bd19ac228084cdf6e08e774b6174"
+        }
+      },
+      "known": null
+    },
+    {
+      "profile": "standard",
+      "seed": 7204,
+      "case": "combined",
+      "input_sha256": "a5d68750d0b73ce6530ee2cc4c5fed4ce190e929619cf8e46d12963126ea5878",
+      "score": {
+        "v0": 14142670,
+        "v1": 14142670,
+        "guard": 14142670,
+        "compare": 14142670
+      },
+      "dp": {
+        "guard": {
+          "independent_upper": 14142681,
+          "supported": true,
+          "capped": 1,
+          "transitions": 460868
+        },
+        "compare": {
+          "independent_upper": 14142681,
+          "supported": true,
+          "capped": 1,
+          "transitions": 460868
+        }
+      },
+      "calls": {
+        "guard": 1,
+        "v1": 0,
+        "v0": 1,
+        "compare": 1
+      },
+      "solve_s": {
+        "guard": 8.5099783,
+        "v1": 2.0510216,
+        "v0": 3.596548,
+        "compare": 8.0089994
+      },
+      "external_s": {
+        "guard": 2.0418089,
+        "v1": 0.188722,
+        "v0": 0.174089,
+        "compare": 1.8120941
+      },
+      "proof": {
+        "guard": {
+          "winner": "v0",
+          "price": "v0",
+          "basis": "compared",
+          "upper": 14142681,
+          "v0_called": true,
+          "record_sha256": "ed9b384e98e2769d6555cf4c609c3a36782f76a9932960767abb8e00cf82237a"
+        },
+        "compare": {
+          "winner": "v0",
+          "price": "v0",
+          "basis": "compared",
+          "upper": 14142681,
+          "v0_called": true,
+          "record_sha256": "d7d3056f43b188ff89410a087473d22cff35fcb155160e3665c11d196fe13b79"
+        }
+      },
+      "known": null
+    },
+    {
+      "profile": "standard",
+      "seed": 7205,
+      "case": "initial",
+      "input_sha256": "2e38babc20d1c970144d740351f09c05d6697f2c4ae88582255c9347cf5603b0",
+      "score": {
+        "v0": 16594394,
+        "v1": 16594396,
+        "guard": 16594396,
+        "compare": 16594396
+      },
+      "dp": {
+        "guard": {
+          "independent_upper": 16594396,
+          "supported": true,
+          "capped": 0,
+          "transitions": 75590
+        },
+        "compare": {
+          "independent_upper": 16594396,
+          "supported": true,
+          "capped": 0,
+          "transitions": 75590
+        }
+      },
+      "calls": {
+        "guard": 0,
+        "v1": 0,
+        "v0": 1,
+        "compare": 1
+      },
+      "solve_s": {
+        "guard": 2.4842181,
+        "v1": 1.4455658,
+        "v0": 4.3106212,
+        "compare": 6.9485105
+      },
+      "external_s": {
+        "guard": 1.0629558,
+        "v1": 0.1461234,
+        "v0": 0.2490534,
+        "compare": 1.4080068
+      },
+      "proof": {
+        "guard": {
+          "winner": "v1",
+          "price": "v1",
+          "basis": "optimal",
+          "upper": 16594396,
+          "v0_called": false,
+          "record_sha256": "cb29a0993989fad88c186ad4a10f70208a90ef393d95c8c0ff3ae3ae74e46b40"
+        },
+        "compare": {
+          "winner": "v1",
+          "price": "v0",
+          "basis": "optimal",
+          "upper": 16594396,
+          "v0_called": true,
+          "record_sha256": "37a45948e1b8a0f39f7e2e9589c69257ff6edbf809e975c4f8fc80a089435875"
+        }
+      },
+      "known": null
+    },
+    {
+      "profile": "standard",
+      "seed": 7205,
+      "case": "combined",
+      "input_sha256": "f99f5735420f5b0b4535ba4f589eec379a124083451539965be938991faac91a",
+      "score": {
+        "v0": 14329769,
+        "v1": 14329769,
+        "guard": 14329769,
+        "compare": 14329769
+      },
+      "dp": {
+        "compare": {
+          "independent_upper": 14329783,
+          "supported": true,
+          "capped": 1,
+          "transitions": 457621
+        },
+        "guard": {
+          "independent_upper": 14329783,
+          "supported": true,
+          "capped": 1,
+          "transitions": 457621
+        }
+      },
+      "calls": {
+        "compare": 1,
+        "guard": 1,
+        "v1": 0,
+        "v0": 1
+      },
+      "solve_s": {
+        "compare": 7.3042716,
+        "guard": 7.6870384,
+        "v1": 1.6749066,
+        "v0": 3.4023839
+      },
+      "external_s": {
+        "compare": 1.9211934,
+        "guard": 1.8998373,
+        "v1": 0.1633735,
+        "v0": 0.1584565
+      },
+      "proof": {
+        "compare": {
+          "winner": "v0",
+          "price": "v0",
+          "basis": "compared",
+          "upper": 14329783,
+          "v0_called": true,
+          "record_sha256": "7fa2ea99ae873d4c0d5f7db04a1b3863c98aa8de19254c791b0b98370fa41744"
+        },
+        "guard": {
+          "winner": "v0",
+          "price": "v0",
+          "basis": "compared",
+          "upper": 14329783,
+          "v0_called": true,
+          "record_sha256": "6b5ce159aadd9de8a0c27d3a13a6e5cc5dc251910484933defd5b18fbdd9c80f"
+        }
+      },
+      "known": null
+    },
+    {
+      "profile": "stress",
+      "seed": null,
+      "case": "exchange_101",
+      "input_sha256": "9353dce664540473f802023dfc3cd0692524c364d77bac0d9ccd631e14f181a6",
+      "score": {
+        "v0": 10074999,
+        "v1": 5200000,
+        "guard": 10074999,
+        "compare": 10074999
+      },
+      "dp": {
+        "compare": {
+          "independent_upper": 10074999,
+          "supported": true,
+          "capped": 0,
+          "transitions": 1202
+        },
+        "guard": {
+          "independent_upper": 10074999,
+          "supported": true,
+          "capped": 0,
+          "transitions": 1202
+        }
+      },
+      "calls": {
+        "compare": 1,
+        "guard": 0,
+        "v1": 0,
+        "v0": 1
+      },
+      "solve_s": {
+        "compare": 0.2030268,
+        "guard": 0.1194262,
+        "v1": 0.0825928,
+        "v0": 0.0193484
+      },
+      "external_s": {
+        "compare": 0.0210363,
+        "guard": 0.0156075,
+        "v1": 0.0006676,
+        "v0": 0.0006123
+      },
+      "proof": {
+        "compare": {
+          "winner": "v0",
+          "price": "v0",
+          "basis": "optimal",
+          "upper": 10074999,
+          "v0_called": true,
+          "record_sha256": "e57e1aba4b7480a40e737619adb695aa3ac6ee3499643240457548a415475826"
+        },
+        "guard": {
+          "winner": "grid",
+          "price": "v1",
+          "basis": "optimal",
+          "upper": 10074999,
+          "v0_called": false,
+          "record_sha256": "56b0b1b590c69f8ec8c0e23712880e801a4ce2a0b319b0fe51b1b7c639138db9"
+        }
+      },
+      "known": 10074999
+    },
+    {
+      "profile": "stress",
+      "seed": null,
+      "case": "exchange_scaled",
+      "input_sha256": "7cafdafbbee833488f73ec04a28ea996d95034d1c6cc162cb277105cfb2a50c1",
+      "score": {
+        "v0": 5200000,
+        "v1": 5200000,
+        "guard": 10074999,
+        "compare": 10074999
+      },
+      "dp": {
+        "compare": {
+          "independent_upper": 10074999,
+          "supported": true,
+          "capped": 0,
+          "transitions": 4806
+        },
+        "guard": {
+          "independent_upper": 10074999,
+          "supported": true,
+          "capped": 0,
+          "transitions": 4806
+        }
+      },
+      "calls": {
+        "v0": 1,
+        "compare": 1,
+        "guard": 0,
+        "v1": 0
+      },
+      "solve_s": {
+        "v0": 0.0389496,
+        "compare": 0.2411573,
+        "guard": 0.1552472,
+        "v1": 0.0765546
+      },
+      "external_s": {
+        "v0": 0.0026767,
+        "compare": 0.0471493,
+        "guard": 0.0390817,
+        "v1": 0.0024032
+      },
+      "proof": {
+        "compare": {
+          "winner": "grid",
+          "price": "v0",
+          "basis": "optimal",
+          "upper": 10074999,
+          "v0_called": true,
+          "record_sha256": "e0348debc821c77a6933e4ff4508c54e8e046b363215f100de7d73173a3ad276"
+        },
+        "guard": {
+          "winner": "grid",
+          "price": "v1",
+          "basis": "optimal",
+          "upper": 10074999,
+          "v0_called": false,
+          "record_sha256": "e1e9f32816c6536b37261e0217d9fa222fc5b162d63910b139d0bd032b94f217"
+        }
+      },
+      "known": 10074999
+    },
+    {
+      "profile": "stress",
+      "seed": null,
+      "case": "zero_cost",
+      "input_sha256": "7db5622c3d900799448ca45a583f0756b15aa2b1580bd214cc41fa5e65eef167",
+      "score": {
+        "v0": 800,
+        "v1": 800,
+        "guard": 800,
+        "compare": 800
+      },
+      "dp": {
+        "compare": {
+          "independent_upper": 800,
+          "supported": true,
+          "capped": 0,
+          "transitions": 0
+        },
+        "guard": {
+          "independent_upper": 800,
+          "supported": true,
+          "capped": 0,
+          "transitions": 0
+        }
+      },
+      "calls": {
+        "v1": 0,
+        "v0": 1,
+        "compare": 1,
+        "guard": 0
+      },
+      "solve_s": {
+        "v1": 0.0046266,
+        "v0": 0.0042559,
+        "compare": 0.0138805,
+        "guard": 0.0071317
+      },
+      "external_s": {
+        "v1": 0.000397,
+        "v0": 0.0003274,
+        "compare": 0.003287,
+        "guard": 0.0015802
+      },
+      "proof": {
+        "compare": {
+          "winner": "v0",
+          "price": "v0",
+          "basis": "optimal",
+          "upper": 800,
+          "v0_called": true,
+          "record_sha256": "62bee786c923a855a437bd0a06eab6597fd8cd591458c77de33a74614db91025"
+        },
+        "guard": {
+          "winner": "v1",
+          "price": "v1",
+          "basis": "optimal",
+          "upper": 800,
+          "v0_called": false,
+          "record_sha256": "9a69687c638eac1e5a176590e16f49c45db3fd40ea4df7ac2634378ca782e5a9"
+        }
+      },
+      "known": 800
+    },
+    {
+      "profile": "stress",
+      "seed": null,
+      "case": "one_short",
+      "input_sha256": "0f036aee49df6469aad12c8001b926e3891ec468350152b852009edfb911c147",
+      "score": {
+        "v0": 1000000000,
+        "v1": 1000000000,
+        "guard": 1000000000,
+        "compare": 1000000000
+      },
+      "dp": {
+        "guard": {
+          "independent_upper": 1000000000,
+          "supported": true,
+          "capped": 0,
+          "transitions": 6
+        },
+        "compare": {
+          "independent_upper": 1000000000,
+          "supported": true,
+          "capped": 0,
+          "transitions": 6
+        }
+      },
+      "calls": {
+        "guard": 0,
+        "v1": 0,
+        "v0": 1,
+        "compare": 1
+      },
+      "solve_s": {
+        "guard": 0.006681,
+        "v1": 0.0033199,
+        "v0": 0.005688,
+        "compare": 0.0140159
+      },
+      "external_s": {
+        "guard": 0.000297,
+        "v1": 4.36e-05,
+        "v0": 3.3e-05,
+        "compare": 0.0002804
+      },
+      "proof": {
+        "guard": {
+          "winner": "v1",
+          "price": "v1",
+          "basis": "optimal",
+          "upper": 1000000000,
+          "v0_called": false,
+          "record_sha256": "6ddbbd74aa1965eab91bf6bf17928e8b82069c554159152e5addb7e6f9daedff"
+        },
+        "compare": {
+          "winner": "v0",
+          "price": "v0",
+          "basis": "optimal",
+          "upper": 1000000000,
+          "v0_called": true,
+          "record_sha256": "56e594e79b29e47f1965e0474cd665dd1d3b8f23d0de14a247523c986c39ad0c"
+        }
+      },
+      "known": 1000000000
+    },
+    {
+      "profile": "stress",
+      "seed": null,
+      "case": "attendance",
+      "input_sha256": "4232b268b085c1fbb81d7d2687b30debee03cffdaa20046fd7bd7a76d127eb94",
+      "score": {
+        "v0": 40,
+        "v1": 40,
+        "guard": 40,
+        "compare": 40
+      },
+      "dp": {
+        "compare": {
+          "independent_upper": 40,
+          "supported": true,
+          "capped": 0,
+          "transitions": 6
+        },
+        "guard": {
+          "independent_upper": 40,
+          "supported": true,
+          "capped": 0,
+          "transitions": 6
+        }
+      },
+      "calls": {
+        "compare": 1,
+        "guard": 1,
+        "v1": 0,
+        "v0": 1
+      },
+      "solve_s": {
+        "compare": 0.0123982,
+        "guard": 0.0148431,
+        "v1": 0.006242,
+        "v0": 0.0071704
+      },
+      "external_s": {
+        "compare": 0.0003461,
+        "guard": 0.0003185,
+        "v1": 4.87e-05,
+        "v0": 3.57e-05
+      },
+      "proof": {
+        "compare": {
+          "winner": "v0",
+          "price": "v0",
+          "basis": "compared",
+          "upper": 60,
+          "v0_called": true,
+          "record_sha256": "0e8f054d649d7f5de0d3ae80bc98ca18379c9cdcd0d0dcb31bffad3c5a40875d"
+        },
+        "guard": {
+          "winner": "v0",
+          "price": "v0",
+          "basis": "compared",
+          "upper": 60,
+          "v0_called": true,
+          "record_sha256": "a5136b1e754a2689fffc076e7a2c2aa4398ccca555f94ff1e8ea15901fcde1ec"
+        }
+      },
+      "known": 40
+    },
+    {
+      "profile": "stress",
+      "seed": null,
+      "case": "last_2",
+      "input_sha256": "853afc94c6fa393a55bc25ad47d430ada833e3107f4fa3e920e388366492e797",
+      "score": {
+        "v0": 3400000,
+        "v1": 3400000,
+        "guard": 6689999,
+        "compare": 6689999
+      },
+      "dp": {
+        "compare": {
+          "independent_upper": 6689999,
+          "supported": true,
+          "capped": 0,
+          "transitions": 6398
+        },
+        "guard": {
+          "independent_upper": 6689999,
+          "supported": true,
+          "capped": 0,
+          "transitions": 6398
+        }
+      },
+      "calls": {
+        "v0": 1,
+        "compare": 1,
+        "guard": 0,
+        "v1": 0
+      },
+      "solve_s": {
+        "v0": 0.0436549,
+        "compare": 0.236491,
+        "guard": 0.1744527,
+        "v1": 0.08495
+      },
+      "external_s": {
+        "v0": 0.0037337,
+        "compare": 0.0350921,
+        "guard": 0.0330367,
+        "v1": 0.0077158
+      },
+      "proof": {
+        "compare": {
+          "winner": "pair",
+          "price": "v0",
+          "basis": "optimal",
+          "upper": 6689999,
+          "v0_called": true,
+          "record_sha256": "aac9e19a0b2e91f892859234bd6bf4ec257de05684924e525710181d5ccb5bad"
+        },
+        "guard": {
+          "winner": "pair",
+          "price": "v1",
+          "basis": "optimal",
+          "upper": 6689999,
+          "v0_called": false,
+          "record_sha256": "63a31088e7067308de74c080fd763698f535a7e6a93faaf8edafc76c2d54d4a6"
+        }
+      },
+      "known": 6689999
+    },
+    {
+      "profile": "stress",
+      "seed": null,
+      "case": "last_3",
+      "input_sha256": "335f9e8263965d388e5058184e35398bd6f6bc1b18541219e9ad33bf207b6cf0",
+      "score": {
+        "v0": 6799999,
+        "v1": 6799999,
+        "guard": 10089995,
+        "compare": 10089995
+      },
+      "dp": {
+        "compare": {
+          "independent_upper": 10089995,
+          "supported": true,
+          "capped": 0,
+          "transitions": 9596
+        },
+        "guard": {
+          "independent_upper": 10089995,
+          "supported": true,
+          "capped": 0,
+          "transitions": 9596
+        }
+      },
+      "calls": {
+        "v1": 0,
+        "v0": 1,
+        "compare": 1,
+        "guard": 0
+      },
+      "solve_s": {
+        "v1": 0.0843252,
+        "v0": 0.0617052,
+        "compare": 0.2879743,
+        "guard": 0.1401859
+      },
+      "external_s": {
+        "v1": 0.0040498,
+        "v0": 0.0036405,
+        "compare": 0.0398207,
+        "guard": 0.0532965
+      },
+      "proof": {
+        "compare": {
+          "winner": "sparse",
+          "price": "v0",
+          "basis": "optimal",
+          "upper": 10089995,
+          "v0_called": true,
+          "record_sha256": "a4081c49e074dd76f8a23263d2663b4bc6752af21d32febc63416f42c0176db2"
+        },
+        "guard": {
+          "winner": "sparse",
+          "price": "v1",
+          "basis": "optimal",
+          "upper": 10089995,
+          "v0_called": false,
+          "record_sha256": "7434ce1c932ef9ee3cf234cbef07ac9bafa933c7446cb9ad98447739bb28b6c1"
+        }
+      },
+      "known": 10089995
+    },
+    {
+      "profile": "stress",
+      "seed": null,
+      "case": "last_4",
+      "input_sha256": "69c8ccd8fe5a768c83e83e84681fbb4f07bb81a8231b4cb5edc1969b6314474c",
+      "score": {
+        "v0": 10199997,
+        "v1": 10199997,
+        "guard": 13489988,
+        "compare": 13489988
+      },
+      "dp": {
+        "guard": {
+          "independent_upper": 13489988,
+          "supported": true,
+          "capped": 0,
+          "transitions": 12804
+        },
+        "compare": {
+          "independent_upper": 13489988,
+          "supported": true,
+          "capped": 0,
+          "transitions": 12804
+        }
+      },
+      "calls": {
+        "guard": 0,
+        "v1": 0,
+        "v0": 1,
+        "compare": 1
+      },
+      "solve_s": {
+        "guard": 0.1905502,
+        "v1": 0.1225412,
+        "v0": 0.1058693,
+        "compare": 0.3348958
+      },
+      "external_s": {
+        "guard": 0.0304231,
+        "v1": 0.0034439,
+        "v0": 0.0089939,
+        "compare": 0.0346431
+      },
+      "proof": {
+        "guard": {
+          "winner": "sparse",
+          "price": "v1",
+          "basis": "optimal",
+          "upper": 13489988,
+          "v0_called": false,
+          "record_sha256": "151498de25458850c9d11816f8ca9ca4f6adf6b403b5755c2e0992b48f938cda"
+        },
+        "compare": {
+          "winner": "sparse",
+          "price": "v0",
+          "basis": "optimal",
+          "upper": 13489988,
+          "v0_called": true,
+          "record_sha256": "b1e7f596dcafdfe02a9c370d171d05630eeb8b340ac72a67a75156d81aed8eaf"
+        }
+      },
+      "known": 13489988
+    },
+    {
+      "profile": "stress",
+      "seed": null,
+      "case": "last_9",
+      "input_sha256": "5526225d877036421bee072539582b1a6d3d02a7edfda814577015eb7420c05a",
+      "score": {
+        "v0": 27199972,
+        "v1": 27199972,
+        "guard": 30489908,
+        "compare": 30489908
+      },
+      "dp": {
+        "compare": {
+          "independent_upper": 30489908,
+          "supported": true,
+          "capped": 0,
+          "transitions": 29274
+        },
+        "guard": {
+          "independent_upper": 30489908,
+          "supported": true,
+          "capped": 0,
+          "transitions": 29274
+        }
+      },
+      "calls": {
+        "compare": 1,
+        "guard": 0,
+        "v1": 0,
+        "v0": 1
+      },
+      "solve_s": {
+        "compare": 0.3634935,
+        "guard": 0.1710796,
+        "v1": 0.1368987,
+        "v0": 0.0675136
+      },
+      "external_s": {
+        "compare": 0.0337323,
+        "guard": 0.0328105,
+        "v1": 0.0042754,
+        "v0": 0.0030493
+      },
+      "proof": {
+        "compare": {
+          "winner": "sparse",
+          "price": "v0",
+          "basis": "optimal",
+          "upper": 30489908,
+          "v0_called": true,
+          "record_sha256": "4252d80ce37893a27a709ce4a0e3ac454a6b3851ae2b5e351863718047715cb4"
+        },
+        "guard": {
+          "winner": "sparse",
+          "price": "v1",
+          "basis": "optimal",
+          "upper": 30489908,
+          "v0_called": false,
+          "record_sha256": "f44d18524489726d480823c49357c2ad1aed0f20567a0715985f3b1cef1a9bb5"
+        }
+      },
+      "known": 30489908
+    },
+    {
+      "profile": "stress",
+      "seed": null,
+      "case": "last_16",
+      "input_sha256": "d53762fe4d5f3c5a0cb85a93d3e49f96a09089ad4dda522108eca552bcf11793",
+      "score": {
+        "v0": 50999895,
+        "v1": 50999895,
+        "guard": 54289670,
+        "compare": 54289670
+      },
+      "dp": {
+        "compare": {
+          "independent_upper": 54289670,
+          "supported": true,
+          "capped": 0,
+          "transitions": 54992
+        },
+        "guard": {
+          "independent_upper": 54289670,
+          "supported": true,
+          "capped": 0,
+          "transitions": 54992
+        }
+      },
+      "calls": {
+        "v0": 1,
+        "compare": 1,
+        "guard": 0,
+        "v1": 0
+      },
+      "solve_s": {
+        "v0": 0.0527103,
+        "compare": 0.2749458,
+        "guard": 0.2236509,
+        "v1": 0.1124316
+      },
+      "external_s": {
+        "v0": 0.0032115,
+        "compare": 0.0452936,
+        "guard": 0.0488696,
+        "v1": 0.0037082
+      },
+      "proof": {
+        "compare": {
+          "winner": "sparse",
+          "price": "v0",
+          "basis": "optimal",
+          "upper": 54289670,
+          "v0_called": true,
+          "record_sha256": "d47a25b160d3c8b1c12e157bd318a4d869bab2d7e76cee455864ad96e3b9a5c0"
+        },
+        "guard": {
+          "winner": "sparse",
+          "price": "v1",
+          "basis": "optimal",
+          "upper": 54289670,
+          "v0_called": false,
+          "record_sha256": "00858cf86e53b1d7f274b6730a2cffbca9730d4b67ab686789f8db596054457e"
+        }
+      },
+      "known": 54289670
+    },
+    {
+      "profile": "stress",
+      "seed": null,
+      "case": "last_24",
+      "input_sha256": "4cc46666ef464f6def38620b794e86dc2df951e1f6ea870d085ef084ec7d8291",
+      "score": {
+        "v0": 78199747,
+        "v1": 78199747,
+        "guard": 81489218,
+        "compare": 81489218
+      },
+      "dp": {
+        "compare": {
+          "independent_upper": 81489218,
+          "supported": true,
+          "capped": 0,
+          "transitions": 131404
+        },
+        "guard": {
+          "independent_upper": 81489218,
+          "supported": true,
+          "capped": 0,
+          "transitions": 131404
+        }
+      },
+      "calls": {
+        "v1": 0,
+        "v0": 1,
+        "compare": 1,
+        "guard": 0
+      },
+      "solve_s": {
+        "v1": 0.669856,
+        "v0": 1.0642868,
+        "compare": 1.5227176,
+        "guard": 0.5572243
+      },
+      "external_s": {
+        "v1": 0.0036669,
+        "v0": 0.0032419,
+        "compare": 0.0408718,
+        "guard": 0.0470272
+      },
+      "proof": {
+        "compare": {
+          "winner": "sparse",
+          "price": "v0",
+          "basis": "optimal",
+          "upper": 81489218,
+          "v0_called": true,
+          "record_sha256": "47e2af578d836bc9cfafef1d89e3a37197ea79f4538f31d5db3ee1a10e741a89"
+        },
+        "guard": {
+          "winner": "sparse",
+          "price": "v1",
+          "basis": "optimal",
+          "upper": 81489218,
+          "v0_called": false,
+          "record_sha256": "61d5d8c83052cbd2bfe185ed0611ef4a2513874e07df2049b7b604230c838ddc"
+        }
+      },
+      "known": 81489218
+    },
+    {
+      "profile": "stress",
+      "seed": null,
+      "case": "last_48",
+      "input_sha256": "882a0570946fc7b1a1f8fc5a48169186a4d1b38891568f285b588d314d2da4ff",
+      "score": {
+        "v0": 159798919,
+        "v1": 159798919,
+        "guard": 159798919,
+        "compare": 159798919
+      },
+      "dp": {
+        "guard": {
+          "independent_upper": 163086710,
+          "supported": true,
+          "capped": 0,
+          "transitions": 322102
+        },
+        "compare": {
+          "independent_upper": 163086710,
+          "supported": true,
+          "capped": 0,
+          "transitions": 322102
+        }
+      },
+      "calls": {
+        "guard": 1,
+        "v1": 0,
+        "v0": 1,
+        "compare": 1
+      },
+      "solve_s": {
+        "guard": 0.5818112,
+        "v1": 0.1664805,
+        "v0": 0.194947,
+        "compare": 0.5084844
+      },
+      "external_s": {
+        "guard": 0.0294994,
+        "v1": 0.0056394,
+        "v0": 0.0060931,
+        "compare": 0.0413125
+      },
+      "proof": {
+        "guard": {
+          "winner": "v0",
+          "price": "v0",
+          "basis": "compared",
+          "upper": 163098960,
+          "v0_called": true,
+          "record_sha256": "cf790f936ebe739aaa5ac83463b049212292ddc3b5c60cbe10bbc2b548044979"
+        },
+        "compare": {
+          "winner": "v0",
+          "price": "v0",
+          "basis": "compared",
+          "upper": 163098960,
+          "v0_called": true,
+          "record_sha256": "a44c1c51c4d1341d0e881e885b6b0e386669daff2974f67cdf0186ed641d9b31"
+        }
+      },
+      "known": 163086710
+    },
+    {
+      "profile": "stress",
+      "seed": null,
+      "case": "last_64",
+      "input_sha256": "74c0409a206f53ab80b20c1c76420c2585987b52c2e9b072e1516684d8baf95c",
+      "score": {
+        "v0": 214198047,
+        "v1": 214198047,
+        "guard": 214198047,
+        "compare": 214198047
+      },
+      "dp": {
+        "compare": {
+          "independent_upper": 217484078,
+          "supported": true,
+          "capped": 1,
+          "transitions": 750001
+        },
+        "guard": {
+          "independent_upper": 217484078,
+          "supported": true,
+          "capped": 1,
+          "transitions": 750001
+        }
+      },
+      "calls": {
+        "compare": 1,
+        "guard": 1,
+        "v1": 0,
+        "v0": 1
+      },
+      "solve_s": {
+        "compare": 0.455224,
+        "guard": 0.4379788,
+        "v1": 0.1539264,
+        "v0": 0.0836231
+      },
+      "external_s": {
+        "compare": 0.0430773,
+        "guard": 0.038024,
+        "v1": 0.0040762,
+        "v0": 0.0031779
+      },
+      "proof": {
+        "compare": {
+          "winner": "v0",
+          "price": "v0",
+          "basis": "compared",
+          "upper": 217497989,
+          "v0_called": true,
+          "record_sha256": "4625306ba3258fec584524aa008466e767c6c8ebeb2dafc90e4faffaa5ff3a24"
+        },
+        "guard": {
+          "winner": "v0",
+          "price": "v0",
+          "basis": "compared",
+          "upper": 217497989,
+          "v0_called": true,
+          "record_sha256": "2a40a0135e59e05d352eadc9c404c7040ce4a19159a93b57b0ac81f461c8b051"
+        }
+      },
+      "known": 217484078
+    },
+    {
+      "profile": "stress",
+      "seed": null,
+      "case": "ties_7301",
+      "input_sha256": "14fe37bce178620945a6fd5f10180faf9c83c03b9bcefa60b33b6c449e75f55a",
+      "score": {
+        "v0": 100,
+        "v1": 198,
+        "guard": 198,
+        "compare": 198
+      },
+      "dp": {
+        "compare": {
+          "independent_upper": 198,
+          "supported": true,
+          "capped": 0,
+          "transitions": 0
+        },
+        "guard": {
+          "independent_upper": 198,
+          "supported": true,
+          "capped": 0,
+          "transitions": 0
+        }
+      },
+      "calls": {
+        "v0": 1,
+        "compare": 1,
+        "guard": 0,
+        "v1": 0
+      },
+      "solve_s": {
+        "v0": 0.043865,
+        "compare": 0.0753474,
+        "guard": 0.0428686,
+        "v1": 0.008748
+      },
+      "external_s": {
+        "v0": 0.0028508,
+        "compare": 0.0196308,
+        "guard": 0.01383,
+        "v1": 0.0027192
+      },
+      "proof": {
+        "compare": {
+          "winner": "v1",
+          "price": "v0",
+          "basis": "optimal",
+          "upper": 198,
+          "v0_called": true,
+          "record_sha256": "6162ca3a1fb2cf97f15fa8ada2f27ce8b9a4e17db1f956f2945973216404f4c0"
+        },
+        "guard": {
+          "winner": "v1",
+          "price": "v1",
+          "basis": "optimal",
+          "upper": 198,
+          "v0_called": false,
+          "record_sha256": "c47e55e72dcebc6e06eab057ace34ae817be77b0743df7adbd114d9365bf380c"
+        }
+      },
+      "known": 198
+    },
+    {
+      "profile": "stress",
+      "seed": null,
+      "case": "pair_7301",
+      "input_sha256": "03867fbfd18fc36eb3a24ba5bbf190e8f3c654765a12215e149da7d7235b9f2b",
+      "score": {
+        "v0": 5200000,
+        "v1": 5200000,
+        "guard": 10074999,
+        "compare": 10074999
+      },
+      "dp": {
+        "compare": {
+          "independent_upper": 10074999,
+          "supported": true,
+          "capped": 0,
+          "transitions": 5604
+        },
+        "guard": {
+          "independent_upper": 10074999,
+          "supported": true,
+          "capped": 0,
+          "transitions": 5604
+        }
+      },
+      "calls": {
+        "v1": 0,
+        "v0": 1,
+        "compare": 1,
+        "guard": 0
+      },
+      "solve_s": {
+        "v1": 0.1419736,
+        "v0": 0.0400875,
+        "compare": 0.1754415,
+        "guard": 0.1254997
+      },
+      "external_s": {
+        "v1": 0.0026617,
+        "v0": 0.0032088,
+        "compare": 0.031135,
+        "guard": 0.029901
+      },
+      "proof": {
+        "compare": {
+          "winner": "pair",
+          "price": "v0",
+          "basis": "optimal",
+          "upper": 10074999,
+          "v0_called": true,
+          "record_sha256": "8d511bfbad17c92b74bc3e9f08f2e3b6d6333a5df18fa1dcc2a09753f1ab42ed"
+        },
+        "guard": {
+          "winner": "pair",
+          "price": "v1",
+          "basis": "optimal",
+          "upper": 10074999,
+          "v0_called": false,
+          "record_sha256": "e430d38793e6790a3a268cc5284d231ae0bc450aea74334dcaa7a7ea4342544e"
+        }
+      },
+      "known": 10074999
+    },
+    {
+      "profile": "stress",
+      "seed": null,
+      "case": "ties_7302",
+      "input_sha256": "7dbf8240a68ad5c863564b288c32f4333e79f3b0886f293b6b567d80260872d7",
+      "score": {
+        "v0": 100,
+        "v1": 198,
+        "guard": 198,
+        "compare": 198
+      },
+      "dp": {
+        "guard": {
+          "independent_upper": 198,
+          "supported": true,
+          "capped": 0,
+          "transitions": 0
+        },
+        "compare": {
+          "independent_upper": 198,
+          "supported": true,
+          "capped": 0,
+          "transitions": 0
+        }
+      },
+      "calls": {
+        "guard": 0,
+        "v1": 0,
+        "v0": 1,
+        "compare": 1
+      },
+      "solve_s": {
+        "guard": 0.0570278,
+        "v1": 0.0118428,
+        "v0": 0.0433793,
+        "compare": 0.1019074
+      },
+      "external_s": {
+        "guard": 0.0235335,
+        "v1": 0.0036471,
+        "v0": 0.0034706,
+        "compare": 0.0242416
+      },
+      "proof": {
+        "guard": {
+          "winner": "v1",
+          "price": "v1",
+          "basis": "optimal",
+          "upper": 198,
+          "v0_called": false,
+          "record_sha256": "6dfb3c7b7d6a0ef83c2d6e7728b781de6c38847b80d0f0477e95664a78fe51de"
+        },
+        "compare": {
+          "winner": "v1",
+          "price": "v0",
+          "basis": "optimal",
+          "upper": 198,
+          "v0_called": true,
+          "record_sha256": "36317f7f38f2b8965b7088ba2b3985353c2f4fe7754a58f697346f9a9704503b"
+        }
+      },
+      "known": 198
+    },
+    {
+      "profile": "stress",
+      "seed": null,
+      "case": "pair_7302",
+      "input_sha256": "203f76743089109df44972e7f17c2bf21b3a96f5ff1fad6a7f62c06c75a0cb38",
+      "score": {
+        "v0": 5200000,
+        "v1": 5200000,
+        "guard": 10074999,
+        "compare": 10074999
+      },
+      "dp": {
+        "compare": {
+          "independent_upper": 10074999,
+          "supported": true,
+          "capped": 0,
+          "transitions": 7190
+        },
+        "guard": {
+          "independent_upper": 10074999,
+          "supported": true,
+          "capped": 0,
+          "transitions": 7190
+        }
+      },
+      "calls": {
+        "compare": 1,
+        "guard": 0,
+        "v1": 0,
+        "v0": 1
+      },
+      "solve_s": {
+        "compare": 0.2904705,
+        "guard": 0.1682367,
+        "v1": 0.103182,
+        "v0": 0.0460787
+      },
+      "external_s": {
+        "compare": 0.0386884,
+        "guard": 0.0338369,
+        "v1": 0.0045102,
+        "v0": 0.0059351
+      },
+      "proof": {
+        "compare": {
+          "winner": "pair",
+          "price": "v0",
+          "basis": "optimal",
+          "upper": 10074999,
+          "v0_called": true,
+          "record_sha256": "3f0c74916f232145628938e6fae8b7247c39491e0e16718784d664c56ec4d9d7"
+        },
+        "guard": {
+          "winner": "pair",
+          "price": "v1",
+          "basis": "optimal",
+          "upper": 10074999,
+          "v0_called": false,
+          "record_sha256": "c421bd479cb21586ef92992f6ef659e32ae996ec40eb9acbf5fa14da68b8009e"
+        }
+      },
+      "known": 10074999
+    },
+    {
+      "profile": "stress",
+      "seed": null,
+      "case": "ties_7303",
+      "input_sha256": "58f1045034a169dd4e6d6ec0547d533d20355b3ffea5444d23084d9a9e0aaa3a",
+      "score": {
+        "v0": 100,
+        "v1": 198,
+        "guard": 198,
+        "compare": 198
+      },
+      "dp": {
+        "compare": {
+          "independent_upper": 198,
+          "supported": true,
+          "capped": 0,
+          "transitions": 0
+        },
+        "guard": {
+          "independent_upper": 198,
+          "supported": true,
+          "capped": 0,
+          "transitions": 0
+        }
+      },
+      "calls": {
+        "v0": 1,
+        "compare": 1,
+        "guard": 0,
+        "v1": 0
+      },
+      "solve_s": {
+        "v0": 0.0324072,
+        "compare": 0.0761083,
+        "guard": 0.0262738,
+        "v1": 0.0143646
+      },
+      "external_s": {
+        "v0": 0.0039018,
+        "compare": 0.0159552,
+        "guard": 0.0154762,
+        "v1": 0.002763
+      },
+      "proof": {
+        "compare": {
+          "winner": "v1",
+          "price": "v0",
+          "basis": "optimal",
+          "upper": 198,
+          "v0_called": true,
+          "record_sha256": "1db67c244bc808677993fc612455cbd602c066cd40838bf72d8d5201e53c5d94"
+        },
+        "guard": {
+          "winner": "v1",
+          "price": "v1",
+          "basis": "optimal",
+          "upper": 198,
+          "v0_called": false,
+          "record_sha256": "00dfc71b4073509e7a74bfb6fa4d404d0bc0dec2e385a5f18a557f05151ee319"
+        }
+      },
+      "known": 198
+    },
+    {
+      "profile": "stress",
+      "seed": null,
+      "case": "pair_7303",
+      "input_sha256": "a71fa96ca60609c012adf20fc988671d1093ab59f324d4b35ee43b45fec2ef4a",
+      "score": {
+        "v0": 5200000,
+        "v1": 5200000,
+        "guard": 10074999,
+        "compare": 10074999
+      },
+      "dp": {
+        "compare": {
+          "independent_upper": 10074999,
+          "supported": true,
+          "capped": 0,
+          "transitions": 5604
+        },
+        "guard": {
+          "independent_upper": 10074999,
+          "supported": true,
+          "capped": 0,
+          "transitions": 5604
+        }
+      },
+      "calls": {
+        "v1": 0,
+        "v0": 1,
+        "compare": 1,
+        "guard": 0
+      },
+      "solve_s": {
+        "v1": 0.0966534,
+        "v0": 0.0461986,
+        "compare": 0.2209526,
+        "guard": 0.2478392
+      },
+      "external_s": {
+        "v1": 0.0074684,
+        "v0": 0.0042832,
+        "compare": 0.0794876,
+        "guard": 0.029119
+      },
+      "proof": {
+        "compare": {
+          "winner": "pair",
+          "price": "v0",
+          "basis": "optimal",
+          "upper": 10074999,
+          "v0_called": true,
+          "record_sha256": "8bdf6e1ac16a6ff4f13f4d5716e8bc3008ccd3da94095aa31ddec061f39ad2c9"
+        },
+        "guard": {
+          "winner": "pair",
+          "price": "v1",
+          "basis": "optimal",
+          "upper": 10074999,
+          "v0_called": false,
+          "record_sha256": "36536b7213b0c06965b19518ada419bb9d8c1ae2f61e0e4df514008808dc6c59"
+        }
+      },
+      "known": 10074999
+    },
+    {
+      "profile": "stress",
+      "seed": null,
+      "case": "ties_7304",
+      "input_sha256": "ce5bf782bc98b36476fa43c4c6b952b112f4266cc5c1f6e3ef3c198dea779203",
+      "score": {
+        "v0": 100,
+        "v1": 198,
+        "guard": 198,
+        "compare": 198
+      },
+      "dp": {
+        "guard": {
+          "independent_upper": 198,
+          "supported": true,
+          "capped": 0,
+          "transitions": 0
+        },
+        "compare": {
+          "independent_upper": 198,
+          "supported": true,
+          "capped": 0,
+          "transitions": 0
+        }
+      },
+      "calls": {
+        "guard": 0,
+        "v1": 0,
+        "v0": 1,
+        "compare": 1
+      },
+      "solve_s": {
+        "guard": 0.0715221,
+        "v1": 0.0318967,
+        "v0": 0.0748159,
+        "compare": 0.1904279
+      },
+      "external_s": {
+        "guard": 0.0198909,
+        "v1": 0.0043622,
+        "v0": 0.0044556,
+        "compare": 0.0287533
+      },
+      "proof": {
+        "guard": {
+          "winner": "v1",
+          "price": "v1",
+          "basis": "optimal",
+          "upper": 198,
+          "v0_called": false,
+          "record_sha256": "e0fa289f42fad093bb1a1b53c019d825134570b2df63d29369c255fe03fa4a62"
+        },
+        "compare": {
+          "winner": "v1",
+          "price": "v0",
+          "basis": "optimal",
+          "upper": 198,
+          "v0_called": true,
+          "record_sha256": "52205854b3ff6d7a03360a739d6a582d04d9bb93ee6e4ff9d4a37751f8fcd083"
+        }
+      },
+      "known": 198
+    },
+    {
+      "profile": "stress",
+      "seed": null,
+      "case": "pair_7304",
+      "input_sha256": "b1c504a7e899fe2cb1501490f3e208ab6a70cb74ecaa0d73a0230b1c1444362b",
+      "score": {
+        "v0": 5200000,
+        "v1": 5200000,
+        "guard": 10074999,
+        "compare": 10074999
+      },
+      "dp": {
+        "compare": {
+          "independent_upper": 10074999,
+          "supported": true,
+          "capped": 0,
+          "transitions": 7206
+        },
+        "guard": {
+          "independent_upper": 10074999,
+          "supported": true,
+          "capped": 0,
+          "transitions": 7206
+        }
+      },
+      "calls": {
+        "compare": 1,
+        "guard": 0,
+        "v1": 0,
+        "v0": 1
+      },
+      "solve_s": {
+        "compare": 0.449015,
+        "guard": 0.1904583,
+        "v1": 0.1749659,
+        "v0": 0.058854
+      },
+      "external_s": {
+        "compare": 0.0505988,
+        "guard": 0.0421551,
+        "v1": 0.0038035,
+        "v0": 0.0036687
+      },
+      "proof": {
+        "compare": {
+          "winner": "pair",
+          "price": "v0",
+          "basis": "optimal",
+          "upper": 10074999,
+          "v0_called": true,
+          "record_sha256": "09bef1d98306b55c4baeb098c492500e056bda06c759f1e0b73df69d614c5856"
+        },
+        "guard": {
+          "winner": "pair",
+          "price": "v1",
+          "basis": "optimal",
+          "upper": 10074999,
+          "v0_called": false,
+          "record_sha256": "0f6da035f6a63e7031793b8e9c0c1c3544b01839a923c2c756249b493b8c832c"
+        }
+      },
+      "known": 10074999
+    }
+  ]
+}

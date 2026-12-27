@@ -1,0 +1,70 @@
+{
+  "disclaimer": "Mô phỏng độc lập • dữ liệu giả lập • chưa được VietinBank xác nhận",
+  "unit": "đồng dự báo trong 30 ngày",
+  "scope": "post_hoc_all_open_only",
+  "archive_sha256": "73b706371f2b877a642ea32f9b3e9720f499242d4eba9cd636f57d7910093b11",
+  "supplementary_sources": {
+    "research/certificate_engine/followup/__init__.py": "1a28eeca72293ec81a49eeeeed9bc64c55fdf76f550f540d6c7a17241cb4347a",
+    "research/certificate_engine/followup/__main__.py": "7a5dfa7395b71992c22de1644b06f21c75c3b02d150569d7ba5344ef4121b8ff",
+    "dispatch/audit.py": "04cd9f719517b3536d4a86dceb83f22873c9baecc34bdc06b2de75e8667aea3d",
+    "research/scheduling/certificate.py": "339f38b2d0c2e4d279f03aec56fec855654ed29e04f5da454a3aeb61cb0dca91"
+  },
+  "rows": [
+    {
+      "profile": "standard",
+      "phase": "initial",
+      "seed": 7501,
+      "method": "v0",
+      "certificate_sha256": "02133df4d37f5651e87692f49d02f52f0b972aa46e08c734fa33c1dedff4f0e5",
+      "score": 16937309,
+      "primary_upper": 16937312,
+      "second_upper": 16937309,
+      "open_gap": 0,
+      "original_status": "optimal",
+      "reason": "enumerated",
+      "states": 1082
+    },
+    {
+      "profile": "standard",
+      "phase": "initial",
+      "seed": 7501,
+      "method": "v3",
+      "certificate_sha256": "abb642bb1f3b8e9e410077e8aebb24ad1bf7929c16666929214359e73e27bbae",
+      "score": 16937309,
+      "primary_upper": 16937312,
+      "second_upper": 16937309,
+      "open_gap": 0,
+      "original_status": "optimal",
+      "reason": "enumerated",
+      "states": 1132
+    },
+    {
+      "profile": "standard",
+      "phase": "initial",
+      "seed": 7503,
+      "method": "v0",
+      "certificate_sha256": "ce034c24570ffe88a68b55ccd822f249a1a2e53140c73afdf500ba41046a984b",
+      "score": 16577435,
+      "primary_upper": 16577437,
+      "second_upper": 16577435,
+      "open_gap": 0,
+      "original_status": "optimal",
+      "reason": "enumerated",
+      "states": 1148
+    },
+    {
+      "profile": "standard",
+      "phase": "initial",
+      "seed": 7503,
+      "method": "v3",
+      "certificate_sha256": "52d511e2e712a62fbd1d7e8fe2679b1da251f3235faf13254fd4cd2f9348b899",
+      "score": 16577435,
+      "primary_upper": 16577437,
+      "second_upper": 16577435,
+      "open_gap": 0,
+      "original_status": "optimal",
+      "reason": "enumerated",
+      "states": 1152
+    }
+  ]
+}

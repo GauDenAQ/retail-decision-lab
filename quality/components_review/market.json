@@ -1,0 +1,787 @@
+{
+  "disclaimer": "Mô phỏng độc lập • dữ liệu giả lập • chưa được VietinBank xác nhận",
+  "markets": [
+    {
+      "case": "initial",
+      "profile": "smoke",
+      "seed": 7501,
+      "v0": {
+        "ceiling": 136462,
+        "contacts": 26,
+        "minutes": 20,
+        "score": 136285,
+        "spend": 131990
+      },
+      "v2": {
+        "ceiling": 136462,
+        "contacts": 26,
+        "minutes": 20,
+        "score": 136285,
+        "spend": 131990
+      },
+      "v3": {
+        "ceiling": 136462,
+        "contacts": 26,
+        "minutes": 20,
+        "score": 136285,
+        "spend": 131990
+      }
+    },
+    {
+      "case": "combined",
+      "profile": "smoke",
+      "seed": 7501,
+      "v0": {
+        "ceiling": 118233,
+        "contacts": 25,
+        "minutes": 0,
+        "score": 117310,
+        "spend": 105121
+      },
+      "v2": {
+        "ceiling": 118233,
+        "contacts": 25,
+        "minutes": 0,
+        "score": 117310,
+        "spend": 105121
+      },
+      "v3": {
+        "ceiling": 118233,
+        "contacts": 25,
+        "minutes": 0,
+        "score": 117310,
+        "spend": 105121
+      }
+    },
+    {
+      "case": "initial",
+      "profile": "smoke",
+      "seed": 7502,
+      "v0": {
+        "ceiling": 94674,
+        "contacts": 27,
+        "minutes": 32,
+        "score": 94579,
+        "spend": 131943
+      },
+      "v2": {
+        "ceiling": 94674,
+        "contacts": 27,
+        "minutes": 32,
+        "score": 94579,
+        "spend": 131943
+      },
+      "v3": {
+        "ceiling": 94674,
+        "contacts": 27,
+        "minutes": 32,
+        "score": 94579,
+        "spend": 131943
+      }
+    },
+    {
+      "case": "combined",
+      "profile": "smoke",
+      "seed": 7502,
+      "v0": {
+        "ceiling": 80682,
+        "contacts": 26,
+        "minutes": 12,
+        "score": 80473,
+        "spend": 105595
+      },
+      "v2": {
+        "ceiling": 80682,
+        "contacts": 26,
+        "minutes": 12,
+        "score": 80473,
+        "spend": 105595
+      },
+      "v3": {
+        "ceiling": 80682,
+        "contacts": 26,
+        "minutes": 12,
+        "score": 80473,
+        "spend": 105595
+      }
+    },
+    {
+      "case": "initial",
+      "profile": "smoke",
+      "seed": 7503,
+      "v0": {
+        "ceiling": 123368,
+        "contacts": 27,
+        "minutes": 28,
+        "score": 123141,
+        "spend": 131666
+      },
+      "v2": {
+        "ceiling": 123368,
+        "contacts": 27,
+        "minutes": 28,
+        "score": 123141,
+        "spend": 131666
+      },
+      "v3": {
+        "ceiling": 123368,
+        "contacts": 27,
+        "minutes": 28,
+        "score": 123141,
+        "spend": 131666
+      }
+    },
+    {
+      "case": "combined",
+      "profile": "smoke",
+      "seed": 7503,
+      "v0": {
+        "ceiling": 106755,
+        "contacts": 25,
+        "minutes": 0,
+        "score": 106013,
+        "spend": 105572
+      },
+      "v2": {
+        "ceiling": 106755,
+        "contacts": 25,
+        "minutes": 0,
+        "score": 106013,
+        "spend": 105572
+      },
+      "v3": {
+        "ceiling": 106755,
+        "contacts": 25,
+        "minutes": 0,
+        "score": 106013,
+        "spend": 105572
+      }
+    },
+    {
+      "case": "initial",
+      "profile": "smoke",
+      "seed": 7504,
+      "v0": {
+        "ceiling": 98661,
+        "contacts": 26,
+        "minutes": 20,
+        "score": 98579,
+        "spend": 131983
+      },
+      "v2": {
+        "ceiling": 98661,
+        "contacts": 26,
+        "minutes": 20,
+        "score": 98579,
+        "spend": 131983
+      },
+      "v3": {
+        "ceiling": 98661,
+        "contacts": 26,
+        "minutes": 20,
+        "score": 98579,
+        "spend": 131983
+      }
+    },
+    {
+      "case": "combined",
+      "profile": "smoke",
+      "seed": 7504,
+      "v0": {
+        "ceiling": 83499,
+        "contacts": 25,
+        "minutes": 0,
+        "score": 83147,
+        "spend": 105559
+      },
+      "v2": {
+        "ceiling": 83499,
+        "contacts": 25,
+        "minutes": 0,
+        "score": 83147,
+        "spend": 105559
+      },
+      "v3": {
+        "ceiling": 83499,
+        "contacts": 25,
+        "minutes": 0,
+        "score": 83147,
+        "spend": 105559
+      }
+    },
+    {
+      "case": "initial",
+      "profile": "smoke",
+      "seed": 7505,
+      "v0": {
+        "ceiling": 104210,
+        "contacts": 26,
+        "minutes": 16,
+        "score": 104105,
+        "spend": 131813
+      },
+      "v2": {
+        "ceiling": 104210,
+        "contacts": 26,
+        "minutes": 16,
+        "score": 104105,
+        "spend": 131813
+      },
+      "v3": {
+        "ceiling": 104210,
+        "contacts": 26,
+        "minutes": 16,
+        "score": 104105,
+        "spend": 131813
+      }
+    },
+    {
+      "case": "combined",
+      "profile": "smoke",
+      "seed": 7505,
+      "v0": {
+        "ceiling": 91509,
+        "contacts": 25,
+        "minutes": 0,
+        "score": 91171,
+        "spend": 105353
+      },
+      "v2": {
+        "ceiling": 91509,
+        "contacts": 25,
+        "minutes": 0,
+        "score": 91171,
+        "spend": 105353
+      },
+      "v3": {
+        "ceiling": 91509,
+        "contacts": 25,
+        "minutes": 0,
+        "score": 91171,
+        "spend": 105353
+      }
+    },
+    {
+      "case": "initial",
+      "profile": "small",
+      "seed": 7501,
+      "v0": {
+        "ceiling": 1547091,
+        "contacts": 329,
+        "minutes": 176,
+        "score": 1547064,
+        "spend": 1649999
+      },
+      "v2": {
+        "ceiling": 1547091,
+        "contacts": 329,
+        "minutes": 176,
+        "score": 1547064,
+        "spend": 1649999
+      },
+      "v3": {
+        "ceiling": 1547091,
+        "contacts": 329,
+        "minutes": 176,
+        "score": 1547064,
+        "spend": 1649999
+      }
+    },
+    {
+      "case": "combined",
+      "profile": "small",
+      "seed": 7501,
+      "v0": {
+        "ceiling": 1302794,
+        "contacts": 319,
+        "minutes": 76,
+        "score": 1302733,
+        "spend": 1319980
+      },
+      "v2": {
+        "ceiling": 1302794,
+        "contacts": 319,
+        "minutes": 76,
+        "score": 1302733,
+        "spend": 1319980
+      },
+      "v3": {
+        "ceiling": 1302794,
+        "contacts": 319,
+        "minutes": 76,
+        "score": 1302733,
+        "spend": 1319980
+      }
+    },
+    {
+      "case": "initial",
+      "profile": "small",
+      "seed": 7502,
+      "v0": {
+        "ceiling": 1619504,
+        "contacts": 335,
+        "minutes": 272,
+        "score": 1619472,
+        "spend": 1649990
+      },
+      "v2": {
+        "ceiling": 1619504,
+        "contacts": 335,
+        "minutes": 272,
+        "score": 1619472,
+        "spend": 1649990
+      },
+      "v3": {
+        "ceiling": 1619504,
+        "contacts": 335,
+        "minutes": 272,
+        "score": 1619472,
+        "spend": 1649990
+      }
+    },
+    {
+      "case": "combined",
+      "profile": "small",
+      "seed": 7502,
+      "v0": {
+        "ceiling": 1400948,
+        "contacts": 324,
+        "minutes": 80,
+        "score": 1400926,
+        "spend": 1319988
+      },
+      "v2": {
+        "ceiling": 1400948,
+        "contacts": 324,
+        "minutes": 80,
+        "score": 1400926,
+        "spend": 1319988
+      },
+      "v3": {
+        "ceiling": 1400948,
+        "contacts": 324,
+        "minutes": 80,
+        "score": 1400926,
+        "spend": 1319988
+      }
+    },
+    {
+      "case": "initial",
+      "profile": "small",
+      "seed": 7503,
+      "v0": {
+        "ceiling": 1480098,
+        "contacts": 286,
+        "minutes": 284,
+        "score": 1480070,
+        "spend": 1649998
+      },
+      "v2": {
+        "ceiling": 1480098,
+        "contacts": 286,
+        "minutes": 284,
+        "score": 1480070,
+        "spend": 1649998
+      },
+      "v3": {
+        "ceiling": 1480098,
+        "contacts": 286,
+        "minutes": 284,
+        "score": 1480070,
+        "spend": 1649998
+      }
+    },
+    {
+      "case": "combined",
+      "profile": "small",
+      "seed": 7503,
+      "v0": {
+        "ceiling": 1212740,
+        "contacts": 275,
+        "minutes": 156,
+        "score": 1211943,
+        "spend": 1319972
+      },
+      "v2": {
+        "ceiling": 1212740,
+        "contacts": 275,
+        "minutes": 156,
+        "score": 1211943,
+        "spend": 1319972
+      },
+      "v3": {
+        "ceiling": 1212740,
+        "contacts": 275,
+        "minutes": 156,
+        "score": 1211943,
+        "spend": 1319972
+      }
+    },
+    {
+      "case": "initial",
+      "profile": "small",
+      "seed": 7504,
+      "v0": {
+        "ceiling": 1763141,
+        "contacts": 290,
+        "minutes": 232,
+        "score": 1763121,
+        "spend": 1649996
+      },
+      "v2": {
+        "ceiling": 1763141,
+        "contacts": 290,
+        "minutes": 232,
+        "score": 1763121,
+        "spend": 1649996
+      },
+      "v3": {
+        "ceiling": 1763141,
+        "contacts": 290,
+        "minutes": 232,
+        "score": 1763121,
+        "spend": 1649996
+      }
+    },
+    {
+      "case": "combined",
+      "profile": "small",
+      "seed": 7504,
+      "v0": {
+        "ceiling": 1501964,
+        "contacts": 272,
+        "minutes": 52,
+        "score": 1501870,
+        "spend": 1319999
+      },
+      "v2": {
+        "ceiling": 1501964,
+        "contacts": 272,
+        "minutes": 52,
+        "score": 1501870,
+        "spend": 1319999
+      },
+      "v3": {
+        "ceiling": 1501964,
+        "contacts": 272,
+        "minutes": 52,
+        "score": 1501870,
+        "spend": 1319999
+      }
+    },
+    {
+      "case": "initial",
+      "profile": "small",
+      "seed": 7505,
+      "v0": {
+        "ceiling": 1649163,
+        "contacts": 332,
+        "minutes": 224,
+        "score": 1648947,
+        "spend": 1649997
+      },
+      "v2": {
+        "ceiling": 1649163,
+        "contacts": 332,
+        "minutes": 224,
+        "score": 1648947,
+        "spend": 1649997
+      },
+      "v3": {
+        "ceiling": 1649163,
+        "contacts": 332,
+        "minutes": 224,
+        "score": 1648947,
+        "spend": 1649997
+      }
+    },
+    {
+      "case": "combined",
+      "profile": "small",
+      "seed": 7505,
+      "v0": {
+        "ceiling": 1409256,
+        "contacts": 308,
+        "minutes": 112,
+        "score": 1409186,
+        "spend": 1320000
+      },
+      "v2": {
+        "ceiling": 1409256,
+        "contacts": 308,
+        "minutes": 112,
+        "score": 1409186,
+        "spend": 1320000
+      },
+      "v3": {
+        "ceiling": 1409256,
+        "contacts": 308,
+        "minutes": 112,
+        "score": 1409186,
+        "spend": 1320000
+      }
+    },
+    {
+      "case": "initial",
+      "profile": "standard",
+      "seed": 7501,
+      "v0": {
+        "ceiling": 16937312,
+        "contacts": 3364,
+        "minutes": 3128,
+        "score": 16937309,
+        "spend": 16500000
+      },
+      "v2": {
+        "ceiling": 16937312,
+        "contacts": 3364,
+        "minutes": 3128,
+        "score": 16937309,
+        "spend": 16500000
+      },
+      "v3": {
+        "ceiling": 16937312,
+        "contacts": 3364,
+        "minutes": 3128,
+        "score": 16937309,
+        "spend": 16500000
+      }
+    },
+    {
+      "case": "combined",
+      "profile": "standard",
+      "seed": 7501,
+      "v0": {
+        "ceiling": 14545703,
+        "contacts": 3269,
+        "minutes": 1636,
+        "score": 14545696,
+        "spend": 13199999
+      },
+      "v2": {
+        "ceiling": 14545703,
+        "contacts": 3269,
+        "minutes": 1636,
+        "score": 14545696,
+        "spend": 13199999
+      },
+      "v3": {
+        "ceiling": 14545703,
+        "contacts": 3269,
+        "minutes": 1636,
+        "score": 14545696,
+        "spend": 13199999
+      }
+    },
+    {
+      "case": "initial",
+      "profile": "standard",
+      "seed": 7502,
+      "v0": {
+        "ceiling": 16936952,
+        "contacts": 3376,
+        "minutes": 3332,
+        "score": 16936948,
+        "spend": 16500000
+      },
+      "v2": {
+        "ceiling": 16936952,
+        "contacts": 3376,
+        "minutes": 3332,
+        "score": 16936949,
+        "spend": 16500000
+      },
+      "v3": {
+        "ceiling": 16936952,
+        "contacts": 3376,
+        "minutes": 3332,
+        "score": 16936949,
+        "spend": 16500000
+      }
+    },
+    {
+      "case": "combined",
+      "profile": "standard",
+      "seed": 7502,
+      "v0": {
+        "ceiling": 14611137,
+        "contacts": 3270,
+        "minutes": 1576,
+        "score": 14611131,
+        "spend": 13200000
+      },
+      "v2": {
+        "ceiling": 14611137,
+        "contacts": 3270,
+        "minutes": 1576,
+        "score": 14611131,
+        "spend": 13200000
+      },
+      "v3": {
+        "ceiling": 14611137,
+        "contacts": 3270,
+        "minutes": 1576,
+        "score": 14611131,
+        "spend": 13200000
+      }
+    },
+    {
+      "case": "initial",
+      "profile": "standard",
+      "seed": 7503,
+      "v0": {
+        "ceiling": 16577437,
+        "contacts": 3382,
+        "minutes": 3448,
+        "score": 16577435,
+        "spend": 16499999
+      },
+      "v2": {
+        "ceiling": 16577437,
+        "contacts": 3382,
+        "minutes": 3448,
+        "score": 16577435,
+        "spend": 16499999
+      },
+      "v3": {
+        "ceiling": 16577437,
+        "contacts": 3382,
+        "minutes": 3448,
+        "score": 16577435,
+        "spend": 16499999
+      }
+    },
+    {
+      "case": "combined",
+      "profile": "standard",
+      "seed": 7503,
+      "v0": {
+        "ceiling": 14233572,
+        "contacts": 3294,
+        "minutes": 1848,
+        "score": 14233567,
+        "spend": 13200000
+      },
+      "v2": {
+        "ceiling": 14233572,
+        "contacts": 3294,
+        "minutes": 1848,
+        "score": 14233567,
+        "spend": 13200000
+      },
+      "v3": {
+        "ceiling": 14233572,
+        "contacts": 3294,
+        "minutes": 1848,
+        "score": 14233567,
+        "spend": 13200000
+      }
+    },
+    {
+      "case": "initial",
+      "profile": "standard",
+      "seed": 7504,
+      "v0": {
+        "ceiling": 16620577,
+        "contacts": 3365,
+        "minutes": 3128,
+        "score": 16620572,
+        "spend": 16499998
+      },
+      "v2": {
+        "ceiling": 16620577,
+        "contacts": 3365,
+        "minutes": 3128,
+        "score": 16620572,
+        "spend": 16499998
+      },
+      "v3": {
+        "ceiling": 16620577,
+        "contacts": 3365,
+        "minutes": 3128,
+        "score": 16620572,
+        "spend": 16499998
+      }
+    },
+    {
+      "case": "combined",
+      "profile": "standard",
+      "seed": 7504,
+      "v0": {
+        "ceiling": 14331886,
+        "contacts": 3297,
+        "minutes": 1896,
+        "score": 14331868,
+        "spend": 13199999
+      },
+      "v2": {
+        "ceiling": 14331886,
+        "contacts": 3297,
+        "minutes": 1896,
+        "score": 14331868,
+        "spend": 13199999
+      },
+      "v3": {
+        "ceiling": 14331886,
+        "contacts": 3297,
+        "minutes": 1896,
+        "score": 14331868,
+        "spend": 13199999
+      }
+    },
+    {
+      "case": "initial",
+      "profile": "standard",
+      "seed": 7505,
+      "v0": {
+        "ceiling": 16176761,
+        "contacts": 3368,
+        "minutes": 3200,
+        "score": 16176755,
+        "spend": 16499999
+      },
+      "v2": {
+        "ceiling": 16176761,
+        "contacts": 3368,
+        "minutes": 3200,
+        "score": 16176756,
+        "spend": 16499999
+      },
+      "v3": {
+        "ceiling": 16176761,
+        "contacts": 3368,
+        "minutes": 3200,
+        "score": 16176756,
+        "spend": 16499999
+      }
+    },
+    {
+      "case": "combined",
+      "profile": "standard",
+      "seed": 7505,
+      "v0": {
+        "ceiling": 13994107,
+        "contacts": 3303,
+        "minutes": 2020,
+        "score": 13994098,
+        "spend": 13200000
+      },
+      "v2": {
+        "ceiling": 13994107,
+        "contacts": 3303,
+        "minutes": 2020,
+        "score": 13994098,
+        "spend": 13200000
+      },
+      "v3": {
+        "ceiling": 13994107,
+        "contacts": 3303,
+        "minutes": 2020,
+        "score": 13994098,
+        "spend": 13200000
+      }
+    }
+  ],
+  "sources": "92ff719b798675d7bb7de2085721950d6674aa571a1adf436d260fdda1eca2ff",
+  "unit": "đồng dự báo trong 30 ngày"
+}
