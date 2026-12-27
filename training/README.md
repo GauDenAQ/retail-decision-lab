@@ -91,6 +91,8 @@ Kiểm khóa ghép và mốc biết thông tin theo [từ điển](../docs/DATA.
 
 ## Tuần 4 · Liên thông và bảo vệ
 
+Với [bài P12](../projects/P12/README.md), hãy ghi riêng chi phí bình quân và số tiền cần dành sẵn nếu thử đủ cả hai đợt. Sau đó tự trả lời [Chi bình quân có đủ để quyết định mở thử?](defense/questions.md#p12) trước khi đọc lời giải.
+
 ```sh
 python lab.py integrated --profile small --seed 42
 python lab.py integrated --profile small --seed 43
