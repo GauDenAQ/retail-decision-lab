@@ -12,7 +12,7 @@ from .inputs import (DISCLAIMER, SOURCES, Invalid, config, decode, dump, load, m
 from .review import public_file, verify_public
 from . import market_profile
 from .precision import bits, restore
-from .profiles import archived_truth, compare_truth, matrix, LINUX_HIDDEN
+from .profiles import archived_truth, compare_truth, matrix, LINUX_HIDDEN, LINUX_AVX2, avx2
 from .boundary import (contact_changes, native_proof, pinned, reference_proof, validate_channels)
 
 HERE = Path(__file__).resolve().parent
@@ -94,7 +94,9 @@ def known_environment(environment):
 LINUX_PROOF = "e649ea7ba3027e242fb2db2c92b408003adfb9dfd57bcacae06904c11e59dfe4"
 
 
+AVX2_PROOF = "329bb58f6d6af9633d771c1416c26ab5dd32e5e66fea0de926519a1827a18036"
 CONTACTS = {
+    AVX2_PROOF: "02cc799d49e5c6e3ab95786a1bba9573ddd547b427c5bfd1c36ab5a0670f6fb0",
     BASE_PROOF: "15464c61644dac582e7324fc5f913851d5330500b8ca38ca4b610ab908a701cb",
     WINDOWS_PROOF: "1f36674999b69da1100f9b4141369519d072fdbc258d77ab864158f5e18a863b",
     LINUX_PROOF: "fb106877b7afbf48eda5b99a0d1e43f088674f001ea61b22803e9151cb18a9e9",
@@ -104,9 +106,13 @@ CONTACTS = {
 def admit(probe, values, fixture, error):
     if probe["host"]["system"] == "Linux" and error is not None:
         hosts = [row["probe"] for row in matrix() if row["probe"]["host"]["system"] == "Linux"]
-        need(error == "P03.input_sha256" and probe in hosts,"unregistered Linux measurement")
+        alternate = [row["probe"] for row in avx2()["measurements"]]
+        need(error == "P03.input_sha256" and probe in hosts + alternate,"unregistered Linux measurement")
         same(tag(values),probe["digests"]["expm1"],"Linux expm1 hash")
         same(restore(fixture["expm1"],probe["steps"]),values,"Linux expm1 profile")
+        if probe in alternate:
+            same(probe["digests"]["truth"],LINUX_AVX2,"Linux AVX2 truth")
+            return AVX2_PROOF
         same(probe["digests"]["truth"],LINUX_HIDDEN,"Linux truth")
         return LINUX_PROOF
     for k,v in FIXED.items():
