@@ -1,0 +1,110 @@
+{
+  "counts": {
+    "night/BLOCK_DATA": 60,
+    "night/BLOCK_LOAD": 60,
+    "night/READY": 60,
+    "studio/BLOCK_DATA": 60,
+    "studio/BLOCK_LOAD": 60,
+    "studio/READY": 60
+  },
+  "delta_cases": {
+    "night/base/adaptive_edf": {
+      "high": 9,
+      "losses": 11,
+      "low": -10,
+      "mean": 0.366667,
+      "ties": 5,
+      "wins": 14
+    },
+    "night/base/baseline": {
+      "high": 216,
+      "losses": 0,
+      "low": 138,
+      "mean": 180.4,
+      "ties": 0,
+      "wins": 30
+    },
+    "night/base/reference": {
+      "high": 9,
+      "losses": 11,
+      "low": -10,
+      "mean": 0.366667,
+      "ties": 5,
+      "wins": 14
+    },
+    "night/shift/adaptive_edf": {
+      "high": 12,
+      "losses": 29,
+      "low": -23,
+      "mean": -8.2,
+      "ties": 0,
+      "wins": 1
+    },
+    "night/shift/baseline": {
+      "high": 120,
+      "losses": 0,
+      "low": 20,
+      "mean": 67.766667,
+      "ties": 0,
+      "wins": 30
+    },
+    "night/shift/reference": {
+      "high": 519,
+      "losses": 0,
+      "low": 314,
+      "mean": 434.766667,
+      "ties": 0,
+      "wins": 30
+    },
+    "studio/base/adaptive_edf": {
+      "high": 5,
+      "losses": 18,
+      "low": -11,
+      "mean": -2.9,
+      "ties": 7,
+      "wins": 5
+    },
+    "studio/base/baseline": {
+      "high": 186,
+      "losses": 0,
+      "low": 103,
+      "mean": 147.9,
+      "ties": 0,
+      "wins": 30
+    },
+    "studio/base/reference": {
+      "high": 5,
+      "losses": 18,
+      "low": -11,
+      "mean": -2.9,
+      "ties": 7,
+      "wins": 5
+    },
+    "studio/shift/adaptive_edf": {
+      "high": 3,
+      "losses": 18,
+      "low": -17,
+      "mean": -1.666667,
+      "ties": 2,
+      "wins": 10
+    },
+    "studio/shift/baseline": {
+      "high": 25,
+      "losses": 4,
+      "low": -4,
+      "mean": 5.866667,
+      "ties": 2,
+      "wins": 24
+    },
+    "studio/shift/reference": {
+      "high": 427,
+      "losses": 0,
+      "low": 181,
+      "mean": 302.766667,
+      "ties": 0,
+      "wins": 30
+    }
+  },
+  "disclaimer": "Mô phỏng độc lập • dữ liệu giả lập • chưa được VietinBank xác nhận",
+  "sha256": "b3a58ec96b7314e2e7b034f878088e0f2a9f198e16151487174930fc11c3a374"
+}
