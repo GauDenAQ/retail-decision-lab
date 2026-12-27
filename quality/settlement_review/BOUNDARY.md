@@ -20,7 +20,7 @@ Cả ba lệnh dùng cùng môi trường theo `requirements.lock`. Khi CI cần
 |---|---|---:|---:|---:|
 | Windows 3.10.7 và 3.10.11 | 0 | 0 | 0 | 0 |
 | Windows 3.13.17 | 1 tại `P03.input_sha256` | 47 | 5 | 5 |
-| Ubuntu 3.10.22 và 3.13.18 | 1 tại `P03.input_sha256` | 31 | 21 | 0 |
+| Ubuntu 3.10.22 và 3.13.18, đợt đầu | 1 tại `P03.input_sha256` | 31 | 21 | 0 |
 
 [Đợt đối chiếu tiếp theo trên cả bốn máy](https://github.com/GauDenAQ/retail-decision-lab/actions/runs/52110483673) tại mã `ef9a3f98b60e05bcb5379ff3ba37e5e44a9bfb0c` đã qua kiểm. Sau mốc này, bổ sung so mục tiêu biểu phí cố định P02 và sáu ca kiểm thử. Bản bổ sung đã qua 118 phép thử, chẩn đoán và giải mới cục bộ trên Windows 3.10.7 và 3.13.17. Lần chạy trước không thay thế việc kiểm lại bản bổ sung trên Linux.
 
@@ -44,3 +44,19 @@ Các mức cực đại trên được làm tròn tăng ở chữ số cuối kh
 ## Nếu một máy mới bị từ chối
 
 Giữ lại lệnh, phiên bản, `public_error`, `probe` và vị trí sai đầu tiên. Kiểm tra bộ khóa thư viện, mã đã chốt và biên bản trước khi phân tích số. Nếu lệch P02, có thể chạy `python -B -X utf8 -m quality.settlement_review.market_probe` trong tiến trình riêng. Chỉ xem xét bổ sung biến thể sau khi đo lại đầy đủ ở máy liên quan, tái dựng từng toán hạng, so kết quả từng liên hệ và giải mới. [Các kiểm thử](test_precision.py) sửa từng bit, thứ tự lời gọi, dấu liên hệ, môi trường và quyết định để kiểm tra đường từ chối. Một khoảng dung sai chung có thể che thay đổi quyết định khi hai lựa chọn sát nhau.
+
+## Vì sao cùng Ubuntu 26.04 lại có thêm một kết quả?
+
+[Máy Linux trên PR 34](https://github.com/GauDenAQ/retail-decision-lab/actions/runs/52118651459/job/161158135757) trả mã 1 do dấu của ba dãy biến ẩn khác bộ đo ban đầu. [Thử cùng máy hai lần](https://github.com/GauDenAQ/retail-decision-lab/actions/runs/52119038707) trên cả Python 3.10.22 và 3.13.18 đã tái tạo toàn bộ dấu mới khi tắt các nhánh AVX‑512 của NumPy. Máy ban đầu chỉ lưu dấu số học. Kết quả này chưa xác định được cấu hình phần cứng của nó.
+
+| So với hồ sơ Windows 3.10 của 80 khách | Linux có AVX‑512 trong đợt đo | Linux giới hạn ở AVX2 |
+|---|---:|---:|
+| Giá trị ẩn khác | 12 | 1 |
+| Trường tiền khác trong các lựa chọn P03 | 15 | 15 |
+| Trường tiền khác trên các đề xuất liên hệ | 69 | 37 |
+| Khoản tiền khác khi chấm lại từng liên hệ | 34 | 20 |
+| Trường khác ở sổ tổng hai lịch cố định | 0 | 0 |
+
+Cột cuối dùng [dấu, đối số và kết quả P02](linux_avx2.json) của hai lần chạy AVX2. Đối chiếu 240 số mũ với phép tính 90 chữ số thập phân rồi làm tròn về số thực 64 bit cho kết quả trùng cả 240. So với hồ sơ Windows 3.10, chỉ `default[75]` giảm một nấc biểu diễn. Cả 80 lượt rút ngẫu nhiên để tính hoàn tiền giữ nguyên.
+
+Ở AVX2, 11 kênh có ít nhất một giá trị thay đổi. Khoản tiền chênh nhiều nhất trên từng liên hệ là 5,33 × 10⁻¹⁵ nghìn đồng. Xem [lần kiểm lại trên hai phiên bản Python](https://github.com/GauDenAQ/retail-decision-lab/actions/runs/52119325282). Lệnh `--public` vẫn trả 1 tại `P03.input_sha256`. Lệnh `--diagnose` đòi hỏi khớp cả đầu vào, từng lần tính giá, kết quả dựng lại và tiền theo liên hệ. Thay đổi ngoài các hồ sơ đã đo vẫn bị từ chối.
