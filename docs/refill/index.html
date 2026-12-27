@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <meta name="referrer" content="no-referrer">
+  <title>Tiếp quỹ ATM · Retail Decision Lab</title>
+  <link rel="stylesheet" href="./app.css">
+  <script defer src="./data/catalog.js"></script>
+  <script defer src="./model.js"></script>
+  <script defer src="./app.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Đến bàn xem lịch</a>
+  <header>
+    <div class="wrap top">
+      <a class="brand" href="../index.html"><span class="logo" aria-hidden="true"><i></i><i></i><i></i></span>Retail Decision Lab <span>P13</span></a>
+      <nav aria-label="Các phần"><a href="#overview">Dòng tiền</a><a href="#network">180 máy</a><a href="#compare">So lịch</a><a href="#history">Mốc chốt</a></nav>
+    </div>
+  </header>
+  <main class="wrap" id="main">
+    <div class="title row">
+      <div><h1>Tiếp quỹ ATM</h1><p class="sub">14 ngày · 180 máy · Tối đa 604 chuyến cho cả mạng</p></div>
+      <p class="notice">Mô phỏng độc lập • dữ liệu giả lập • chưa được VietinBank xác nhận</p>
+    </div>
+    <noscript>Bật JavaScript để phát lại lịch và xem các khoản thiếu.</noscript>
+    <section class="sheet options" aria-label="Chọn tình huống">
+      <div class="filters">
+        <label>Kỳ phát triển<select id="period" disabled></select></label>
+        <label>Đường cầu<select id="scene" disabled></select></label>
+        <label>So sánh<select id="pair" disabled></select></label>
+        <button id="reset" disabled type="button" class="ghost">↺ Ví dụ máy 65</button>
+      </div>
+      <div class="custom" id="custom" hidden>
+        <label>Lịch A<select id="selectA"></select></label>
+        <button id="swap" type="button">Đổi A ⇄ B</button>
+        <label>Lịch B<select id="selectB"></select></label>
+      </div>
+      <p class="sub" id="explain"></p>
+    </section>
+    <div id="status" role="status" class="sub"></div>
+    <div id="error" hidden role="alert"><span id="message"></span> <button type="button" id="retry">Tải lại</button></div>
+    <div id="results" hidden>
+      <section id="overview" aria-label="Mức phục vụ và dòng tiền">
+        <div class="bar row">
+          <div class="switch" role="group" aria-label="Lịch đang xem">
+            <button id="a" type="button" aria-pressed="true">Lịch A</button>
+            <button id="b" type="button" aria-pressed="false">Lịch B</button>
+          </div>
+          <p id="context"></p>
+          <a class="next" href="#compare">So chi phí ↓</a>
+        </div>
+        <div class="hero">
+          <section class="score" aria-label="So sánh tỷ lệ phục vụ">
+            <div class="scope">
+              <div class="row"><h2>Toàn mạng</h2><span id="netState" class="chip"></span></div>
+              <strong id="netRate"></strong>
+              <p id="netText"></p>
+            </div>
+            <div class="scope">
+              <div class="row"><h2 id="atmName"></h2><span id="atmState" class="chip"></span></div>
+              <strong id="atmRate"></strong>
+              <p id="atmText"></p>
+            </div>
+            <a id="risk" href="#network"></a>
+          </section>
+          <section class="sheet plot" aria-labelledby="chartTitle">
+            <div class="row">
+              <h2 id="chartTitle"></h2>
+              <div class="dayTools"><label><span class="sr">Chọn ngày trên biểu đồ</span><select id="dayPick"></select></label><button class="small" type="button" id="nextLoss">Đến ngày hụt</button></div>
+            </div>
+            <div class="keys"><span><i class="serve"></i>Đã giao</span><span><i class="lost"></i>Thiếu</span><span><i class="stock"></i>Tồn cuối</span><span><i class="visit"></i>Ghé máy</span></div>
+            <div class="visual">
+              <div class="scale" id="scale" aria-hidden="true"></div>
+              <div class="diagram">
+                <svg id="plot" viewBox="0 0 700 168" preserveAspectRatio="none" aria-hidden="true" focusable="false"></svg>
+                <div id="days" role="group" aria-label="Chọn ngày, dùng mũi tên trái phải"></div>
+              </div>
+            </div>
+            <p id="dayLine" class="sub" aria-live="polite"></p>
+            <dl class="ledger" id="ledger" aria-live="polite" aria-atomic="true"></dl>
+            <p id="insight"></p>
+          </section>
+        </div>
+        <div class="below">
+          <span>Đơn vị là bó tiền. Một bó tương đương 5 triệu đồng giả định. Ngày đánh số từ 0.</span>
+          <a href="#network">Chọn máy khác ↓</a>
+        </div>
+        <details class="sheet" id="details">
+          <summary id="dailyTitle">Xem sổ từng ngày</summary>
+          <div class="row"><p id="capacity" class="sub"></p><button class="small export" id="csvDay" type="button">Tải CSV · Hai lịch</button></div>
+          <div class="scroll" role="region" tabindex="0" aria-label="Sổ từng ngày">
+            <table>
+              <thead><tr><th>Ngày</th><th>Đầu</th><th>Đích</th><th>Nạp</th><th>Khả dụng</th><th>Cầu</th><th>Giao</th><th>Thiếu</th><th>Cuối</th></tr></thead>
+              <tbody id="daily"></tbody>
+            </table>
+          </div>
+          <p class="sub">Đích là mức muốn có trong máy sau khi nạp. Dấu gạch ngang chỉ ngày không ghé. Hết tiền cuối ngày vẫn có thể đã đáp ứng đủ. Dữ liệu theo ngày không đo được số giờ máy ngừng phục vụ.</p>
+        </details>
+      </section>
+      <section class="sheet" id="network" aria-labelledby="mapTitle">
+        <div class="row">
+          <div><span class="eyebrow" id="mapContext"></span><h2 id="mapTitle">Máy nào đang thiếu tiền?</h2></div>
+          <button type="button" id="csvMap" class="small export">Tải CSV · 180 máy</button>
+        </div>
+        <div class="finder">
+          <label>Hiển thị<select id="filter"></select></label>
+          <label>Chọn mã máy<select id="machine"></select></label>
+          <div class="keys"><span><i class="low"></i>Dưới 90%</span><span><i class="mid"></i>90 đến dưới 98%</span><span><i class="high"></i>Từ 98%</span></div>
+        </div>
+        <div class="maparea">
+          <div>
+            <p id="count" class="sub" aria-live="polite"></p>
+            <div id="grid" role="group" aria-label="Mã máy, di chuyển bằng phím mũi tên"></div>
+            <p class="sub">Ô ghi mã máy 0–179. Chọn ô để xem chi tiết. Dùng phím mũi tên rồi nhấn Enter để chọn.</p>
+          </div>
+          <aside>
+            <h3 id="picked"></h3>
+            <p id="shortText" aria-live="polite" aria-atomic="true"></p>
+            <a href="#overview">Xem dòng tiền ↑</a>
+            <h3>5 máy có tỷ lệ thấp nhất</h3>
+            <div id="weak"></div>
+          </aside>
+        </div>
+      </section>
+      <section class="sheet" id="compare" aria-labelledby="costTitle">
+        <span class="eyebrow" id="costContext"></span>
+        <h2 id="costTitle">Hai lịch khác nhau ở đâu?</h2>
+        <div class="names" id="names"></div>
+        <div class="panels">
+          <article>
+            <h3>Phục vụ trong kỳ</h3>
+            <div class="scroll" role="region" tabindex="0" aria-label="So sánh phục vụ">
+              <table>
+                <thead><tr><th>Chỉ tiêu</th><th>A</th><th>B</th><th>A − B</th></tr></thead>
+                <tbody id="metrics"></tbody>
+              </table>
+            </div>
+          </article>
+          <article>
+            <h3>Chi phí toàn mạng · nghìn đồng</h3>
+            <div class="scroll" role="region" tabindex="0" aria-label="So sánh chi phí">
+              <table>
+                <thead><tr><th>Khoản</th><th>A</th><th>B</th><th>A − B</th></tr></thead>
+                <tbody id="costs"></tbody>
+              </table>
+            </div>
+          </article>
+        </div>
+        <p class="callout" id="tradeoff"></p>
+        <p class="sub">Đơn vị là nghìn đồng. Giá một chuyến là 25, một bó giữ cuối ngày là 1, mỗi lần sửa lịch toàn mạng là 100. Ghé không nạp vẫn tính chuyến. Phạt 12 mỗi bó thiếu và 12 mỗi bó dưới sàn cuối kỳ. Giá tìm chỉ dùng để lập lịch. Tiền mặt luân chuyển qua máy tách riêng khỏi các chi phí này.</p>
+      </section>
+
+
+      <section class="sheet" id="history" aria-labelledby="histTitle">
+        <span id="stageContext" class="eyebrow"></span>
+        <h2 id="histTitle">Lúc chốt chuyến, ta đã biết gì?</h2>
+        <p class="sub">Từng đoạn giữ nguyên tới mốc kế. Máy cạn tiền chỉ cho biết nhu cầu ít nhất bằng số đã giao. Sổ đầy đủ dùng để chấm sau kỳ.</p>
+        <div id="stages" class="stages"></div>
+        <p class="callout" id="decision"></p>
+        <h3>Cận khi biết trước phần cầu còn lại</h3>
+        <p id="boundLine"></p>
+        <div class="scroll" id="boundArea" role="region" tabindex="0" aria-label="Khả năng đạt ngưỡng khi biết trước">
+          <table>
+            <thead><tr><th>Đầu ngày</th><th>Chuyến đã dùng</th><th>Ít nhất để đạt 98%<br>(chuyến cả kỳ)</th><th>Ít nhất phải thiếu<br>(bó, trần 604)</th><th>Còn cách đạt?</th></tr></thead>
+            <tbody id="bound"></tbody>
+          </table>
+        </div>
+        <p class="sub">Cận giữ nguyên quá khứ rồi cho phép xếp phần còn lại tốt nhất theo cầu tương lai. Đó là phép kiểm khả thi sau kỳ. Người chốt chuyến không có thông tin này.</p>
+      </section>
+      <section id="panel" class="sheet" aria-labelledby="panelTitle">
+        <span class="eyebrow">Toàn bộ mẫu phát triển</span>
+        <h2 id="panelTitle">Nhìn rộng hơn một kỳ</h2>
+        <p class="sub">Mỗi đường cầu dùng lại cùng 32 kỳ. Mỗi kỳ đóng góp ngang nhau vào trung bình. Bốn kỳ đầu đã dùng để điều chỉnh thiết kế.</p>
+        <div class="scroll" role="region" tabindex="0" aria-label="Tổng hợp mẫu phát triển">
+          <table>
+            <thead><tr><th>Đường cầu</th><th>Lịch</th><th>Kỳ đạt 98%</th><th>Phục vụ TB</th><th>Máy dưới 90%<br>TB mỗi kỳ</th><th>Chi phí chính TB<br>(nghìn đồng)</th></tr></thead>
+            <tbody id="total"></tbody>
+          </table>
+        </div>
+        <p class="callout" id="stop"></p>
+        <p class="sub">Tỷ lệ mạng bằng tổng số bó giao chia cho tổng số bó yêu cầu. So ngưỡng trước khi làm tròn. Mốc 90% chỉ đánh dấu máy cần xem lại. Các kết quả từ tập phát triển chưa xác nhận hiệu quả ngoài mẫu.</p>
+      </section>
+    </div>
+    <p class="sr" id="spoken" aria-live="polite" aria-atomic="true"></p>
+  </main>
+  <footer class="wrap row"><span>Retail Decision Lab · P13 · Bàn xem kết quả mô phỏng</span><a href="#main">Lên đầu trang ↑</a></footer>
+</body>
+</html>

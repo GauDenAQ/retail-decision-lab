@@ -1,0 +1,108 @@
+{
+  "notice": "Mô phỏng độc lập • dữ liệu giả lập • chưa được VietinBank xác nhận",
+  "scope": "P13 · 32 kỳ phát triển đã biết. Thứ tự các bộ ba là gốc, bật tăng, thấp kéo dài. Chi phí chính tính bằng nghìn đồng cho toàn mạng trong 14 ngày. Hiệu trong nghiên cứu mới lấy lịch chính trừ lịch bỏ cả hai điều chỉnh.",
+  "keys": {
+    "A": "research/contingent_refill",
+    "Q": "quality/contingent_review",
+    "E": "research/early_service",
+    "F": "quality/early_review",
+    "main": "p180-w75-c1-s1",
+    "pair": "p180-w75-c0-s0",
+    "historical": "joint-180-150",
+    "legacy_pair": [
+      "locked-72-150",
+      "menu-72-150"
+    ]
+  },
+  "slides": [
+    {
+      "page": 1,
+      "topic": "Bìa",
+      "evidence": "A/PILOT.md · câu hỏi, docs/mark.svg"
+    },
+    {
+      "page": 2,
+      "topic": "Mạng và máy 65",
+      "evidence": "Q/case.py · explain(), position=1, reversal, network.served_bundles/demand_bundles=11453/11683 và served/requested=57/77. A/PILOT.md · 98%."
+    },
+    {
+      "page": 3,
+      "topic": "Dòng tiền máy 65",
+      "evidence": "Q/case.py · history[9:14].requested, served, lost, opening, target, loaded. 28 ban đầu + 29 nạp = 57. 13 + 7 = 20 thiếu."
+    },
+    {
+      "page": 4,
+      "topic": "Thử nghiệm cũ",
+      "evidence": "F/findings.json · across_periods.*.{locked-72-150,menu-72-150}.achieved = 9/7/32 và 19/4/32. E/summary.json · all32.scenarios.*.means, E/README.md · thay đoạn ngày 0–3."
+    },
+    {
+      "page": 5,
+      "topic": "Mốc thông tin",
+      "evidence": "A/METHODS.md · Dữ liệu thật sự có ở từng mốc. A/README.md · kỳ 1, 170 chuyến ngày 7–9, 6 và 284 chuyến ngày 10–13. Q/case.py · decisions[].signals, remaining, quota."
+    },
+    {
+      "page": 6,
+      "topic": "Cách tạo lịch",
+      "evidence": "A/PILOT.md, A/METHODS.md · Chuyển tồn, Một mục tiêu chung, Sửa lượng nạp, Áp trần chuyến. A/README.md · giá tìm 180, trọng số 75%, giá chấm 12."
+    },
+    {
+      "page": 7,
+      "topic": "Cặp so sánh chính",
+      "evidence": "A/summary.json · all32, first4, rest28.scenes.*.scores[main,pair].attained. Q/findings.json · panel_totals.*.prior_passed, passed. 20/20/32 và 26/23/32, còn lại 16/16/28 và 22/19/28."
+    },
+    {
+      "page": 8,
+      "topic": "Tách hai điều chỉnh",
+      "evidence": "A/summary.json · all32.scenes.reversal.scores[p180-w75-c{0,1}-s{0,1}].attained, metrics.shortage_bundles và operating_k. Hiệu c1-s1 trừ c1-s0 và tương tác 23−23−19+20."
+    },
+    {
+      "page": 9,
+      "topic": "Chi phí theo hướng cầu",
+      "evidence": "Q/days.csv · tổng theo scene của transport_k, holding_k, shortage_k, revision_k, operating_k, full_k và lost. Q/findings.json · panel_totals.*.cost_delta_k/32. Bật tăng có 89756 bó-ngày thêm, 421 bó bớt thiếu, 84704/32 = 2647."
+    },
+    {
+      "page": 10,
+      "topic": "Đối chứng lịch sử",
+      "evidence": "A/summary.json · all32.scenes.*.scores[joint-180-150,main].attained và metrics.operating_k. E/summary.json · all32.scenarios.*.means[joint-180-150]. A/README.md · bảng đối chứng."
+    },
+    {
+      "page": 11,
+      "topic": "Phân bố thiếu tại máy",
+      "evidence": "Q/findings.json · panel_totals.*.pass_with_weak_machines, pass_with_repeated_shortages, passed. A/observations.csv · lọc main và met=True, đếm below90>0, machines_short3>0."
+    },
+    {
+      "page": 12,
+      "topic": "Cận biết trước",
+      "evidence": "A/diagnostics.json · counts.reversal[main].remaining_possible = 32/31/31/31/23. records[position=5,23].observations.reversal[main].minimum_lost, required_loss_at_most, least_total_visits. 31−23=8 kỳ còn khả thi trong 32−23=9 kỳ trượt."
+    },
+    {
+      "page": 13,
+      "topic": "Phạm vi kiểm chéo",
+      "evidence": "Q/README.md · Kết quả chạy. Q/findings.json · schedules, archive_sha256. 23×32×3=2208 lượt, 180×14×2208=5564160 ngày-máy. 9×32×3×4=3456 đoạn, 1984 bài khác nhau theo quality.contingent_review --solve."
+    },
+    {
+      "page": 14,
+      "topic": "Quyết định và bước thử tiếp",
+      "evidence": "A/PILOT.md · ngưỡng dừng 29/32. Q/findings.json · methods=23, at_least_29_everywhere=[]. A/README.md · Hướng tiếp theo. Các phép đo đề xuất là kế hoạch, chưa có kết quả."
+    }
+  ],
+  "sha256_lf": {
+    "research/contingent_refill/README.md": "aa7dbdf2363febcc464a64cf37a49fc8317cb9e483c46bd3058ee940ad886f24",
+    "research/contingent_refill/PILOT.md": "356aed4a5cd352e0344b150dc908199e07f9b91fb9aca4c2d992bec624e0c28f",
+    "research/contingent_refill/METHODS.md": "2550360d176ef8e56e11066d5c4aafc98b44071a95c137d1e957b5c6d82bbb0e",
+    "research/contingent_refill/summary.json": "d8b0baf78cb65351249964ed223b685b76ca9b2d280338f6e6a5ce5834042525",
+    "research/contingent_refill/diagnostics.json": "7afa2416e092a4bea96078a9f6d8b781fed2b4d619a3e3b24c4162554364cc01",
+    "research/contingent_refill/observations.csv": "ee5d05c1a4b3250e034c2b7f1e1ee3b188949c7ec38c5437ab4e7280bfeea343",
+    "research/contingent_refill/development.json.gz": "0909df75a340d4846f4de42c2b631edfd7415052e80fa5c3ee4c6e32824d9026",
+    "quality/contingent_review/README.md": "232b6c52e1cb080a1aa9baf5aea4d73e18c563155f3477be45697f64fcb29515",
+    "quality/contingent_review/findings.json": "fb9c24b6ec0a19d3a64021a0b3b3f4f9aeacb00d2833f1bfaea8e90b2bd35199",
+    "quality/contingent_review/case.py": "25a8fff324e3f766a38bdae7868f6c90572ee4563d3547a2202dd0be10d5fd1f",
+    "quality/contingent_review/days.csv": "30137fcd0f52998420b11e5ba648b0d81210b05067f3752e806477757a0f3550",
+    "research/early_service/README.md": "bffbcf569af49a0a7ae17edb7bcdd8c858e7a3da708c0adf8379485111cd7b4f",
+    "research/early_service/summary.json": "c0b59025019cb271eb55a0ba179b862c087fe1703a88ab7ba71b789a7fcba8ca",
+    "research/early_service/development.json.gz": "c892ed4a902aa781fe51c29707e00b94b4a6336853872987f52ab7a051b97f84",
+    "quality/early_review/README.md": "3d5838feabf1f9ba7e7e7cf92c4448b553866fa98efa3ceb1539981deecdb612",
+    "quality/early_review/findings.json": "08186573f96b043473cbc6a3f957062947f506b0c921fa841c138890bfed606f",
+    "docs/mark.svg": "7c9ded4b52df42c2fc52b6c04e84d4cd594136889b781e0d5f33a829e0589404"
+  }
+}

@@ -1,0 +1,75 @@
+{
+  "across_periods": {
+    "base": {
+      "locked-72-150": {
+        "achieved": 9,
+        "closing_k": 250325000,
+        "cost_mean_k": 47882.5625,
+        "cost_with_terminal_mean_k": 49155.6875,
+        "initial_k": 392060000,
+        "loaded_k": 1686795000,
+        "no_load": 9,
+        "withdrawn_k": 1828530000
+      },
+      "menu-72-150": {
+        "achieved": 19,
+        "closing_k": 241595000,
+        "cost_mean_k": 48134.125,
+        "cost_with_terminal_mean_k": 49682.875,
+        "initial_k": 392060000,
+        "loaded_k": 1687685000,
+        "no_load": 21,
+        "withdrawn_k": 1838150000
+      }
+    },
+    "reversal": {
+      "locked-72-150": {
+        "achieved": 7,
+        "closing_k": 224035000,
+        "cost_mean_k": 51307.03125,
+        "cost_with_terminal_mean_k": 53479.40625,
+        "initial_k": 392060000,
+        "loaded_k": 1631515000,
+        "no_load": 19,
+        "withdrawn_k": 1799540000
+      },
+      "menu-72-150": {
+        "achieved": 4,
+        "closing_k": 213855000,
+        "cost_mean_k": 51189.96875,
+        "cost_with_terminal_mean_k": 53655.96875,
+        "initial_k": 392060000,
+        "loaded_k": 1614205000,
+        "no_load": 335,
+        "withdrawn_k": 1792410000
+      }
+    },
+    "shift": {
+      "locked-72-150": {
+        "achieved": 32,
+        "closing_k": 409295000,
+        "cost_mean_k": 49746.75,
+        "cost_with_terminal_mean_k": 49891.875,
+        "initial_k": 392060000,
+        "loaded_k": 767230000,
+        "no_load": 257,
+        "withdrawn_k": 749995000
+      },
+      "menu-72-150": {
+        "achieved": 32,
+        "closing_k": 419345000,
+        "cost_mean_k": 49781.28125,
+        "cost_with_terminal_mean_k": 49924.90625,
+        "initial_k": 392060000,
+        "loaded_k": 777045000,
+        "no_load": 562,
+        "withdrawn_k": 749760000
+      }
+    }
+  },
+  "hindsight": 768,
+  "machine_days": 7257600,
+  "notice": "Mô phỏng độc lập • dữ liệu giả lập • chưa được VietinBank xác nhận",
+  "payload_sha256": "83c03c39204d8c10f8a012e1ea8d1516b084d294ffd03789602bb591ea26a677",
+  "schedules": 2880
+}
