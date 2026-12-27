@@ -514,6 +514,87 @@ test("interactive view changes studies, weights, lower-tail mode and linked seed
   assert.equal(again.get("focusLink").textContent, get("focusLink").textContent);
 });
 
+function sliders(get) {
+  const values = () => M.CASES.map((c) => Number(get("w-" + c).value));
+  const set = (index, value) => {
+    const el = get("w-" + M.CASES[index]);
+    el.value = String(value);
+    el.fire("input");
+    return values();
+  };
+  return { values, set };
+}
+
+test("slow slider and single keyboard steps match direct input around the P04 crossover", async () => {
+  const { get, copied } = await screen("https://example.invalid/adaptive/?study=reserves");
+  const { set } = sliders(get);
+  const original = get("gain").textContent;
+  for (let x = 99; x >= 64; x--) {
+    assert.deepEqual(set(1, x), M.adjust(M.even(), 1, x));
+  }
+  assert.deepEqual(set(1, 64), [118, 64, 118]);
+  get("share").click();
+  assert.equal(new URL(copied.at(-1)).searchParams.get("w"), "118,64,118");
+  set(1, 65);
+  assert.deepEqual(set(1, 66), [117, 66, 117]);
+  const stepped = get("gain").textContent;
+  get("reset").click();
+  assert.deepEqual(set(1, 66), [117, 66, 117]);
+  assert.equal(get("gain").textContent, stepped);
+  assert.deepEqual(set(1, 100), M.even());
+  assert.equal(get("gain").textContent, original);
+  assert.equal(get("mode").textContent, "Phép so chính");
+});
+
+test("unequal weights use the original split until another slider or the 100% button is selected", async () => {
+  const { get } = await screen("https://example.invalid/adaptive/?w=40,100,160");
+  const { set, values } = sliders(get);
+  // A temporary excursion to a slider endpoint must be reversible.
+  for (const x of [298, 299, 300, 0, 17, 80, 64]) {
+    assert.deepEqual(set(1, x), M.adjust([40, 100, 160], 1, x));
+  }
+  assert.deepEqual(values(), [47, 64, 189]);
+  for (const x of [48, 49, 50, 51, 52]) {
+    assert.deepEqual(set(0, x), M.adjust([47, 64, 189], 0, x));
+  }
+  const switched = values();
+  assert.deepEqual(set(1, 150), M.adjust(switched, 1, 150));
+  get("only-shift").click();
+  assert.deepEqual(values(), [0, 300, 0]);
+  assert.deepEqual(set(1, 64), [118, 64, 118]);
+  get("only-base").click();
+  assert.deepEqual(set(0, 100), M.even());
+});
+
+test("reset, restore and switching studies clear the previous proportions", async () => {
+  const { get } = await screen();
+  const { set } = sliders(get);
+  for (const trigger of ["reset", "restore", "studySelect"]) {
+    set(0, 170);
+    set(1, 180);
+    if (trigger === "studySelect") {
+      get(trigger).value = "refill";
+      get(trigger).fire("change");
+    } else get(trigger).click();
+    assert.deepEqual(set(1, 64), [118, 64, 118]);
+  }
+});
+
+test("changing comparator, metric or inspected scenario starts from the visible proportions", async () => {
+  for (const id of ["rival", "worst", "case", "effectCase"]) {
+    const { get } = await screen("https://example.invalid/adaptive/?study=reserves&w=20,100,180");
+    const { set } = sliders(get);
+    assert.deepEqual(set(1, 299), [0, 299, 1]);
+    if (id === "worst") get(id).click();
+    else {
+      get(id).value = id === "rival" ? "fixed_10" : "reversal";
+      get(id).fire("change");
+    }
+    assert.deepEqual(set(1, 100), [0, 100, 200]);
+    assert.equal(get("weighted").attributes["aria-pressed"], "true");
+  }
+});
+
 test("rejected publication, missing file and retry leave no invented score", async () => {
   for (const mode of ["corrupt", "missing", "timeout"]) {
     const sim = await screen("https://example.invalid/adaptive/", mode);

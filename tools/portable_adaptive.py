@@ -12,7 +12,7 @@ from tools.offline.build import need, once
 BASE = "https://gaudenaq.github.io/retail-decision-lab/adaptive/"
 LOCK = {
     "adaptive.css": "620d5367e1f7c091f0917523933b5ff8da51dc2961fd47327faf4bd5a3cccbbd",
-    "app.js": "5d3b2dfd7b80242609b3b92ba1fa3ca3428a8a6de95243d1530034d43ed75a78",
+    "app.js": "4d36696c9ee986cf30c00cb4e04c4ee9ec87bb1f53b5a00f64f86409e0092d4d",
     "index.html": "870ab8b63cf40516d9f83184b266605966b0f802c39fdba0c707e0cc029d4eeb",
     "model.js": "d2db42483fb7669c433064aef00e9d1157ebc8095967420f7c0c3572a838dbd8",
     "observations.csv": "005b50e456dbaa75ed14d23b07611a8075ad1afdb71295f1d725dd3018356441",

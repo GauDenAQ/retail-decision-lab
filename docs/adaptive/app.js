@@ -309,6 +309,7 @@
   const requested = (params.get("w") || "").split(",").map((x) => (/^\d{1,3}$/.test(x) ? Number(x) : NaN));
   if (M.verifiedWeights(requested)) state.w = requested;
   const studyButtons = new Map();
+  let weightAnchor = null;
   let publication = null,
     view = null,
     selected = 0,
@@ -338,6 +339,7 @@
 
   function setStudy(name, seed = null) {
     if (!M.STUDIES.includes(name)) return;
+    weightAnchor = null;
     Object.assign(state, {
       name,
       seed,
@@ -351,13 +353,19 @@
   }
   function selectMethod(method) {
     if (!M.ROSTER[state.name].slice(1).includes(method)) return;
+    if (method !== state.method) weightAnchor = null;
     state.method = method;
     el("rival").value = method;
     txt("rivalText", profiles[state.name].methods[method][1]);
     if (publication) update();
   }
-  function chooseWeight(index, value) {
-    state.w = M.adjust(state.w, index, value);
+  function chooseWeight(index, value, isolate = false) {
+    // Reuse the original split across successive drag and keyboard events.
+    // Rebalancing the last rounded integers would depend on the path taken.
+    if (weightAnchor?.index !== index) weightAnchor = { index, weights: state.w.slice() };
+    state.w = M.adjust(weightAnchor.weights, index, value);
+    // An explicit 100% preset starts a new mix. A slider touching its end can reverse.
+    if (isolate) weightAnchor = null;
     if (value === 300) state.scenario = M.CASES[index];
     state.track = "weighted";
     update();
@@ -373,7 +381,7 @@
       shown.id = "share-" + c;
       shown.setAttribute("for", label.htmlFor);
       left.append(label, shown);
-      const only = button("100%", () => chooseWeight(i, 300), "only");
+      const only = button("100%", () => chooseWeight(i, 300, true), "only");
       only.id = "only-" + c;
       only.setAttribute("aria-label", "Chỉ xem " + M.LABELS[i].toLowerCase());
       top.append(left, only);
@@ -867,6 +875,7 @@
   on("rival", "change", () => selectMethod(el("rival").value));
   on("retry", "click", load);
   on("reset", "click", () => {
+    weightAnchor = null;
     state.w = M.even();
     state.track = "weighted";
     update();
@@ -877,6 +886,7 @@
   });
   for (const track of ["weighted", "worst"])
     on(track, "click", () => {
+      if (track !== state.track) weightAnchor = null;
       state.track = track;
       update();
     });
@@ -894,6 +904,7 @@
   on("best", "click", () => select(99));
   for (const id of ["case", "effectCase"])
     on(id, "change", () => {
+      if (el(id).value !== state.scenario) weightAnchor = null;
       state.scenario = el(id).value;
       rerun();
       effects();

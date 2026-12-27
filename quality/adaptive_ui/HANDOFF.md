@@ -12,7 +12,7 @@ node --test quality/adaptive_ui/test_model.cjs
 .venv/Scripts/python.exe -B -m quality.adaptive_ui.preview --port 8817
 ```
 
-Hai lệnh đầu trả mã 0. Có 13 nhóm kiểm tra Node và 4 kiểm tra pytest, trong đó pytest gọi lại bộ Node. Không cộng hai số thành số ca độc lập. [Bộ sinh](fixture.py) tạo bảng 8.700 dòng trong bộ nhớ, xáo thứ tự và dùng công thức độc lập của [nhóm kiểm thống kê](../adaptive/README.md). Các hạt tự tạo tuần tự và mọi điểm ở đây chỉ dùng để thử giao diện. Riêng ca thứ 13 dựng trang ngoại tuyến từ dữ liệu đã công bố, kiểm dấu xác thực mã, chạy hai đoạn JavaScript với DOM giả lập, thử P04 và kiểm liên kết chia sẻ.
+Hai lệnh đầu trả mã 0. Có 17 nhóm kiểm tra Node và 4 kiểm tra pytest, trong đó pytest gọi lại bộ Node. Không cộng hai số thành số ca độc lập. [Bộ sinh](fixture.py) tạo bảng 8.700 dòng trong bộ nhớ, xáo thứ tự và dùng công thức độc lập của [nhóm kiểm thống kê](../adaptive/README.md). Các hạt tự tạo tuần tự và mọi điểm ở đây chỉ dùng để thử giao diện. Riêng ca cuối dựng trang ngoại tuyến từ dữ liệu đã công bố, kiểm dấu xác thực mã, chạy hai đoạn JavaScript với DOM giả lập, thử P04 và kiểm liên kết chia sẻ.
 
 Lệnh cuối phục vụ bản thử tại [localhost](http://127.0.0.1:8817/adaptive/), chỉ trên máy hiện tại. Dừng bằng Ctrl+C. Có dải cảnh báo riêng. Máy chủ chỉ trả các tệp của trang, biểu tượng và hai tệp thử trong bộ nhớ. Điều hướng sang Studio phải kiểm trên trang đầy đủ. Không đưa máy chủ thử vào dịch vụ công khai. Khi phát hành, chỉ cần bốn tệp [trang](../../docs/adaptive/index.html), [kiểu](../../docs/adaptive/adaptive.css), [tính toán](../../docs/adaptive/model.js), [tương tác](../../docs/adaptive/app.js) cùng hai tệp công bố do Leader cung cấp trong cùng thư mục web. Biểu tượng dùng lại từ thư mục cha.
 
@@ -27,3 +27,5 @@ Lệnh cuối phục vụ bản thử tại [localhost](http://127.0.0.1:8817/ad
 ## Kiểm trực quan trên máy phát triển
 
 Trên máy chủ cục bộ của Studio, kiểm giao diện máy tính và khung 390 × 844, chuyển đủ năm nghiên cứu, chọn riêng đảo chiều, so hiệu hai cực tiểu P04 và kích hoạt xuất CSV lựa chọn. Dữ liệu P04 cho thấy 43 lần vượt vốn sau dịch chuyển so với 76 lần ở đệm cố định 5%. Kiểm tra Node dùng mô hình DOM tối thiểu. Trình duyệt kiểm thử không cho mở trực tiếp tệp ngoại tuyến nên chưa xác nhận bố cục qua giao thức file.
+
+Trong lúc thay đổi một thanh bằng bàn phím hoặc chuột, giao diện giữ tỷ lệ ban đầu của hai phần còn lại trước khi làm tròn. Bản cũ phân bổ lại từ hai số nguyên vừa làm tròn, khiến kết quả phụ thuộc số sự kiện. Bản sửa đã được thử trên máy chủ cục bộ P04. Từ ba giá trị 100, nhấn trái 36 lần ở Dịch chuyển cho 118/64/118 và −3,24. Nhấn phải hai lần cho 117/66/117 và +11,24. Bốn phép thử hồi quy bao gồm đổi bài, đổi đối chứng, thao tác ở biên và đặt lại.
