@@ -376,12 +376,12 @@ test("Landing page, 16 cards, four spotlights, reports and local source links", 
     assert.equal(text(one(".pd-value small",el)),p.unit);
     assert.equal(text(one(".pd-"+p.outcome,el)),outcomes[p.outcome]);
   }
-  assert.deepEqual(all(".pd-shelves a").map(a=>a.href),["impact","desk","studio","adaptive","scheduling","stress","practice","reserve","refill","shift","roster"].map(s=>pages+s+"/"));
+  assert.deepEqual(all(".pd-shelves a").map(a=>a.href),["impact","desk","studio","adaptive","scheduling","stress","practice","reserve","refill","shift","roster","scale"].map(s=>pages+s+"/"));
   for (const a of all(".pd-shelves a")) {
     assert.ok(existsSync(path.join(root,"docs",a.href.slice(pages.length),"index.html")));
   }
   const papers=all(".pd-papers a");
-  assert.equal(new Set(papers.map(href)).size,22);
+  assert.equal(new Set(papers.map(href)).size,26);
   for (const a of papers) {
     assert.match(a.getAttribute("aria-label"),/\S+ · .+/);
     assert.ok(href(a).endsWith(text(a).startsWith("Word")?".docx":".pptx"));
@@ -813,7 +813,7 @@ test("The local legacy runner cannot replace a newer screen when its request res
   assert.equal(text(newer),before);
   assert.equal(text(one("#alert")),"");
   go("#home");
-  assert.deepEqual(all(".pd-shelves a").map(a=>a.href),["impact","desk","studio","adaptive","scheduling","stress","practice","reserve","refill","shift","roster"].map(s=>pages+s+"/"));
+  assert.deepEqual(all(".pd-shelves a").map(a=>a.href),["impact","desk","studio","adaptive","scheduling","stress","practice","reserve","refill","shift","roster","scale"].map(s=>pages+s+"/"));
   assert.deepEqual(requests.map(r=>r.name),["catalog.json","api/status","api/studio/status","api/run"]);
 });
 
@@ -824,7 +824,7 @@ test("Dispatch server keeps supported tools local and directs Impact to the publ
     if(name==="api/studio/status") return json({studio:true,workspaces:["studio","adaptive","desk"]});
   }});
   await wait();
-  assert.deepEqual(ui.all(".pd-shelves a").map(a=>a.href),[pages+"impact/",base+"desk/",base+"studio/",base+"adaptive/",pages+"scheduling/",pages+"stress/",pages+"practice/",pages+"reserve/",pages+"refill/",pages+"shift/",pages+"roster/"]);
+  assert.deepEqual(ui.all(".pd-shelves a").map(a=>a.href),[pages+"impact/",base+"desk/",base+"studio/",base+"adaptive/",pages+"scheduling/",pages+"stress/",pages+"practice/",pages+"reserve/",pages+"refill/",pages+"shift/",pages+"roster/",pages+"scale/"]);
   assert.equal(ui.all(".pd-actions a")[0].href,pages+"impact/");
 });
 
@@ -843,7 +843,7 @@ test("Local full launcher, API error and successful retry are distinct from save
   }});
   const {one,all,go}=ui;
   await wait();
-  assert.deepEqual(all(".pd-shelves a").map(a=>a.href),["impact","desk","studio","adaptive"].map(s=>base+s+"/").concat([pages+"scheduling/",pages+"stress/",pages+"practice/",pages+"reserve/",pages+"refill/",pages+"shift/",pages+"roster/"]));
+  assert.deepEqual(all(".pd-shelves a").map(a=>a.href),["impact","desk","studio","adaptive"].map(s=>base+s+"/").concat([pages+"scheduling/",pages+"stress/",pages+"practice/",pages+"reserve/",pages+"refill/",pages+"shift/",pages+"roster/",pages+"scale/"]));
   go("#P01");
   const f=one("#controls");
   const before=text(one("#results"));
@@ -887,9 +887,9 @@ test("New launcher keeps both replanning and sensitivity checks on this computer
   const base="http://127.0.0.1:8022/";
   const ui=boot("#home",{base,respond:name=>{
     if(name==="api/status") return json({local:true});
-    if(name==="api/studio/status") return json({studio:true,workspaces:["studio","adaptive","desk","impact","scheduling","stress","practice","reserve","refill","shift","roster"]});
+    if(name==="api/studio/status") return json({studio:true,workspaces:["studio","adaptive","desk","impact","scheduling","stress","practice","reserve","refill","shift","roster","scale"]});
   }});
   await wait();
   assert.deepEqual(ui.all(".pd-shelves a").map(a=>a.href),
-      ["impact/","desk/","studio/","adaptive/","scheduling/?local=1","stress/","practice/","reserve/","refill/","shift/","roster/"].map(s=>base+s));
+      ["impact/","desk/","studio/","adaptive/","scheduling/?local=1","stress/","practice/","reserve/","refill/","shift/","roster/","scale/"].map(s=>base+s));
 });

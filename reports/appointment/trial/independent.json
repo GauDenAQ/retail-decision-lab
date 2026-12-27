@@ -1,0 +1,457 @@
+{
+  "schema": "p07-appointments/2",
+  "count": 1024,
+  "notice": "Mô phỏng độc lập • dữ liệu giả lập • chưa được VietinBank xác nhận",
+  "plan_sha256": "18e2cb823da39c10a0e1e51bdd45d179829b18c2375054a8a240504a7c4f7fa5",
+  "code_sha256": "8e73020609f17df2e1fd671a0244bb068d5558746b4cd3778a665db8a79fb8e0",
+  "seal": "538abeed558b1c631730bebe281fa6a324fd425475c07dfcfb4aa07835bcfcc2",
+  "verified": true,
+  "status4": [
+    {
+      "index": 528,
+      "region": 0,
+      "nodes": 160,
+      "columns": 63,
+      "chosen": 17,
+      "source": "mip",
+      "max_error": 0.0
+    }
+  ],
+  "primary": {
+    "policy": "R30",
+    "reference": "reference",
+    "confidence": 0.95,
+    "df": 1023,
+    "critical": 1.6463444953385555,
+    "lower_utility": 10252.694972812093,
+    "upper_bad": -0.144874522611339,
+    "degenerate_utility": false,
+    "degenerate_bad": false,
+    "utility_ok": true,
+    "bad_ok": true,
+    "promising": true
+  },
+  "policies": {
+    "R30": {
+      "n": 1024,
+      "delay": 30,
+      "fee": 14000,
+      "selected": {
+        "reference": 521,
+        "candidate": 443,
+        "p07": 60,
+        "baseline": 0
+      },
+      "selected_rate": {
+        "reference": 0.5087890625,
+        "candidate": 0.4326171875,
+        "p07": 0.05859375,
+        "baseline": 0.0
+      },
+      "multiple_best": 44,
+      "chosen": {
+        "totals": {
+          "cancelled": 18779,
+          "delayed": 7442,
+          "bad": 26221,
+          "score": 6752535983,
+          "utility": 6385441983
+        },
+        "means": {
+          "cancelled": 18.3388671875,
+          "delayed": 7.267578125,
+          "bad": 25.6064453125,
+          "score": 6594273.4208984375,
+          "utility": 6235783.1865234375
+        },
+        "cohort": 66070,
+        "pooled_bad_rate": 0.39686695928560617,
+        "mean_bad_rate": 0.39814890002173986,
+        "shifts_with_bookings": 1024
+      },
+      "reference": {
+        "totals": {
+          "cancelled": 18847,
+          "delayed": 7595,
+          "bad": 26442,
+          "score": 6742614525,
+          "utility": 6372426525
+        },
+        "means": {
+          "cancelled": 18.4052734375,
+          "delayed": 7.4169921875,
+          "bad": 25.822265625,
+          "score": 6584584.4970703125,
+          "utility": 6223072.7783203125
+        },
+        "cohort": 66070,
+        "pooled_bad_rate": 0.40021189647343725,
+        "mean_bad_rate": 0.4015938100657187,
+        "shifts_with_bookings": 1024
+      },
+      "d_score": {
+        "sum": 9921458,
+        "mean": 9688.923828125,
+        "sd": 40642.56661359404,
+        "min": -170457,
+        "max": 248987,
+        "min_seed": 586394435,
+        "max_seed": 1509185080,
+        "wins": 236,
+        "ties": 607,
+        "losses": 181
+      },
+      "d_utility": {
+        "sum": 13015458,
+        "mean": 12710.408203125,
+        "sd": 47770.57510909346,
+        "min": -177870,
+        "max": 288193,
+        "min_seed": 551167361,
+        "max_seed": 1569275360,
+        "wins": 313,
+        "ties": 546,
+        "losses": 165
+      },
+      "d_bad": {
+        "sum": -221,
+        "mean": -0.2158203125,
+        "sd": 1.3789734061523329,
+        "min": -7,
+        "max": 5,
+        "min_seed": 1565137237,
+        "max_seed": 1400841648,
+        "wins": 240,
+        "ties": 629,
+        "losses": 155
+      },
+      "gain_but_more_bad": 54,
+      "score_up_but_more_bad": 71
+    },
+    "candidate": {
+      "n": 1024,
+      "delay": 30,
+      "fee": 14000,
+      "selected": {
+        "reference": 0,
+        "candidate": 1024,
+        "p07": 0,
+        "baseline": 0
+      },
+      "selected_rate": {
+        "reference": 0.0,
+        "candidate": 1.0,
+        "p07": 0.0,
+        "baseline": 0.0
+      },
+      "multiple_best": null,
+      "chosen": {
+        "totals": {
+          "cancelled": 18744,
+          "delayed": 8842,
+          "bad": 27586,
+          "score": 6762799228,
+          "utility": 6376595228
+        },
+        "means": {
+          "cancelled": 18.3046875,
+          "delayed": 8.634765625,
+          "bad": 26.939453125,
+          "score": 6604296.12109375,
+          "utility": 6227143.77734375
+        },
+        "cohort": 66070,
+        "pooled_bad_rate": 0.41752686544573936,
+        "mean_bad_rate": 0.4187636202228809,
+        "shifts_with_bookings": 1024
+      },
+      "reference": {
+        "totals": {
+          "cancelled": 18847,
+          "delayed": 7595,
+          "bad": 26442,
+          "score": 6742614525,
+          "utility": 6372426525
+        },
+        "means": {
+          "cancelled": 18.4052734375,
+          "delayed": 7.4169921875,
+          "bad": 25.822265625,
+          "score": 6584584.4970703125,
+          "utility": 6223072.7783203125
+        },
+        "cohort": 66070,
+        "pooled_bad_rate": 0.40021189647343725,
+        "mean_bad_rate": 0.4015938100657187,
+        "shifts_with_bookings": 1024
+      },
+      "d_score": {
+        "sum": 20184703,
+        "mean": 19711.6240234375,
+        "sd": 54676.41348837145,
+        "min": -145845,
+        "max": 248987,
+        "min_seed": 1671047623,
+        "max_seed": 1509185080,
+        "wins": 450,
+        "ties": 234,
+        "losses": 340
+      },
+      "d_utility": {
+        "sum": 4168703,
+        "mean": 4070.9990234375,
+        "sd": 67831.63110945157,
+        "min": -226085,
+        "max": 288193,
+        "min_seed": 315646822,
+        "max_seed": 1569275360,
+        "wins": 454,
+        "ties": 37,
+        "losses": 533
+      },
+      "d_bad": {
+        "sum": 1144,
+        "mean": 1.1171875,
+        "sd": 2.2261964503129814,
+        "min": -7,
+        "max": 9,
+        "min_seed": 1565137237,
+        "max_seed": 1420351932,
+        "wins": 233,
+        "ties": 156,
+        "losses": 635
+      },
+      "gain_but_more_bad": 168,
+      "score_up_but_more_bad": 247
+    },
+    "R0": {
+      "n": 1024,
+      "delay": 30,
+      "fee": 0,
+      "selected": {
+        "reference": 75,
+        "candidate": 945,
+        "p07": 4,
+        "baseline": 0
+      },
+      "selected_rate": {
+        "reference": 0.0732421875,
+        "candidate": 0.9228515625,
+        "p07": 0.00390625,
+        "baseline": 0.0
+      },
+      "multiple_best": 14,
+      "chosen": {
+        "totals": {
+          "cancelled": 18765,
+          "delayed": 8772,
+          "bad": 27537,
+          "score": 6761522805,
+          "utility": 6761522805
+        },
+        "means": {
+          "cancelled": 18.3251953125,
+          "delayed": 8.56640625,
+          "bad": 26.8916015625,
+          "score": 6603049.6142578125,
+          "utility": 6603049.6142578125
+        },
+        "cohort": 66070,
+        "pooled_bad_rate": 0.41678522778870897,
+        "mean_bad_rate": 0.4180354917869864,
+        "shifts_with_bookings": 1024
+      },
+      "reference": {
+        "totals": {
+          "cancelled": 18847,
+          "delayed": 7595,
+          "bad": 26442,
+          "score": 6742614525,
+          "utility": 6742614525
+        },
+        "means": {
+          "cancelled": 18.4052734375,
+          "delayed": 7.4169921875,
+          "bad": 25.822265625,
+          "score": 6584584.4970703125,
+          "utility": 6584584.4970703125
+        },
+        "cohort": 66070,
+        "pooled_bad_rate": 0.40021189647343725,
+        "mean_bad_rate": 0.4015938100657187,
+        "shifts_with_bookings": 1024
+      },
+      "d_score": {
+        "sum": 18908280,
+        "mean": 18465.1171875,
+        "sd": 52921.174647288535,
+        "min": -145845,
+        "max": 248987,
+        "min_seed": 1671047623,
+        "max_seed": 1509185080,
+        "wins": 425,
+        "ties": 296,
+        "losses": 303
+      },
+      "d_utility": {
+        "sum": 18908280,
+        "mean": 18465.1171875,
+        "sd": 52921.174647288535,
+        "min": -145845,
+        "max": 248987,
+        "min_seed": 1671047623,
+        "max_seed": 1509185080,
+        "wins": 425,
+        "ties": 296,
+        "losses": 303
+      },
+      "d_bad": {
+        "sum": 1095,
+        "mean": 1.0693359375,
+        "sd": 2.155281119538697,
+        "min": -7,
+        "max": 9,
+        "min_seed": 1565137237,
+        "max_seed": 1420351932,
+        "wins": 210,
+        "ties": 217,
+        "losses": 597
+      },
+      "gain_but_more_bad": 235,
+      "score_up_but_more_bad": 235
+    },
+    "R60": {
+      "n": 1024,
+      "delay": 60,
+      "fee": 14000,
+      "selected": {
+        "reference": 545,
+        "candidate": 409,
+        "p07": 70,
+        "baseline": 0
+      },
+      "selected_rate": {
+        "reference": 0.5322265625,
+        "candidate": 0.3994140625,
+        "p07": 0.068359375,
+        "baseline": 0.0
+      },
+      "multiple_best": 56,
+      "chosen": {
+        "totals": {
+          "cancelled": 18799,
+          "delayed": 2876,
+          "bad": 21675,
+          "score": 6750779833,
+          "utility": 6447329833
+        },
+        "means": {
+          "cancelled": 18.3583984375,
+          "delayed": 2.80859375,
+          "bad": 21.1669921875,
+          "score": 6592558.4306640625,
+          "utility": 6296220.5400390625
+        },
+        "cohort": 66070,
+        "pooled_bad_rate": 0.328061147268049,
+        "mean_bad_rate": 0.33013133299030867,
+        "shifts_with_bookings": 1024
+      },
+      "reference": {
+        "totals": {
+          "cancelled": 18847,
+          "delayed": 2861,
+          "bad": 21708,
+          "score": 6742614525,
+          "utility": 6438702525
+        },
+        "means": {
+          "cancelled": 18.4052734375,
+          "delayed": 2.7939453125,
+          "bad": 21.19921875,
+          "score": 6584584.4970703125,
+          "utility": 6287795.4345703125
+        },
+        "cohort": 66070,
+        "pooled_bad_rate": 0.32856061752686544,
+        "mean_bad_rate": 0.3307314179210045,
+        "shifts_with_bookings": 1024
+      },
+      "d_score": {
+        "sum": 8165308,
+        "mean": 7973.93359375,
+        "sd": 39856.77511881062,
+        "min": -170457,
+        "max": 246193,
+        "min_seed": 586394435,
+        "max_seed": 1569275360,
+        "wins": 217,
+        "ties": 625,
+        "losses": 182
+      },
+      "d_utility": {
+        "sum": 8627308,
+        "mean": 8425.10546875,
+        "sd": 45226.70485145945,
+        "min": -177870,
+        "max": 272140,
+        "min_seed": 551167361,
+        "max_seed": 1822543052,
+        "wins": 269,
+        "ties": 581,
+        "losses": 174
+      },
+      "d_bad": {
+        "sum": -33,
+        "mean": -0.0322265625,
+        "sd": 1.0217270772417715,
+        "min": -8,
+        "max": 4,
+        "min_seed": 1597407192,
+        "max_seed": 460440187,
+        "wins": 176,
+        "ties": 687,
+        "losses": 161
+      },
+      "gain_but_more_bad": 48,
+      "score_up_but_more_bad": 63
+    }
+  },
+  "resources": {
+    "limits": {
+      "p07": 0,
+      "lp": 0,
+      "mip": 1,
+      "any": 1
+    },
+    "stages_ns": {
+      "audit_ns": 91428224600,
+      "choose_ns": 27911057300,
+      "grade_cpu_ns": 91359375000,
+      "plan_cpu_ns": 112765625000,
+      "prepare_ns": 5231032800,
+      "rebuild_ns": 5431208900,
+      "score_ns": 3717481500,
+      "solve_ns": 92795118200
+    },
+    "cpu_ns": 204125000000,
+    "elapsed_ns": 226514123300,
+    "max_shift_ns": 679351300,
+    "process_peak_bytes": 90120192
+  },
+  "unit": "đồng mô phỏng / ca",
+  "audited": {
+    "shifts": 1024,
+    "jobs": 147456,
+    "method_ledgers": 4096,
+    "method_items": 589824,
+    "selections": 3072,
+    "rows": 4096,
+    "regions": 4096,
+    "status4_regions": 1
+  },
+  "review": {
+    "elapsed_s": 134.1589,
+    "peak_bytes": 75378688
+  }
+}

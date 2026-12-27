@@ -142,9 +142,14 @@
     </details>
     <details><summary>Mẫu và cách kiểm lại</summary>
       <p>30 hạt phát triển từ 19701 đến 19730. Mỗi hạt tạo bốn tình huống từ ba tín hiệu. Khi chậm thêm 5 phút, cả hai đường mô phỏng dùng cùng quyết định. Không coi bốn tình huống là bốn mẫu độc lập.</p>
-      <p>Đây là hậu kiểm sau khi đã xem dữ liệu phát triển, chưa xác nhận ngoài mẫu. Dữ liệu kết quả nằm trong gói tĩnh để dùng ngoại tuyến. Trang chỉ đọc phần đó sau khi bạn chốt. Các phép so sánh quyết định dùng phân số, số hiển thị có thể làm tròn.</p>
+      <p>Bảng tương tác chỉ dùng dữ liệu phát triển. Đợt kiểm định bên dưới dùng hạt khác. Dữ liệu kết quả nằm trong gói tĩnh để dùng ngoại tuyến. Trang chỉ đọc phần đó sau khi bạn chốt. Các phép so sánh quyết định dùng phân số, số hiển thị có thể làm tròn.</p>
       <p>Trong kho mã, xem <code>quality/appointment_cost/README.md</code> và chạy <code>python -B -m quality.appointment_cost --check</code>.</p>
       <p id="digest" class="caption"></p>
+    </details>
+    <details id="trial"><summary>Kiểm định riêng trên 1.024 ca thiếu người</summary>
+      <p>Đợt đầu dừng trước khi chấm và được loại toàn bộ. Đợt thứ hai chốt mã, hạt mới và lịch trước khi chấm. Chỉ quy tắc thận trọng ở 30 phút và 14.000 đồng là phép kiểm chính.</p>
+      <p>So với lịch theo hạn hẹn, điểm quy đổi tăng trung bình 12.710,41 đồng mô phỏng mỗi ca. Số hẹn bị ảnh hưởng giảm từ 26.442 xuống 26.221 trên 66.070 hẹn. Cả hai điều kiện về trung bình đều đạt.</p>
+      <p>Trong 313 ca tăng điểm, 54 ca vẫn có thêm hẹn bất lợi. Kết quả chưa chứng minh khả năng cải thiện cho từng ca. Xem <code>reports/appointment/README.md</code> và hồ sơ số 32 trong kho mã.</p>
     </details>
   </section>
 </main>
