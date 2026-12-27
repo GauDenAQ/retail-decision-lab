@@ -19,7 +19,7 @@ VERSION = "v3.0.0"
 MATERIALS = "3e725f6bc039b3de56da5b8330a8c79c07b0d99dd68f22de8c7423f83660fb5d"
 SCORES = "a0f093947002220f4aa9ecdeec9743017e75285064ba20693a4bcd3a4d46e470"
 REPLAY = "737d922deeb7f6bcda5ddb605db3bfdea764b744350f63b8b22cf1823224bf92"
-STUDIES = "357a4acc23b32085c110cf9c836620f6aa4463735fba20dd850c39683c131575"
+STUDIES = "efae1d78b26d7a0eab3233e3d41348a2acdcb8730f0ffa15a280a580da3b432c"
 TABLE = re.compile(r"^\| ([^|\n]*) \| \[Word\]\((reports/[^)\n]+\.docx)\) "
                    r"\| \[PowerPoint\]\((reports/[^)\n]+\.pptx)\) \|", re.M)
 BOOKS = "hoc/"

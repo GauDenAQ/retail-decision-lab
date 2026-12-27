@@ -71,8 +71,8 @@ Bảng dưới ghi nhận kết quả kiểm cục bộ sau khi phân biệt ti�
 
 | Bản | Tệp | Trang HTML | Số byte | SHA-256 của ZIP |
 |---|---:|---:|---:|---|
-| 6 chuyên đề | 93 | 19 | 4.583.391 | `cd76bc7658e1b9fe47d0f8852621a21581b117c86c35a07d2a9c8aed9a97a964` |
-| 5 chuyên đề | 91 | 18 | 4.531.720 | `dd6f5823bdd82022edb60f779071659cf72d510369d1bce664e8180fdebc6272` |
+| 6 chuyên đề | 93 | 19 | 4.583.401 | `3b2964fc67b5c72282ec9a6c5a6a33d1bbf1bfe3e070df2eff9dab923b67ee6f` |
+| 5 chuyên đề | 91 | 18 | 4.531.731 | `4725bc952b337ce15223ad468a659107e1abfa26c09e8fec8ddc87cd0d314862` |
 
 Để kiểm bản gốc của đợt phát hành trước, dùng [nguồn và bảng dấu tại v2.11.0](https://github.com/GauDenAQ/retail-decision-lab/tree/v2.11.0/tools/portable_studies). Hai bản giữ nguyên số liệu P13, cách ghi nhãn khác nhau.
 
@@ -82,8 +82,8 @@ Bộ dựng dùng thứ tự tệp cố định, thời điểm 1980-01-01 và n
 
 | Bản có ghi chú P07 | SHA-256 của `SHA256SUMS.txt` |
 |---|---|
-| 6 chuyên đề | `357a4acc23b32085c110cf9c836620f6aa4463735fba20dd850c39683c131575` |
-| 5 chuyên đề | `706763323d5fa8c9186432956c552e8f758ead1bcdf06a53bc0ddca50df8fe34` |
+| 6 chuyên đề | `efae1d78b26d7a0eab3233e3d41348a2acdcb8730f0ffa15a280a580da3b432c` |
+| 5 chuyên đề | `4f190c89a90cce1bdf3d73f007f72cc4a53d3bb4106b3ce0df2e91ffbf47bd32` |
 
 
 ## Cấu trúc và cập nhật
