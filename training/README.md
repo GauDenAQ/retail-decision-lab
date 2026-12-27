@@ -53,11 +53,9 @@ Ba tập pytest ở đây kiểm công cụ và mô hình của kho. Bằng ch�
 
 Trước khi ghi con số lên CV, chạy `python -B -S -X utf8 -m quality.acceptance --json` tại gốc và tìm P09. Trong 5 ngày giả lập, mỗi ngày 750 hồ sơ, ba mức bình quân là 524,0 của quy tắc gốc, 703,6 của `roster_edf` và 688,2 của đề xuất. Tự tính hai hiệu và ghi rõ lịch nào đứng sau dấu trừ.
 
-| Con số cần tìm | Lấy đề xuất trừ ai? | Bài cao hơn / hòa / thấp hơn |
-|---|---|---|
-| `delta` trong hồ sơ một lần chạy lõi và `runs/latest.csv`, hoặc `delta_baseline` trong `runs/summary.csv` | Quy tắc gốc | 15 / 0 / 1 |
-| `delta` trong `runs/summary.csv` | Một đối chứng cố định cho mỗi bài, chọn theo trung bình cả mẫu | 11 / 2 / 3 |
-| `delta_vs_best_each` của [bộ kiểm](../quality/acceptance/README.md) | Đối chứng tốt nhất riêng từng hạt, chọn sau khi biết điểm | 10 / 3 / 3 |
+- **Quy tắc gốc** · `delta` trong hồ sơ một lần chạy lõi và `runs/latest.csv`, hoặc `delta_baseline` trong `runs/summary.csv` ghi nhận 15 / 0 / 1 bài cao hơn / hòa / thấp hơn.
+- **Một đối chứng cố định cho mỗi bài, chọn theo trung bình cả mẫu** · `delta` trong `runs/summary.csv` ghi nhận 11 / 2 / 3 bài cao hơn / hòa / thấp hơn.
+- **Đối chứng tốt nhất riêng từng hạt, chọn sau khi biết điểm** · `delta_vs_best_each` của [bộ kiểm](../quality/acceptance/README.md) ghi nhận 10 / 3 / 3 bài cao hơn / hòa / thấp hơn.
 
 Ba bộ đếm dùng cùng 16 bài, cùng 100 cặp ban đầu. So chênh của P14 khi đổi cột và giải thích vì sao việc chọn sau khi biết điểm không phải một chính sách có thể áp dụng trước lúc ra quyết định. Ghi phiên bản, quy mô, đơn vị, kỳ và đối chứng trong mọi kết luận.
 
