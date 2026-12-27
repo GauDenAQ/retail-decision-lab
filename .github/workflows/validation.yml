@@ -32,7 +32,7 @@ jobs:
       - if: matrix.suite == 'research'
         name: Rebuild nine small P01 cases with the default numerical libraries
         run: python -B -m quality.scale_portability
-      - name: Run the full suite with the P01 reference kernel
+      - name: Run all tests and distinguish Windows identity from Linux decision equivalence
         shell: python {0}
         run: |
           import os, subprocess, sys
@@ -46,6 +46,10 @@ jobs:
               env["NPY_DISABLE_CPU_FEATURES"] = ",".join(extra)
           print("Overriding OpenBLAS to Haswell, limiting NumPy SIMD to AVX2:", extra, flush=True)
           suite = "${{ matrix.suite }}"
+          if sys.platform == "linux":
+              subprocess.run([sys.executable, "-m", "quality.scale_portability.linux", suite],
+                             env=env, check=True)
+              sys.exit(0)
           if suite == "research":
               subprocess.run([sys.executable, "-B", "-m", "quality.scale_portability", "--reference"],
                              env=env, check=True)

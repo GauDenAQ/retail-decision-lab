@@ -74,3 +74,11 @@ Với Nehalem, hai ca hạt 59, khối 1.000 cùng đổi `v0_float_k.prices[3]`
 | 10.000 | Cuối kỳ | free | 16.840.953 | 16.841.202 | 249 |
 
 Cả 15 ca pytest qua, bao gồm kiểm tráo cận, lấy nhãn, gọi hàm chấm, nhân hỗn hợp và hai lần giải lệch một bước số thực. Các số tự sửa trong [kiểm thử](test_scale_portability.py) chỉ dùng kiểm bộ so sánh. Không gộp chúng vào bảng quan sát. Chín cấu hình dùng mẫu lồng nhau, không suy rộng thành bảo đảm trên dữ liệu hoặc quy mô khác.
+
+## Đọc CI trên hai nền tảng
+
+Các bản lưu cũ được tạo trên Windows. Nhánh Windows chạy toàn bộ pytest với đối chiếu chính xác. Linux cũng chạy toàn bộ pytest. Năm phép so sánh dấu hoặc giá thực cũ đã từng thất bại trên Linux. Xem [lần chạy đầu](https://github.com/GauDenAQ/retail-decision-lab/actions/runs/52088986114) và [kiểm lại với nhân tham chiếu](https://github.com/GauDenAQ/retail-decision-lab/actions/runs/52090422337). Chỉ đổi nhân đại số tuyến tính chưa đủ để bảo đảm đồng nhất.
+
+Bước Linux đánh giá **tính tương đương của quyết định** riêng với **tái lập từng byte**. Nhật ký pytest, mã thoát thật và tên các phép so sánh trượt vẫn hiển thị. Nếu lệch, [bộ đối chiếu](linux.py) yêu cầu đồng thời đúng vị trí, đúng chẩn đoán, đúng mẫu sai lệch trong hồ sơ và [kiểm lại độc lập 15 ca, 78 khối](../scale_equivalence/README.md) ngay trên máy đó. Đối với phép thử thay đổi dữ liệu, còn phải tính lại toàn bộ kết quả thăm dò. Riêng ba cờ đồng nhất với bản lưu Windows phản ánh dấu của giá thực ban đầu. Lỗi ngoài các trường hợp này làm hỏng kiểm tra. Cờ xanh của bước Linux có thể đi kèm cảnh báo về dấu lịch sử. Đọc số bản trùng trong tóm tắt trước khi dẫn kết luận.
+
+Đây là đánh giá bổ sung sau khi phát hiện sai khác. Không sửa giao thức hoặc mã đã đăng ký, không dùng Linux thay Windows để xác nhận mẫu mới.
