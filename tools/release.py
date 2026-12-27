@@ -1,7 +1,6 @@
 """Build the release report from portable evidence after technical review."""
 
 from pathlib import Path
-import csv
 import math
 import os
 import statistics
@@ -11,7 +10,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import lab  # noqa: F401
 from retail_lab.engine import ROOT, RUNS, PLAN, DISCLAIMER, IDS, code_hash, read, load
 from retail_lab.benchmark import summarize
-from review_evidence import verify
+from tools.review_evidence import verify
+from tools import report_guard as guard
 
 REPORTS = ROOT / "reports"
 METHODOLOGY = [
@@ -40,59 +40,14 @@ def num(value, places=2):
 
 
 def verify_common():
-    reviews = verify()
-    test, loads, acceptance = [
-        read(REPORTS / f"{n}.json") for n in ["evaluation", "loads", "acceptance"]
-    ]
-    freeze = {p: code_hash(p) for p in IDS}
-    require(all(d["state"] == "VERIFIED" for d in (test, loads, acceptance)), "Unverified report")
-    require(freeze == test["freeze"] == acceptance["freeze"] and test["plan"] == PLAN, "Version")
-    require(tuple(test["projects"]) == IDS and len(reviews) == 13, "Coverage")
-    require(
-        len(acceptance["commands"]) >= 15 and all(r["exit"] == 0 for r in acceptance["commands"]),
-        "CLI failure",
-    )
-    require(len(acceptance["tables"]) == 14 and len(acceptance["integration"]) == 5, "Data")
-    for case in acceptance["integration"]:
-        m = case["metrics"]
-        require(
-            case["manifest"]["code_hash"] == reviews["integrated"]["code_hash"]
-            and all(
-                m[k]["violations"] == m[k]["remaining_conflicts"] == 0
-                for k in ["repaired", "joint"]
-            ),
-            "Integration",
-        )
-    require(abs(m["delta"]) < 1e-8, "Missing slack case")
-    load_keys = set()
-    for s in loads["runs"]:
-        p = s["project"]
-        require(freeze[p] == loads["freeze"][p] and not s["violations"] and s["wall_s"] > 0, "Load")
-        load_keys.add((p, s["profile"]))
-    require(
-        load_keys == {(p, k) for p in IDS[:4] for k in ["small", "standard", "stress"]}
-        and len(loads["runs"]) == 12,
-        "Load grid",
-    )
-    checks = read(REPORTS / "reconciliation.json")["checks"]
-    expect = {
-        (p, r["seed"], k): value
-        for p in ("P01", "P03", "P07")
-        for r in test["projects"][p]["runs"]
-        for k, value in r["scores"].items()
-    }
-    for r in checks:
-        key = r["project"], r["seed"], r["policy"]
-        require(abs(expect.pop(key) - r["recomputed"]) < 1e-7, "Reconciliation")
-    require(not expect, "Missing reconstruction")
-    for p in IDS[:4]:
-        with (ROOT / f"projects/{p}/study.csv").open(encoding="utf-8-sig") as f:
-            samples = list(csv.DictReader(f))
-        require(len(samples) >= 20 and len({r["seed"] for r in samples}) >= 3, "Sensitivity")
-    return test["projects"], loads, acceptance, checks
+    evidence = guard.preflight(ROOT)
+    # Retain the independent reviewer's own cross-check in addition to the guard.
+    require(len(verify()) == 13, "Coverage")
+    return evidence
 
 
 def summarize_project(pid, group):
+    guard.check_group(ROOT, pid, group, code_hash(pid), PLAN)
     core = pid in IDS[:4]
     rows = group["runs"]
     seeds = PLAN["holdout_seeds"][: PLAN["core" if core else "ordinary"]]
@@ -198,7 +153,7 @@ def summarize_project(pid, group):
     )
 
 
-def document(rows, projects, loads, acceptance, checks, extra):
+def document(rows, projects, loads, acceptance, checks, extra, evidence):
     wins = sum(r["delta"] > 1e-8 for r in rows)
     losses = sum(r["delta"] < -1e-8 for r in rows)
     lines = [
@@ -286,7 +241,7 @@ def document(rows, projects, loads, acceptance, checks, extra):
             num(t["n"], 0) + " / " + num(t["wall_s"], 3) for t in loads["runs"] if t["project"] == p
         ]
         lines[-1] += f"\n| {p} | " + " | ".join(cells) + f" | [CSV](projects/{p}/study.csv) |"
-    study = read(REPORTS / "time_limit.json")
+    study = evidence["time_limit"]
     short, long = study["runs"]
     require(
         short["manifest"]["data_hash"] == long["manifest"]["data_hash"]
@@ -315,7 +270,7 @@ def document(rows, projects, loads, acceptance, checks, extra):
     ]
     forecasts = []
     for name in ["single", "split", "million", "ten-million"]:
-        data = read(REPORTS / f"scale/{name}.json")
+        data = evidence["streams"][name]
         m, h = data["metrics"], data["manifest"]
         require(
             m["violations"] == 0
@@ -372,32 +327,33 @@ def document(rows, projects, loads, acceptance, checks, extra):
 
 def main():
     os.chdir(ROOT)
-    groups, loads, acceptance, checks = verify_common()
+    evidence = verify_common()
+    groups, loads = evidence["groups"], evidence["loads"]
+    acceptance, checks = evidence["acceptance"], evidence["checks"]
     rows = [summarize_project(p, groups[p]) for p in IDS]
-    from extended_release import main as supplementary
+    from tools.extended_release import prepare
 
-    extra = supplementary(False)
+    extra, outputs = prepare(False, evidence)
     for row in extra:
-        d = read(ROOT / row["evidence"])["paired"]
+        d = evidence["extended"][row["project"]]["paired"]
         row.update(
             assumptions="D",
             pairs=d["baseline"]["n"],
             delta_baseline=d["baseline"]["mean"],
             best=d[row["comparator"]]["best"],
         )
-    report = document(rows, groups, loads, acceptance, checks, extra)
+    report = document(rows, groups, loads, acceptance, checks, extra, evidence)
     rows.extend(extra)
-    dest = RUNS / "summary.csv"
-    dest.parent.mkdir(exist_ok=True)
-    with dest.with_suffix(".tmp").open("w", encoding="utf-8-sig", newline="") as f:
-        w = csv.DictWriter(f, fieldnames=rows[0].keys(), lineterminator="\n")
-        w.writeheader()
-        w.writerows(rows)
-    dest.with_suffix(".tmp").replace(dest)
-    (ROOT / "FINAL.tmp").write_text(report, encoding="utf-8", newline="\n")
-    (ROOT / "FINAL.tmp").replace(ROOT / "FINAL.md")
+    outputs[RUNS / "summary.csv"] = guard.table_bytes(rows)
+    outputs[ROOT / "FINAL.md"] = report.encode("utf8")
+    guard.publish(ROOT, outputs)
+    print(DISCLAIMER)
     print(len(rows), "verified projects", len(checks), "recomputed scores")
 
 
 if __name__ == "__main__":
-    main()
+    try:
+        main()
+    except (ValueError, KeyError, OSError, TypeError, ArithmeticError, IndexError) as exc:
+        print(f"Không xuất báo cáo · {exc}", file=sys.stderr)
+        raise SystemExit(1)

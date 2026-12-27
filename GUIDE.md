@@ -173,6 +173,7 @@ python lab.py verify all --profile smoke
 python lab.py benchmark P01 --profile standard --seed 42
 python lab.py integrated --profile small --seed 42
 python lab.py report
+python -B -X utf8 -m tools.verify_reports --local P01
 python lab.py exercise P01 --new
 python lab.py demo
 ```
@@ -183,7 +184,7 @@ Lần chạy mới sinh thư mục riêng dưới `runs/`. Mở `metrics.json`, 
 
 ## Bốn bài mở rộng
 
-Mở [bảng đối chiếu](https://gaudenaq.github.io/retail-decision-lab/#results) để chọn từng bài và đổi quy tắc so sánh. Bốn biểu đồ đầu bổ sung thời gian giải và nguồn lực trên mẫu phát triển riêng. Bốn bài mới có 20 lượt đánh giá, tách khỏi 80 lượt gốc. Dùng `python extended.py list`, `python extended.py verify all --profile smoke` và `python extended.py report`. Chạy lại một trường hợp bằng `python extended.py run P16 --profile standard --seed 43 --set cut_pct=50`.
+Mở [bảng đối chiếu](https://gaudenaq.github.io/retail-decision-lab/#results) để chọn từng bài và đổi quy tắc so sánh. Bốn biểu đồ đầu bổ sung thời gian giải và nguồn lực trên mẫu phát triển riêng. Bốn bài mới có 20 lượt đánh giá, tách khỏi 80 lượt gốc. Dùng `python extended.py list`, `python extended.py verify all --profile smoke` và `python -B -X utf8 -m tools.verify_reports --extensions`. Lệnh xem nhanh `python extended.py report` của bộ mô hình đã khóa có thể trả mã 0 khi trạng thái bộ giải trong một dòng bị thay đổi. Lệnh kiểm mới từ chối trường hợp đó. Xem [quy trình kiểm trước khi xuất](docs/REPRODUCE.md#kiểm-trước-khi-xuất). Chạy lại một trường hợp bằng `python extended.py run P16 --profile standard --seed 43 --set cut_pct=50`.
 
 [P13 · Tồn quỹ](projects/P13/README.md) · [P14 · Điểm phục vụ](projects/P14/README.md) · [P15 · Cảnh báo sớm](projects/P15/README.md) · [P16 · Lịch đầu tư](projects/P16/README.md) · [Bảng kết quả](reports/extended/summary.csv) · [Kiểm định](research/EXTENDED_QA.md)
 

@@ -15,6 +15,20 @@ python -B reports/source/slides/verify.py
 
 [Bộ kiểm nghiệm thu](../quality/acceptance/README.md) đọc 16 bài cùng 100 cặp. Để so byte của 335 quyết định, cần cả cây thư mục chạy gốc, dùng thêm `--runs` như hướng dẫn. [Bộ kiểm liên thông](../quality/settlement_review/README.md) nêu riêng phần phải tái dựng vì bản công khai cũ chỉ còn hai lịch và đầu vào. Lệnh `review_evidence` so 13 biên bản với vân tay mã và các tệp kiểm thử độc lập. Giữ nguyên byte tệp bằng chứng khi tải về.
 
+## Kiểm trước khi xuất
+
+Đứng ở gốc dự án trong môi trường đã cài theo [bản khóa](../requirements.lock). Ba lệnh dưới chỉ đọc. Các lệnh trả 0 khi đủ chứng cứ đúng phạm vi, 1 khi có lỗi dữ liệu và 2 khi sai cú pháp. Đọc cả trường `scope` và `verified` của JSON.
+
+| Lệnh | Phạm vi |
+|---|---|
+| `python -B -X utf8 -m tools.verify_reports` | Đầu vào sinh báo cáo 16 bài gồm 100 cặp, biên bản, đo tải, giới hạn thời gian và đối soát |
+| `python -B -X utf8 -m tools.verify_reports --extensions` | Đầu vào của P13–P16 gồm 20 cặp đã báo cáo |
+| `python -B -X utf8 -m tools.verify_reports --local P01 P07` | Lượt chạy cục bộ gần nhất của hai bài được chọn sau khi chạy cả hai trên máy. Cho phép chọn bất kỳ tập con không rỗng của P01–P12 |
+
+Phép kiểm đầu vào cho phép thời gian đo và mã lượt mới. Muốn so với đúng tệp phát hành gốc, dùng `quality.acceptance` như trên. Để kiểm lượt cục bộ, không dùng `runs/latest.csv` làm đầu vào. Công cụ đọc trực tiếp tệp của lần chạy gần nhất, từ chối cả khi thiếu hoặc lệch phiên bản và không lùi về một lần thành công cũ.
+
+Ở bộ công cụ trước khi bổ sung [kiểm đầu vào](../tools/report_guard.py), đổi riêng trạng thái bộ giải P13 thành `FAILED` trên một bản sao vẫn có thể tạo một hàng `PASS`. Trình tạo báo cáo hiện kiểm trước khi ghi. Hai lệnh xem nhanh `lab.py report` và `extended.py report` của mã thí nghiệm đã khóa vẫn có phạm vi hẹp. Không dùng mã thoát của hai lệnh đó làm căn cứ phát hành.
+
 ## Dựng lại trên bản sao
 
 Chỉ làm trong **bản sao riêng**. Lệnh cuối sẽ ghi lại hai tệp nghiệm thu.
