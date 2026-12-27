@@ -35,6 +35,14 @@ def read(docs):
         f = base.parent / name
         need(f.is_file() and f.resolve() == f and not f.is_symlink(), f"Missing or redirected {name}")
         data = f.read_bytes().replace(b"\r\n", b"\n")
+        # The portable edition was released before local rescheduling.
+        # Project out one exact navigation change. Older hashes still apply.
+        if name == "docs/app.js":
+            anchor = """<a href="${safeStudio('scheduling/')}scheduling/${local && workspaces.includes('scheduling') ? '?local=1' : ''}">Lập lại lịch P01 →</a>""".encode("utf8")
+            if anchor in data:
+                location = b'<div class="pd-foot">' + anchor + b'<a href="#lab">'
+                need(data.count(anchor) == data.count(location) == 1, "Unexpected source " + name)
+                data = data.replace(location, location.replace(anchor, b""))
         need(sha256(data).hexdigest() == expected, f"Unexpected source {name}")
         sources[name] = data.decode("utf8")
     return sources

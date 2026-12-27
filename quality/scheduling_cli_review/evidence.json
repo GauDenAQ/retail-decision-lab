@@ -1,0 +1,607 @@
+{
+  "disclaimer": "Mô phỏng độc lập • dữ liệu giả lập • chưa được VietinBank xác nhận",
+  "examples": {
+    "combined": {
+      "affected": 0,
+      "changes": {
+        "added": 4,
+        "changed": 2,
+        "dropped": 0,
+        "kept": 13,
+        "moved": 0,
+        "withdrawn": 3
+      },
+      "checked_by": "screen",
+      "code": 0,
+      "enumerated": null,
+      "estimated_gain": 0,
+      "gap": 0,
+      "method": "v0",
+      "old_customers": 18,
+      "penalty": 400,
+      "posthoc": {
+        "decisions": 43,
+        "direct_optimum": 133179,
+        "groups": 76,
+        "margin_millionths": 807580252,
+        "peak_states": 767,
+        "work": 21196
+      },
+      "problem_sha256": "5e24c21e371576d1f7c60b2045211677e91dd0ca61fe6436d5de843d82eaaa0a",
+      "proof": "screen",
+      "recipe": {
+        "budget_pct": 80,
+        "capacity_pct": 100,
+        "profile": "smoke",
+        "scenario": "combined",
+        "seconds": 5,
+        "seed": 13601
+      },
+      "score": 133179,
+      "summary_sha256": "35746a3f051040405a6d60eba56b9fafa1852cb7ed24fed959fc7612cebe9b52",
+      "upper": 133179
+    },
+    "exchange": {
+      "affected": 3,
+      "changes": {
+        "added": 3,
+        "changed": 0,
+        "dropped": 0,
+        "kept": 0,
+        "moved": 0,
+        "withdrawn": 0
+      },
+      "checked_by": "enumeration",
+      "code": 0,
+      "enumerated": 10075000,
+      "estimated_gain": 4874999,
+      "gap": 0,
+      "method": "v3",
+      "old_customers": 0,
+      "penalty": 0,
+      "posthoc": {
+        "decisions": 1000,
+        "direct_optimum": 10075000,
+        "groups": 1000,
+        "margin_millionths": 25000000000,
+        "peak_states": 3,
+        "work": 5988
+      },
+      "problem_sha256": "8e853fda6d6500a65be4a0eb5256812df5783068d4656a4302f0f5a4c23f3a78",
+      "proof": "dp",
+      "recipe": {
+        "budget_pct": 100,
+        "capacity_pct": 100,
+        "profile": "small",
+        "scenario": "exchange",
+        "seconds": 5,
+        "seed": 13601
+      },
+      "score": 10075000,
+      "summary_sha256": "eefcc6f3797a62e0428dc2ad5bcc8dffd7fdb724326b03167455f082f4e242ec",
+      "upper": 10075000
+    },
+    "open": {
+      "affected": 0,
+      "changes": {
+        "added": 21,
+        "changed": 10,
+        "dropped": 1,
+        "kept": 298,
+        "moved": 0,
+        "withdrawn": 24
+      },
+      "checked_by": "screen",
+      "code": 3,
+      "enumerated": null,
+      "estimated_gain": 0,
+      "gap": 141,
+      "method": "v0",
+      "old_customers": 333,
+      "penalty": 2600,
+      "posthoc": {
+        "decisions": 100,
+        "direct_optimum": 1400954,
+        "groups": 940,
+        "margin_millionths": 140165479,
+        "peak_states": 41752,
+        "work": 778309
+      },
+      "problem_sha256": "46b525b89a2f8c6580f7a8f812fed71b0f4659a4ac45824f237fb72bbd62591b",
+      "proof": "price",
+      "recipe": {
+        "budget_pct": 80,
+        "capacity_pct": 100,
+        "profile": "small",
+        "scenario": "combined",
+        "seconds": 0,
+        "seed": 13603
+      },
+      "score": 1400954,
+      "summary_sha256": "d6c66fe45d20d717c655022ebe97915828f6f641d6cc05ce05640fb9373d551c",
+      "upper": 1401095
+    }
+  },
+  "files": {
+    "scheduling_app/__init__.py": "129b0211999cefe4d20198914be7ee703bf75675799cc4c359e33ca9b3dfee31",
+    "scheduling_app/__main__.py": "e4a98b206ea79be34373eea9647551952b0a4d5808f8e65f1d361116c144865d",
+    "scheduling_app/app.py": "bcf09b905492be6d7b8c012e401621ec3c9aaf186ef3c03d0d28040d3c35223a",
+    "scheduling_app/check.py": "e356ba0f14421afede67a68085acdb1fa3b4b0b50745259c32f2d9601c716325",
+    "scheduling_app/examples/combined/report.md": "0e53436e9473c0bc563fcf3c213cc9e7df9da0a5e7c1067f364f0b550d045eb7",
+    "scheduling_app/examples/combined/result.json": "76d93e5dc6a3b47752f52d13c0be4f900fb1ad446bd42da4ea74ee3f9471e9b4",
+    "scheduling_app/examples/combined/summary.json": "4e59fc66852b366b59be11231cb5ac313a6641f1d877b7f6817995b23b26881d",
+    "scheduling_app/examples/exchange/report.md": "5d09e48c57b721d3532c9664eddccece1013a58961d424417f281ddc704ed311",
+    "scheduling_app/examples/exchange/result.json": "e41465c1e08d9f28f4e617ca0fac0852303997c9bbfa2363f68403e62d590077",
+    "scheduling_app/examples/exchange/summary.json": "8b50221cc7ff949cd43d25a2f58a2eb041873f53180bf55fca79a63efdf18aeb",
+    "scheduling_app/examples/open/report.md": "4f5283ba62073125d25504bb28df766bd67c3a779e650ccdea951d851e08fbac",
+    "scheduling_app/examples/open/result.json": "deaa069d39a274713961fabbded7b78082b0f121b10b7b9011bf9f085df9c2b2",
+    "scheduling_app/examples/open/summary.json": "e8de951fac22fa10f1ec707ecdb84c109d08a39c977c9199edf2e205d70672ac",
+    "scheduling_app/report.py": "5ba31c04ac8aae81fd1bb072e4d0b44a3eaab93856369277c862e26268fb8bc9",
+    "scheduling_app/rules.py": "7df1d13f79309a553199ec84c1141af0ec18c6950b0010c3075103b1416b0315"
+  },
+  "generated": {
+    "absence": {
+      "affected": 0,
+      "changes": {
+        "added": 0,
+        "changed": 0,
+        "dropped": 0,
+        "kept": 25,
+        "moved": 0,
+        "withdrawn": 0
+      },
+      "checked_by": "screen",
+      "code": 0,
+      "enumerated": null,
+      "estimated_gain": 0,
+      "gap": 0,
+      "method": "v0",
+      "old_customers": 25,
+      "penalty": 0,
+      "problem_sha256": "48c2a4b603f0dcb013677988d70989da46e0c717602caa29e4cd2207376eb22d",
+      "proof": "screen",
+      "recipe": {
+        "budget_pct": 100,
+        "capacity_pct": 100,
+        "profile": "smoke",
+        "scenario": "absence",
+        "seconds": 5,
+        "seed": 13611
+      },
+      "score": 103971,
+      "summary_sha256": "c87898e1b6cea75747234d251032f318b54c19b6db783add562ee0095f588431",
+      "upper": 103971
+    },
+    "at_50": {
+      "affected": 0,
+      "changes": {
+        "added": 2,
+        "changed": 0,
+        "dropped": 0,
+        "kept": 0,
+        "moved": 0,
+        "withdrawn": 0
+      },
+      "checked_by": "enumeration",
+      "code": 0,
+      "enumerated": 4975001,
+      "estimated_gain": 0,
+      "gap": 0,
+      "method": "v0",
+      "old_customers": 0,
+      "penalty": 0,
+      "problem_sha256": "db752dfd56d35a6e080134a4335f6681500765929c8789b7e7ff4b88f8474e08",
+      "proof": "screen",
+      "recipe": {
+        "budget_pct": 50,
+        "capacity_pct": 100,
+        "profile": "smoke",
+        "scenario": "exchange",
+        "seconds": 5,
+        "seed": 13604
+      },
+      "score": 4975001,
+      "summary_sha256": "5639866e84e6e0a2d4fc4049309d2aa7b48557aac6c94eda79a01d2cc2b0b378",
+      "upper": 4975001
+    },
+    "at_51": {
+      "affected": 0,
+      "changes": {
+        "added": 2,
+        "changed": 0,
+        "dropped": 0,
+        "kept": 0,
+        "moved": 0,
+        "withdrawn": 0
+      },
+      "checked_by": "enumeration",
+      "code": 0,
+      "enumerated": 5100000,
+      "estimated_gain": 0,
+      "gap": 0,
+      "method": "v0",
+      "old_customers": 0,
+      "penalty": 0,
+      "problem_sha256": "6b5272bcef60ffb54e4c80d185ace71a1b28a609db9a04b89ef73957dda1a03f",
+      "proof": "screen",
+      "recipe": {
+        "budget_pct": 51,
+        "capacity_pct": 100,
+        "profile": "smoke",
+        "scenario": "exchange",
+        "seconds": 5,
+        "seed": 13604
+      },
+      "score": 5100000,
+      "summary_sha256": "8e1dcac0696ce507813bb3a7422bc24b28f8af5030492321a84b12c0c9f7ae69",
+      "upper": 5100000
+    },
+    "closed": {
+      "affected": 0,
+      "changes": {
+        "added": 21,
+        "changed": 10,
+        "dropped": 1,
+        "kept": 298,
+        "moved": 0,
+        "withdrawn": 24
+      },
+      "checked_by": "screen",
+      "code": 0,
+      "enumerated": null,
+      "estimated_gain": 0,
+      "gap": 0,
+      "method": "v0",
+      "old_customers": 333,
+      "penalty": 2600,
+      "problem_sha256": "46b525b89a2f8c6580f7a8f812fed71b0f4659a4ac45824f237fb72bbd62591b",
+      "proof": "tree",
+      "recipe": {
+        "budget_pct": 80,
+        "capacity_pct": 100,
+        "profile": "small",
+        "scenario": "combined",
+        "seconds": 5,
+        "seed": 13603
+      },
+      "score": 1400954,
+      "summary_sha256": "6b1ecc8911d72b1ea5a2d04ecdb028d9efb27ff0da70539b42673d0e0d4b7ad4",
+      "upper": 1400954
+    },
+    "cut": {
+      "affected": 0,
+      "changes": {
+        "added": 0,
+        "changed": 2,
+        "dropped": 1,
+        "kept": 22,
+        "moved": 0,
+        "withdrawn": 0
+      },
+      "checked_by": "screen",
+      "code": 0,
+      "enumerated": null,
+      "estimated_gain": 0,
+      "gap": 0,
+      "method": "v0",
+      "old_customers": 25,
+      "penalty": 1000,
+      "problem_sha256": "535c5aea33d88014ee466b21be39eb3fcecf659d29fd104e34193fb4a0f371b4",
+      "proof": "screen",
+      "recipe": {
+        "budget_pct": 75,
+        "capacity_pct": 100,
+        "profile": "smoke",
+        "scenario": "contraction",
+        "seconds": 5,
+        "seed": 13612
+      },
+      "score": 94644,
+      "summary_sha256": "f46c26330973b324e199467578f962cd3a33a16f95136499a3425eacf24372b8",
+      "upper": 94644
+    },
+    "initial": {
+      "affected": 0,
+      "changes": {
+        "added": 26,
+        "changed": 0,
+        "dropped": 0,
+        "kept": 0,
+        "moved": 0,
+        "withdrawn": 0
+      },
+      "checked_by": "screen",
+      "code": 3,
+      "enumerated": null,
+      "estimated_gain": 0,
+      "gap": 836,
+      "method": "v0",
+      "old_customers": 0,
+      "penalty": 0,
+      "problem_sha256": "e54371d81af0df5e23a86a9a30cced84ada5f4a272d527fcff5bf5d01cf150f9",
+      "proof": "price",
+      "recipe": {
+        "budget_pct": 100,
+        "capacity_pct": 100,
+        "profile": "smoke",
+        "scenario": "initial",
+        "seconds": 0,
+        "seed": 13699
+      },
+      "score": 110697,
+      "summary_sha256": "e42a43d10adcc8ff637d09eefe8428568bf6e28009bd4132946b4288bd342a87",
+      "upper": 111533
+    },
+    "no_calls": {
+      "affected": 0,
+      "changes": {
+        "added": 2,
+        "changed": 0,
+        "dropped": 0,
+        "kept": 0,
+        "moved": 0,
+        "withdrawn": 0
+      },
+      "checked_by": "enumeration",
+      "code": 0,
+      "enumerated": 10074999,
+      "estimated_gain": 0,
+      "gap": 0,
+      "method": "v0",
+      "old_customers": 0,
+      "penalty": 0,
+      "problem_sha256": "3bc1ea7bb96a486bb697cae7068df3edd3224f59f889193c25681e6ab0fdc17c",
+      "proof": "screen",
+      "recipe": {
+        "budget_pct": 100,
+        "capacity_pct": 99,
+        "profile": "smoke",
+        "scenario": "exchange",
+        "seconds": 5,
+        "seed": 13601
+      },
+      "score": 10074999,
+      "summary_sha256": "ac50e7b9b18e10ff9061539303873d82a5633820c2fd1b5b008ebb3ae31432a6",
+      "upper": 10074999
+    },
+    "no_pair": {
+      "affected": 0,
+      "changes": {
+        "added": 2,
+        "changed": 0,
+        "dropped": 0,
+        "kept": 0,
+        "moved": 0,
+        "withdrawn": 0
+      },
+      "checked_by": "enumeration",
+      "code": 0,
+      "enumerated": 5200001,
+      "estimated_gain": 0,
+      "gap": 0,
+      "method": "v0",
+      "old_customers": 0,
+      "penalty": 0,
+      "problem_sha256": "037e32d6a838953a2b0b7a8787b0611fa83c6a5ec7d88a5648d3ab9181bacce7",
+      "proof": "dp",
+      "recipe": {
+        "budget_pct": 99,
+        "capacity_pct": 100,
+        "profile": "small",
+        "scenario": "exchange",
+        "seconds": 5,
+        "seed": 13601
+      },
+      "score": 5200001,
+      "summary_sha256": "56545b40bccff9a885c0234f04177b2b304cfe5947b7beff4d40c2058c9f14a0",
+      "upper": 5200001
+    },
+    "no_slots": {
+      "affected": 0,
+      "changes": {
+        "added": 0,
+        "changed": 0,
+        "dropped": 15,
+        "kept": 0,
+        "moved": 0,
+        "withdrawn": 3
+      },
+      "checked_by": "screen",
+      "code": 0,
+      "enumerated": null,
+      "estimated_gain": 0,
+      "gap": 0,
+      "method": "v0",
+      "old_customers": 18,
+      "penalty": 9000,
+      "problem_sha256": "4a94af27ea4de1080e61c37bdd6255f760024711899c58c89d240e00a803abd8",
+      "proof": "screen",
+      "recipe": {
+        "budget_pct": 80,
+        "capacity_pct": 0,
+        "profile": "smoke",
+        "scenario": "combined",
+        "seconds": 5,
+        "seed": 13601
+      },
+      "score": -9000,
+      "summary_sha256": "7a8f60021333d193bb124258030b4cac0bb36fa93655d088791237a9623a9d5f",
+      "upper": -9000
+    },
+    "one_free_call": {
+      "affected": 0,
+      "changes": {
+        "added": 1,
+        "changed": 0,
+        "dropped": 0,
+        "kept": 0,
+        "moved": 0,
+        "withdrawn": 0
+      },
+      "checked_by": "enumeration",
+      "code": 0,
+      "enumerated": 1,
+      "estimated_gain": 0,
+      "gap": 0,
+      "method": "v0",
+      "old_customers": 0,
+      "penalty": 0,
+      "problem_sha256": "8a6868af779edaab03eb5a244f6dffaa11be2c8cc80ec19bf06d12b861f6badb",
+      "proof": "screen",
+      "recipe": {
+        "budget_pct": 0,
+        "capacity_pct": 100,
+        "profile": "smoke",
+        "scenario": "exchange",
+        "seconds": 5,
+        "seed": 13601
+      },
+      "score": 1,
+      "summary_sha256": "a131518dfcd0caa9af1afedfa30f08d275c5299c40d27d7a3285644a47942220",
+      "upper": 1
+    },
+    "override": {
+      "affected": 0,
+      "changes": {
+        "added": 2,
+        "changed": 5,
+        "dropped": 12,
+        "kept": 7,
+        "moved": 0,
+        "withdrawn": 2
+      },
+      "checked_by": "screen",
+      "code": 0,
+      "enumerated": null,
+      "estimated_gain": 0,
+      "gap": 0,
+      "method": "v0",
+      "old_customers": 26,
+      "penalty": 8200,
+      "problem_sha256": "dc440a29683450bcc48e6d29374271e553b1057e22d4e1b84d74dd5f6b686ed8",
+      "proof": "screen",
+      "recipe": {
+        "budget_pct": 83,
+        "capacity_pct": 49,
+        "profile": "smoke",
+        "scenario": "combined",
+        "seconds": 0,
+        "seed": 13699
+      },
+      "score": 65750,
+      "summary_sha256": "324d8456019bb98cd1bf973f2077d8d7436a479f7616a89a9b5a830774d2e876",
+      "upper": 65750
+    },
+    "steady": {
+      "affected": 0,
+      "changes": {
+        "added": 0,
+        "changed": 0,
+        "dropped": 0,
+        "kept": 25,
+        "moved": 0,
+        "withdrawn": 0
+      },
+      "checked_by": "screen",
+      "code": 0,
+      "enumerated": null,
+      "estimated_gain": 0,
+      "gap": 0,
+      "method": "v0",
+      "old_customers": 25,
+      "penalty": 0,
+      "problem_sha256": "8b4c73e5eb8dfe92772117d2aa7ebc0246e570ff005415c2f1087347f1271b04",
+      "proof": "screen",
+      "recipe": {
+        "budget_pct": 100,
+        "capacity_pct": 100,
+        "profile": "smoke",
+        "scenario": "steady",
+        "seconds": 5,
+        "seed": 13603
+      },
+      "score": 131029,
+      "summary_sha256": "32c357dbec7e922c138dabf50387c42cea1f25c7be8436dd25fd98ad5e89b720",
+      "upper": 131029
+    },
+    "withdrawals": {
+      "affected": 0,
+      "changes": {
+        "added": 2,
+        "changed": 0,
+        "dropped": 0,
+        "kept": 16,
+        "moved": 0,
+        "withdrawn": 1
+      },
+      "checked_by": "screen",
+      "code": 0,
+      "enumerated": null,
+      "estimated_gain": 0,
+      "gap": 0,
+      "method": "v0",
+      "old_customers": 17,
+      "penalty": 0,
+      "problem_sha256": "4683298680fd9f58648c07bb18fb0bd3fb2828cd0b9305f8f6ee555b2339ea4f",
+      "proof": "screen",
+      "recipe": {
+        "budget_pct": 100,
+        "capacity_pct": 100,
+        "profile": "smoke",
+        "scenario": "withdrawals",
+        "seconds": 5,
+        "seed": 13607
+      },
+      "score": 125167,
+      "summary_sha256": "5d6d266cbab393b02850dd18eaf08848f3fbc75f73b9c9435e57f43dcf606934",
+      "upper": 125167
+    },
+    "zero_cash": {
+      "affected": 0,
+      "changes": {
+        "added": 0,
+        "changed": 0,
+        "dropped": 15,
+        "kept": 0,
+        "moved": 0,
+        "withdrawn": 3
+      },
+      "checked_by": "screen",
+      "code": 0,
+      "enumerated": null,
+      "estimated_gain": 0,
+      "gap": 0,
+      "method": "v0",
+      "old_customers": 18,
+      "penalty": 9000,
+      "problem_sha256": "207a8cf4fb99ef9a54a60280b5b741cae38af47ae40f0ed431cd7b04dc8202e5",
+      "proof": "screen",
+      "recipe": {
+        "budget_pct": 0,
+        "capacity_pct": 100,
+        "profile": "smoke",
+        "scenario": "combined",
+        "seconds": 5,
+        "seed": 13601
+      },
+      "score": -9000,
+      "summary_sha256": "211940af01721b655701e30b549d538dc3dc56c410393f14856ac520ab870623",
+      "upper": -9000
+    }
+  },
+  "non_strict_guard": {
+    "forged_score": -9000,
+    "offline_exit": 4,
+    "profile": "smoke",
+    "seed": 13601
+  },
+  "tree_as_disabled": {
+    "offline_exit": 4,
+    "profile": "small",
+    "rebuild_exit": 4,
+    "seconds": 0,
+    "seed": 13603
+  },
+  "unit": "đồng dự báo trong 30 ngày",
+  "version": "dispatch-case-1"
+}

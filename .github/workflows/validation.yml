@@ -67,6 +67,12 @@ jobs:
       - run: python -m quality.uplift_confirmation.forecasts
       - run: python -m quality.uplift_confirmation.diagnose
       - run: python -m quality.uplift_confirmation.review --check
+      - run: python -m schedule_web.publish
+      - run: python -B -S -X utf8 -m quality.scheduling_claims --check
+      - run: python -B -S -X utf8 -m quality.scheduling_cli_review --check
+      - run: node --check docs/scheduling/app.js
+      - run: node --test scheduling_app/web/test_model.cjs scheduling_app/web/test_dom.cjs
+      - run: python -m pytest -q schedule_web scheduling_app
       - run: python -m impact.examples --check
       - run: python -m quality.impact_frontier --check
       - run: python reports/impact/slides/verify.py

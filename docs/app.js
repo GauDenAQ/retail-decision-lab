@@ -324,7 +324,7 @@ const directory = (() => {
       <div class="pd-shelves">${chapters.map(([path,n,kind,title,d])=>
         `<a href="${safeStudio(path)+path}"><span class="pd-index">${kind}<i aria-hidden="true">↗</i></span>
         <h3>${title}</h3><p>${d}</p></a>`).join('')}</div>
-      <div class="pd-foot"><a href="#lab">Mở bản thực hành gốc</a><a href="#flow">Xem luồng phối hợp</a><a href="#practice">Giải bài tập phân bổ</a></div>
+      <div class="pd-foot"><a href="${safeStudio('scheduling/')}scheduling/${local && workspaces.includes('scheduling') ? '?local=1' : ''}">Lập lại lịch P01 →</a><a href="#lab">Mở bản thực hành gốc</a><a href="#flow">Xem luồng phối hợp</a><a href="#practice">Giải bài tập phân bổ</a></div>
     </section>
     <section id="pd-projects">
       ${head('02 / Nghiên cứu','16 bài toán ngân hàng bán lẻ',
