@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <title>Giá trị dự báo và khoảng cận của lịch liên hệ · P01 · Retail Decision Lab</title>
+  <link rel="stylesheet" href="./app.css">
+  <script defer src="./cases.js"></script>
+  <script defer src="./model.js"></script>
+  <script defer src="./app.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Đến phần phân tích</a>
+  <header><div class="wrap row">
+    <div class="site-name">
+      <div class="brand"><span class="logo" aria-hidden="true"><i></i><i></i><i></i></span>Retail Decision Lab <span>P01</span></div>
+      <!-- home -->
+    </div>
+    <nav aria-label="Các phần">
+      <a href="#bounds">Hai cận</a><a href="#blocks">Từng khối</a>
+      <a href="#cost">Chi phí</a><a href="#gate">Xác nhận</a>
+    </nav>
+  </div></header>
+  <main id="main" class="wrap" tabindex="-1">
+    <div class="intro">
+      <p class="eyebrow">Lịch liên hệ 30 ngày &nbsp; / &nbsp; 50 mã sản phẩm</p>
+      <h1>Đổi lịch liên hệ giúp tăng bao nhiêu giá trị?</h1>
+      <p>Mỗi hồ sơ nhận tối đa một đề xuất. Hai cách lập lịch cùng tuân thủ giới hạn chi và số lượt liên hệ. Điểm dự báo đã trừ chi phí. Chưa đo kết quả sau liên hệ.</p>
+    </div>
+    <p class="notice">Mô phỏng độc lập • dữ liệu giả lập • chưa được VietinBank xác nhận</p>
+    <noscript>Hãy bật JavaScript để kiểm dữ liệu và xem các ca.</noscript>
+    <p id="fault" class="warning" role="alert" hidden></p>
+    <div id="viewer" hidden>
+      <section id="bounds" aria-label="Chọn ca để so sánh hai khoảng">
+        <div class="choices">
+          <div><label for="mode">Nguồn bằng chứng</label>
+            <select id="mode"><option value="development">Diễn tập phát triển</option></select>
+          </div>
+          <div><label for="size">Quy mô mỗi ca</label><select id="size"></select></div>
+          <div><label for="sample" id="sample-label">Hạt phát triển</label><select id="sample"></select></div>
+          <div class="choice-summary"><strong id="sample-status"></strong><small id="sample-info"></small></div>
+        </div>
+        <div class="headline">
+          <article>
+            <h2 id="value-title" tabindex="-1">Thay đổi giá trị dự báo của lịch</h2>
+            <strong id="value-rate"></strong>
+            <p id="value-basis"></p>
+          </article>
+          <article>
+            <h2 id="gap-label">Mức thu hẹp khoảng cận</h2>
+            <strong id="gap-rate"></strong>
+            <p id="gap-basis"></p>
+          </article>
+        </div>
+        <p class="reading" id="reading"></p>
+        <div class="split">
+          <article class="card">
+            <div class="row">
+              <h2 id="gap-title" tabindex="-1">Khoảng còn mở</h2>
+              <span id="change" class="flag"></span>
+            </div>
+            <p class="muted">L là giá trị dự báo của lịch khả thi, làm tròn xuống đến đồng. U là cận trên cho mọi lịch tuân thủ trần từng khối. Khoảng G = U − L cho biết còn có thể tăng tối đa bao nhiêu.</p>
+            <div class="plot-head"><strong>G₀ &nbsp; Lịch gốc v0</strong><b id="gap0"></b></div>
+            <svg class="bar" viewBox="0 0 100 12" preserveAspectRatio="none" aria-hidden="true">
+              <rect class="rail" width="100" height="12"/><rect class="old" id="bar0" height="12"/>
+            </svg>
+            <p class="ends"><span id="l0"></span><span id="u0"></span></p>
+            <div class="plot-head"><strong>G₁ &nbsp; Lịch hai lượt</strong><b id="gap1"></b></div>
+            <svg class="bar" viewBox="0 0 100 12" preserveAspectRatio="none" aria-hidden="true">
+              <rect class="rail" width="100" height="12"/><rect class="new" id="bar1" height="12"/>
+              <line id="limit" y1="0" y2="12" stroke-width="3" vector-effect="non-scaling-stroke"/>
+            </svg>
+            <p class="ends"><span id="l1"></span><span id="u1"></span></p>
+            <p class="legend"><i aria-hidden="true"></i><span id="rule"></span></p>
+            <p class="muted" id="delta"></p>
+          </article>
+          <article class="card verdict">
+            <div class="row"><h2>Ba điều kiện</h2><span class="flag" id="outcome"></span></div>
+            <ol class="criteria">
+              <li><span>Vẫn còn khoảng ở lịch gốc<strong id="open"></strong></span><b id="open-ok"></b></li>
+              <li><span>Thu hẹp ít nhất 20%<strong id="shrink"></strong></span><b id="shrink-ok"></b></li>
+              <li><span>Cận dưới không giảm<strong id="gain"></strong></span><b id="gain-ok"></b></li>
+            </ol>
+            <p class="muted">Chấm trước khi chọn phương án dự phòng. Nếu G₀ bằng 0, ca được tính là không đạt.</p>
+          </article>
+        </div>
+        <p class="sr" id="announcer" aria-live="polite" aria-atomic="true"></p>
+        <details>
+          <summary>Vì sao có thể tách phần tăng của L và phần giảm của U?</summary>
+          <p>Với cách lập lịch v0, mỗi khối dùng phần trần còn lại. Lượt đầu của cách mới giữ lịch v0 và tạo các phương án sử dụng tài nguyên. Sau khi phân bổ lại quỹ giữa các khối, lượt hai chọn và sửa lịch <b>pooled</b> trong trần lũy kế.</p>
+          <p>G₀ = U<sub>v0</sub> − L<sub>v0</sub>. G₁ = U<sub>nested</sub> − L<sub>pooled</sub>. Khi lấy G₀ trừ G₁, ta được tổng phần tăng của L và phần giảm của U. Phần thứ hai chỉ làm chặt chứng thư, không tạo thêm giá trị cho lịch.</p>
+          <p>Điểm đã trừ chi phí dự báo. Tiền cam kết được kiểm riêng với trần chi. Khi lập chứng thư, giá trị được quy tròn ra ngoài đến đồng nguyên. Chỉ so sánh số nguyên trước khi làm tròn tỷ lệ hiển thị.</p>
+          <p id="rounding" hidden></p>
+        </details>
+        <article class="card comparison">
+          <div class="row"><h3>So sánh các quy mô</h3><small>Trung bình tỷ lệ của từng ca</small></div>
+          <div class="data" tabindex="0" role="region" aria-label="Hai tỷ lệ theo quy mô">
+            <table><thead><tr>
+              <th scope="col">Hồ sơ mỗi ca</th><th scope="col">Ca đạt</th><th scope="col">Thay đổi giá trị</th>
+              <th scope="col">Thu hẹp khoảng cận</th><th scope="col">Vai trò</th>
+            </tr></thead><tbody id="fleet"></tbody></table>
+          </div>
+          <p class="muted" id="selection"></p>
+          <div class="jumps" id="shortcuts" hidden>
+            <strong>Xem ở mốc 100.000</strong>
+            <button type="button" id="looser-price"></button>
+            <button type="button" id="smallest-gain"></button>
+          </div>
+        </article>
+      </section>
+
+      <section id="blocks">
+        <p class="eyebrow">01 &nbsp; / &nbsp; Kỷ luật ngân sách</p>
+        <h2>Cùng trần cuối kỳ, khác quyền chi sớm</h2>
+        <p class="lede">Lịch P phải giữ trần ở cuối từng khối. Lịch F chỉ cần giữ trần cuối kỳ. Sau khi chấm G₁, mỗi bài được giữ lịch khả thi tốt nhất và cận trên hợp lệ thấp nhất.</p>
+        <div class="split">
+          <article class="card">
+            <div class="row"><h3>Khoảng sau dự phòng</h3><small>Đơn vị đồng</small></div>
+            <div class="data" tabindex="0" role="region" aria-label="Các cận khi chọn lại lịch và giá">
+              <table><thead><tr><th scope="col">Bài</th><th scope="col">Lịch</th><th scope="col">L</th><th scope="col">U</th><th scope="col">G</th></tr></thead>
+                <tbody id="policies"></tbody>
+              </table>
+            </div>
+            <p id="penalty"></p><p class="muted">Khoảng trên chặn chênh lệch giữa hai giá trị tối ưu F và P. Cả hai vẫn dựa trên dự báo.</p>
+            <p class="callout" id="over"></p>
+            <p id="maxima" class="muted"></p>
+            <details>
+              <summary>Xem các cận và phần tài nguyên còn dư</summary>
+              <p class="muted">Giá chung v0 và shared áp dụng cho cả P và F. Giá nested giảm dần theo từng nguồn lực nên chỉ dùng cho P.</p>
+              <p id="uppers"></p>
+              <div class="data" tabindex="0" role="region" aria-label="Tài nguyên còn dư cuối kỳ">
+                <table><caption>Còn dư cuối kỳ theo lịch, tính bằng lượt và đồng</caption>
+                  <thead><tr><th scope="col">Lịch</th><th scope="col">Gọi</th><th scope="col">SMS</th><th scope="col">Ứng dụng</th><th scope="col">Quỹ</th></tr></thead>
+                  <tbody id="slack"></tbody>
+                </table>
+              </div>
+            </details>
+          </article>
+          <article class="card">
+            <div id="trajectory" hidden>
+              <h3>Đóng góp lũy kế vào G₀ − G₁</h3>
+              <p class="muted" id="contribution"></p>
+              <div class="spark" aria-hidden="true">
+                <svg viewBox="0 0 600 112" preserveAspectRatio="none">
+                  <line id="zero" x1="0" x2="600" vector-effect="non-scaling-stroke"/>
+                  <path id="line" vector-effect="non-scaling-stroke"/>
+                  <line id="cursor" y1="0" y2="112" vector-effect="non-scaling-stroke"/>
+                  <circle id="point" r="5" vector-effect="non-scaling-stroke"/>
+                </svg>
+              </div>
+              <div class="row labels"><span>Bắt đầu · 0 đ</span><span id="end-value"></span></div>
+              <p class="muted" id="extremes"></p>
+              <p class="detail" id="step" aria-live="polite" aria-atomic="true"></p>
+              <div class="jumps">
+                <button type="button" id="low-step">Bước nhỏ nhất</button>
+                <button type="button" id="high-step">Bước lớn nhất</button>
+                <button type="button" id="last-step">Khối cuối</button>
+              </div>
+            </div>
+            <div class="row"><label for="block">Chọn khối</label><strong id="block-no"></strong></div>
+            <input id="block" type="range" min="1" max="1" value="1" step="1" aria-describedby="block-note">
+            <p id="block-name"></p>
+            <dl class="caps">
+              <div><dt>Gọi · lượt</dt><dd id="call"></dd></div><div><dt>SMS · lượt</dt><dd id="sms"></dd></div>
+              <div><dt>Ứng dụng · lượt</dt><dd id="app"></dd></div><div><dt>Quỹ · đồng</dt><dd id="cash"></dd></div>
+            </dl>
+            <p id="block-note" class="muted">Trần lũy kế của P tính đến hết khối. Trang chỉ có tổng số mốc vượt của free và cực đại theo tài nguyên. Chưa biết số chi của từng khối tại đây.</p>
+            <p id="stops" class="detail"></p>
+          </article>
+        </div>
+      </section>
+
+      <section id="cost">
+        <p class="eyebrow">02 &nbsp; / &nbsp; Chi phí đo</p>
+        <h2>Lập lịch và kiểm lại một ca mất bao lâu?</h2>
+        <div class="split">
+          <article class="card">
+            <div class="row"><h3>Thời gian trôi qua</h3><strong class="big" id="elapsed"></strong></div>
+            <svg viewBox="0 0 100 10" preserveAspectRatio="none" class="bar clock" aria-hidden="true">
+              <rect id="slice0" height="10"/><rect id="slice1" height="10"/><rect id="slice2" height="10"/>
+              <rect id="slice3" height="10"/><rect id="slice4" height="10"/>
+            </svg>
+            <dl id="timing" class="timing"></dl>
+            <p class="muted">Lần lập cuối gồm cả v0, pooled và free. Soát cuối đã gồm phát lại. Phần còn lại gồm thao tác chung trong ca và thời gian trước khi nối, nếu có. Đây là tổng thời gian tính cho ca, gồm cả đo đối chứng riêng.</p>
+          </article>
+          <article class="card">
+            <h3>Tài nguyên ghi nhận</h3>
+            <dl id="resources" class="timing"></dl>
+            <p id="machine" class="muted"></p>
+          </article>
+        </div>
+        <details>
+          <summary id="all-title">Đối chiếu tất cả các ca</summary>
+          <p class="muted">Chọn nút trên từng hàng để xem ca. G₀, G₁ và ΔL đều tính bằng đồng. Tỷ lệ tăng giá trị chia cho L gốc. Tỷ lệ thu hẹp chia cho G₀. Cột vượt P đếm số mốc lịch free vượt ít nhất một trần.</p>
+          <div class="data" tabindex="0" role="region" aria-label="So sánh toàn bộ ca của nguồn đang chọn">
+            <table class="cases"><thead><tr>
+              <th scope="col">Hồ sơ</th><th scope="col" id="key-label">Hạt</th><th scope="col">G₀</th><th scope="col">G₁</th>
+              <th scope="col">ΔL</th><th scope="col">ΔL / L gốc</th><th scope="col">Thu hẹp</th>
+              <th scope="col">Vượt P</th><th scope="col">Giây</th><th scope="col">Tiêu chí</th>
+            </tr></thead><tbody id="all"></tbody></table>
+          </div>
+        </details>
+      </section>
+
+      <section id="gate">
+        <p class="eyebrow">03 &nbsp; / &nbsp; Giao thức xác nhận</p>
+        <h2>Phải đạt bao nhiêu trong 30 ca?</h2>
+        <div class="split">
+          <article class="card">
+            <div class="row"><h3>Trạng thái bằng chứng</h3><span class="flag" id="state"></span></div>
+            <p id="result"></p>
+            <div class="data" tabindex="0" role="region" aria-label="Mốc tải theo giao thức">
+              <table><caption>Hạn cho từng ca theo giao thức</caption>
+                <thead><tr><th scope="col">Hồ sơ</th><th scope="col">Ca</th><th scope="col">Giây</th><th scope="col">RAM MiB</th><th scope="col">Tệp MiB</th></tr></thead>
+                <tbody id="limits"></tbody>
+              </table>
+            </div>
+            <p class="muted">Mỗi khối có 10.000 hồ sơ. Chỉ mốc đầu dùng để kiểm định. Hai mốc tải sau dùng lại ba vị trí đầu rồi vị trí đầu tiên. Mỗi mốc cần duyệt riêng. Lỗi kỹ thuật buộc dừng cả đợt.</p>
+          </article>
+          <article class="card theory">
+            <p class="eyebrow">Minh họa quy tắc · số giả định</p>
+            <div class="row"><label for="hits">Số ca đạt</label><strong class="big" id="hyp"></strong></div>
+            <input type="range" id="hits" min="0" max="30" value="20" step="1" aria-describedby="hyp-rule">
+            <div class="row"><span id="prob"></span><b class="flag" id="gate-status"></b></div>
+            <p id="hyp-rule">Cần ít nhất 20/30 ca đạt, tức 66,67% khi làm tròn, và xác suất đuôi một phía không quá 5%. Thử giảm một ca để xem ngưỡng thay đổi thế nào.</p>
+            <p class="muted">Giả định rút đều 30 hạt khác nhau, không hoàn lại, trong 2⁶² hạt. Xác suất đuôi siêu bội tính tại giả thuyết một nửa số hạt đạt. Thanh này độc lập với dữ liệu đo.</p>
+          </article>
+        </div>
+      </section>
+      <details class="trace">
+        <summary>Nguồn và giới hạn kiểm tra</summary>
+        <p>Diễn tập dùng ba hạt đã biết, lặp lại ở ba quy mô. Không gộp thành chín lần thử độc lập. 50 mã sản phẩm thuộc sáu nhóm, mỗi hồ sơ có tối đa một bậc phù hợp từ mỗi nhóm.</p>
+        <p>Trang kiểm lại số tổng hợp và quy tắc đạt. Muốn xác minh từng lựa chọn, cần chứng thư gốc và bộ kiểm riêng. Sai khác dưới một đồng có thể bị che khi nhìn số đã làm tròn.</p>
+        <p>Nguồn diễn tập <code>research/scale_trial/rehearsal.json</code>. Quy tắc <code>research/scale_trial/PROTOCOL.md</code>. <a href="./cases.js">Mở số liệu kèm trang</a>.</p>
+        <p id="approved-note" hidden>Báo cáo <code>reports/scale_study/10m-status.json</code> đã được đối chiếu với <code>10m-independent.json</code> và <code>scale-10m.json</code> cùng thư mục, cùng hai bảng <code>quality/scale_claims/extended_cases.csv</code> và <code>extended_claims.json</code>. Mỗi vị trí bắt đầu từ 1 trong quy mô tương ứng.</p>
+        <p id="source" class="digest"></p>
+      </details>
+    </div>
+  </main>
+  <footer class="wrap">Retail Decision Lab &nbsp; / &nbsp; P01 &nbsp; · &nbsp; Phân tích ngoại tuyến</footer>
+</body>
+</html>

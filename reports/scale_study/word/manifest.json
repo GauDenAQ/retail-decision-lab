@@ -1,0 +1,805 @@
+{
+  "notice": "Mô phỏng độc lập • dữ liệu giả lập • chưa được VietinBank xác nhận",
+  "file": "Scale_Review.docx",
+  "sha256": "bc9f1e17e170a25baf18a7fa42dfe3980ddef53c79303acd9f1ff6dd2d78f030",
+  "basis": "676d9d3551a3ba2b66c8cf45077b47c4f3aad19e07d6126f6204089de40cad9b",
+  "external_archive_sha256": "e563d8471ba9454c662ef2681b544021d218913e47f7249ff4388b77919c57fb",
+  "sources_sha256_lf": {
+    "reports/scale_study/scale-10m.json": "abadc411bbc13c654f6dfeed64e2ef51fc13e47fb17cf98e60aa65e2df0a24a0",
+    "reports/scale_study/10m-status.json": "5d5a7e7bc2b64476a3e2b695e2e54bc07cd9e3d75fa2f68d0b4c4007382b6d96",
+    "reports/scale_study/10m-independent.json": "35ef77d721f72ee8596269e5fc30b59ca73ce48a4041b8be73edc0ffdb45a342",
+    "quality/scale_claims/extended_claims.json": "9f9926e0589e29c2e463d86e6e6adae2732f3ed8e33dcb2085efaa5b0aef7e85",
+    "quality/scale_claims/extended_cases.csv": "666d81404b61c05deb9d3b124efe9a64076053224695870a399b426cd9bc0f8f",
+    "research/scale_trial/PROTOCOL.md": "2806054698e42f41a96964d533bd61d2aafdd2ed6721b1971fa6fa6d2f38165a",
+    "research/stream_bound/PROTOCOL.md": "62b5e010239c688ee94377230ad667f20c7a617a0e0667bacfad098aa90ab512",
+    "projects/P01/stream.py": "656fd6d3afea235488e76e069d0031a975bb9be380ebcea3a799e3079907852a",
+    "projects/P01/simulation.py": "fb39c18695a0eac159ed20060d1300cc240ae9d075506ecf9a15359803ab3193",
+    "research/stream_bound/SCHEMA.md": "6e768c29dead1345fb9702bd86a19469d9e2169cc851d0a2283aa6a121a565c5",
+    "research/scale_trial/kernel.py": "837e0b89f1a3359ed344722d140e797abe4dfade062510047997ce231f4556f8",
+    "quality/scale_claims/report.py": "ceab090f5c8d18785093ce9bee99e98dcaa88c132601b09c081f6996c5c42276",
+    "quality/scale_portability/linux-cases.json": "aa964da27dbf7f0f9c82cc3e427f225f8232c5fe77167d9e8f9bba4980a3adf2",
+    "quality/scale_equivalence/windows-report.json": "9b646b887b110a5c99c7f8ac80f615e176dbb698a65a5477a3e8ab5abce58d7c",
+    "reports/dispatch/word/layout.py": "b7b3e0ca1c9dc363ea3a3c6b4cdaa5c51647056b5ae37cb4021297e2bc90c316",
+    "reports/scale_study/word/evidence.py": "e69bd0c135007fc8b259048a70bf06383899b7115c00c364d08e9c1f4aed4ff5",
+    "reports/scale_study/word/content.py": "be0d6bd9cd1702661d3c5ac6734fb94eae99a481f163b707d6111ab11b15e7f2",
+    "reports/scale_study/word/build.py": "bef55b18ee0b1b56ce7306a1d299ca436899ecaa3b1938219b2babefcc3ea9b7"
+  },
+  "pages": [
+    {
+      "page": 1,
+      "title": "Phân bổ quỹ cho 10 triệu khách giả lập",
+      "sources": [
+        "quality/scale_claims/extended_claims.json",
+        "quality/scale_claims/extended_cases.csv"
+      ],
+      "scope": "100k, 1m, 10m",
+      "calculation": "Trung bình các tỷ lệ theo ca ở từng cỡ, chưa dự phòng."
+    },
+    {
+      "page": 2,
+      "title": "Khi nào được dùng quỹ của khối sau?",
+      "sources": [
+        "projects/P01/stream.py",
+        "projects/P01/simulation.py",
+        "research/scale_trial/kernel.py",
+        "research/stream_bound/PROTOCOL.md"
+      ],
+      "scope": "P, F",
+      "calculation": "Hạn mức sau b khối bằng 10.000b nhân đơn giá hoặc tỷ lệ kênh."
+    },
+    {
+      "page": 3,
+      "title": "Tính tay với bốn khách và hai lần cấp quỹ",
+      "sources": [
+        "research/stream_bound/PROTOCOL.md",
+        "reports/scale_study/word/evidence.py"
+      ],
+      "scope": "P, F",
+      "calculation": "Duyệt 16 tập con giả định và đối chiếu cận theo hai bộ giá."
+    },
+    {
+      "page": 4,
+      "title": "Từ hai lượt đọc đến lịch có thể kiểm lại",
+      "sources": [
+        "research/stream_bound/PROTOCOL.md",
+        "research/stream_bound/SCHEMA.md",
+        "research/scale_trial/PROTOCOL.md",
+        "research/scale_trial/kernel.py"
+      ],
+      "scope": "v0, pooled, free",
+      "calculation": "Hai lượt, dùng lịch nguyên, xét cận theo miền."
+    },
+    {
+      "page": 5,
+      "title": "Phép kiểm chính chỉ dùng 30 ca",
+      "sources": [
+        "research/scale_trial/PROTOCOL.md",
+        "quality/scale_claims/extended_claims.json",
+        "quality/scale_claims/extended_cases.csv"
+      ],
+      "scope": "primary, campaign",
+      "calculation": "Đuôi siêu bội 30 lần rút, ngưỡng 19, 20 và 30."
+    },
+    {
+      "page": 6,
+      "title": "Khoảng cận hẹp hơn, giá trị lịch tăng bao nhiêu?",
+      "sources": [
+        "quality/scale_claims/extended_claims.json",
+        "quality/scale_claims/extended_cases.csv"
+      ],
+      "scope": "100k",
+      "calculation": "G0 − G1 = (U0 − Unested) + (Lpooled − L0)."
+    },
+    {
+      "page": 7,
+      "title": "Ba ca làm thay đổi cách đọc kết quả",
+      "sources": [
+        "quality/scale_claims/extended_claims.json",
+        "quality/scale_claims/extended_cases.csv",
+        "research/stream_bound/SCHEMA.md"
+      ],
+      "scope": "100k 12/18/20/24",
+      "calculation": "Cực trị theo ca và sai số lấy sàn trên từng đề xuất."
+    },
+    {
+      "page": 8,
+      "title": "Có đáng xin cấp quỹ sớm hơn?",
+      "sources": [
+        "quality/scale_claims/extended_cases.csv",
+        "quality/scale_claims/extended_claims.json"
+      ],
+      "scope": "100k, 10m",
+      "calculation": "max(0, LF − UP) ≤ chênh lệch tối ưu ≤ UF − LP."
+    },
+    {
+      "page": 9,
+      "title": "Sổ phân bổ của ca 10 triệu khách",
+      "sources": [
+        "reports/scale_study/scale-10m.json",
+        "quality/scale_claims/extended_cases.csv",
+        "projects/P01/simulation.py",
+        "research/stream_bound/SCHEMA.md"
+      ],
+      "scope": "10m",
+      "calculation": "Số lượt bằng hạn mức trừ số dư, tách quỹ và cận dưới."
+    },
+    {
+      "page": 10,
+      "title": "Thời gian và bộ nhớ có đủ cho một lượt?",
+      "sources": [
+        "quality/scale_claims/extended_claims.json",
+        "quality/scale_claims/extended_cases.csv",
+        "reports/scale_study/scale-10m.json",
+        "research/scale_trial/PROTOCOL.md"
+      ],
+      "scope": "100k, 1m, 10m",
+      "calculation": "Cộng đồng hồ DONE và kiểm lại, so trần từng ca."
+    },
+    {
+      "page": 11,
+      "title": "Cùng quyết định có thể khác dấu tệp",
+      "sources": [
+        "quality/scale_portability/linux-cases.json",
+        "quality/scale_equivalence/windows-report.json",
+        "quality/scale_claims/extended_claims.json"
+      ],
+      "scope": "15, 30/3/1",
+      "calculation": "Đối chiếu tính khả chuyển và số lần trả mã 2 riêng."
+    },
+    {
+      "page": 12,
+      "title": "Cách kiểm lại trước khi trình bày",
+      "sources": [
+        "quality/scale_claims/report.py",
+        "reports/scale_study/scale-10m.json",
+        "reports/scale_study/10m-status.json",
+        "reports/scale_study/10m-independent.json"
+      ],
+      "scope": "ZIP",
+      "calculation": "Đối chiếu lại tệp ngoài kho bằng SHA-256 và lệnh kiểm."
+    }
+  ],
+  "tables": [
+    {
+      "page": 1,
+      "caption": "Tách lần xác nhận và thử tải",
+      "rows": [
+        [
+          "Khách mỗi ca",
+          "Số ca",
+          "Thu hẹp khoảng cận",
+          "Tăng cận dưới",
+          "Vai trò"
+        ],
+        [
+          "100.000",
+          "30",
+          "93,5088%",
+          "0,0036371%",
+          "Kiểm chính"
+        ],
+        [
+          "1 triệu",
+          "3",
+          "95,1126%",
+          "0,0049978%",
+          "Thử tải"
+        ],
+        [
+          "10 triệu",
+          "1",
+          "94,0803%",
+          "0,0052732%",
+          "Thử tải"
+        ]
+      ]
+    },
+    {
+      "page": 2,
+      "caption": "Trần lũy kế theo ranh giới khối",
+      "rows": [
+        [
+          "Cuối khối",
+          "Cuộc gọi",
+          "Tin nhắn",
+          "Ứng dụng",
+          "Quỹ (đồng)"
+        ],
+        [
+          "1",
+          "600",
+          "1.500",
+          "2.200",
+          "25.000.000"
+        ],
+        [
+          "2",
+          "1.200",
+          "3.000",
+          "4.400",
+          "50.000.000"
+        ],
+        [
+          "10",
+          "6.000",
+          "15.000",
+          "22.000",
+          "250.000.000"
+        ],
+        [
+          "100",
+          "60.000",
+          "150.000",
+          "220.000",
+          "2.500.000.000"
+        ],
+        [
+          "1.000",
+          "600.000",
+          "1.500.000",
+          "2.200.000",
+          "25.000.000.000"
+        ]
+      ]
+    },
+    {
+      "page": 3,
+      "caption": "Bốn đề xuất trong ví dụ minh họa",
+      "rows": [
+        [
+          "Khách",
+          "Khối",
+          "Cần giữ",
+          "Giá trị ròng",
+          "Chọn theo P",
+          "Chọn theo F"
+        ],
+        [
+          "A",
+          "1",
+          "10",
+          "14",
+          "Có",
+          "Có"
+        ],
+        [
+          "B",
+          "1",
+          "10",
+          "13",
+          "Không",
+          "Có"
+        ],
+        [
+          "C",
+          "2",
+          "10",
+          "5",
+          "Có",
+          "Không"
+        ],
+        [
+          "D",
+          "2",
+          "10",
+          "4",
+          "Không",
+          "Không"
+        ]
+      ]
+    },
+    {
+      "page": 3,
+      "caption": "Cận trên khớp lịch khả thi trong ví dụ",
+      "rows": [
+        [
+          "Bài",
+          "Giá hai suất",
+          "Phần dư A, B, C, D",
+          "Tổng giá",
+          "Cận trên"
+        ],
+        [
+          "P",
+          "13 và 4",
+          "1, 0, 1, 0",
+          "17",
+          "19"
+        ],
+        [
+          "F",
+          "5 và 5",
+          "9, 8, 0, 0",
+          "10",
+          "27"
+        ]
+      ]
+    },
+    {
+      "page": 4,
+      "caption": "Phạm vi ba lịch nguyên",
+      "rows": [
+        [
+          "Lịch",
+          "Cách phân bổ",
+          "Trần bắt buộc"
+        ],
+        [
+          "v0",
+          "Giải từng khối bằng phần còn lại sau khối trước.",
+          "Mọi mốc của P"
+        ],
+        [
+          "pooled",
+          "Phối hợp các khối, dành nguồn lực cho khối sau.",
+          "Mọi mốc của P"
+        ],
+        [
+          "free",
+          "Phối hợp các khối với quyền dùng quỹ sớm.",
+          "Mốc cuối của F"
+        ]
+      ]
+    },
+    {
+      "page": 5,
+      "caption": "Số khối đã xử lý và phần lặp giữa các cỡ",
+      "rows": [
+        [
+          "Khách/ca",
+          "Ca",
+          "Khối",
+          "Khối lặp",
+          "Đề xuất sau lọc"
+        ],
+        [
+          "100.000",
+          "30",
+          "300",
+          "0",
+          "53.640.350"
+        ],
+        [
+          "1 triệu",
+          "3",
+          "300",
+          "30",
+          "53.612.144"
+        ],
+        [
+          "10 triệu",
+          "1",
+          "1.000",
+          "100",
+          "178.662.840"
+        ]
+      ]
+    },
+    {
+      "page": 5,
+      "caption": "Kiểm định một phía ở mức 5%",
+      "rows": [
+        [
+          "Số ca đạt k",
+          "Xác suất từ k ca đạt trở lên",
+          "So với ngưỡng 5%"
+        ],
+        [
+          "19",
+          "0,1002442",
+          "Cao hơn"
+        ],
+        [
+          "20",
+          "0,0493686",
+          "Thấp hơn"
+        ],
+        [
+          "30 đã quan sát",
+          "9,31323 × 10⁻¹⁰",
+          "Thấp hơn"
+        ]
+      ]
+    },
+    {
+      "page": 6,
+      "caption": "Phân rã tổng chênh lệch khoảng cận",
+      "rows": [
+        [
+          "Thành phần trong 30 ca",
+          "Tổng (đồng)",
+          "Tỷ trọng"
+        ],
+        [
+          "Tăng cận dưới của lịch",
+          "187.277",
+          "45,30%"
+        ],
+        [
+          "Hạ cận trên",
+          "226.139",
+          "54,70%"
+        ],
+        [
+          "Tổng thu hẹp",
+          "413.416",
+          "100,00%"
+        ]
+      ]
+    },
+    {
+      "page": 7,
+      "caption": "Cận trước dự phòng cho ba trường hợp",
+      "rows": [
+        [
+          "Ca",
+          "L₀",
+          "U₀",
+          "L₁",
+          "U₁"
+        ],
+        [
+          "12",
+          "171.790.027",
+          "171.797.472",
+          "171.793.196",
+          "171.794.392"
+        ],
+        [
+          "18",
+          "171.427.874",
+          "171.438.645",
+          "171.438.292",
+          "171.439.392"
+        ],
+        [
+          "24",
+          "171.891.712",
+          "171.904.418",
+          "171.893.807",
+          "171.895.015"
+        ]
+      ]
+    },
+    {
+      "page": 8,
+      "caption": "Hai hồ sơ thương lượng, số tiền bằng đồng",
+      "rows": [
+        [
+          "Ca",
+          "Mốc vượt quỹ",
+          "Vượt nhiều nhất",
+          "Tổn thất tối ưu có thể có"
+        ],
+        [
+          "Ca 24",
+          "9/10",
+          "1.444.600",
+          "5.702 đến 7.886"
+        ],
+        [
+          "10 triệu",
+          "392/1.000",
+          "6.624.350",
+          "0 đến 70.050"
+        ]
+      ]
+    },
+    {
+      "page": 9,
+      "caption": "Quỹ và giá trị của ba lịch, đơn vị đồng",
+      "rows": [
+        [
+          "Lịch",
+          "Liên hệ",
+          "Tiền cam kết",
+          "Cận dưới",
+          "Đạt P"
+        ],
+        [
+          "v0",
+          "2.795.433",
+          "24.999.997.600",
+          "17.162.716.787",
+          "Có"
+        ],
+        [
+          "pooled",
+          "2.795.094",
+          "25.000.000.000",
+          "17.163.621.813",
+          "Có"
+        ],
+        [
+          "free",
+          "2.795.128",
+          "25.000.000.000",
+          "17.163.631.159",
+          "Không"
+        ]
+      ]
+    },
+    {
+      "page": 9,
+      "caption": "Tải kênh của pooled",
+      "rows": [
+        [
+          "Kênh",
+          "Trần cuối",
+          "Đã dùng",
+          "Còn dư"
+        ],
+        [
+          "Gọi",
+          "600.000",
+          "199.338",
+          "400.662"
+        ],
+        [
+          "Tin nhắn",
+          "1.500.000",
+          "657.166",
+          "842.834"
+        ],
+        [
+          "Ứng dụng",
+          "2.200.000",
+          "1.938.590",
+          "261.410"
+        ]
+      ]
+    },
+    {
+      "page": 10,
+      "caption": "Tổng giây theo từng mốc",
+      "rows": [
+        [
+          "Khách/ca",
+          "Ca",
+          "Đến DONE",
+          "Kiểm lại",
+          "Tính vào hạn",
+          "Giây/khối"
+        ],
+        [
+          "100.000",
+          "30",
+          "589,667",
+          "413,343",
+          "1.003,009",
+          "3,343"
+        ],
+        [
+          "1 triệu",
+          "3",
+          "534,943",
+          "432,366",
+          "967,309",
+          "3,224"
+        ],
+        [
+          "10 triệu",
+          "1",
+          "1.696,856",
+          "1.295,474",
+          "2.992,330",
+          "2,992"
+        ]
+      ]
+    },
+    {
+      "page": 10,
+      "caption": "Tài nguyên lớn nhất và trần áp dụng cho từng ca",
+      "rows": [
+        [
+          "Khách/ca",
+          "Giây / hạn",
+          "RAM / hạn (MiB)",
+          "Tệp / hạn (MiB)"
+        ],
+        [
+          "100.000",
+          "36,915 / 180",
+          "128,340 / 512",
+          "0,346 / 16"
+        ],
+        [
+          "1 triệu",
+          "326,350 / 600",
+          "127,723 / 768",
+          "3,427 / 32"
+        ],
+        [
+          "10 triệu",
+          "2.992,330 / 7.200",
+          "167,891 / 1.024",
+          "34,215 / 128"
+        ]
+      ]
+    },
+    {
+      "page": 11,
+      "caption": "So sánh 15 hồ sơ phát triển",
+      "rows": [
+        [
+          "Phép đối chiếu",
+          "Kết quả",
+          "Ý nghĩa"
+        ],
+        [
+          "Hồ sơ khớp nguyên bản",
+          "5/15",
+          "Có sai khác khi phát lại."
+        ],
+        [
+          "Dấu khối đầu vào khớp",
+          "64/78",
+          "Một sai khác nhỏ cũng đổi dấu."
+        ],
+        [
+          "Dấu kiểm số nguyên khớp",
+          "15/15",
+          "Lịch và cận nguyên đều khớp."
+        ]
+      ]
+    },
+    {
+      "page": 11,
+      "caption": "Số lần tìm giá trả mã 2",
+      "rows": [
+        [
+          "Khách/ca",
+          "v0",
+          "pooled",
+          "free",
+          "Khối đã xử lý"
+        ],
+        [
+          "100.000",
+          "41",
+          "14",
+          "7",
+          "300"
+        ],
+        [
+          "1 triệu",
+          "47",
+          "3",
+          "2",
+          "300"
+        ],
+        [
+          "10 triệu",
+          "170",
+          "1",
+          "2",
+          "1.000"
+        ]
+      ]
+    },
+    {
+      "page": 12,
+      "caption": "Giới hạn của hồ sơ và cách xử lý",
+      "rows": [
+        [
+          "Câu hỏi",
+          "Cần thêm gì?"
+        ],
+        [
+          "Mỗi khách có thật sự đủ điều kiện?",
+          "Tái tạo đề xuất để đối chiếu mã khách, sự đồng ý, kênh và chi phí từng lựa chọn."
+        ],
+        [
+          "Có đáng đổi quy tắc phân bổ?",
+          "Ước lượng chi phí tính toán, chi phí ứng vốn và lợi ích tăng thêm sau khi thực hiện."
+        ],
+        [
+          "Có thể cam kết giờ hoàn tất?",
+          "Đo lặp toàn quy trình trên máy đích, gồm cả phục hồi, kiểm độc lập và bàn giao."
+        ]
+      ]
+    }
+  ],
+  "charts": [
+    {
+      "chart": "word/charts/chart1.xml",
+      "workbook": "word/embeddings/chart1.xlsx",
+      "source": "extended_cases.csv, 100k, ca 12, 18 và 24, G0_vnd và G1_vnd",
+      "title": "Khoảng cách giữa hai cận trước dự phòng, tính bằng đồng trên từng ca",
+      "categories": [
+        "Ca 12",
+        "Ca 18",
+        "Ca 24"
+      ],
+      "values": {
+        "Lịch gốc (đồng)": [
+          7445,
+          10771,
+          12706
+        ],
+        "Lịch mới (đồng)": [
+          1196,
+          1100,
+          1208
+        ]
+      },
+      "page": 6
+    },
+    {
+      "chart": "word/charts/chart2.xml",
+      "workbook": "word/embeddings/chart2.xlsx",
+      "source": "extended_cases.csv, 100k, free_over_blocks, final_choice, cost_of_prefix_low_vnd",
+      "title": "Ba câu hỏi về cấp quỹ, số ca trên 30 ca chính",
+      "categories": [
+        "Vượt quỹ tạm thời",
+        "Chọn lịch free",
+        "Chứng minh có tổn thất"
+      ],
+      "values": {
+        "Số ca": [
+          28,
+          26,
+          19
+        ]
+      },
+      "page": 8
+    }
+  ],
+  "manual_example": {
+    "P": {
+      "score": 19,
+      "chosen": "AC",
+      "prices": [
+        13,
+        4
+      ],
+      "residual": [
+        1,
+        0,
+        1,
+        0
+      ]
+    },
+    "F": {
+      "score": 27,
+      "chosen": "AB",
+      "prices": [
+        5,
+        5
+      ],
+      "residual": [
+        9,
+        8,
+        0,
+        0
+      ]
+    }
+  },
+  "platform": {
+    "exact_records": 5,
+    "exact_blocks": 64,
+    "total_blocks": 78,
+    "over64": [
+      [
+        50000,
+        8730,
+        483827
+      ],
+      [
+        50000,
+        8803,
+        483847
+      ],
+      [
+        5000,
+        226,
+        485990
+      ],
+      [
+        10000,
+        226,
+        485990
+      ]
+    ]
+  }
+}
