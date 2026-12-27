@@ -1,5 +1,6 @@
 """Development-only tests. No trial inputs, schedules or live lock are opened."""
 import gzip
+from copy import deepcopy
 from itertools import combinations
 import json
 from math import comb, fsum
@@ -15,6 +16,7 @@ from .__main__ import main
 from .provenance import __main__ as provenance
 from studies.capital import api as old
 from research.reserve_design import design
+from quality.reserve_portability import compare as development
 
 DRY = seal.HERE/"dry"
 
@@ -29,11 +31,18 @@ def sample(i=1):
     return seal.parse(gzip.decompress(batch.path_for(DRY, i).read_bytes()))
 
 
+@pytest.fixture(scope="module")
+def native():
+    # Check every decision against the archive and retain all native floats
+    # for exact order, provenance and re-computation checks on this runtime.
+    return development.run(4201)[0]
+
+
 def test_public_generation_and_scoring_match_p04_without_cross_stream_access():
     for seed in (4201, 4205, 4210):
         world, truth = old.make_world(N, seed)
         data, tag = generator.prepare(seed)
-        assert tag == sample(seed-4200)["body"]["input_hash"]
+        development.check_inputs(seed, tag, sample(seed-4200)["body"]["input_hash"])
         assert data == old.model.generate(world, {})
         hot, current, wide = generator.economic(seed)
         assert hot == int(truth["u"][0]*4)
@@ -42,8 +51,8 @@ def test_public_generation_and_scoring_match_p04_without_cross_stream_access():
         assert not np.array_equal(current["demand"], wide["demand"])
 
 
-def test_independent_design_ladder_and_decision(monkeypatch):
-    b = sample()["body"]
+def test_independent_design_ladder_and_decision(monkeypatch, native):
+    b = native["body"]
     data, _ = generator.prepare(4201)
     safe, paths = design.solve_grid(data)
     legacy = [safe, *paths["scalar"], *paths["conditional"]]
@@ -56,11 +65,11 @@ def test_independent_design_ladder_and_decision(monkeypatch):
         assert b["selected"][key] == list(chosen[key])
         assert trace[key]["counts"] == b["calibration"]["05"][key]["counts"]
     monkeypatch.setattr(solver, "solve", lambda *_: pytest.fail("audit solved a policy"))
-    assert not record.audit(sample())
+    assert not record.audit(native)
 
 
-def test_temporal_order(monkeypatch):
-    b = sample()["body"]
+def test_temporal_order(monkeypatch, native):
+    b = native["body"]
     events = []
     def track(module, name, label):
         original = getattr(module, name)
@@ -307,14 +316,14 @@ def test_halt_is_sticky_and_interruption_is_resumable(tmp, monkeypatch):
         batch.run(tmp, seeds, manifest, 1)
 
 
-def test_all_origins_including_unexamined_plans_and_historical_names(monkeypatch):
+def test_all_origins_including_unexamined_plans_and_historical_names(monkeypatch, native):
     provenance.verify_review()
     monkeypatch.setattr(solver, "solve", lambda *_: pytest.fail("reused RDL-106 planner"))
     monkeypatch.setattr(solver.history, "plan", lambda *_: pytest.fail("reused history wrapper"))
     original = provenance.reconstruct(4201)
-    assert seal.valid_hash(provenance.compare(sample()["body"], original))
+    assert seal.valid_hash(provenance.compare(native["body"], original))
     for idx in (21, 42):
-        env = sample()
+        env = deepcopy(native)
         b = env["body"]
         family = "scalar" if idx == 21 else "conditional"
         assert len(b["calibration"]["05"][family]["counts"]) < 21
@@ -326,7 +335,7 @@ def test_all_origins_including_unexamined_plans_and_historical_names(monkeypatch
         assert record.audit(env) == []
         with pytest.raises(ValueError, match="origin mismatch grid"):
             provenance.compare(b, original)
-    env = sample()
+    env = deepcopy(native)
     b = env["body"]
     assert b["selected"]["baseline"] != b["selected"]["scenario_v2"]
     for field in ("methods", "selected"):

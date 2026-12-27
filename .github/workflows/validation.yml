@@ -30,6 +30,26 @@ jobs:
           cache-dependency-path: requirements.lock
       - run: python -m pip install -r requirements.lock
       - run: python -m pytest -q ${{ matrix.suite }}
+      - if: matrix.suite == 'research'
+        name: Compare native and reference BLAS on six development LPs
+        shell: python {0}
+        run: |
+          import os, subprocess, sys
+          from numpy._core._multiarray_umath import __cpu_features__ as caps
+          args = [sys.executable, "-B", "-m", "quality.reserve_diagnosis", "--full"]
+          subprocess.run(args, check=True)
+          if not all(caps.get(f) for f in ("AVX2","FMA3")):
+              sys.exit("Reference BLAS kernel unavailable on this runner")
+          env = dict(os.environ, OPENBLAS_CORETYPE="Haswell")
+          subprocess.run(args, env=env, check=True)
+      - if: matrix.suite == 'research'
+        name: Check fixed dry decisions and measure default kernel drift
+        run: python -m quality.reserve_portability.compare --diagnose
+      - if: matrix.suite == 'research'
+        name: Re-solve all ten dry portfolios with the reference kernel
+        env:
+          OPENBLAS_CORETYPE: Haswell
+        run: python -m quality.reserve_portability.compare
   verify:
     strategy:
       fail-fast: false
