@@ -82,3 +82,20 @@ Các bản lưu cũ được tạo trên Windows. Nhánh Windows chạy toàn b�
 Bước Linux đánh giá **tính tương đương của quyết định** riêng với **tái lập từng byte**. Nhật ký pytest, mã thoát thật và tên các phép so sánh trượt vẫn hiển thị. Nếu lệch, [bộ đối chiếu](linux.py) yêu cầu đồng thời đúng vị trí, đúng chẩn đoán, đúng mẫu sai lệch trong hồ sơ và [kiểm lại độc lập 15 ca, 78 khối](../scale_equivalence/README.md) ngay trên máy đó. Đối với phép thử thay đổi dữ liệu, còn phải tính lại toàn bộ kết quả thăm dò. Riêng ba cờ đồng nhất với bản lưu Windows phản ánh dấu của giá thực ban đầu. Lỗi ngoài các trường hợp này làm hỏng kiểm tra. Cờ xanh của bước Linux có thể đi kèm cảnh báo về dấu lịch sử. Đọc số bản trùng trong tóm tắt trước khi dẫn kết luận.
 
 Đây là đánh giá bổ sung sau khi phát hiện sai khác. Không sửa giao thức hoặc mã đã đăng ký, không dùng Linux thay Windows để xác nhận mẫu mới.
+
+## Hồ sơ tham chiếu Linux sau khi đã đo
+
+[Bản ghi đầu tiên trên Ubuntu](https://github.com/GauDenAQ/retail-decision-lab/actions/runs/52091978995/job/161072643644) gồm 15 ca, tổng cộng 4.591.576 dòng đề xuất, có lặp các đoạn dữ liệu giữa các cỡ. Trùng với Windows ở **5/15 hồ sơ** và **64/78 khối**. Mười bốn khối có khác mảng rủi ro, trong đó hai khối còn khác mảng giá trị. Cả 15 dấu báo cáo kiểm số nguyên độc lập khớp. Không có lựa chọn hay cận nguyên thay đổi. Kết quả so số thực vẫn là **DIFFERENT**. Bốn hệ số giá tiền vượt ngưỡng 64 ULP.
+
+| Hồ sơ | Hạt | Độ lệch ULP | Giá quy tròn sang tick ở cả hai máy |
+|---:|---:|---:|---:|
+| 50.000 | 17 | 8.730 | 483.827 |
+| 50.000 | 42 | 8.803 | 483.847 |
+| 5.000 | 17 | 226 | 485.990 |
+| 10.000 | 17 | 226 | 485.990 |
+
+Nhân giá với 10⁶ rồi quy tròn lên bằng phân số chính xác. Chênh lớn nhất sau phép nhân nhỏ hơn 0,000000489 tick. Cả bốn cặp đều cách biên gần nhất trên 0,135 tick. Kết quả này chỉ áp dụng cho các ca đã đo. Xem [hồ sơ máy thứ hai](linux-cases.json) và [bản Windows](../scale_equivalence/windows-report.json).
+
+Tệp Linux được tạo từ các dòng `P01-equivalence` của lần chạy dẫn ở trên, lấy phần JSON, xếp khóa tăng dần, mã UTF-8 tối giản và LF cuối mảng. Không sửa ngưỡng 64 ULP hoặc mã thử cũ. Mỗi lần gặp trạng thái DIFFERENT, yêu cầu khớp **từng byte** với tệp Linux, kiểm lại ba giá nguyên khác nhau, đối chiếu dấu chứng thư, từng cận và điểm với Windows. Sai khác mới dù rất nhỏ vẫn phải điều tra. Đối chiếu này được thiết kế sau khi xem số. Nó đo độ ổn định của hai môi trường trên dữ liệu phát triển. Không dùng nó để hợp thức hóa lần chạy xác nhận khác môi trường.
+
+[Máy Ubuntu thứ hai](https://github.com/GauDenAQ/retail-decision-lab/actions/runs/52091978995/job/161072643650) tái lập đúng 15 dòng bằng chứng của máy Ubuntu đầu, bao gồm bốn sai khác với ngưỡng Windows. Không dùng kết quả này làm căn cứ kết luận bộ tối ưu chạy giống nhau trên mọi nền tảng.

@@ -56,3 +56,19 @@ def test_actual_identity_must_be_the_failed_assertion(tmp_path):
         else:
             with pytest.raises(ValueError):
                 failures(xml,"research")
+
+
+def test_same_platform_exact_or_fail():
+    from .linux import linux_snapshot
+    cases = json.loads(Path(__file__).with_name("linux-cases.json").read_bytes())
+    r = dict(system="Linux",blocks=78,cases=cases,ok=False,status="DIFFERENT")
+    assert linux_snapshot(r,1) == "LINUX_SNAPSHOT_EXACT"
+    reconcile("research",[D],r,1)
+    with pytest.raises(ValueError):
+        reconcile("research",[],r,1)
+    for k in ("live_sha256","independent_sha256","ticks","issues","bounds","final","observations"):
+        row = {**cases[0],k:None}
+        with pytest.raises(ValueError):
+            linux_snapshot({**r,"cases":[row]+cases[1:]},1)
+    with pytest.raises(ValueError):
+        linux_snapshot(r,0)
