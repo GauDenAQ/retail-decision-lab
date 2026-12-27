@@ -58,6 +58,14 @@
         Number.isFinite(r.u) && r.u >= 0 && r.u < 1 && scenes.every(s => probs(r[s])) &&
         r.null.every(p => p === r.future[0]) && r.shock[0] === r.future[0],
         "Kết quả không khớp thứ tự hoặc giả định mô phỏng.");
+      // In this experiment shock subtracts 0.8 from treated logits only.
+      // Equivalent probability formula also works at the boundaries 0 and 1.
+      for (const j of [1, 2]) {
+        const p = r.future[j];
+        const expected = p / (p + (1 - p) * Math.exp(.8));
+        check(Math.abs(r.shock[j] - expected) <= 1e-14,
+          "Sai mức giảm hiệu quả ở kịch bản bất lợi.");
+      }
     });
   }
 

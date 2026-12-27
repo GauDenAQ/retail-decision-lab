@@ -4,6 +4,25 @@ Mô phỏng độc lập • dữ liệu giả lập • chưa được VietinBa
 
 Bài học dùng [bản mở rộng P10](../research/uplift/PROTOCOL.md) và các mô hình đã định nghĩa trong [RDL-96](../research/uplift/METHODS.md). Chỉ dùng hồ sơ tổng hợp. Tất cả giá trị tiền trong giao diện và bộ đối chiếu dùng **đồng cho kỳ 90 ngày**. Trong nghiên cứu gốc cùng các giá trị này tính theo nghìn đồng. Không dùng kết quả để lựa chọn hay liên hệ người thật.
 
+## Thử trong 5 phút
+
+1. Chạy `python -m impact.web` từ gốc kho sau [bước cài đặt](../README.md). Nếu mở bằng `Open_Lab.cmd`, chọn **Giữ chân** trong Studio. Trang công khai dùng ba mẫu. Chương trình trên máy có thêm 29 mẫu, huấn luyện lại tại chỗ và chỉ lắng nghe trên máy cục bộ.
+2. Chọn 8801. Giữ quỹ 3.072.000 đồng. Chọn T. Mở bảng khác biệt và xem hồ sơ 40966. T dự báo hướng dẫn số vẫn lãi 1.028 đồng nhưng dành ngân sách cho đề xuất khác. R chọn hỗ trợ hồ sơ này. Tìm các trường hợp tương tự trước khi chốt.
+3. Chốt T. Lịch gồm 732 hướng dẫn và 12 cuộc hẹn. Nếu lời mời kém hiệu quả, mức kỳ vọng thay đổi ra sao? Lần lượt chuyển giả định, đối chiếu bảng dưới. Các số đã làm tròn đến đồng.
+
+| Giả định cho mẫu 8801 | Lợi ích sau phí so với không hỗ trợ |
+|---|---:|
+| Cơ sở | +13.228.660 |
+| Cả hai can thiệp yếu đi | −4.399.432 |
+| Không có tác động | −3.072.000 |
+
+4. Nhấn **Thử chính sách khác**, so với ưu tiên nguy cơ. Hãy so từng lịch theo cùng giả định. R dùng ước lượng khác T, cần tránh chọn mô hình chỉ bằng số tự dự báo của nó.
+5. Thử quỹ 0 rồi tăng dần. Quỹ là giới hạn trên. Các mệnh giá 4.000 và 12.000 đồng cho phép đổi đơn vị của bài toán sang 4.000 đồng mà vẫn giữ nguyên nghiệm. Mỗi lần tính, trình duyệt ghi lại phương án tốt nhất ứng với từng hồ sơ và mức quỹ. Truy ngược các lựa chọn để kiểm chi phí.
+
+**Kiểm lại bằng CSV.** Lọc “Tất cả” để lấy đủ hồ sơ. Mã 0, 1, 2 lần lượt là bỏ qua, hướng dẫn số và hẹn hỗ trợ. Trước chốt chỉ có dự báo. Sau chốt, cộng cột `sim_expected_net_vnd` rồi làm tròn một lần ở tổng. Với từng hồ sơ, lấy `margin_vnd` nhân chênh lệch `sim_chosen − sim_p0` rồi trừ `fee_vnd`. Thử phép tính tương tự với nhật ký chỉ biết kết quả của một hành động trong [bài tự chấm](../training/impact/README.md).
+
+Kết quả 8801 minh họa một trường hợp phát triển. [Bảng xác nhận](../research/uplift/README.md) dùng 100 hạt khác. Trên web, người có kỹ năng kỹ thuật có thể xem dữ liệu cuối kỳ vì các tệp đều công khai. Trang chỉ trì hoãn hiển thị khi làm bài, không phù hợp làm đề thi kín.
+
 ## Hai thời điểm
 
 Từ gốc kho, dùng Python của dự án. [examples.py](examples.py) cung cấp ba hàm không ghi tệp.

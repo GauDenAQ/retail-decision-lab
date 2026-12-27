@@ -57,8 +57,11 @@ jobs:
       - run: python -m quality.uplift_confirmation.diagnose
       - run: python -m quality.uplift_confirmation.review --check
       - run: python -m impact.examples --check
-      - run: node --test quality/impact/test_solver.cjs
+      - run: node --check docs/impact/app.js
+      - run: node --test quality/impact/test_solver.cjs quality/impact/test_client.cjs
       - run: python -m pytest -q impact
+      - run: python -m tools.portable_impact --out .cache/Lab-offline-v2.3.zip
+      - run: python -m tools.portable_impact --out .cache/Lab-offline-v2.3.zip --check
       - run: python -m pytest -q dispatch
       - run: python -m dispatch.publication verify
       - run: python -m tools.trial --profile small --seed 42

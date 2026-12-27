@@ -45,7 +45,7 @@ def main(argv=None):
         print(json.dumps(verify_folder(args.folder), ensure_ascii=False))
         return 0
     if args.cmd == "serve":
-        from desk.web import serve
+        from impact.web import serve
 
         return serve(args.port, not args.no_browser, start="studio")
     from workbench.runner import one, replay, read, batch

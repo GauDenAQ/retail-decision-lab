@@ -8,6 +8,16 @@
 
 Khi nào một thuật toán phức tạp thua một quy tắc đơn giản? Thử đổi ca khi hồ sơ đến sớm hai giờ. Trên 100 ngày giả lập, phương án mới xử lý đúng hạn thêm **310,48 hồ sơ/ngày** so với lịch tối ưu cũ. Thay đối chứng bằng lịch cố định, lợi thế còn **5,42**. Cho phép đối chứng đổi ca và ưu tiên hạn gần nhất, phương án mới **kém 1,13**. Đổi lại, nó giảm số hồ sơ chờ quá 120 phút. [Xem từng ngày](https://gaudenaq.github.io/retail-decision-lab/studio/#queueing/shift/reference) và [kiểm lại cách chấm](studies/queueing/PROTOCOL.md).
 
+## Phòng thực hành giữ chân khách hàng
+
+[Chạy ngay trong trình duyệt](https://gaudenaq.github.io/retail-decision-lab/impact/) · [Tự viết bộ ước lượng và chấm bài](training/impact/README.md) · [Kiểm kết quả 100 danh mục](research/uplift/README.md)
+
+Một khách dễ rời đi chưa chắc sẽ đổi ý khi được hỗ trợ. Với ngân sách 3.072.000 đồng, hãy chọn giữa hướng dẫn số, hẹn hỗ trợ và không tiếp cận. Hai mô hình ước lượng tác động theo từng hồ sơ. Phần mềm xếp lại toàn bộ danh sách bằng quy hoạch động khi bạn điều chỉnh quỹ. Sau khi chốt, thử giảm hiệu quả của cả hai cách tiếp cận để xem khoản phí ảnh hưởng thế nào.
+
+Trên 100 danh mục mới, ưu tiên nguy cơ cao làm mất trung bình 1,23 triệu đồng so với không hỗ trợ. Ba hồi quy riêng cho kết quả dương 10,55 triệu đồng mỗi danh mục trong 90 ngày. Mô hình phần dư phức tạp hơn lại kém khoảng 66.854 đồng. Các số này dùng xác suất ẩn của mô phỏng. [Nếu chỉ có nhật ký quan sát](quality/uplift_confirmation/README.md), độ bất định còn lớn đến mức chưa phân biệt được hai mô hình.
+
+Chạy `python -m impact.web` để huấn luyện lại và thử đủ 32 danh mục phát triển trên máy. Bản web công khai và gói [ngoại tuyến](tools/portable_impact.py) có ba danh mục với dự báo tính sẵn. [Cách thử trong 5 phút](impact/README.md) · [Mã giao diện](docs/impact) · [Kiểm tra trên hai phiên bản Python](quality/impact/REPLAY.md).
+
 ## Mở và chạy
 
 - **Xem ngay** trên web hoặc tải `Lab-offline-v2.2.zip` trong [bản phát hành](https://github.com/GauDenAQ/retail-decision-lab/releases). Giải nén rồi mở `index.html`. Bạn có thể chọn và đối chiếu sáu lịch trên 12 tình huống. Các thí nghiệm lớn dùng số liệu đã lưu.

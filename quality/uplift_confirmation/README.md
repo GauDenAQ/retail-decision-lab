@@ -96,6 +96,21 @@ Chữ ký `forecasts_sha256` gốc nhận diện chính xác biểu diễn nhị
 
 **Thử tách lỗi thư viện.** Trên cùng máy Windows, đổi riêng lõi tính OpenBLAS từ Haswell sang Nehalem rồi gọi trực tiếp phép so từng ô trong bộ nhớ cho toàn bộ 100 hạt. Không hạt nào còn khớp chữ ký dự báo tính tại chỗ. Có 143.940 trên 1.590.684 giá trị khác nhau, lớn nhất 3,33 × 10⁻¹⁶. Tất cả quyết định và phép kiểm kết quả vẫn đạt. Đây là phép thử chênh lệch thuật toán tính số thực trên Windows. Kết luận về Ubuntu phải dựa trên lượt CI của đúng phiên bản. Các [ca hồi quy](test_forecasts.py) kiểm cả sai lệch một bước biểu diễn, thay tệp, thay một dòng, sai chữ ký đã tính lại và biến động nhỏ làm lệch một quyết định rời rạc.
 
+## RDL-119 · Hai kỳ lịch sử lệch dấu trên Ubuntu
+
+Trong [lượt kiểm Ubuntu](https://github.com/GauDenAQ/retail-decision-lab/actions/runs/52076492195/job/161022989954), 81.687 trong 1.590.684 giá trị dự báo khác cách biểu diễn của Windows, lệch lớn nhất 2,22 × 10⁻¹⁶. Dữ liệu lịch sử có hai sai khác ở cột `level`, mã giả lập 173 và 33473. Mỗi giá trị lệch 1,11 × 10⁻¹⁶. Bộ kiểm dùng dữ liệu được sinh trên Ubuntu, đối chiếu đủ 100 danh mục, 300 kịch bản và 1.500 điểm. Nhật ký phân nhóm và mọi quyết định rời rạc đều khớp. Đây là kiểm tra có giới hạn số học đã ghi rõ. Chỉ dùng từ khớp từng bit cho các tệp và môi trường thực sự đạt phép kiểm đó.
+
+Trong 300 kỳ tái tạo trên Ubuntu, hai kỳ lịch sử có dấu đầu vào khác bản Windows. Số thứ tự tính từ 0 trong danh sách xác nhận. Hạt 4078390027 ở vị trí 71 có 10.573 dòng học. Hạt 3966525580 ở vị trí 97 có 2.621 dòng chọn phạt. Mọi kỳ chấm ở ngày 0 và 198 kỳ lịch sử còn lại vẫn phải khớp đúng dấu gốc. Windows phải khớp cả 300 kỳ.
+
+[Bảng đối chiếu](history-win310.npz) lưu nguyên chín trường của hai kỳ này, tái tạo sau thí nghiệm trên Windows Python 3.10.7 và NumPy 2.2.6. Trước khi lưu, mỗi kỳ phải khớp đúng dấu đầu vào trong hồ sơ. Tệp dài 376.194 byte, SHA-256 `1b47f66c1aa93dbba29a26cbf85fc8f8561bba3e2a185fe35432dbcd0895d7de`. [Bộ kiểm](cohorts.py) kiểm tra độ dài, dấu tệp, tên trường, kích thước, kiểu dữ liệu và dấu mỗi kỳ. Không cho phép pickle.
+
+Chỉ trên Linux, chỉ khi khớp đúng cặp dấu đã ghi nhận cho chính hạt và kỳ tương ứng, mới xem xét một sai khác số thực. Cả hai điều kiện sau phải đồng thời thỏa mãn.
+
+1. Tối đa một hàng mỗi kỳ khác ở `level`, `decline` hoặc `digital`. Mỗi ô phải hữu hạn và có sai khác tuyệt đối không quá 8 × 2⁻⁵³, xấp xỉ 8,88 × 10⁻¹⁶. Đây là ngưỡng kiểm kỹ thuật trên thang [0, 1], không phải kết luận về nguyên nhân lệch hay bảo đảm cho mọi thư viện.
+2. Mã khách, thứ tự, thời gian, số tiền, đồng ý, phân khúc, số lần liên hệ, vị trí khuyết và phân nhóm số phải giữ nguyên. Một bản sao chỉ dùng đối chiếu phải khôi phục đúng dấu Windows khi thay các trường lệch bằng dữ liệu lưu. Dữ liệu tại chỗ tiếp tục dùng để kiểm hồi quy, quyết định, nhật ký và điểm, không đổi dữ liệu nghiên cứu hay các phép kiểm còn lại.
+
+[Lệnh chẩn đoán](diagnose.py) in kỳ, hàng, mã khách và hai số thực ở hệ 16 khi có sai khác. [Ca hồi quy](test_cohorts.py) kiểm cả trường hợp một thay đổi rất nhỏ nhưng chưa ghi nhận, hai dòng cùng thay đổi, sai nhóm, đổi số tiền và việc áp sai ngoại lệ trên Windows. Chẩn đoán trên Windows cho 300 kỳ khớp nguyên dấu. Đây là phép đối chiếu hậu nghiệm riêng cho hai kỳ đã nhận diện.
+
 ## Chạy lại
 
 Từ gốc phiên bản chứa [nghiên cứu](../../research/uplift/README.md), dùng Python 3.10 và các gói khóa của dự án. Không cần tải dữ liệu khác. Không dùng lệnh tạo kết quả mới để thay bằng chứng đã có.
@@ -106,13 +121,14 @@ $env:OPENBLAS_NUM_THREADS = $env:OMP_NUM_THREADS = $env:MKL_NUM_THREADS = '1'
 $env:NUMEXPR_NUM_THREADS = $env:BLIS_NUM_THREADS = $env:VECLIB_MAXIMUM_THREADS = '1'
 python -B -m quality.uplift_confirmation.lesson
 python -B -m quality.uplift_confirmation.forecasts
+python -B -m quality.uplift_confirmation.diagnose
 python -B -m pytest -p no:cacheprovider -q quality/uplift_confirmation
 python -B -m quality.uplift_confirmation.review --check
 ```
 
 Khi dùng PowerShell tại máy chưa kích hoạt môi trường, thay `python` bằng đường dẫn tới trình thông dịch của môi trường dự án. Bộ kiểm từ chối nếu bộ sinh dân số được nhập từ thư mục mã khác. [Đầu vào](inputs.py) kiểm khóa trước và sau. [Lệnh đầy đủ](review.py) so lại cả [kết quả](results.json) và chỉ đọc bằng chứng. Tùy chọn `--write` chỉ phục vụ tạo tệp kết quả kiểm lần đầu, từ chối ghi đè.
 
-Ở vòng trước, [23 phép thử](test_review.py) gồm vét cạn bài toán đến 5 người, hai mô hình số, ca đồng hạng, 9 cặp hành động, kiểm ba hạt đầu, giữa và cuối, cùng thay quyết định, dự báo, phạt, thống kê, giá trị và mã băm trong bộ nhớ. RDL-112 bổ sung 11 phép thử và kiểm các quyết định trên đủ 100 danh mục. Cả 34 phép thử đạt trên Windows Python 3.10.7. Không suy rộng thành bảo đảm hiệu năng.
+Ở vòng trước, [23 phép thử](test_review.py) gồm vét cạn bài toán đến 5 người, hai mô hình số, ca đồng hạng, 9 cặp hành động, kiểm ba hạt đầu, giữa và cuối, cùng thay quyết định, dự báo, phạt, thống kê, giá trị và mã băm trong bộ nhớ. RDL-112 bổ sung 11 phép thử và kiểm các quyết định trên đủ 100 danh mục. RDL-119 thêm 15 phép thử. Cả 49 phép thử và lệnh đối chiếu toàn bộ 100 danh mục đều đạt trên Windows Python 3.10.7. Không suy rộng thành bảo đảm hiệu năng.
 
 Đây là kiểm tra chéo trong cùng dự án. Dùng chung bộ sinh dân số, NumPy và SciPy nên có thể bỏ sót lỗi chung ở các tầng đó. Đã kiểm tính nhất quán giữa giao thức, đầu vào, quyết định có thể tái tạo và kết quả. Không xác nhận hiệu quả thực địa hoặc cho phép triển khai trên người thật.
 
