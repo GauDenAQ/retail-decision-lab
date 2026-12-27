@@ -116,6 +116,7 @@ def challenge():
     for name in ("pooled_empty","lost_columns","no_prices","negative_count","lp_conflict",
                  "miss_grid","stopped_lp","infeasible","drift","search_code","rollback"):
         with TemporaryDirectory(prefix="rdl-review-") as tmp:
-            out[name]=rollback(Path(tmp)) if name=="rollback" else negative(name,Path(tmp))
+            root=Path(tmp).resolve()
+            out[name]=rollback(root) if name=="rollback" else negative(name,root)
     verify_pin()
     return dict(disclaimer=NOTICE,verified=all(r["blocked"] for r in out.values()),cases=out)
