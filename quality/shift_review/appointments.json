@@ -1,0 +1,234 @@
+{
+  "comparison": "candidate - reference",
+  "counts": {
+    "candidate_late": 286,
+    "failed_both": 697,
+    "less": 5,
+    "more": 20,
+    "newly_failed": 124,
+    "original_slots": 1959,
+    "reference_late": 237,
+    "restored": 78,
+    "score_gain": 596444,
+    "tie": 5,
+    "wins_with_more": 10
+  },
+  "event": "late start over 30 minutes or cancelled",
+  "extra": 46,
+  "notice": "Mô phỏng độc lập • dữ liệu giả lập • chưa được VietinBank xác nhận",
+  "penalty_per_extra": "298222/23",
+  "rows": [
+    {
+      "net_extra": 1,
+      "newly_failed": 5,
+      "restored": 4,
+      "score_difference": 152970,
+      "seed": 19701
+    },
+    {
+      "net_extra": 3,
+      "newly_failed": 5,
+      "restored": 2,
+      "score_difference": 86741,
+      "seed": 19702
+    },
+    {
+      "net_extra": 3,
+      "newly_failed": 4,
+      "restored": 1,
+      "score_difference": 0,
+      "seed": 19703
+    },
+    {
+      "net_extra": 2,
+      "newly_failed": 3,
+      "restored": 1,
+      "score_difference": -49832,
+      "seed": 19704
+    },
+    {
+      "net_extra": 0,
+      "newly_failed": 4,
+      "restored": 4,
+      "score_difference": -24863,
+      "seed": 19705
+    },
+    {
+      "net_extra": -1,
+      "newly_failed": 2,
+      "restored": 3,
+      "score_difference": 0,
+      "seed": 19706
+    },
+    {
+      "net_extra": -1,
+      "newly_failed": 4,
+      "restored": 5,
+      "score_difference": 191182,
+      "seed": 19707
+    },
+    {
+      "net_extra": 3,
+      "newly_failed": 5,
+      "restored": 2,
+      "score_difference": -10158,
+      "seed": 19708
+    },
+    {
+      "net_extra": 2,
+      "newly_failed": 5,
+      "restored": 3,
+      "score_difference": 81326,
+      "seed": 19709
+    },
+    {
+      "net_extra": 4,
+      "newly_failed": 6,
+      "restored": 2,
+      "score_difference": 31378,
+      "seed": 19710
+    },
+    {
+      "net_extra": -1,
+      "newly_failed": 2,
+      "restored": 3,
+      "score_difference": -7552,
+      "seed": 19711
+    },
+    {
+      "net_extra": 3,
+      "newly_failed": 7,
+      "restored": 4,
+      "score_difference": 38272,
+      "seed": 19712
+    },
+    {
+      "net_extra": -1,
+      "newly_failed": 3,
+      "restored": 4,
+      "score_difference": 0,
+      "seed": 19713
+    },
+    {
+      "net_extra": 2,
+      "newly_failed": 4,
+      "restored": 2,
+      "score_difference": -4180,
+      "seed": 19714
+    },
+    {
+      "net_extra": 0,
+      "newly_failed": 3,
+      "restored": 3,
+      "score_difference": 0,
+      "seed": 19715
+    },
+    {
+      "net_extra": 6,
+      "newly_failed": 12,
+      "restored": 6,
+      "score_difference": -19381,
+      "seed": 19716
+    },
+    {
+      "net_extra": 1,
+      "newly_failed": 4,
+      "restored": 3,
+      "score_difference": 0,
+      "seed": 19717
+    },
+    {
+      "net_extra": -2,
+      "newly_failed": 5,
+      "restored": 7,
+      "score_difference": -18633,
+      "seed": 19718
+    },
+    {
+      "net_extra": 3,
+      "newly_failed": 5,
+      "restored": 2,
+      "score_difference": 0,
+      "seed": 19719
+    },
+    {
+      "net_extra": 3,
+      "newly_failed": 3,
+      "restored": 0,
+      "score_difference": 0,
+      "seed": 19720
+    },
+    {
+      "net_extra": 0,
+      "newly_failed": 2,
+      "restored": 2,
+      "score_difference": 56974,
+      "seed": 19721
+    },
+    {
+      "net_extra": 1,
+      "newly_failed": 2,
+      "restored": 1,
+      "score_difference": 23563,
+      "seed": 19722
+    },
+    {
+      "net_extra": 2,
+      "newly_failed": 2,
+      "restored": 0,
+      "score_difference": 0,
+      "seed": 19723
+    },
+    {
+      "net_extra": 3,
+      "newly_failed": 4,
+      "restored": 1,
+      "score_difference": 37975,
+      "seed": 19724
+    },
+    {
+      "net_extra": 1,
+      "newly_failed": 3,
+      "restored": 2,
+      "score_difference": 8983,
+      "seed": 19725
+    },
+    {
+      "net_extra": 0,
+      "newly_failed": 2,
+      "restored": 2,
+      "score_difference": 51453,
+      "seed": 19726
+    },
+    {
+      "net_extra": 2,
+      "newly_failed": 7,
+      "restored": 5,
+      "score_difference": -71727,
+      "seed": 19727
+    },
+    {
+      "net_extra": 3,
+      "newly_failed": 4,
+      "restored": 1,
+      "score_difference": 24240,
+      "seed": 19728
+    },
+    {
+      "net_extra": 4,
+      "newly_failed": 6,
+      "restored": 2,
+      "score_difference": 7398,
+      "seed": 19729
+    },
+    {
+      "net_extra": 0,
+      "newly_failed": 1,
+      "restored": 1,
+      "score_difference": 10315,
+      "seed": 19730
+    }
+  ],
+  "scenario": "absence",
+  "unit": "đồng mô phỏng / ca"
+}

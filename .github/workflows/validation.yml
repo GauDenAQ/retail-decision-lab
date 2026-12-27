@@ -139,6 +139,12 @@ jobs:
       - run: node --test --test-concurrency=1 atm_view/test_data.cjs atm_view/test_model.cjs atm_view/test_client.cjs
         env:
           ATM_VIEW_DIR: docs/refill/data
+      - run: python -B -X utf8 -m schedule_web.shift --check
+      - run: python -B -X utf8 -m quality.shift_claims --check
+      - run: python -B -S -X utf8 -m quality.appointment_cost.readback
+      - run: python -B -S -X utf8 -m appointment_view --check
+      - run: python -B -m pytest -q appointment_view
+      - run: node --test --test-concurrency=1 schedule_web/test_shift_model.cjs appointment_view/test_model.cjs appointment_view/test_dom.cjs
       - run: python -B -S -X utf8 -m quality.p02_education --check
       - run: node --test tests/test_practice_model.cjs tests/test_practice_dom.cjs
       - run: python -B -S -m tools.portable_course --out .cache/Lab-offline-v2.7.0.zip

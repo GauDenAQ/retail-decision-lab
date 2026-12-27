@@ -258,9 +258,11 @@ const directory = (() => {
     ['stress/','06','Ba quyết định','Khi nào nên dừng?', 'Thử đổi người tham gia gói, ngày cần vốn và mức phục vụ của mạng ATM.'],
     ['practice/','07','Bảo vệ quyết định','Lập luận của bạn đủ chặt chưa?', 'Chốt phương án, mở dữ liệu mới và đối chiếu 62 phép tính trong 12 tình huống.'],
     ['reserve/','08','Dự phòng vốn','Phí nào làm đổi lựa chọn?', 'So hai cách chừa vốn trên 1.000 danh mục. Thay phí cho phần thiếu hụt lớn nhất rồi xem khi nào điểm đảo chiều.'],
-    ['refill/','09','Tiếp quỹ ATM','Mạng đạt 98%, máy nào cạn tiền?', 'Theo dõi từng ngày tại 180 máy. Đổi lịch tiếp quỹ, xem số bó thiếu và chi phí trong 32 kỳ.']
+    ['refill/','09','Tiếp quỹ ATM','Mạng đạt 98%, máy nào cạn tiền?', 'Theo dõi từng ngày tại 180 máy. Đổi lịch tiếp quỹ, xem số bó thiếu và chi phí trong 32 kỳ.'],
+    ['shift/','10','Điều phối tại quầy','Đổi lịch giữa ca có đáng không?', 'Giữ các việc đã bắt đầu, thử hai kiểu chậm trên cùng lịch và đo chi phí hủy hoặc lùi hẹn.']
   )
   files.unshift(
+    ['Đổi lịch giữa ca P07','shift/word/Shift_Review','shift/slides/Shift_Brief','Điểm tiền tăng có thể đi cùng nhiều hẹn bị hủy hoặc lùi giờ hơn'],
     ['Tiếp quỹ ATM P13','refill/word/Refill_Review','refill/slides/Refill_Brief','Lịch giữ được mục tiêu toàn mạng vẫn có máy thiếu tiền'],
     ['Dự phòng vốn','reserve/word/Reserve_Review','reserve/slides/Reserve_Brief','Đánh đổi giữa điểm kinh tế và thiếu vốn trong 5% lượt xấu nhất'],
     ['Bảo vệ quyết định','practice/word/Defense_Workbook','practice/slides/Defense_Brief','Tập phiếu 12 đề và bốn tình huống phản biện có hướng dẫn'],
