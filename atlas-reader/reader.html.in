@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-@HASH@'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Sổ nghiên cứu ngân hàng · Retail Decision Lab</title>
+<style>
+*{box-sizing:border-box}html{color:#182e2c;background:#f7f6f0;font:16px/1.55 'Segoe UI',Arial,sans-serif}body{margin:0}header{background:#073e38;color:white}.wrap{max-width:1370px;margin:auto;padding:0 clamp(16px,4vw,58px)}
+header .wrap,.bar,nav,.row,footer,.brand{display:flex;align-items:center;gap:14px}header .wrap{justify-content:space-between;min-height:70px}.brand{font-weight:650;letter-spacing:.01em}.brand svg{width:33px}.brand span{white-space:nowrap}a{color:#005f54;text-underline-offset:4px}a:hover{color:#99401b}header a,header a:hover{color:white;text-decoration:none}nav{font-size:14px;gap:26px}
+h1,h2,h3,p{margin:0}h1{font:normal clamp(32px,3.25vw,52px)/1.15 Georgia,serif;letter-spacing:-.023em}h2{font-size:clamp(22px,1.9vw,30px);line-height:1.3;letter-spacing:-.022em;text-wrap:pretty}h3,.mono,.num,small{font-size:12px;font-weight:650;letter-spacing:.07em;text-transform:uppercase;color:#566560}h3{margin-bottom:4px;color:#80532a}.sub{font-size:14px;color:#4f635f;margin-top:9px}.bar{justify-content:space-between;margin:27px 0 22px;align-items:end}.stat{display:flex;gap:28px;align-items:end}.stat b{display:block;font:34px/1.1 Georgia,serif;color:#09564b}.stat div{border-left:1px solid #c8cfc6;padding-left:17px}
+button,input,select{font:inherit;color:inherit;background:white;border:1px solid #bdcbc2;padding:9px 13px;border-radius:6px}button,select{cursor:pointer}button:hover{background:#e5eee6}button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid #d16b2d;outline-offset:3px}
+.filters{display:flex;gap:9px;align-items:center;flex-wrap:wrap;border-bottom:1px solid #cbd0c6;padding-bottom:19px}.filters input{flex:1 0 235px;min-width:0}.filters select{max-width:270px}.filters button{border-color:transparent;background:transparent;text-decoration:underline;text-underline-offset:3px}
+main{display:grid;grid-template-columns:minmax(305px,34%) minmax(0,1fr);gap:clamp(18px,2.7vw,38px);margin:21px 0 27px}aside,article{min-width:0}.row{justify-content:space-between;flex-wrap:wrap}.count{margin:0 4px 10px 1px;font-size:14px;color:#3c5750}.count select{padding:4px 7px;font-size:14px;max-width:100%}
+#list{max-height:clamp(495px,68vh,810px);overflow-y:auto;overscroll-behavior:contain;padding-right:8px;scrollbar-width:thin;scrollbar-color:#aec3b9 transparent}
+.item{display:grid;grid-template-columns:39px auto;width:100%;border:none;border-top:1px solid #d6ddd4;border-radius:0;background:transparent;text-align:left;padding:14px 13px 14px 5px;align-items:start;gap:9px;font-size:15px;line-height:1.38}.num{font:600 14px/1.5 Consolas,monospace;letter-spacing:0;color:#126354}.item[aria-current=true]{background:#105047;color:white;border-radius:7px;border-color:transparent}.item[aria-current=true] .num{color:#b4ebcb}.item:focus-visible{outline-offset:-3px}
+article{background:white;border:1px solid #d9dfd6;border-radius:10px;align-self:start;padding:clamp(19px,2.3vw,35px);box-shadow:0 4px 16px #26463506;overflow-wrap:anywhere}.flag{display:flex;align-items:center;gap:12px;color:#145c50;font-weight:650;line-height:1.35;font-size:14px}.flag b{flex:none;white-space:nowrap;background:#daeae1;padding:5px 10px;border-radius:4px;font:600 15px/1.4 Consolas,monospace}h2{margin:16px 0 19px}.field{padding-top:13px;margin-top:13px;border-top:1px solid #dee1d9}.test{background:#fbf4e5;padding:14px 17px;margin-top:18px;border-left:3px solid #bb6729}.hint{margin-top:13px;color:#264f47;font-size:14px}.links{border-top:1px solid #d7ded5;padding-top:17px;margin-top:18px;display:flex;align-items:center;gap:18px;flex-wrap:wrap;font-size:14px}.links button{background:#09554b;color:white;border:0;font-weight:600;padding:11px 16px}.links button:hover{background:#073e38}.links a{font-weight:600}.hot{display:flex;gap:9px;align-items:center;flex-wrap:wrap;margin-top:16px;font-size:14px}.hot button{font:600 14px Consolas,monospace;padding:6px 10px;color:#09554b}
+footer{font-size:13px;color:#4b625c;padding:18px 0 30px;border-top:1px solid #d4dacf;flex-wrap:wrap;justify-content:space-between}.empty{padding:18px;font-size:17px} [hidden]{display:none!important}
+@media(max-width:875px){main{grid-template-columns:1fr}#list{max-height:210px}.stat{display:none}.filters input{flex-basis:100%}.filters select{flex:1;max-width:calc(100% - 82px)}.filters{padding-bottom:13px}.bar{margin:20px 0 17px}header .wrap{flex-wrap:wrap;padding-top:12px;padding-bottom:13px;gap:10px}nav{gap:17px}main{margin-top:13px;gap:16px}.count{gap:5px}h2{margin:14px 0}footer{gap:9px}}
+@media(max-width:450px){.filters select{width:100%;max-width:100%;flex-basis:100%}.filters input{width:100%}.filters button{padding:4px 0}.hot{gap:7px}.item{font-size:14px;padding:11px 5px}.brand{font-size:15px}.brand svg{width:26px}nav{font-size:13px}.links{gap:15px}.wrap{padding:0 13px}header .wrap{padding:13px}article{padding:17px}.hot button{padding:6px 7px}}
+@media print{body,article,header,html{color:black;background:white}aside,.filters,.hot,nav,.links,.stat{display:none}main{display:block}article{border:0;padding:0}*{box-shadow:none!important}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><div class="brand"><svg viewBox="0 0 40 40" aria-hidden="true"><path fill="#9de4b3" d="M2 33V22l9-6v17zM16 33V13l9-6v26zM30 33V9l8 5v19z"/></svg><span>Retail Decision Lab</span></div>
+<nav><a href="@BASE@/VIETINBANK.md" target="_blank" rel="noopener">Hồ sơ VietinBank ↗</a><a href="@BASE@/README.md" target="_blank" rel="noopener">Mã &amp; nguồn ↗</a></nav></div></header>
+<div class="wrap">
+<div class="bar"><div><h1>Sổ nghiên cứu ngân hàng</h1><p class="sub">94 câu hỏi trong 26 nhóm nghiệp vụ. Chọn một quyết định để xem cách thử và tải phiếu phân công.</p></div>
+<div class="stat" aria-hidden="true"><div><b>30</b><small>Dịch vụ</small></div><div><b>32</b><small>Tài chính</small></div><div><b>32</b><small>Vận hành</small></div></div></div>
+<div class="filters">
+<input type="search" id="q" aria-label="Tìm kiếm" placeholder="Tìm theo mã hoặc từ khóa…" autocomplete="off">
+<select id="area" aria-label="Lĩnh vực"><option value="">Tất cả lĩnh vực</option><option value="C">Khách hàng và doanh nghiệp</option><option value="B">Vốn và rủi ro tài chính</option><option value="O">Vận hành, dữ liệu và AI</option></select>
+<select id="chapter" aria-label="Nhóm nghiệp vụ"><option value="">Tất cả nhóm</option></select>
+<button id="clear">Đặt lại</button></div>
+<main>
+<aside><div class="row count"><strong id="count" role="status"></strong><select id="sort" aria-label="Thứ tự"><option value="">Gợi ý đầu tiên</option><option value="code">Theo mã</option></select></div>
+<div id="list" aria-label="Câu hỏi"></div><div class="hot">Xem nhanh <button>C17</button><button>O14</button><button>O32</button><button>C24</button></div></aside>
+<article id="detail" aria-label="Phiếu nghiên cứu"><div class="flag"><b id="code"></b><span id="topic"></span></div>
+<h2 id="decision"></h2><div id="dataField" class="field"><h3>Dữ liệu giả lập</h3><p id="data"></p></div>
+<div class="field"><h3>Đối chứng và cách thử</h3><p id="model"></p></div>
+<div class="field"><h3>Đo lường và điều kiện loại</h3><p id="criterion"></p></div>
+<div class="test"><h3>Ca phản biện</h3><p id="shock"></p></div>
+<div class="hint" id="hint"></div>
+<div class="links"><button id="save">Tải phiếu phân công ↓</button><a id="ref" target="_blank" rel="noopener">Đọc nhóm nguồn ↗</a><a id="extra" target="_blank" rel="noopener"></a></div>
+</article>
+<div id="empty" class="empty" hidden>Không có kết quả phù hợp. Bỏ bớt từ khóa hoặc đặt lại bộ lọc.</div>
+</main>
+<footer><span>Mô phỏng độc lập • dữ liệu giả lập • chưa được VietinBank xác nhận</span><span>27.12.2026 &nbsp; / &nbsp; Các liên kết ↗ cần mạng</span></footer>
+</div>
+<script id="records" type="application/json">@RECORDS@</script>
+<script>@JS@</script>
+</body></html>
