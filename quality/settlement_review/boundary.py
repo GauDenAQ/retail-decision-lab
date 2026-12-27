@@ -5,7 +5,7 @@ from decimal import Decimal, ROUND_HALF_UP
 from hashlib import sha256
 import json
 
-from . import review
+from . import review, market_profile
 from .inputs import (CORE, DISCLAIMER, ROOT, decode, dump, need, rebuild, same)
 from .ledger import PLANS, compare
 from .precision import bits, certify, exp_error, fixed_actions, proposals, repriced
@@ -73,6 +73,7 @@ def reference_proof(products,world,truth,archive,exp,expected):
     same([policy[k] for k in ("status","objective","bound","gap")],
          ["OPTIMAL",nominal["objective"],nominal["objective"],0.0],"old objective")
     same(proposals(data,world,old,quotes),data,"old proposals")
+    same(market_profile.project(products["P02"],data,world,"Windows"),data,"old P02 offers")
     totals = figures(data,truth,plans,True)
     same(totals,expected["figures"],"old settlement")
     same(fixed_actions(data,truth,plans),compare(data,truth,plans,public=True),"old values")
@@ -88,6 +89,7 @@ def native_proof(products,world,truth,archive,exp,prior):
     policy = saved["upstream"]["P03"]["policy"]
     best = certify(fresh,policy)
     local = proposals(saved,world,fresh,quotes)
+    local = market_profile.project(products["P02"],local,world,market_profile.kind(truth))
     adjusted = local["upstream"]["P03"]
     adjusted["input_sha256"] = sha256(dump(fresh)).hexdigest()
     adjusted["policy"].update(objective=best["objective"],bound=best["objective"])

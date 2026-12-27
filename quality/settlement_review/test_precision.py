@@ -175,10 +175,11 @@ def test_two_measured_linux_profiles_exactly_reconstructed(assets):
         assert tag(data)==probe["digests"]["P03"]
         _,stamp,details=native_proof(dict(products,P03=data),w,linux,archive,vals,prior)
         assert stamp==proof==diagnostic.LINUX_PROOF
-        assert details["affected_offers"]==[147,148,149,161,162]
-        assert details["affected_selected"]=={"joint":[],"repaired":[]}
+        assert details["affected_offers"]==[8,9,13,14,15,24,25,46,47,48,73,74,75,136,137,138,
+                                             147,148,149,161,162]
+        assert details["affected_selected"]=={"joint":[14,74,137],"repaired":[138,74,14]}
         assert details["changes"]["ledger"]["count"]==0
-        assert details["changes"]["offers"]["count"]==14
+        assert details["changes"]["offers"]["count"]==69
         assert details["changes"]["choices"]["count"]==15
         for key in ("host","digests","steps"):
             forged = deepcopy(probe)
@@ -194,3 +195,36 @@ def test_two_measured_linux_profiles_exactly_reconstructed(assets):
     linux["demand"][0]=math.nextafter(linux["demand"][0],0.)
     with pytest.raises(Invalid):
         compare_truth(t,linux,LINUX_HIDDEN)
+
+
+def test_contact_price_exposure_even_when_ledger_is_unchanged(assets):
+    typed,products,w,t,archive,prior=assets
+    for sample in matrix():
+        probe = sample["probe"]
+        current = (with_offsets(numerical_reference(),LINUX_DATA,LINUX_HIDDEN)
+                   if probe["host"]["system"]=="Linux" else t)
+        vals = restore(typed["expm1"],probe["steps"])
+        accepted = admit(probe,vals,typed,sample["strict_error"])
+        p03,_ = repriced(products["P03"],vals)
+        local,proof,details = native_proof(dict(products,P03=p03),w,current,archive,vals,prior)
+        assert proof == accepted
+        stamp,changes=diagnostic.contact_changes(archive[0],local,t,current,archive[1])
+        assert stamp==diagnostic.CONTACTS[proof]
+        if proof == diagnostic.LINUX_PROOF:
+            assert changes["count"]==34 and details["changes"]["ledger"]["count"]==0
+            assert {int(q[0].split(".")[2]) for q in changes["fields"]}=={2,14,74,137,138}
+        elif proof == WINDOWS_PROOF:
+            assert changes["count"]==12
+            assert all(".160." in change[0] for change in changes["fields"])
+        else:
+            assert changes["count"]==0
+
+
+def test_mutation_on_paid_contact_after_aggregate_is_checked(monkeypatch):
+    real = diagnostic.contact_changes
+    def bad(*args):
+        stamp,changes = real(*args)
+        return "0"*64,changes
+    monkeypatch.setattr(diagnostic,"contact_changes",bad)
+    out=diagnostic.diagnose()
+    assert not out["ok"] and out["error"]=="unregistered contact cash"

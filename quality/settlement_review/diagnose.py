@@ -10,9 +10,10 @@ import sys
 from .inputs import (DISCLAIMER, SOURCES, Invalid, config, decode, dump, load, make_world,
                      need, same, verify_core)
 from .review import public_file, verify_public
+from . import market_profile
 from .precision import bits, restore
 from .profiles import archived_truth, compare_truth, matrix, LINUX_HIDDEN
-from .boundary import (native_proof, pinned, reference_proof, validate_channels)
+from .boundary import (contact_changes, native_proof, pinned, reference_proof, validate_channels)
 
 HERE = Path(__file__).resolve().parent
 TABLE_SHA = "b0403b20fcd986fe3403607192a934960e97aab211ce37f6f672148c541a60f8"
@@ -90,7 +91,14 @@ def known_environment(environment):
                                python="3.13.17",numpy="2.2.6",scipy="1.15.3",orjson="3.11.5")
 
 
-LINUX_PROOF = "07b14d65be58e454ef886d6f8b92994c61038aab5c4a382dd73b5d010ab64662"
+LINUX_PROOF = "e649ea7ba3027e242fb2db2c92b408003adfb9dfd57bcacae06904c11e59dfe4"
+
+
+CONTACTS = {
+    BASE_PROOF: "15464c61644dac582e7324fc5f913851d5330500b8ca38ca4b610ab908a701cb",
+    WINDOWS_PROOF: "1f36674999b69da1100f9b4141369519d072fdbc258d77ab864158f5e18a863b",
+    LINUX_PROOF: "fb106877b7afbf48eda5b99a0d1e43f088674f001ea61b22803e9151cb18a9e9",
+}
 
 
 def admit(probe, values, fixture, error):
@@ -137,13 +145,17 @@ def diagnose():
         changed_truth = compare_truth(origin,t,probe["digests"]["truth"])
         base = reference_proof(products,w,origin,original,fixture["expm1"],expected)
         local,proof,details = native_proof(products,w,t,original,values,base)
+        prices = market_profile.report(products["P02"],local["upstream"]["P02"],market_profile.kind(t))
         truth = validate_channels(local)
         same(tag({k:v for k,v in truth.items() if k!="rng"}),probe["digests"]["truth"],"settlement inputs")
         same(proof,expected_proof,"unregistered rebuilt result")
+        stamp,contacts = contact_changes(original[0],local,origin,truth,original[1])
+        same(stamp,CONTACTS[proof],"unregistered contact cash")
     except Invalid as exc:
         return dict(output,ok=False,classification="unverified",error=str(exc))
     return dict(output,ok=True,classification="exact" if error is None else "known_numeric_variant",
                 proof_sha256=proof,exp_changes=117-probe["steps"].count("2"),truth_steps=changed_truth,
+                contact_changes=contacts,contact_proof_sha256=stamp,p02=prices,
                 unit=expected["unit"],archive_figures=base[2],archive_objective=base[1],
                 saved_settlement_checked=False,saved_preferred_checked=False,independent_checked=False,
                 scope="Hai lịch đã lưu được giữ cố định. Chấm lại và kiểm riêng lựa chọn P03. "
