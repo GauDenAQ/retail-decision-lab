@@ -16,7 +16,7 @@ Cả ba lệnh dùng cùng môi trường theo `requirements.lock`. Khi CI cần
 
 [Đợt kiểm trên bốn máy](https://github.com/GauDenAQ/retail-decision-lab/actions/runs/52108942407) ghi dấu của môi trường và từng đầu vào trong [matrix.json](matrix.json). Cùng NumPy 2.2.6, SciPy 1.15.3, orjson 3.11.5, CPython x86-64. Bản tham chiếu cục bộ dùng Windows 3.10.7. Các bảng dưới đây đối chiếu với bản tham chiếu.
 
-| Môi trường được đo | `--public` | Kết quả `expm1` P03 khác trong 117 lần | Số kênh có ít nhất một số tiền khác | Số ô tiền khác khi cộng từng lịch |
+| Môi trường được đo | `--public` | Kết quả `expm1` P03 khác trong 117 lần | Số dòng đề xuất có ít nhất một số tiền khác | Số ô tiền khác khi cộng từng lịch |
 |---|---|---:|---:|---:|
 | Windows 3.10.7 và 3.10.11 | 0 | 0 | 0 | 0 |
 | Windows 3.13.17 | 1 tại `P03.input_sha256` | 47 | 5 | 5 |
@@ -24,10 +24,10 @@ Cả ba lệnh dùng cùng môi trường theo `requirements.lock`. Khi CI cần
 
 [Đợt đối chiếu tiếp theo trên cả bốn máy](https://github.com/GauDenAQ/retail-decision-lab/actions/runs/52110483673) tại mã `ef9a3f98b60e05bcb5379ff3ba37e5e44a9bfb0c` đã qua kiểm. Sau mốc này, bổ sung so mục tiêu biểu phí cố định P02 và sáu ca kiểm thử. Bản bổ sung đã qua 118 phép thử, chẩn đoán và giải mới cục bộ trên Windows 3.10.7 và 3.13.17. Lần chạy trước không thay thế việc kiểm lại bản bổ sung trên Linux.
 
-Cột cuối đếm trường số thực, kể cả trường lặp `preferred_net`. Địa chỉ kênh dưới đây là chỉ số từ 0 trong `offers`. Mỗi lịch có 33 lượt. Giữ nguyên lịch, phương án phối hợp vẫn nhỉnh hơn khoảng 0,986 theo dự báo và kém khoảng 3,214 khi chấm mô phỏng. Tất cả trường tiền thay đổi đều giữ dấu và giá trị sau làm tròn đến đồng theo quy tắc nửa đơn vị làm tròn ra xa 0. Chỉ kiểm tra tính nhất quán sau làm tròn là chưa đủ.
+Cột cuối đếm trường số thực, kể cả trường lặp `preferred_net`. Các số thứ tự của dòng đề xuất được tính từ 0 trong `offers`. Mỗi lịch có 33 lượt. Giữ nguyên lịch, phương án phối hợp vẫn nhỉnh hơn khoảng 0,986 theo dự báo và kém khoảng 3,214 khi chấm mô phỏng. Tất cả trường tiền thay đổi đều giữ dấu và giá trị sau làm tròn đến đồng theo quy tắc nửa đơn vị làm tròn ra xa 0. Chỉ kiểm tra tính nhất quán sau làm tròn là chưa đủ.
 
 - **Windows 3.13.17.** Trong 47 giá trị `math.expm1` thay đổi, 44 lệch một bước nhị phân, 3 lệch hai bước. Có 12 trường tiền ở lựa chọn P03 thay đổi, mức lớn nhất 3,411 × 10⁻¹². Năm dòng 158–162 có tổng cộng 14 trường khác. Cả hai lịch chọn dòng 160. Khi chấm lại từng liên hệ, 12 trường khác nhau. Sau cộng sổ, độ lệch tuyệt đối lớn nhất là 2,8422 × 10⁻¹⁴.
-- **Ubuntu.** Cả 31 giá trị `expm1` lệch một bước. Có 15 trường tiền của lựa chọn P03 thay đổi, mức lớn nhất 5,685 × 10⁻¹³. Năm dòng P03 là 147–149, 161 và 162, đều không được chọn. Tuy vậy, còn 16 dòng P02 thay đổi. Tổng cộng 69 trường tiền khác ở 21 dòng, tối đa 2,665 × 10⁻¹⁵. Lịch phối hợp dùng các dòng 14, 74, 137. Lịch gỡ trùng dùng 138, 74, 14. Dòng 2 của cả hai lịch còn chịu sai khác hệ số nhu cầu. Tổng cộng 34 trường tiền ở cấp liên hệ khác nhau, tối đa 5,330 × 10⁻¹⁵. Khi cộng, toàn bộ trường của bảng tổng khớp chính xác.
+- **Ubuntu, đợt đầu.** Cả 31 giá trị `expm1` lệch một bước. Có 15 trường tiền của lựa chọn P03 thay đổi, mức lớn nhất 5,685 × 10⁻¹³. Năm dòng P03 là 147–149, 161 và 162, đều không được chọn. Tuy vậy, còn 16 dòng P02 thay đổi. Tổng cộng 69 trường tiền khác ở 21 dòng, tối đa 2,665 × 10⁻¹⁵. Lịch phối hợp dùng các dòng 14, 74, 137. Lịch gỡ trùng dùng 138, 74, 14. Dòng 2 của cả hai lịch còn chịu sai khác hệ số nhu cầu. Tổng cộng 34 trường tiền ở cấp liên hệ khác nhau, tối đa 5,330 × 10⁻¹⁵. Khi cộng, toàn bộ trường của bảng tổng khớp chính xác.
 - **Điều chưa suy ra.** Các phép đo khoanh vùng được phép toán và các giá trị khác nhau. Chưa cô lập được nguyên nhân ở cấp thư viện toán, tập lệnh máy hay bản dựng Python. Không quy lỗi cho riêng BLAS hoặc hệ điều hành. Không suy rộng sang hạt khác, môi trường khác hay mọi nghiệm tối ưu.
 
 Các mức cực đại trên được làm tròn tăng ở chữ số cuối khi cần. `changes` và `contact_changes` trong JSON cho từng giá trị trước, sau và khoảng cách theo số giá trị biểu diễn kề nhau của số thực 64 bit. Khoảng cách này có thể tăng khi trừ hai số gần bằng nhau. Độ lệch trong bảng là quan sát, không phải ngưỡng chấp nhận.
@@ -49,14 +49,16 @@ Giữ lại lệnh, phiên bản, `public_error`, `probe` và vị trí sai đ�
 
 [Máy Linux trên PR 34](https://github.com/GauDenAQ/retail-decision-lab/actions/runs/52118651459/job/161158135757) trả mã 1 do dấu của ba dãy biến ẩn khác bộ đo ban đầu. [Thử cùng máy hai lần](https://github.com/GauDenAQ/retail-decision-lab/actions/runs/52119038707) trên cả Python 3.10.22 và 3.13.18 đã tái tạo toàn bộ dấu mới khi tắt các nhánh AVX‑512 của NumPy. Máy ban đầu chỉ lưu dấu số học. Kết quả này chưa xác định được cấu hình phần cứng của nó.
 
-| So với hồ sơ Windows 3.10 của 80 khách | Linux có AVX‑512 trong đợt đo | Linux giới hạn ở AVX2 |
+| So với hồ sơ Windows 3.10 của 80 khách | Linux, hồ sơ đầu | Linux giới hạn ở AVX2 |
 |---|---:|---:|
 | Giá trị ẩn khác | 12 | 1 |
 | Trường tiền khác trong các lựa chọn P03 | 15 | 15 |
 | Trường tiền khác trên các đề xuất liên hệ | 69 | 37 |
-| Khoản tiền khác khi chấm lại từng liên hệ | 34 | 20 |
+| Ô số tiền khác trên 396 ô ở cấp liên hệ | 34 | 20 |
 | Trường khác ở sổ tổng hai lịch cố định | 0 | 0 |
 
-Cột cuối dùng [dấu, đối số và kết quả P02](linux_avx2.json) của hai lần chạy AVX2. Đối chiếu 240 số mũ với phép tính 90 chữ số thập phân rồi làm tròn về số thực 64 bit cho kết quả trùng cả 240. So với hồ sơ Windows 3.10, chỉ `default[75]` giảm một nấc biểu diễn. Cả 80 lượt rút ngẫu nhiên để tính hoàn tiền giữ nguyên.
+Cột cuối dùng [dấu, đối số và kết quả P02](linux_avx2.json) của hai lần chạy AVX2. Đối chiếu 240 giá trị hàm mũ với phép tính 90 chữ số thập phân rồi làm tròn về số thực 64 bit cho kết quả trùng cả 240. So với hồ sơ Windows 3.10, chỉ `default[75]` giảm một nấc biểu diễn. Cả 80 lượt rút ngẫu nhiên để tính hoàn tiền giữ nguyên.
 
-Ở AVX2, 11 kênh có ít nhất một giá trị thay đổi. Khoản tiền chênh nhiều nhất trên từng liên hệ là 5,33 × 10⁻¹⁵ nghìn đồng. Xem [lần kiểm lại trên hai phiên bản Python](https://github.com/GauDenAQ/retail-decision-lab/actions/runs/52119325282). Lệnh `--public` vẫn trả 1 tại `P03.input_sha256`. Lệnh `--diagnose` đòi hỏi khớp cả đầu vào, từng lần tính giá, kết quả dựng lại và tiền theo liên hệ. Thay đổi ngoài các hồ sơ đã đo vẫn bị từ chối.
+Mỗi lịch có 33 lượt liên hệ, mỗi lượt có 6 trường tiền được so sánh. Với hai lịch, mẫu số là 396 ô, tính cả những người có mặt ở cả hai lịch. Hồ sơ đầu có 17 ô thay đổi trên mỗi lịch, ứng với 4 khách khác nhau khi gộp cả hai lịch. AVX2 có 10 ô thay đổi trên mỗi lịch, ứng với 2 khách.
+
+Ở AVX2, 11 trong 172 dòng đề xuất có ít nhất một giá trị thay đổi, bao gồm 6 dòng P02 và 5 dòng P03. Khoản tiền chênh nhiều nhất trên từng liên hệ là 5,33 × 10⁻¹⁵ nghìn đồng. Xem [lần kiểm lại trên hai phiên bản Python](https://github.com/GauDenAQ/retail-decision-lab/actions/runs/52119325282). Lệnh `--public` vẫn trả 1 tại `P03.input_sha256`. Lệnh `--diagnose` đòi hỏi khớp cả đầu vào, từng lần tính giá, kết quả dựng lại và tiền theo liên hệ. Thay đổi ngoài các hồ sơ đã đo vẫn bị từ chối.
