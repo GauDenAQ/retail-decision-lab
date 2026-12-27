@@ -35,6 +35,9 @@ def read(docs):
         f = base.parent / name
         need(f.is_file() and f.resolve() == f and not f.is_symlink(), f"Missing or redirected {name}")
         data = f.read_bytes().replace(b"\r\n", b"\n")
+        if name == "docs/app.js":
+            from tools.offline.lab_variants import before_example_commands
+            data = before_example_commands(data.decode("utf8")).encode("utf8")
         # A later edition groups the new online workspaces and their papers.
         # Only the exact reviewed navigation block can be projected out.
         if name == "docs/style.css":

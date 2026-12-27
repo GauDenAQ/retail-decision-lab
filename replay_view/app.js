@@ -2,9 +2,9 @@
 (() => {
   const get = id => document.getElementById(id);
   const book = JSON.parse(get("data").textContent);
-  const number = (x, precision=3) => (Math.abs(x)<1e-8 ? 0 : x).toLocaleString("vi-VN",{maximumFractionDigits:precision});
-  const sign = x => Math.abs(x)<1e-8?0:Math.sign(x);
-  const signed = x => (sign(x)>0?"+":"")+number(x, Math.abs(x)<0.01 ? 6 : 3);
+  const number = (x, precision=3) => (scoreSign(x) === 0 ? 0 : x).toLocaleString("vi-VN",{maximumFractionDigits:precision});
+  const sign = scoreSign;
+  const signed = x => (sign(x)>0?"+":"")+number(x, Math.abs(x)<1e-6 ? 10 : Math.abs(x)<0.01 ? 6 : 3);
   const pages = document.querySelectorAll("[data-page]");
   let current = "P07";
   function text(id, value) {get(id).textContent=value;}

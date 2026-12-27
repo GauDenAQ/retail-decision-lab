@@ -685,6 +685,7 @@ test("Legacy lab links and all 44 small snapshots are separate from the 100 stan
     assert.equal(text(one(".notice")),index.notice);
     const f=one("#controls");
     assert.equal(all("#controls input").length,0);
+    assert.equal(text(one("#controls code")), "python studio.py serve --start home --port 0");
     assert.equal(all("select",f).length,Object.keys(p.grid).length);
     for (const s of p.snapshots) {
       for (const [key,v] of Object.entries(s.params)) one("select[name="+key+"]",f).value=v;
@@ -719,7 +720,11 @@ test("Legacy lab links and all 44 small snapshots are separate from the 100 stan
           assert.equal(fmt(extra.excess_loss,2),"12.272,41");
         }
       }
-      const cmd=text(one("#results code"));
+      const cmd=one("#results code").textContent;
+      // Compare the copied string before trimming or normalizing whitespace.
+      assert.equal(cmd, raw.manifest.command.join(" "),link);
+      assert.deepEqual(cmd.split(" "),raw.manifest.command,link);
+      assert.match(cmd,/^python lab\.py run P(?:0[1-9]|1[0-2]) --profile small --seed 42(?: --set [a-z][a-z0-9_]*=-?\d+(?:\.\d+)?)*$/);
       assert.ok(cmd.startsWith("python lab.py run "+p.pid+" --profile small --seed 42"));
       for (const [key,v] of Object.entries(s.params)) assert.ok(cmd.includes("--set "+key+"="+v));
     }
@@ -729,6 +734,68 @@ test("Legacy lab links and all 44 small snapshots are separate from the 100 stan
   }
   assert.equal(evidence.size,44);
   assert.deepEqual(requests.map(r=>r.name),["catalog.json"]);
+});
+
+test("Saved replay preserves decimal notation without rendering untrusted parameters", async () => {
+  const good=boot("#P04");
+  await wait();
+  assert.equal(text(good.one("#results code")),
+    "python lab.py run P04 --profile small --seed 42 --set capital_each=55 --set pd_shock=1.0");
+  for (const change of [
+    s=>s.result.project="P04 extra",
+    s=>s.result.seed="42 & echo",
+    s=>s.result.profile="small extra",
+    s=>s.result.run="other-run",
+    s=>s.result.evidence="evidence/P044.json",
+    s=>s.result.params.pd_shock="1.0",
+    s=>s.result.params.loss_each=17,
+    s=>s.params.capital_each=s.result.params.capital_each=100,
+    s=>s.params.extra=42,
+    s=>delete s.params.pd_shock
+  ]) {
+    const other=structuredClone(catalog);
+    change(other.projects[3].snapshots.find(s=>s.default));
+    const ui=boot("#P04",{respond:name=>name==="catalog.json"?json(other):undefined});
+    await wait();
+    assert.equal(ui.all("#results code").length,0);
+    assert.match(text(ui.one("#results [role=alert]")),/Không thể đối chiếu/);
+  }
+});
+
+test("Live replay uses the submitted controls and seed, ignoring shell text in the reply",async()=>{
+  const seed=57;
+  let invalid=false;
+  const ui=boot("#P01",{base:"http://127.0.0.1:8100/",respond(name,options){
+    if(name==="api/status")return json({local:true});
+    if(name==="api/studio/status")return json({studio:true});
+    if(name==="api/run"){
+      const request=JSON.parse(options.body);
+      const result=structuredClone(catalog.projects[0].snapshots.find(s=>s.default).result);
+      delete result.evidence;
+      result.run="20261227T100000Z_demo_12345678";
+      result.seed=request.seed;
+      Object.assign(result.params,request.params);
+      result.command=["unverified"];
+      result.params.other="unused";
+      if(invalid)result.params.cash_per_client=invalid;
+      return json(result);
+    }
+  }});
+  await wait();
+  const form=ui.one("#controls");
+  ui.one("input[name=seed]").value=seed;
+  ui.one("input[name=cash_per_client]").value=1.75;
+  await submit(form);
+  assert.equal(ui.one("#results code").textContent,
+    "python lab.py run P01 --profile small --seed 57 --set cash_per_client=1.75 --set call_pct=6 --set contact_limit=2 --set top_k=0");
+  for (invalid of [2, "1.75 && echo"]){
+    await submit(form);
+    assert.equal(ui.all("#results code").length,0);
+    assert.match(text(ui.one("#alert")),/Không cập nhật/);
+  }
+  form.onreset();
+  assert.equal(ui.one("#results code").textContent,
+    "python lab.py run P01 --profile small --seed 42 --set cash_per_client=2.5 --set call_pct=6");
 });
 
 test("Legacy scenarios, lesson and best reference selector keep the correct project and units", async () => {

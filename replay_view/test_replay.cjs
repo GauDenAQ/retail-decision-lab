@@ -9,7 +9,18 @@ const html = read("docs/replay/index.html");
 const book=JSON.parse(html.match(/application\/json">([^<]+)<\/script>/)[1]);
 const snapshot=JSON.parse(read("quality/decision_replay/results.json"));
 const sources=Array.from(html.matchAll(/<script>([\s\S]*?)<\/script>/g),m=>m[1]);
-const {replay,exportRows,plans}=require("./model.js");
+const {replay,exportRows,plans,scoreSign}=require("./model.js");
+
+test("the tie band includes both endpoints and rejects missing scores", () => {
+  for (const x of [0, -0, 1e-9, -1e-9, 1e-8, -1e-8]) assert.equal(scoreSign(x), 0);
+  for (const x of [1.000001e-8, 1]) {
+    assert.equal(scoreSign(x), 1);
+    assert.equal(scoreSign(-x), -1);
+  }
+  for (const invalid of [NaN, Infinity, undefined, null, "0"]) {
+    assert.throws(() => scoreSign(invalid), TypeError);
+  }
+});
 const close=(a,b)=>assert.ok(Number.isFinite(a) && Math.abs(a-b)<1e-7, a+" vs "+b);
 
 test("both scripts compile and are embedded without alteration",()=>{
