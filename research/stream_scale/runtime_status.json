@@ -1,0 +1,199 @@
+{
+  "disclaimer": "Mô phỏng độc lập • dữ liệu giả lập • chưa được VietinBank xác nhận",
+  "post_hoc": true,
+  "plans_sha256": "82f5d50513a1301e02e3bd447d103037da5e59305e8c3f030bf53dee9b4f3373",
+  "cases": [
+    {
+      "name": "dev_20000_17",
+      "replayed_head": "4d8d36c21d1dc03231f4dae8420f43a1014be6a26d37aba64775b1e9884830fb",
+      "blocks": [
+        {
+          "start": 0,
+          "v0": "FEASIBLE/dual_repair",
+          "pooled": "FEASIBLE/dual_repair",
+          "free": "FEASIBLE/dual_repair"
+        },
+        {
+          "start": 10000,
+          "v0": "FEASIBLE/dual_repair",
+          "pooled": "FEASIBLE/dual_repair",
+          "free": "FEASIBLE/dual_repair"
+        }
+      ],
+      "lp_prefix": 0,
+      "lp_final": 0,
+      "final": "FEASIBLE",
+      "prefix": "FEASIBLE",
+      "free_prefix_ok": false
+    },
+    {
+      "name": "dev_20000_42",
+      "replayed_head": "07753505251cd318b0b22cdf85dfa129c8ffbe89e152ce8805806b4791431207",
+      "blocks": [
+        {
+          "start": 0,
+          "v0": "FEASIBLE/dual_repair",
+          "pooled": "FEASIBLE/dual_repair",
+          "free": "FEASIBLE/dual_repair"
+        },
+        {
+          "start": 10000,
+          "v0": "FEASIBLE/dual_repair",
+          "pooled": "FEASIBLE/dual_repair",
+          "free": "FEASIBLE/dual_repair"
+        }
+      ],
+      "lp_prefix": 0,
+      "lp_final": 0,
+      "final": "FEASIBLE",
+      "prefix": "FEASIBLE",
+      "free_prefix_ok": true
+    },
+    {
+      "name": "dev_20000_59",
+      "replayed_head": "1c5d30c2dcc12c74107d0673a157dd81d45b8fe31bb0c53c161469f5322978fd",
+      "blocks": [
+        {
+          "start": 0,
+          "v0": "FEASIBLE/dual_repair",
+          "pooled": "FEASIBLE/dual_repair",
+          "free": "FEASIBLE/dual_repair"
+        },
+        {
+          "start": 10000,
+          "v0": "FEASIBLE/dual_repair",
+          "pooled": "FEASIBLE/dual_repair",
+          "free": "FEASIBLE/dual_repair"
+        }
+      ],
+      "lp_prefix": 0,
+      "lp_final": 0,
+      "final": "FEASIBLE",
+      "prefix": "FEASIBLE",
+      "free_prefix_ok": true
+    },
+    {
+      "name": "dev_50000_17",
+      "replayed_head": "8ce30546d2cbc695467454a0dc0f44f99e1a93e82b7e69b62a40c1b132c34e1f",
+      "blocks": [
+        {
+          "start": 0,
+          "v0": "FEASIBLE/dual_repair",
+          "pooled": "FEASIBLE/dual_repair",
+          "free": "FEASIBLE/dual_repair"
+        },
+        {
+          "start": 10000,
+          "v0": "FEASIBLE/dual_repair",
+          "pooled": "FEASIBLE/dual_repair",
+          "free": "FEASIBLE/dual_repair"
+        },
+        {
+          "start": 20000,
+          "v0": "FEASIBLE/dual_repair",
+          "pooled": "FEASIBLE/dual_repair",
+          "free": "FEASIBLE/dual_repair"
+        },
+        {
+          "start": 30000,
+          "v0": "FEASIBLE/dual_repair",
+          "pooled": "FEASIBLE/dual_repair",
+          "free": "FEASIBLE/dual_repair"
+        },
+        {
+          "start": 40000,
+          "v0": "FEASIBLE/dual_repair",
+          "pooled": "FEASIBLE/dual_repair",
+          "free": "FEASIBLE/dual_repair"
+        }
+      ],
+      "lp_prefix": 0,
+      "lp_final": 0,
+      "final": "FEASIBLE",
+      "prefix": "FEASIBLE",
+      "free_prefix_ok": false
+    },
+    {
+      "name": "dev_50000_42",
+      "replayed_head": "8c6e9ecf77749d491f84da4dd64c9e5e65604f55a9672fbaa6303e6a78b2ca1d",
+      "blocks": [
+        {
+          "start": 0,
+          "v0": "FEASIBLE/dual_repair",
+          "pooled": "FEASIBLE/dual_repair",
+          "free": "FEASIBLE/dual_repair"
+        },
+        {
+          "start": 10000,
+          "v0": "FEASIBLE/dual_repair",
+          "pooled": "FEASIBLE/dual_repair",
+          "free": "FEASIBLE/dual_repair"
+        },
+        {
+          "start": 20000,
+          "v0": "FEASIBLE/dual_repair",
+          "pooled": "FEASIBLE/dual_repair",
+          "free": "FEASIBLE/dual_repair"
+        },
+        {
+          "start": 30000,
+          "v0": "FEASIBLE/dual_repair",
+          "pooled": "FEASIBLE/dual_repair",
+          "free": "FEASIBLE/dual_repair"
+        },
+        {
+          "start": 40000,
+          "v0": "FEASIBLE/dual_repair",
+          "pooled": "FEASIBLE/dual_repair",
+          "free": "FEASIBLE/dual_repair"
+        }
+      ],
+      "lp_prefix": 0,
+      "lp_final": 0,
+      "final": "FEASIBLE",
+      "prefix": "FEASIBLE",
+      "free_prefix_ok": false
+    },
+    {
+      "name": "dev_50000_59",
+      "replayed_head": "b5c5e190afdaefc0c396324fcd54197118a85ab2a4f70ff9cb844e81cf1ac6c4",
+      "blocks": [
+        {
+          "start": 0,
+          "v0": "FEASIBLE/dual_repair",
+          "pooled": "FEASIBLE/dual_repair",
+          "free": "FEASIBLE/dual_repair"
+        },
+        {
+          "start": 10000,
+          "v0": "FEASIBLE/dual_repair",
+          "pooled": "FEASIBLE/dual_repair",
+          "free": "FEASIBLE/dual_repair"
+        },
+        {
+          "start": 20000,
+          "v0": "FEASIBLE/dual_repair",
+          "pooled": "FEASIBLE/dual_repair",
+          "free": "FEASIBLE/dual_repair"
+        },
+        {
+          "start": 30000,
+          "v0": "FEASIBLE/dual_repair",
+          "pooled": "FEASIBLE/dual_repair",
+          "free": "FEASIBLE/dual_repair"
+        },
+        {
+          "start": 40000,
+          "v0": "FEASIBLE/dual_repair",
+          "pooled": "FEASIBLE/dual_repair",
+          "free": "FEASIBLE/dual_repair"
+        }
+      ],
+      "lp_prefix": 0,
+      "lp_final": 0,
+      "final": "FEASIBLE",
+      "prefix": "FEASIBLE",
+      "free_prefix_ok": false
+    }
+  ]
+}

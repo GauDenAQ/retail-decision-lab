@@ -1,0 +1,492 @@
+{
+  "disclaimer": "Mô phỏng độc lập • dữ liệu giả lập • chưa được VietinBank xác nhận",
+  "cases": [
+    {
+      "seed": 17,
+      "n": 1000,
+      "head": "020bb94f217d613f18bb0b17d07f756d650f0025e3161dd5abc7f4275993f84b",
+      "reads": 8,
+      "calls": 12,
+      "lp": 2,
+      "min_variables": 2284,
+      "lbfgsb": {
+        "0: CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH": 8,
+        "0: CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL": 4
+      },
+      "abnormal": []
+    },
+    {
+      "seed": 42,
+      "n": 1000,
+      "head": "f1d3bd63c8357ea8a3dd227c70aff76b5d963bbfe1e43eea701680ac6edc5d65",
+      "reads": 8,
+      "calls": 12,
+      "lp": 2,
+      "min_variables": 2467,
+      "lbfgsb": {
+        "2: ABNORMAL:": 2,
+        "0: CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH": 4,
+        "0: CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL": 6
+      },
+      "abnormal": [
+        {
+          "mode": "v0",
+          "start": 0,
+          "status": 2,
+          "iterations": 9,
+          "finite": true
+        },
+        {
+          "mode": "v0",
+          "start": 750,
+          "status": 2,
+          "iterations": 7,
+          "finite": true
+        }
+      ]
+    },
+    {
+      "seed": 59,
+      "n": 1000,
+      "head": "181353391674e52b3911a66e816e1b5fc03bd688f85517dbe5054fc2c26c654f",
+      "reads": 8,
+      "calls": 12,
+      "lp": 2,
+      "min_variables": 2077,
+      "lbfgsb": {
+        "0: CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH": 6,
+        "2: ABNORMAL:": 2,
+        "0: CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL": 4
+      },
+      "abnormal": [
+        {
+          "mode": "v0",
+          "start": 750,
+          "status": 2,
+          "iterations": 8,
+          "finite": true
+        },
+        {
+          "mode": "pooled",
+          "start": 750,
+          "status": 2,
+          "iterations": 6,
+          "finite": true
+        }
+      ]
+    },
+    {
+      "seed": 17,
+      "n": 5000,
+      "head": "eaa5b6fd1c5866275a8c10f978bfb2f048b63878b6398b7b7adf298e4867ba32",
+      "reads": 10,
+      "calls": 15,
+      "lp": 2,
+      "min_variables": 9812,
+      "lbfgsb": {
+        "0: CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH": 7,
+        "2: ABNORMAL:": 1,
+        "0: CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL": 7
+      },
+      "abnormal": [
+        {
+          "mode": "v0",
+          "start": 2000,
+          "status": 2,
+          "iterations": 6,
+          "finite": true
+        }
+      ]
+    },
+    {
+      "seed": 42,
+      "n": 5000,
+      "head": "f1040f98620efe10946f02115e2f831039fadd3462b3312212f60b0627e0f4a7",
+      "reads": 10,
+      "calls": 15,
+      "lp": 2,
+      "min_variables": 9692,
+      "lbfgsb": {
+        "2: ABNORMAL:": 5,
+        "0: CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH": 2,
+        "0: CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL": 8
+      },
+      "abnormal": [
+        {
+          "mode": "v0",
+          "start": 0,
+          "status": 2,
+          "iterations": 7,
+          "finite": true
+        },
+        {
+          "mode": "v0",
+          "start": 2000,
+          "status": 2,
+          "iterations": 8,
+          "finite": true
+        },
+        {
+          "mode": "v0",
+          "start": 3000,
+          "status": 2,
+          "iterations": 8,
+          "finite": true
+        },
+        {
+          "mode": "pooled",
+          "start": 3000,
+          "status": 2,
+          "iterations": 8,
+          "finite": true
+        },
+        {
+          "mode": "free",
+          "start": 3000,
+          "status": 2,
+          "iterations": 8,
+          "finite": true
+        }
+      ]
+    },
+    {
+      "seed": 59,
+      "n": 5000,
+      "head": "0f08cfa85240aa972e1f8662b8a409d2a82bc4234cb32523664526e3bcd1dc13",
+      "reads": 10,
+      "calls": 15,
+      "lp": 2,
+      "min_variables": 9495,
+      "lbfgsb": {
+        "0: CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH": 8,
+        "2: ABNORMAL:": 5,
+        "0: CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL": 2
+      },
+      "abnormal": [
+        {
+          "mode": "v0",
+          "start": 1000,
+          "status": 2,
+          "iterations": 7,
+          "finite": true
+        },
+        {
+          "mode": "v0",
+          "start": 3000,
+          "status": 2,
+          "iterations": 8,
+          "finite": true
+        },
+        {
+          "mode": "free",
+          "start": 1000,
+          "status": 2,
+          "iterations": 4,
+          "finite": true
+        },
+        {
+          "mode": "free",
+          "start": 2000,
+          "status": 2,
+          "iterations": 5,
+          "finite": true
+        },
+        {
+          "mode": "free",
+          "start": 4000,
+          "status": 2,
+          "iterations": 6,
+          "finite": true
+        }
+      ]
+    },
+    {
+      "seed": 17,
+      "n": 10000,
+      "head": "cb50fe83c0afe3a01ab6b21c7c6efed34411a2312a48a4c54e5afd3bcff462e3",
+      "reads": 20,
+      "calls": 30,
+      "lp": 2,
+      "min_variables": 9313,
+      "lbfgsb": {
+        "0: CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH": 12,
+        "2: ABNORMAL:": 3,
+        "0: CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL": 15
+      },
+      "abnormal": [
+        {
+          "mode": "v0",
+          "start": 2000,
+          "status": 2,
+          "iterations": 6,
+          "finite": true
+        },
+        {
+          "mode": "v0",
+          "start": 8000,
+          "status": 2,
+          "iterations": 4,
+          "finite": true
+        },
+        {
+          "mode": "pooled",
+          "start": 8000,
+          "status": 2,
+          "iterations": 7,
+          "finite": true
+        }
+      ]
+    },
+    {
+      "seed": 42,
+      "n": 10000,
+      "head": "e9428f148bea5275a01dd1abf43a813dab7353205583758d688794f3d067742b",
+      "reads": 20,
+      "calls": 30,
+      "lp": 2,
+      "min_variables": 9560,
+      "lbfgsb": {
+        "2: ABNORMAL:": 13,
+        "0: CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH": 6,
+        "0: CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL": 11
+      },
+      "abnormal": [
+        {
+          "mode": "v0",
+          "start": 0,
+          "status": 2,
+          "iterations": 7,
+          "finite": true
+        },
+        {
+          "mode": "v0",
+          "start": 2000,
+          "status": 2,
+          "iterations": 8,
+          "finite": true
+        },
+        {
+          "mode": "v0",
+          "start": 3000,
+          "status": 2,
+          "iterations": 8,
+          "finite": true
+        },
+        {
+          "mode": "v0",
+          "start": 5000,
+          "status": 2,
+          "iterations": 8,
+          "finite": true
+        },
+        {
+          "mode": "v0",
+          "start": 8000,
+          "status": 2,
+          "iterations": 9,
+          "finite": true
+        },
+        {
+          "mode": "v0",
+          "start": 9000,
+          "status": 2,
+          "iterations": 7,
+          "finite": true
+        },
+        {
+          "mode": "pooled",
+          "start": 1000,
+          "status": 2,
+          "iterations": 7,
+          "finite": true
+        },
+        {
+          "mode": "pooled",
+          "start": 2000,
+          "status": 2,
+          "iterations": 7,
+          "finite": true
+        },
+        {
+          "mode": "pooled",
+          "start": 3000,
+          "status": 2,
+          "iterations": 6,
+          "finite": true
+        },
+        {
+          "mode": "pooled",
+          "start": 4000,
+          "status": 2,
+          "iterations": 6,
+          "finite": true
+        },
+        {
+          "mode": "pooled",
+          "start": 5000,
+          "status": 2,
+          "iterations": 5,
+          "finite": true
+        },
+        {
+          "mode": "pooled",
+          "start": 6000,
+          "status": 2,
+          "iterations": 6,
+          "finite": true
+        },
+        {
+          "mode": "free",
+          "start": 9000,
+          "status": 2,
+          "iterations": 8,
+          "finite": true
+        }
+      ]
+    },
+    {
+      "seed": 59,
+      "n": 10000,
+      "head": "f2516d279861240431b4631311a6d4f97042f53d1a175ccc430a65cdf19314af",
+      "reads": 20,
+      "calls": 30,
+      "lp": 2,
+      "min_variables": 9495,
+      "lbfgsb": {
+        "0: CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH": 11,
+        "2: ABNORMAL:": 2,
+        "0: CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL": 17
+      },
+      "abnormal": [
+        {
+          "mode": "v0",
+          "start": 1000,
+          "status": 2,
+          "iterations": 7,
+          "finite": true
+        },
+        {
+          "mode": "v0",
+          "start": 3000,
+          "status": 2,
+          "iterations": 8,
+          "finite": true
+        }
+      ]
+    },
+    {
+      "seed": 17,
+      "n": 20000,
+      "head": "4d8d36c21d1dc03231f4dae8420f43a1014be6a26d37aba64775b1e9884830fb",
+      "reads": 4,
+      "calls": 6,
+      "lp": 2,
+      "min_variables": 99731,
+      "lbfgsb": {
+        "0: CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH": 5,
+        "0: CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL": 1
+      },
+      "abnormal": []
+    },
+    {
+      "seed": 42,
+      "n": 20000,
+      "head": "07753505251cd318b0b22cdf85dfa129c8ffbe89e152ce8805806b4791431207",
+      "reads": 4,
+      "calls": 6,
+      "lp": 2,
+      "min_variables": 98098,
+      "lbfgsb": {
+        "0: CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH": 4,
+        "0: CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL": 2
+      },
+      "abnormal": []
+    },
+    {
+      "seed": 59,
+      "n": 20000,
+      "head": "1c5d30c2dcc12c74107d0673a157dd81d45b8fe31bb0c53c161469f5322978fd",
+      "reads": 4,
+      "calls": 6,
+      "lp": 2,
+      "min_variables": 97816,
+      "lbfgsb": {
+        "2: ABNORMAL:": 2,
+        "0: CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH": 2,
+        "0: CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL": 2
+      },
+      "abnormal": [
+        {
+          "mode": "v0",
+          "start": 0,
+          "status": 2,
+          "iterations": 7,
+          "finite": true
+        },
+        {
+          "mode": "free",
+          "start": 0,
+          "status": 2,
+          "iterations": 6,
+          "finite": true
+        }
+      ]
+    },
+    {
+      "seed": 17,
+      "n": 50000,
+      "head": "8ce30546d2cbc695467454a0dc0f44f99e1a93e82b7e69b62a40c1b132c34e1f",
+      "reads": 10,
+      "calls": 15,
+      "lp": 2,
+      "min_variables": 96267,
+      "lbfgsb": {
+        "0: CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH": 9,
+        "0: CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL": 6
+      },
+      "abnormal": []
+    },
+    {
+      "seed": 42,
+      "n": 50000,
+      "head": "8c6e9ecf77749d491f84da4dd64c9e5e65604f55a9672fbaa6303e6a78b2ca1d",
+      "reads": 10,
+      "calls": 15,
+      "lp": 2,
+      "min_variables": 97882,
+      "lbfgsb": {
+        "0: CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH": 10,
+        "0: CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL": 5
+      },
+      "abnormal": []
+    },
+    {
+      "seed": 59,
+      "n": 50000,
+      "head": "b5c5e190afdaefc0c396324fcd54197118a85ab2a4f70ff9cb844e81cf1ac6c4",
+      "reads": 10,
+      "calls": 15,
+      "lp": 2,
+      "min_variables": 97628,
+      "lbfgsb": {
+        "2: ABNORMAL:": 1,
+        "0: CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH": 7,
+        "0: CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL": 7
+      },
+      "abnormal": [
+        {
+          "mode": "v0",
+          "start": 0,
+          "status": 2,
+          "iterations": 7,
+          "finite": true
+        }
+      ]
+    }
+  ],
+  "totals": {
+    "reads": 156,
+    "calls": 234,
+    "lp": 30
+  }
+}

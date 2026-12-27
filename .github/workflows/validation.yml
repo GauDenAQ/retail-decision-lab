@@ -48,7 +48,33 @@ jobs:
       - name: Check that research and independent tests can be collected together
         if: matrix.suite == 'quality'
         run: python -m pytest --collect-only -qq research quality
-      - run: python -m pytest -q ${{ matrix.suite }}
+      - if: matrix.suite == 'research'
+        name: Rebuild nine small P01 cases with the default numerical libraries
+        run: python -B -m quality.scale_portability
+      - name: Run all tests and distinguish Windows identity from Linux decision equivalence
+        shell: python {0}
+        run: |
+          import os, subprocess, sys
+          from numpy._core._multiarray_umath import __cpu_features__ as flags
+          if not all(flags.get(f) for f in ("AVX2", "FMA3")):
+              sys.exit("This runner does not support the Haswell reference kernel")
+          import json
+          prior = {k: os.environ.get(k) for k in ("OPENBLAS_CORETYPE","NPY_DISABLE_CPU_FEATURES")}
+          env = dict(os.environ, OPENBLAS_CORETYPE="Haswell", RDL_KERNEL_SCOPE=json.dumps(prior))
+          from numpy._core._multiarray_umath import __cpu_dispatch__ as dispatch
+          extra = [k for k in dispatch if k.startswith("AVX512") and flags.get(k)]
+          if extra:
+              env["NPY_DISABLE_CPU_FEATURES"] = ",".join(extra)
+          print("P01 only: selecting Haswell and limiting NumPy SIMD to AVX2:", extra, flush=True)
+          suite = "${{ matrix.suite }}"
+          if sys.platform == "linux":
+              subprocess.run([sys.executable, "-m", "quality.scale_portability.linux", suite],
+                             env=env, check=True)
+              sys.exit(0)
+          if suite == "research":
+              subprocess.run([sys.executable, "-B", "-m", "quality.scale_portability", "--reference"],
+                             env=env, check=True)
+          subprocess.run([sys.executable, "-B", "-m", "quality.scale_portability.batches", suite], env=env, check=True)
       - if: matrix.suite == 'research'
         name: Compare native and reference BLAS on six development LPs
         shell: python {0}
@@ -97,6 +123,12 @@ jobs:
       - run: python -B -S -X utf8 -m roster_view.build --check
       - run: python -B -m pytest -q roster_view
       - run: node --test roster_view/test_model.cjs
+      - run: python -B -S -X utf8 -m reports.scale_study.check
+      - run: python -B -S -X utf8 -m reports.scale_study.word.evidence
+      - run: node reports/scale_study/slides/evidence.mjs
+      - run: python -B -S -X utf8 -m scale_view.publish --check
+      - run: python -B -m pytest -q scale_view
+      - run: node --test scale_view/test_view.cjs
       - run: python -m publication.evidence --check
       - run: python -m publication.claims --check --replay-examples
       - run: python -m publication.portal

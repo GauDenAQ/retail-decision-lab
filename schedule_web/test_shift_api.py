@@ -97,6 +97,19 @@ def lab():
             runner.join(timeout=2)
 
 
+@pytest.mark.parametrize("section", ["scale", "roster"])
+def test_offline_views_over_local_http(lab, section):
+    status, body = lab("/api/studio/status", "GET")
+    assert status == 200 and section in json.loads(body)["workspaces"]
+    start = "/" + section
+    assert lab(start, "GET")[0] == 302
+    base = server.ROOT / "docs" / section
+    for asset in ("", *server.STATIC[section]):
+        status, body = lab(start + "/" + asset, "GET")
+        assert status == 200 and body == (base / (asset or "index.html")).read_bytes()
+    assert lab(start + "/build.py", "GET")[0] == 404
+
+
 def test_downloads_and_discovery(lab):
     status, body = lab("/api/studio/status", "GET")
     assert status == 200 and "shift" in json.loads(body)["workspaces"]

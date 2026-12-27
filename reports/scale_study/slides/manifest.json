@@ -1,0 +1,369 @@
+{
+  "notice": "Mô phỏng độc lập • dữ liệu giả lập • chưa được VietinBank xác nhận",
+  "scope": "P01, báo cáo từ số liệu lưu sẵn, không giải lại",
+  "normalized_sha256_lf": {
+    "reports/scale_study/scale-10m.json": "abadc411bbc13c654f6dfeed64e2ef51fc13e47fb17cf98e60aa65e2df0a24a0",
+    "reports/scale_study/10m-status.json": "5d5a7e7bc2b64476a3e2b695e2e54bc07cd9e3d75fa2f68d0b4c4007382b6d96",
+    "reports/scale_study/10m-independent.json": "35ef77d721f72ee8596269e5fc30b59ca73ce48a4041b8be73edc0ffdb45a342",
+    "quality/scale_claims/extended_claims.json": "9f9926e0589e29c2e463d86e6e6adae2732f3ed8e33dcb2085efaa5b0aef7e85",
+    "research/scale_trial/registration.json": "6550cb38d5cc9834dfb4cb7fb7bfcce5ce3191145d666f03a96dbfede608b3f1",
+    "research/scale_trial/PROTOCOL.md": "2806054698e42f41a96964d533bd61d2aafdd2ed6721b1971fa6fa6d2f38165a",
+    "quality/scale_claims/README.md": "959e0dfc3a67cb385142beca773591046a55d2909b7dda2e1c07622e5ff61112",
+    "quality/scale_portability/README.md": "aec5a5b355f15d5549d114d0d725de505b9628228adb4f4ae26194edd848d6c7",
+    "quality/scale_portability/linux-cases.json": "aa964da27dbf7f0f9c82cc3e427f225f8232c5fe77167d9e8f9bba4980a3adf2",
+    "quality/scale_claims/extended_cases.csv": "666d81404b61c05deb9d3b124efe9a64076053224695870a399b426cd9bc0f8f"
+  },
+  "deck_sha256": "36f4a47d7b83950e03e0a43bdc5fb5934b19258d5bfff816c33a1fc3bde9a2e3",
+  "study_head": "676d9d3551a3ba2b66c8cf45077b47c4f3aad19e07d6126f6204089de40cad9b",
+  "registration": "6550cb38d5cc9834dfb4cb7fb7bfcce5ce3191145d666f03a96dbfede608b3f1",
+  "metrics": {
+    "gap_reduction_pct": "100 × (G0_vnd − G1_vnd) / G0_vnd",
+    "lower_gain_pct": "100 × (Lpooled_vnd − L0_vnd) / L0_vnd",
+    "groups": "Trung bình tỷ lệ theo ca, 30 ca chính và hai mốc tải lồng.",
+    "charged_s": "seconds_done + seconds_recheck, không cộng lặp replay_s",
+    "website": "Đường dẫn /scale/ theo yêu cầu, không kiểm tra trang trực tuyến."
+  },
+  "pages": [
+    {
+      "page": 1,
+      "title": "Lập lịch liên hệ cho\n10 triệu khách giả lập",
+      "subtitle": "Thử tải thuật toán hai lượt và đo khoảng cách tới cận trên",
+      "sources": [
+        "research/scale_trial/PROTOCOL.md · Mục 2–5 về thiết kế lồng, tiêu chí trước dự phòng và hạn tài nguyên",
+        "reports/scale_study/scale-10m.json · stage = 10m, cases, metrics.prefix và metrics.final"
+      ],
+      "tables": [],
+      "charts": []
+    },
+    {
+      "page": 2,
+      "title": "Giá trị dự kiến tăng 0,005273% ở mốc 10 triệu khách",
+      "subtitle": "Khoảng giữa hai cận thu hẹp 94,0803%. Hai tỷ lệ dùng mẫu số khác nhau",
+      "sources": [
+        "quality/scale_claims/extended_cases.csv · 10m, vị trí 1 · L0_vnd, Lpooled_vnd, U0_vnd, Unested_vnd, G0_vnd, G1_vnd",
+        "reports/scale_study/10m-independent.json · cases, stage 10m, prefix và g0, g1",
+        "quality/scale_claims/extended_claims.json · stages.10m.distribution, gap_reduction_pct và lower_gain_pct"
+      ],
+      "tables": [
+        [
+          [
+            "Giá trị mô hình (đồng)",
+            "Lịch gốc",
+            "Lịch hai lượt",
+            "Thay đổi"
+          ],
+          [
+            "Cận dưới từ lịch khả thi",
+            "17.162.716.787",
+            "17.163.621.813",
+            "+905.026"
+          ],
+          [
+            "Cận trên của giá trị tối ưu",
+            "17.163.706.306",
+            "17.163.680.390",
+            "−25.916"
+          ],
+          [
+            "Khoảng giữa hai cận",
+            "989.519",
+            "58.577",
+            "−930.942"
+          ]
+        ]
+      ],
+      "charts": []
+    },
+    {
+      "page": 3,
+      "title": "Hai lượt xử lý giúp phân bổ quỹ giữa các khối",
+      "subtitle": "Mỗi khối có 10.000 khách. Mỗi khách nhận tối đa một đề xuất trong danh mục 50 sản phẩm",
+      "sources": [
+        "research/scale_trial/PROTOCOL.md · Mục 2–5 về thiết kế lồng, tiêu chí trước dự phòng và hạn tài nguyên",
+        "quality/scale_claims/README.md · Phản ví dụ và ràng buộc ngân sách, trần theo b và phần dư từng khách",
+        "research/scale_trial/registration.json · products, stages, threads",
+        "quality/scale_claims/extended_cases.csv · 10m, vị trí 1 · blocks, edges, pooled_contacts, pooled_cash_vnd"
+      ],
+      "tables": [],
+      "charts": []
+    },
+    {
+      "page": 4,
+      "title": "Chỉ 30 ca đầu tham gia kiểm định chính",
+      "subtitle": "Hai mốc lớn dùng lại phần đầu của mẫu để thử tải. Tổng số ca chạy là 34",
+      "sources": [
+        "research/scale_trial/PROTOCOL.md · Mục 2–5 về thiết kế lồng, tiêu chí trước dự phòng và hạn tài nguyên",
+        "reports/scale_study/10m-status.json · completed, mode, primary.hits, primary.confirmed và primary.p_value",
+        "quality/scale_claims/extended_claims.json · campaign.sample_size, blocks, distinct_blocks và stages.*.total.repeated_blocks"
+      ],
+      "tables": [
+        [
+          [
+            "Khách mỗi ca",
+            "Số ca",
+            "Khối mỗi ca",
+            "Vai trò của mẫu"
+          ],
+          [
+            "100.000",
+            "30",
+            "10",
+            "Kiểm định trên toàn bộ mẫu"
+          ],
+          [
+            "1 triệu",
+            "3",
+            "100",
+            "Thử tải ở ba vị trí đầu"
+          ],
+          [
+            "10 triệu",
+            "1",
+            "1.000",
+            "Thử tải ở vị trí đầu tiên"
+          ]
+        ]
+      ],
+      "charts": []
+    },
+    {
+      "page": 5,
+      "title": "Giá trị lịch tăng bình quân dưới 0,01% ở mỗi mốc",
+      "subtitle": "Bảng dùng trung bình tỷ lệ từng ca. Mốc 10 triệu chỉ có một quan sát",
+      "sources": [
+        "quality/scale_claims/extended_claims.json · stages.*.distribution.*.mean, weighted.gap_reduction_pct, weighted.model_delta_low_pct và model_delta_high_pct",
+        "quality/scale_claims/extended_cases.csv · Tất cả ca · lower_gain_vnd, lower_gain_pct, gap_reduction_pct"
+      ],
+      "tables": [
+        [
+          [
+            "Khách mỗi ca",
+            "Khoảng thu hẹp",
+            "Giá trị lịch tăng",
+            "Tăng bình quân (đồng)"
+          ],
+          [
+            "100.000",
+            "93,5088%",
+            "+0,003637%",
+            "+6.242,57"
+          ],
+          [
+            "1 triệu",
+            "95,1126%",
+            "+0,004998%",
+            "+85.777,00"
+          ],
+          [
+            "10 triệu",
+            "94,0803%",
+            "+0,005273%",
+            "+905.026,00"
+          ]
+        ]
+      ],
+      "charts": []
+    },
+    {
+      "page": 6,
+      "title": "Cận trên có thể xấu đi dù lịch tốt hơn",
+      "subtitle": "Ở ca 18 trong nhóm 100.000 khách, cận trên mới cao hơn cận cũ 747 đồng",
+      "sources": [
+        "quality/scale_claims/extended_cases.csv · 100k, vị trí 18 · G0_vnd, G1_vnd, prefix_gap_vnd, lower_gain_vnd, upper_drop_vnd",
+        "research/scale_trial/PROTOCOL.md · Mục 2–5 về thiết kế lồng, tiêu chí trước dự phòng và hạn tài nguyên"
+      ],
+      "tables": [],
+      "charts": [
+        {
+          "labels": [
+            "Ban đầu",
+            "Kiểm định",
+            "Giữ cận cũ"
+          ],
+          "values": [
+            10771,
+            1100,
+            353
+          ],
+          "name": "Khoảng giữa hai cận (đồng)",
+          "source": "extended_cases.csv, 100k, vị trí 18. G0_vnd, G1_vnd, prefix_gap_vnd."
+        }
+      ]
+    },
+    {
+      "page": 7,
+      "title": "Đủ quỹ cuối kỳ vẫn có thể vượt trần giữa kỳ",
+      "subtitle": "Tại mốc 10 triệu khách, trần chi tích lũy tăng 25 triệu đồng sau mỗi khối 10.000 khách",
+      "sources": [
+        "quality/scale_claims/extended_cases.csv · 10m, vị trí 1 · pooled_cash_vnd, free_cash_vnd, free_over_cash_blocks, free_max_cash_vnd, prefix_L_vnd, final_L_vnd",
+        "reports/scale_study/scale-10m.json · cases, stage 10m, over_prefix_blocks, min_signed_prefix_margin và metrics.free_max"
+      ],
+      "tables": [
+        [
+          [
+            "Kết quả của lịch được chọn",
+            "Trần cuối mỗi khối",
+            "Chỉ trần cuối kỳ"
+          ],
+          [
+            "Tổng chi (đồng)",
+            "25.000.000.000",
+            "25.000.000.000"
+          ],
+          [
+            "Số mốc vượt quỹ tích lũy",
+            "0 / 1.000",
+            "392 / 1.000"
+          ],
+          [
+            "Mức vượt lớn nhất (đồng)",
+            "0",
+            "6.624.350"
+          ],
+          [
+            "Giá trị dự kiến (đồng)",
+            "17.163.621.813",
+            "17.163.631.159"
+          ]
+        ]
+      ],
+      "charts": []
+    },
+    {
+      "page": 8,
+      "title": "Giữ trần từng khối có thể làm giảm giá trị tối ưu",
+      "subtitle": "Cần so sánh cận của cả hai bài toán để biết trần chi làm giảm giá trị tối ưu bao nhiêu",
+      "sources": [
+        "quality/scale_claims/extended_cases.csv · 100k, vị trí 24 và 10m, vị trí 1 · prefix_L_vnd, prefix_U_vnd, final_L_vnd, final_U_vnd, cost_of_prefix_low_vnd, cost_of_prefix_high_vnd",
+        "quality/scale_claims/README.md · Phản ví dụ và ràng buộc ngân sách, công thức chặn hiệu hai tối ưu"
+      ],
+      "tables": [
+        [
+          [
+            "Mức giảm (đồng)",
+            "100.000 khách, ca 24",
+            "10 triệu khách"
+          ],
+          [
+            "Giảm ít nhất",
+            "5.702",
+            "0"
+          ],
+          [
+            "Giảm nhiều nhất",
+            "7.886",
+            "70.050"
+          ]
+        ]
+      ],
+      "charts": []
+    },
+    {
+      "page": 9,
+      "title": "Ca 10 triệu hoàn tất trong 49 phút 52 giây",
+      "subtitle": "Thời gian tính vào hạn 120 phút gồm cả kiểm tra và phát lại trên một luồng",
+      "sources": [
+        "quality/scale_claims/extended_cases.csv · 10m, vị trí 1 · seconds_last_build, seconds_check, seconds_v0, seconds_recheck, seconds_charged, peak_mib",
+        "reports/scale_study/10m-status.json · history, DONE và CHECKED của 10m, timing",
+        "research/scale_trial/PROTOCOL.md · Mục 2–5 về thiết kế lồng, tiêu chí trước dự phòng và hạn tài nguyên"
+      ],
+      "tables": [],
+      "charts": [
+        {
+          "labels": [
+            "Soát cuối",
+            "Lập lịch",
+            "Đo lịch gốc",
+            "Kiểm số học"
+          ],
+          "values": [
+            1295,
+            1089,
+            338,
+            269
+          ],
+          "name": "Thời gian (giây, làm tròn)",
+          "source": "extended_cases.csv, 10m, vị trí 1. seconds_recheck, seconds_last_build, seconds_v0, seconds_check. Làm tròn tới giây."
+        }
+      ]
+    },
+    {
+      "page": 10,
+      "title": "Cách kiểm cận khi quá trình tìm giá dừng sớm",
+      "subtitle": "Thuật toán ước tính giá mỗi lượt liên hệ và mỗi đồng ngân sách. Mã dừng 2 chưa cho thấy hội tụ",
+      "sources": [
+        "reports/scale_study/scale-10m.json · cases, stage 10m, metrics.search_codes và metrics.stopped",
+        "reports/scale_study/10m-independent.json · cases, stage 10m, stopped và prefix",
+        "research/scale_trial/PROTOCOL.md · Chi tiết khóa, quy tắc chấp nhận giá và yêu cầu quét đủ đề xuất",
+        "quality/scale_claims/README.md · Phạm vi kiểm, giới hạn của kiểm số học"
+      ],
+      "tables": [
+        [
+          [
+            "Lịch tại mốc 10 triệu",
+            "Số lần tìm giá",
+            "Số lần dừng mã 2"
+          ],
+          [
+            "Lịch gốc",
+            "1.000",
+            "170"
+          ],
+          [
+            "Hai lượt, trần mỗi khối",
+            "1.000",
+            "1"
+          ],
+          [
+            "Hai lượt, chỉ trần cuối kỳ",
+            "1.000",
+            "2"
+          ]
+        ]
+      ],
+      "charts": []
+    },
+    {
+      "page": 11,
+      "title": "Hai nền tảng cho cùng lựa chọn trên 15 ca nhỏ",
+      "subtitle": "Phép so sánh Windows với Ubuntu chỉ dùng mẫu phát triển đến 50.000 khách",
+      "sources": [
+        "quality/scale_portability/README.md · Hồ sơ tham chiếu Linux sau khi đã đo, 15 ca phát triển",
+        "quality/scale_portability/linux-cases.json · exact_record, observations.changed và issues của các ca đã công bố"
+      ],
+      "tables": [
+        [
+          [
+            "Phạm vi đối chiếu",
+            "Số trường hợp trùng"
+          ],
+          [
+            "Hồ sơ kết quả trùng từng byte",
+            "5 / 15"
+          ],
+          [
+            "Khối có dữ liệu quan sát trùng nhau",
+            "64 / 78"
+          ],
+          [
+            "Ca giữ nguyên lựa chọn và cận nguyên",
+            "15 / 15"
+          ]
+        ]
+      ],
+      "charts": []
+    },
+    {
+      "page": 12,
+      "title": "Điều kiện trước khi cân nhắc triển khai",
+      "subtitle": "Ca 10 triệu cho thấy mô hình chạy được trong hạn thử tải. Hiệu quả vận hành vẫn cần kiểm chứng",
+      "sources": [
+        "research/scale_trial/PROTOCOL.md · Mục 2–5 về thiết kế lồng, tiêu chí trước dự phòng và hạn tài nguyên",
+        "quality/scale_claims/extended_cases.csv · 10m, vị trí 1 · L0_vnd, Lpooled_vnd, U0_vnd, Unested_vnd, G0_vnd, G1_vnd",
+        "quality/scale_portability/README.md · Đọc CI trên hai nền tảng và giới hạn suy rộng"
+      ],
+      "tables": [],
+      "charts": []
+    }
+  ]
+}
