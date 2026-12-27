@@ -74,10 +74,12 @@ Dùng Python có sẵn cũng được. Từ gốc kho, tạo môi trường ảo
 py -3.10 -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.lock
 .\.venv\Scripts\python.exe lab.py doctor
-.\.venv\Scripts\python.exe studio.py serve --port 0
+.\.venv\Scripts\python.exe studio.py serve --start home --port 0
 ```
 
-Trên Linux chạy `python3.10 -m venv .venv`, `source .venv/bin/activate`, `python -m pip install -r requirements.lock` rồi `python studio.py serve --port 0`. Nếu trình duyệt chưa mở, xem địa chỉ 127.0.0.1 được in ra. Dừng bằng Ctrl+C. Trên Windows thay `python` dưới đây bằng `.\.venv\Scripts\python.exe` hoặc `.\.local\win313\python.exe` tương ứng. Chỉ dùng dữ liệu giả lập.
+Trên Linux chạy `python3.10 -m venv .venv`, `source .venv/bin/activate`, `python -m pip install -r requirements.lock` rồi `python studio.py serve --start home --port 0`. Nếu trình duyệt chưa mở, xem địa chỉ 127.0.0.1 được in ra. Dừng bằng Ctrl+C. Trên Windows thay `python` dưới đây bằng `.\.venv\Scripts\python.exe` hoặc `.\.local\win313\python.exe` tương ứng. Chỉ dùng dữ liệu giả lập.
+
+Trong mục **Thử nghiệm**, mở một bài rồi chọn **Lệnh tái tạo và phiên bản**. Với 44 mẫu lưu sẵn, dòng lệnh giữ đúng các tham số và cách viết số trong `manifest.command` của tệp **Mở bằng chứng JSON**. Khi sao chép, giữ cả đuôi `.0` nếu có. Hai cách ghi `1` và `1.0` có cùng giá trị nhưng có thể tạo dấu tệp khác nhau. Sau khi bấm **Chạy lại** trên máy, lệnh hiển thị dùng hạt và các tham số của lượt mới. [Kiểm tra 44 lệnh](publication/portal/QA.md).
 
 ## Điều phối lại một lịch 30 ngày
 
@@ -175,10 +177,13 @@ python lab.py integrated --profile small --seed 42
 python lab.py report
 python -B -X utf8 -m tools.verify_reports --local P01
 python lab.py exercise P01 --new
-python lab.py demo
+python studio.py serve --start home --port 0
 ```
 
-Lần chạy mới sinh thư mục riêng dưới `runs/`. Mở `metrics.json`, `validator.json`, `solve.json` rồi xem phiên bản trong `run_manifest.json`. Lệnh `report` ghi `runs/latest.csv` theo những lượt chạy cục bộ của 12 bài chính. Mã thoát 0 chỉ xác nhận đã tạo bảng. Dòng thiếu tệp, lỗi hoặc lệch phiên bản vẫn có thể xuất hiện. Đọc cột trạng thái của từng dòng. Muốn kiểm hồ sơ gốc của cả 16 bài, chạy `python -B -S -X utf8 -m quality.acceptance` theo [hướng dẫn kiểm chỉ đọc](quality/acceptance/README.md). [Bảng nghiệm thu](runs/summary.csv) gồm 16 bài với 100 lượt đánh giá. Xem [cách tái tạo](docs/REPRODUCE.md) để kiểm tra thí nghiệm, tệp quyết định và tải 10 triệu.
+Lần chạy mới sinh thư mục riêng dưới `runs/`. Mở `metrics.json`, `validator.json`, `solve.json` rồi xem phiên bản trong `run_manifest.json`. Lệnh cuối mở trang chủ đầy đủ như `Open_Lab.cmd`. Lệnh cũ `python lab.py demo` vẫn mở được 12 bài chính nhưng một số liên kết chuyên đề cần mạng.
+
+- **Kết quả trên máy.** `python lab.py verify all --profile smoke` kiểm nhanh 12 bài chính. `python lab.py report` ghi `runs/latest.csv` từ các lượt cục bộ gần nhất của 12 bài này. Một dòng `FAILED` làm lệnh trả mã 1. Mã 0 vẫn có thể kèm `MISSING` hoặc `STALE` nếu thiếu lượt hoặc phiên bản đã thay đổi. Kiểm trạng thái từng dòng rồi dùng `python -B -X utf8 -m tools.verify_reports --local P01`, thay P01 bằng mã bài cần kiểm. Bốn bài mở rộng có lệnh riêng bên dưới.
+- **Hồ sơ công bố.** [Bảng nghiệm thu](runs/summary.csv) gồm 16 bài với 100 cặp. Chạy `python -B -S -X utf8 -m quality.acceptance` để kiểm biên bản, bảng và dấu đã lưu. Mặc định lệnh này không đọc tệp quyết định gốc. Muốn kiểm cả 335 quyết định, dùng gói dữ liệu riêng theo [hướng dẫn kiểm chỉ đọc](quality/acceptance/README.md). Xem [cách tái tạo](docs/REPRODUCE.md) để kiểm tra thí nghiệm và tải 10 triệu.
 
 **11/12 phương án** vượt quy tắc ban đầu về điểm trung bình. Chọn đối chứng có trung bình cao nhất trong từng bài thì còn **8 cao hơn, 2 hòa, 2 thấp hơn**. P08 và P09 thấp hơn. P04 đáp ứng giới hạn lúc lập phương án nhưng vượt vốn trong 6/10 kịch bản ẩn. Không suy diễn kết quả thành doanh thu, mức tiết kiệm hay quyết định tín dụng.
 

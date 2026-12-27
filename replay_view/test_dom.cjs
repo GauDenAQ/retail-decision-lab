@@ -210,7 +210,7 @@ function vi(value) {
   assert.match(normalized, /^[+-]?\d+(\.\d+)?$/);
   return Number(normalized);
 }
-const sign = x => Math.abs(x) < 1e-8 ? 0 : Math.sign(x);
+const sign = x => Math.abs(x) <= 1e-8 ? 0 : Math.sign(x);
 const color = x => ["low", "flat", "high"][sign(x) + 1];
 
 function shown(value, x) {

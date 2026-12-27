@@ -4,7 +4,7 @@
 
 **[Mở phòng thực hành](https://gaudenaq.github.io/retail-decision-lab/) · [Thử điểm hòa](https://gaudenaq.github.io/retail-decision-lab/replay/) · [Tập bảo vệ](https://gaudenaq.github.io/retail-decision-lab/practice/) · [Đổi giả định](https://gaudenaq.github.io/retail-decision-lab/stress/) · [Lập lại lịch P01](https://gaudenaq.github.io/retail-decision-lab/scheduling/) · [Tra cứu 16 dự án](https://gaudenaq.github.io/retail-decision-lab/#projects) · [Tải dữ liệu](https://github.com/GauDenAQ/retail-decision-lab/releases/download/v2.4.0/portfolio-100.zip) · [Đọc sổ tay](GUIDE.md) · [English](#english)**
 
-Mở [P13](https://gaudenaq.github.io/retail-decision-lab/#evidence/P13/9001/baseline) và đổi lịch định kỳ sang lịch nạp có dự phòng. Cùng 180 máy ATM, cùng nhu cầu, cùng phương án đề xuất. Vì sao từ thắng cả năm lượt lại thành thua cả năm?
+Mở [P13](https://gaudenaq.github.io/retail-decision-lab/#evidence/P13/9001/baseline) và đổi lịch định kỳ sang lịch nạp có dự phòng. Cùng 180 máy ATM, cùng nhu cầu, cùng phương án đề xuất. Vì sao đề xuất thắng cả 5 lượt mô phỏng khi so với lịch định kỳ, rồi thua cả 5 lượt khi đổi đối chứng?
 
 [![So với lịch định kỳ, phương án tăng trung bình 4.383,4 nghìn đồng mỗi kỳ. So với lịch dự phòng, giảm 1.822,8 nghìn đồng.](publication/portal/atm.svg)](https://gaudenaq.github.io/retail-decision-lab/#evidence/P13/9001/buffered)
 
@@ -17,11 +17,12 @@ Mở [P13](https://gaudenaq.github.io/retail-decision-lab/#evidence/P13/9001/bas
 | Bạn muốn | Mở ở đâu | Cách kiểm |
 |---|---|---|
 | Trình diễn trong mười phút | [Tải bộ trình diễn · 6,83 MB](https://github.com/GauDenAQ/retail-decision-lab/releases/download/v3.0.0/Retail_Decision_Kit_v3.0.0.zip) | Giải nén toàn bộ, mở `index.html`. Thử P07, P01, P13 và mở 14 cặp Word–PowerPoint trong [một thư viện](tools/briefcase/README.md). |
+| Luyện phỏng vấn | [Năm câu phản biện và bộ kiểm chéo](https://github.com/GauDenAQ/retail-decision-lab/releases/download/v3.0.0/Retail_Decision_Review_v3.0.0.zip) | Mở `index.html` để đổi giả định. Xem `COMMANDS.md` cho 44 ví dụ. Để đối chiếu 335 điểm và tính lại 60 điểm, làm theo `README.md` trong gói. |
 | Xem trong ba phút | [Máy 65 và 180 máy ATM](https://gaudenaq.github.io/retail-decision-lab/refill/) | So 57/77 bó tại máy 65 với 11.453/11.683 bó toàn mạng. Tải CSV và cộng lại. |
 | Sáu chuyên đề ngoại tuyến | [Tải gói học 4,58 MB](https://github.com/GauDenAQ/retail-decision-lab/releases/download/v2.11.0/Chuyen-de-01.zip) | Giải nén toàn bộ, mở `index.html` và chọn một trong [sáu chuyên đề](tools/portable_studies/README.md). Có cả bộ học 2.7 bên trong. [Công cụ điểm hòa](docs/replay/index.html) là một tệp riêng. |
 | Tự học, có thể ngắt mạng | [Tải bộ học ngoại tuyến 2.7.0 · 1,92 MB](https://github.com/GauDenAQ/retail-decision-lab/releases/download/v2.7.0/Lab-offline-v2.7.0.zip) | Giải nén cả thư mục rồi mở `index.html`. Gói này dừng ở 12 bài bảo vệ, chưa có các trang về dự phòng vốn, máy ATM và đổi lịch tại quầy. [Phạm vi](tools/portable_course/README.md) |
 | Giải bài mới | [Cài trên Windows](tools/windows/README.md) hoặc dùng Python như dưới đây | Vào phòng lập lại lịch. Thay ngân sách và kiểm số vi phạm. |
-| Kiểm số đã báo cáo | [Sổ 100 cặp](publication/evidence/README.md) · [Căn cứ P13](reports/refill/README.md) | Đọc đúng hạt, đơn vị, đối chứng và giới hạn của từng nghiên cứu. [Đính chính](research/ERRATA.md) |
+| Kiểm số đã báo cáo | [Sổ 100 cặp](publication/evidence/README.md) · [P13 · 5 lượt gốc](quality/decision_replay/README.md) · [Tiếp quỹ · 32 kỳ riêng](reports/refill/README.md) | Đọc đúng hạt, đơn vị, đối chứng và giới hạn của từng nghiên cứu. [Đính chính](research/ERRATA.md) |
 
 ## Câu hỏi đầu tiên khi đọc kết quả
 

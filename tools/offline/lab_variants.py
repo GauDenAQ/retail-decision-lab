@@ -5,6 +5,47 @@ subject to the original SHA-256 checks in build.py. A new portable edition
 can use the reverse direction after verifying its complete input.
 """
 
+from hashlib import sha256
+
+
+def before_example_commands(text: str) -> str:
+    """Restore the locked offline source. Those pages omit replay commands entirely."""
+    start, stop = "// BEGIN REPLAY COMMANDS\n", "// END REPLAY COMMANDS\n"
+    if start not in text and stop not in text:
+        return text
+    if text.count(start) != 1 or text.count(stop) != 1:
+        raise ValueError("Unexpected snapshot replay block")
+    a, b = text.index(start), text.index(stop) + len(stop)
+    pin = "3a7bba3447a605348ca9e9a28c2cd512183b778afce85decd562db0caca7ad64"
+    if sha256(text[a:b].encode("utf-8")).hexdigest() != pin:
+        raise ValueError("Unreviewed snapshot replay source")
+    text = text[:a] + text[b:]
+    changes = (
+        ("""function showResult(v,request){
+ const command=replayCommand(v,request)
+ if(!command){
+  document.querySelector('#results').innerHTML='<p role="alert">Không thể đối chiếu tham số với lượt chạy. Hãy tải lại trang.</p>'
+  return false
+ }
+""", "function showResult(v){\n"),
+        (""" const ref=v.evidence||`runs/${v.run}/${pid}/metrics.json`
+""", """ const ref=v.evidence||`runs/${v.run}/${pid}/metrics.json`
+ const switches=Object.entries(v.params).filter(([k])=>k in catalog.projects.find(p=>p.pid===pid).controls)
+ const command=`python lab.py run ${pid} --profile ${v.profile} --seed ${v.seed} ${switches.map(([k,v])=>'--set '+k+'='+v).join(' ')}`
+"""),
+        ("<code>python studio.py serve --start home --port 0</code>", "<code>python lab.py demo</code>"),
+        ('note.textContent=selected&&showResult(selected.result)!==false?"Đã đọc lượt chạy "+selected.result.run.slice(0,15):"Không thể đọc lượt chạy."',
+         'showResult(selected.result);note.textContent="Đã đọc lượt chạy "+selected.result.run.slice(0,15)'),
+        ("if(f.isConnected&&showResult(v,{project:p.pid,params,seed})===false)throw new Error('Thông tin lượt chạy không khớp.')",
+         "if(f.isConnected)showResult(v)"),
+    )
+    for current, original in changes:
+        if text.count(current) != 1:
+            raise ValueError("Unexpected snapshot replay binding")
+        text = text.replace(current, original, 1)
+    return text
+
+
 _VARIANTS = (
     (r''' <div class="panel scroll"><table><thead><tr><th>Quyết định</th><th>Quy mô</th><th class="right">Đối chứng</th><th class="right">Đề xuất</th><th class="right">Chênh lệch</th><th class="right">Tổng thời gian</th><th class="right">Vi phạm</th></tr></thead><tbody>
 ''', r''' <div class="panel scroll"><table><thead><tr><th>Quyết định</th><th>Quy mô</th><th class="right">Quy tắc gốc</th><th class="right">Đề xuất</th><th class="right">So với gốc</th><th class="right">So với cách khác tốt nhất</th><th class="right">Tổng thời gian</th><th class="right">Vi phạm khi chốt</th></tr></thead><tbody>

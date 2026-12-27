@@ -1,4 +1,9 @@
 "use strict";
+// FINAL.md uses an inclusive tie band in the original score unit.
+function scoreSign(x) {
+  if (!Number.isFinite(x)) throw new TypeError("Expected a finite score difference");
+  return Math.abs(x) <= 1e-8 ? 0 : Math.sign(x);
+}
 const plans = {
   P07: {
     label: "Đổi người phụ trách", unit: "ca", ref: "Tham lam", count: "lần đổi người",
@@ -66,4 +71,4 @@ function exportRows(rows, project, ref, fee, terminal, notice) {
   }
   return "\uFEFF"+table.map(row=>row.map(x=>'"'+String(x).replaceAll('"','""')+'"').join(",")).join("\r\n")+"\r\n";
 }
-if (typeof module!=="undefined") module.exports = {plans,replay,exportRows};
+if (typeof module!=="undefined") module.exports = {plans,replay,exportRows,scoreSign};

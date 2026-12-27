@@ -71,6 +71,62 @@ function bars(values){
 function metric(title,text,c=''){
  return `<div><small>${title}</small><b class="big ${c}">${text}</b></div>`
 }
+// BEGIN REPLAY COMMANDS
+// Generated from the verified evidence files by python -m publication.portal.commands --write.
+// BEGIN SNAPSHOT OPTIONS
+const snapshotOptions={
+ P01: {"cash_per_client":["1","2.5","5"],"call_pct":["0","6","12"]},
+ P02: {"elasticity":["0.5","1.0","1.8"],"waiver_scale":["0.7","1.0","1.4"]},
+ P03: {"budget_bp":["0","5","10"],"market_bp":["-50","0","50"]},
+ P04: {"capital_each":["20","55","125"],"pd_shock":["1.0","2.0","4.0"]},
+ P05: {},
+ P06: {},
+ P07: {},
+ P08: {},
+ P09: {},
+ P10: {},
+ P11: {},
+ P12: {}
+}
+// END SNAPSHOT OPTIONS
+function replayCommand(v,request){
+ if(!v)return null
+ const pid=v.project
+ if(typeof pid!=='string'||!Object.hasOwn(snapshotOptions,pid)||v.profile!=='small'||
+    !Number.isSafeInteger(v.seed)||v.seed<0||v.seed>2147483647||!v.params||
+    typeof v.run!=='string'||!/^\d{8}T\d{6}Z_(?:demo|snapshot)_[a-f0-9]{8}$/.test(v.run))return null
+ const project=catalog.projects.find(p=>p.pid===pid)
+ if(!project)return null
+ const args=['python','lab.py','run',pid,'--profile','small','--seed',String(v.seed)]
+ const index=project.snapshots.findIndex(s=>s.result===v)
+ const saved=index>=0
+ if(saved){
+  if(request||v.evidence!=='evidence/'+pid+index+'.json'||v.seed!==42||!v.run.includes('_snapshot_'))return null
+  const params=project.snapshots[index].params
+  if(!params||Object.keys(params).length!==Object.keys(snapshotOptions[pid]).length)return null
+  for(const [key,[,defaultValue]] of Object.entries(project.controls)){
+   if(v.params[key]!==(Object.hasOwn(params,key)?params[key]:defaultValue))return null
+  }
+ }else if(!local||Object.hasOwn(v,'evidence')||!request||request.project!==pid||request.seed!==v.seed){
+  return null
+ }
+ // Snapshots override only grid coordinates. A local form sends every visible field.
+ const keys=Object.keys(saved?snapshotOptions[pid]:project.controls)
+ for(const key of keys){
+  if(!/^[a-z][a-z0-9_]*$/.test(key)||!Object.hasOwn(project.controls,key))return null
+  const x=v.params[key], [,,lo,hi]=project.controls[key]
+  if(!Number.isFinite(x)||x<lo||x>hi)return null
+  let literal=String(x)
+  if(saved){
+   if(project.snapshots[index].params[key]!==x)return null
+   literal=snapshotOptions[pid][key].find(s=>Number(s)===x)
+  }else if(request.params[key]!==x)return null
+  if(typeof literal!=='string'||!/^-?\d+(?:\.\d+)?$/.test(literal))return null
+  args.push('--set',key+'='+literal)
+ }
+ return args.join(' ')
+}
+// END REPLAY COMMANDS
 function alternative(v){
  const ranked=Object.entries(v.methods).filter(([k])=>k!=='solve')
  const [key,best]=ranked.reduce((a,b)=>a[1].kpi>=b[1].kpi?a:b)
@@ -80,13 +136,16 @@ function realizedP04(m){
  if(![m.excess_loss,m.excess_capital].every(Number.isFinite))return '<p class="note">Thiếu dữ liệu sau biến động.</p>'
  return `<div class="note"><p><b>Sau biến động mô phỏng</b> · Đề xuất vượt trần tổn thất ${fmt(m.excess_loss)} và vượt trần vốn ${fmt(m.excess_capital)} nghìn đồng. Hai mức vượt xét sau khi chốt. Việc đáp ứng giới hạn dự báo không bảo đảm đáp ứng dưới cú sốc.</p></div>`
 }
-function showResult(v){
+function showResult(v,request){
+ const command=replayCommand(v,request)
+ if(!command){
+  document.querySelector('#results').innerHTML='<p role="alert">Không thể đối chiếu tham số với lượt chạy. Hãy tải lại trang.</p>'
+  return false
+ }
  const pid=v.project
  const labels={...methods,baseline:comparisons[pid][0],solve:comparisons[pid][1]}
  const suggested=v.methods.solve,top=alternative(v)
  const ref=v.evidence||`runs/${v.run}/${pid}/metrics.json`
- const switches=Object.entries(v.params).filter(([k])=>k in catalog.projects.find(p=>p.pid===pid).controls)
- const command=`python lab.py run ${pid} --profile ${v.profile} --seed ${v.seed} ${switches.map(([k,v])=>'--set '+k+'='+v).join(' ')}`
  document.querySelector('#results').innerHTML=`
  <div class="line"><div><span class="kicker">${v.evidence?'Kết quả đã lưu':'Vừa chạy bộ giải'} · seed ${v.seed} · n = ${fmt(v.n)}</span>
  <h2>${v.kpi}</h2><p class="lead">${v.unit}</p></div></div>
@@ -113,7 +172,7 @@ function sandbox(p){
  ${local?'<label>Seed<input type="number" min="0" max="2147483647" name="seed" value="42" required></label>':''}
  ${inputs.length?`<div class="actions"><button type="submit">${local?'Chạy lại':'Xem kết quả'}</button><button type="reset" class="secondary">Đặt lại</button></div>`:''}
  <p id="alert" class="lead fine" role="status"></p>
- ${!local?`<details open><summary>Chạy bộ giải trên máy</summary><code>python lab.py demo</code><a class="fine" href="${gh}#readme">Hướng dẫn cài đặt ↗</a></details>`:''}
+ ${!local?`<details open><summary>Chạy bộ giải trên máy</summary><code>python studio.py serve --start home --port 0</code><a class="fine" href="${gh}#readme">Hướng dẫn cài đặt ↗</a></details>`:''}
  </form><section class="panel pad" id="results" aria-live="polite"></section></div>`
  showResult(initial(p))
  const f=document.querySelector('#controls'),note=document.querySelector('#alert')
@@ -125,7 +184,7 @@ function sandbox(p){
   delete params.seed
   if(!local){
    const selected=p.snapshots.find(s=>Object.keys(params).every(k=>params[k]===s.params[k]))
-   showResult(selected.result);note.textContent="Đã đọc lượt chạy "+selected.result.run.slice(0,15)
+   note.textContent=selected&&showResult(selected.result)!==false?"Đã đọc lượt chạy "+selected.result.run.slice(0,15):"Không thể đọc lượt chạy."
    return
   }
   f.querySelectorAll('button,input').forEach(el=>el.disabled=true)
@@ -134,7 +193,7 @@ function sandbox(p){
    const r=await fetch('api/run',{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({project:p.pid,params,seed})})
    const v=await r.json()
    if(!r.ok)throw new Error(v.error)
-   if(f.isConnected)showResult(v)
+   if(f.isConnected&&showResult(v,{project:p.pid,params,seed})===false)throw new Error('Thông tin lượt chạy không khớp.')
    note.textContent="Đã lưu lượt chạy mới và kiểm tra tệp quyết định."
   }catch(err){note.textContent="Không cập nhật được kết quả. "+err.message}
   finally{f.querySelectorAll('button,input').forEach(el=>el.disabled=false)}

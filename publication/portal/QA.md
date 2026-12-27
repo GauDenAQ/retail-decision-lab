@@ -6,11 +6,20 @@ Từ gốc kho, dùng Node.js có ICU tiếng Việt và Python trong môi trư�
 
 ```sh
 python -B -m publication.portal
+python -B -X utf8 -m publication.portal.commands --check-inputs
 node --check publication/portal/test_directory.cjs
 node --test publication/portal/test_directory.cjs
 ```
 
-Đã chạy trên Windows với Node.js 24.11.1. Cả ba lệnh trả mã 0, Node đạt 15/15 ca, không bỏ qua ca nào. Lệnh Python đối chiếu bảng nhúng với [sổ kết quả](../evidence/index.json) và [danh mục](../../docs/catalog.json). Lệnh Node chạy [mã giao diện](../../docs/app.js) trong `node:vm` trên nội dung thật của [trang đầu](../../docs/index.html). Mọi phản hồi mạng đều do bộ kiểm cung cấp trong bộ nhớ.
+Đã kiểm trên Windows với Node.js 24.11.1 và Python 3.10.7. Bộ Node đạt 18/18 ca. Lệnh Python đầu đối chiếu bảng nhúng với [sổ kết quả](../evidence/index.json) và [danh mục](../../docs/catalog.json). Lệnh Node chạy [mã giao diện](../../docs/app.js) trong `node:vm` trên nội dung thật của [trang đầu](../../docs/index.html). Mọi phản hồi mạng đều do bộ kiểm cung cấp trong bộ nhớ.
+
+## Tái tạo các mẫu cỡ nhỏ
+
+Lệnh trên màn hình từng biến `pd_shock=1.0` thành `pd_shock=1` rồi thêm cả các tham số mặc định. Giá trị số bằng nhau nhưng cách ghi làm đổi dấu cấu hình ở 33/44 mẫu và dấu dữ liệu ở 9/44 mẫu. Ở [P04 mặc định](../../docs/evidence/P043.json), cả ba quyết định và điểm của mẫu thử lại vẫn khớp.
+
+- [Bộ tạo](commands.py) đọc trực tiếp 44 tệp JSON đã lưu. Kiểm tiền tố lệnh, từng khóa, thứ tự, giá trị và cách viết số của mỗi lượt. Bảng nhúng chỉ chứa tên tham số và dạng ghi số đã kiểm. Trang tự tạo câu lệnh từ thành phần cố định. Với lượt chạy trực tiếp, trang đối chiếu hạt và giá trị của từng trường trước khi hiển thị lệnh.
+- [Kiểm giao diện](test_directory.cjs) so từng chuỗi sao chép và từng đối số với `manifest.command` mà không cắt khoảng trắng. Khi đối chiếu lần lượt 44 đầu vào dựng lại trên Windows, **44/44 dấu cấu hình và 44/44 dấu dữ liệu** khớp. Lệnh `--check-inputs` chỉ tạo dữ liệu, không giải lại hoặc thay thế hồ sơ. Cần dùng đúng [môi trường phụ thuộc](../../requirements.lock). Một nền tảng số khác có thể tạo sai khác ở byte cuối và bộ kiểm sẽ dừng.
+- Để chỉ kiểm bảng tham số bằng thư viện chuẩn, dùng `python -B -S -X utf8 -m publication.portal.commands`. Nếu nhóm chủ động cập nhật mẫu, rà hồ sơ trước rồi mới dùng `--write` trên bản làm việc để cập nhật riêng khối `SNAPSHOT OPTIONS`. Các bản dựng ngoại tuyến cũ dùng [phép chuyển có kiểm dấu](../../tools/offline/lab_variants.py) để giữ đúng mã của lần phát hành đó. Không bỏ qua lỗi dấu khi có thay đổi.
 
 ## Số liệu và kết luận
 
@@ -36,5 +45,5 @@ Mở `#evidence/P09` hoặc `#evidence/P13`, sau đó đổi đối chứng sang
 - Chuyển đề tài, đối chứng và hạt. Kiểm chỉ báo `aria-current`, `aria-pressed`, thông báo lỗi, phần tử nhận tiêu điểm sau thay DOM. Đường dẫn như `#evidence/P13/999/baseline` phải báo lỗi và cho quay về danh mục. Lần đổi đối chứng đầu tiên từ URL rút gọn phải giữ tiêu điểm ở ô chọn đối chứng.
 - Tạo dữ liệu lỗi trong bộ nhớ. Đảo hạt, sửa điểm, đổi đơn vị hoặc kích thước, xóa hay thêm bài, làm hỏng JSON nhúng và giả lập lỗi HTTP. Kiểm trang từ chối hiển thị kết quả ghép sai. Các lỗi về tiêu điểm, đơn vị và JSON nhúng từng được tái hiện trong lúc phát triển, đã kiểm lại sau sửa.
 - Chuyển hai lần khi đang tải dữ liệu. Mở một bài mới trước khi yêu cầu giải bài cũ trả về. Kiểm lỗi và thử lại trên API mô phỏng. Đi qua các nhánh cũ `#lab`, `#P01` đến `#P12`, `#results`, `#practice`, `#flow`.
-- Mô hình DOM chỉ kiểm mã sự kiện và trạng thái, với thay đổi URL tuần tự. Bố cục, thứ tự Tab vật lý, trình đọc màn hình, thời gian cuộn, lịch sử trình duyệt và máy chủ thật cần kiểm riêng. Tại máy cá nhân, dùng `python studio.py serve --port 0` để có đủ bốn ứng dụng. [Máy chủ điều phối](../../desk/web.py) chạy riêng bằng `python -m desk` chỉ phục vụ ba ứng dụng. Danh mục đọc các trang khả dụng từ `api/studio/status` và trỏ phần giữ chân sang bản công khai. Dùng `python -m pytest -q publication/portal` để kiểm qua máy chủ HTTP trên máy.
+- Mô hình DOM chỉ kiểm mã sự kiện và trạng thái, với thay đổi URL tuần tự. Bố cục, thứ tự Tab vật lý, trình đọc màn hình, thời gian cuộn, lịch sử trình duyệt và máy chủ thật cần kiểm riêng. Tại máy cá nhân, dùng `python studio.py serve --start home --port 0` để mở giao diện đầy đủ. [Máy chủ điều phối](../../desk/web.py) chạy riêng bằng `python -m desk` chỉ phục vụ ba ứng dụng. Danh mục đọc các trang khả dụng từ `api/studio/status` và trỏ các trang còn thiếu sang bản công khai. Dùng `python -m pytest -q publication/portal` để kiểm qua máy chủ HTTP trên máy.
 - Kiểm liên kết dựa trên đường dẫn và sự tồn tại của tệp trong kho. Không tải gói phát hành, không chứng nhận URL đã hoạt động bên ngoài, không giải lại mô hình. Để kiểm nguồn và chấm lại bản ghi thô, xem [quy trình kiểm bằng chứng](../evidence/README.md).
