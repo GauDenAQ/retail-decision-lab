@@ -1,0 +1,329 @@
+{
+  "archive_sha256": "218753bae21a24fb82e16f3c8be88236f8703b41d0643a6de0564617ec8fd01c",
+  "coordination_certificates": {
+    "base": {
+      "exact_integer_checks": 0,
+      "fallback": 0,
+      "limit": 0,
+      "max_solved_discrepancy": 7.23048287909478e-11,
+      "passes": 143,
+      "passes_limited": 0,
+      "records": 100,
+      "same_decision_as_reference": 0,
+      "same_score_as_reference": 1,
+      "solved": 100,
+      "two_pass_records": 43
+    },
+    "shift": {
+      "exact_integer_checks": 4,
+      "fallback": 0,
+      "limit": 0,
+      "max_solved_discrepancy": 1.0663825378287584e-10,
+      "passes": 147,
+      "passes_limited": 0,
+      "records": 100,
+      "same_decision_as_reference": 0,
+      "same_score_as_reference": 0,
+      "solved": 100,
+      "two_pass_records": 47
+    }
+  },
+  "disclaimer": "Mô phỏng độc lập • dữ liệu giả lập • chưa được VietinBank xác nhận",
+  "records": 1200,
+  "scores_recomputed": 5200,
+  "source_sha256": {
+    "evidence/confirmation-plan.json": "b19f70c6248416130c70e1b15a69e3bf1f5df36ab67577627e95165d1a6e33cc",
+    "evidence/freeze.json": "ccf0bf504a95bc8f0366a26407af2093d49ddf110d9d3ab6b5fdd2df9db5414c",
+    "evidence/paired.csv": "5c0c730f6f777f2589d5d0b1adaabf50ec520e8fe5613d36ad1038fe9afaa55a",
+    "evidence/round1/confirmation-plan.json": "0250ecf4641ebd3800bdc2e1a065dce99d42fa8f74405ed81b91c1a90f508a4a",
+    "evidence/summary.json": "be4247dd00a91fb9973f30d338c3c7c1dcb909281c4204eb276f53f3a969e434",
+    "quality/decisions/__init__.py": "8b9fc679192df741f29fc3a85e692e7d865ad681a431e86efc48358edbe6a968",
+    "quality/decisions/replay.py": "6eaf5c20b9a52fedbf03470efe9b8e45a9265b671697aeb32453ab8bb90020c4",
+    "quality/paired/__init__.py": "0fa5aa1d142be5d3ebdc3ebf382fa452a7adae5c0cb677c1ce9f9fdba466357b",
+    "quality/paired/reference.py": "75b3a153f6542afb189373c06eda8ed12588db65b5f3199cd09eeeb7ad7b7bd4",
+    "quality/paired/verify.py": "86a546fb9423fe656241aa6321fc5d44ca300c0c0d82edcdbdb4d1067be53c24",
+    "quality/review87/exact.py": "8575ea3b95559bbc7ce2015228a7715558375b2b06895309e4957bc550b0b641",
+    "research/p04_audit/audit.py": "1fa7333405509552285f3bb864090e0354d74f8a3a091dee2b629fb3854af0d5",
+    "studies/plan-v2.sha256": "ac048ae37615d03e8509cf6e10f0d2bdf44f3ee8c89d47b9bf3e20b985067f9a",
+    "studies/plan.sha256": "e8b1acc14706d7fa4008b54a2c542bfca2e9c43a0a32367ffcd50890c2cac1fc",
+    "studies/verification/cross_scores.py": "4bc16acf1a627ebb1a1adeee1c92b9cc1c53eaf91894e45c4087cfb5f91371a5",
+    "studies/verification/legacy.py": "128ed814cfabe9cb4d433e84531175f5378db11c211833cfef86c5d8ce970c83",
+    "studies/verification/minute_ref.py": "416ba1d4a1ca6421e20ca7350571677bd7a264ed859cea75ea3a4040720e83e0"
+  },
+  "studies": {
+    "capital": {
+      "legacy_controls_reproduced": 15,
+      "metrics": {
+        "base": {
+          "candidate": {
+            "fee_k": 150.13429395590853,
+            "net_k": 35937.964674027826,
+            "penalty_k": 317.85466706603705
+          },
+          "candidate_negative": 0,
+          "delta_vs_reference": 55.927155626850436,
+          "means": {
+            "baseline": 34244.929179199455,
+            "candidate": 35469.97571300588,
+            "reference": 35414.04855737903,
+            "tier": 25136.11596731223
+          },
+          "reference": {
+            "fee_k": 165.28323109176642,
+            "net_k": 35812.58697003794,
+            "penalty_k": 233.25518156714372
+          }
+        },
+        "shift": {
+          "candidate": {
+            "fee_k": 150.13429395590853,
+            "net_k": 40539.89040167487,
+            "penalty_k": 1802.1654218457395
+          },
+          "candidate_negative": 0,
+          "delta_vs_reference": -187.539942364514,
+          "means": {
+            "baseline": 35139.54421139649,
+            "candidate": 38587.59068587322,
+            "reference": 38775.13062823773,
+            "tier": 25808.234977329837
+          },
+          "reference": {
+            "fee_k": 165.28323109176642,
+            "net_k": 40395.28939821596,
+            "penalty_k": 1454.8755388864558
+          }
+        }
+      },
+      "scores_recomputed": 800,
+      "unit": "nghìn đồng / 12 tháng"
+    },
+    "coordination": {
+      "legacy_controls_reproduced": 30,
+      "metrics": {
+        "base": {
+          "candidate": {
+            "forecast": 1601.54320194259,
+            "spend": 1116.4887824633888
+          },
+          "candidate_negative": 0,
+          "delta_vs_reference": 0.03177730989727934,
+          "means": {
+            "baseline": 1181.6852140133506,
+            "candidate": 1595.442128663515,
+            "feedback": 1595.4103513536177,
+            "reference": 1595.4103513536177
+          },
+          "reference": {
+            "forecast": 1598.532743885294,
+            "spend": 1115.4395895579423
+          }
+        },
+        "shift": {
+          "candidate": {
+            "forecast": 1591.1185490668618,
+            "spend": 1087.96898860822
+          },
+          "candidate_negative": 0,
+          "delta_vs_reference": 7.202410512898041,
+          "means": {
+            "baseline": 857.8033116387561,
+            "candidate": 1585.099252852757,
+            "feedback": 1577.896842339859,
+            "reference": 1577.896842339859
+          },
+          "reference": {
+            "forecast": 1583.758758103527,
+            "spend": 1077.4208581886733
+          }
+        }
+      },
+      "scores_recomputed": 800,
+      "unit": "nghìn đồng / 30 ngày"
+    },
+    "inventory": {
+      "legacy_controls_reproduced": 10,
+      "metrics": {
+        "base": {
+          "candidate": {
+            "empty_trips": 0.39,
+            "idle_bundle_days": 23743.51,
+            "shortage_bundles": 743.58
+          },
+          "candidate_negative": 100,
+          "delta_vs_reference": 1128.6199999999953,
+          "means": {
+            "baseline": -52057.83,
+            "candidate": -49094.15,
+            "reference": -50222.77
+          },
+          "reference": {
+            "empty_trips": 0.81,
+            "idle_bundle_days": 22843.89,
+            "shortage_bundles": 881.61
+          }
+        },
+        "shift": {
+          "candidate": {
+            "empty_trips": 7.29,
+            "idle_bundle_days": 34197.14,
+            "shortage_bundles": 26.57
+          },
+          "candidate_negative": 100,
+          "delta_vs_reference": -899.7700000000041,
+          "means": {
+            "baseline": -45799.14,
+            "candidate": -49666.26,
+            "reference": -48766.49
+          },
+          "reference": {
+            "empty_trips": 10.83,
+            "idle_bundle_days": 33138.37,
+            "shortage_bundles": 37.41
+          }
+        }
+      },
+      "scores_recomputed": 600,
+      "unit": "nghìn đồng / 14 ngày"
+    },
+    "portfolio": {
+      "legacy_controls_reproduced": 10,
+      "metrics": {
+        "base": {
+          "candidate": {
+            "cvar": 533.0506912441091,
+            "fee": 3.2900275004010693
+          },
+          "candidate_negative": 0,
+          "delta_vs_reference": 2.6650772113491996,
+          "means": {
+            "baseline": 204.64613730226483,
+            "candidate": 205.97096941901094,
+            "reference": 203.30589220766174
+          },
+          "reference": {
+            "cvar": 554.2896878598929,
+            "fee": 6.533116513155111
+          }
+        },
+        "shift": {
+          "candidate": {
+            "cvar": 603.4931289213278,
+            "fee": 3.2900275004010693
+          },
+          "candidate_negative": 0,
+          "delta_vs_reference": 3.170804439317749,
+          "means": {
+            "baseline": 173.9486614668952,
+            "candidate": 174.33218831963868,
+            "reference": 171.16138388032093
+          },
+          "reference": {
+            "cvar": 625.893896335227,
+            "fee": 6.533116513155111
+          }
+        }
+      },
+      "scores_recomputed": 600,
+      "unit": "triệu đồng quy đổi / năm"
+    },
+    "queueing": {
+      "legacy_controls_reproduced": 40,
+      "metrics": {
+        "base": {
+          "candidate": {
+            "backlog": 48.6,
+            "long_wait_count": 0.62,
+            "service_min": 20321.8
+          },
+          "candidate_negative": 0,
+          "delta_vs_reference": -1.7999999999999545,
+          "means": {
+            "adaptive_edf": 697.4,
+            "baseline": 554.74,
+            "candidate": 695.6,
+            "fifo": 523.84,
+            "p09": 679.46,
+            "reference": 697.4,
+            "static_guard": 695.6,
+            "trigger": 697.4,
+            "unguarded": 696.06
+          },
+          "reference": {
+            "backlog": 47.06,
+            "long_wait_count": 0.76,
+            "service_min": 20554.61
+          }
+        },
+        "shift": {
+          "candidate": {
+            "backlog": 0.11,
+            "long_wait_count": 0.0,
+            "service_min": 22013.47
+          },
+          "candidate_negative": 0,
+          "delta_vs_reference": 310.48,
+          "means": {
+            "adaptive_edf": 741.84,
+            "baseline": 735.29,
+            "candidate": 740.71,
+            "fifo": 660.27,
+            "p09": 392.67,
+            "reference": 430.23,
+            "static_guard": 442.25,
+            "trigger": 737.42,
+            "unguarded": 742.08
+          },
+          "reference": {
+            "backlog": 0.92,
+            "long_wait_count": 184.35,
+            "service_min": 21996.12
+          }
+        }
+      },
+      "scores_recomputed": 1800,
+      "unit": "hồ sơ đúng hạn/ngày"
+    },
+    "retention": {
+      "legacy_controls_reproduced": 10,
+      "metrics": {
+        "base": {
+          "candidate": {
+            "harmful": 0.37,
+            "incremental_realized": 107.49
+          },
+          "candidate_negative": 0,
+          "delta_vs_reference": 120.6748085225372,
+          "means": {
+            "baseline": -3782.846138430108,
+            "candidate": 12883.931055266385,
+            "reference": 12763.256246743847
+          },
+          "reference": {
+            "harmful": 0.37,
+            "incremental_realized": 107.15
+          }
+        },
+        "shift": {
+          "candidate": {
+            "harmful": 380.3,
+            "incremental_realized": -4.53
+          },
+          "candidate_negative": 99,
+          "delta_vs_reference": 31.753469725753348,
+          "means": {
+            "baseline": -13389.356119648048,
+            "candidate": -4350.973239722275,
+            "reference": -4382.7267094480285
+          },
+          "reference": {
+            "harmful": 381.42,
+            "incremental_realized": -4.95
+          }
+        }
+      },
+      "scores_recomputed": 600,
+      "unit": "nghìn đồng/90 ngày"
+    }
+  }
+}

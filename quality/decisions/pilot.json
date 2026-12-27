@@ -1,0 +1,53 @@
+{
+  "disclaimer": "Mô phỏng độc lập • dữ liệu giả lập • chưa được VietinBank xác nhận",
+  "lower95": {
+    "decline": {
+      "average_harmful_trial": 76.16666666666667,
+      "losses_after_expansion": 0,
+      "losses_total": 30,
+      "mean_score": -1126.7360574555955,
+      "opened": 0,
+      "vs_immediate": 9887.622670055347
+    },
+    "reversal": {
+      "average_harmful_trial": 0.06666666666666667,
+      "losses_after_expansion": 22,
+      "losses_total": 22,
+      "mean_score": -4498.987982756159,
+      "opened": 22,
+      "vs_immediate": -432.6210640261694
+    },
+    "stable": {
+      "average_harmful_trial": 0.06666666666666667,
+      "losses_after_expansion": 0,
+      "losses_total": 0,
+      "mean_score": 20943.47588908112,
+      "opened": 22,
+      "vs_immediate": -9717.498726270473
+    },
+    "uneven": {
+      "average_harmful_trial": 28.666666666666668,
+      "losses_after_expansion": 0,
+      "losses_total": 0,
+      "mean_score": 3360.9795198393035,
+      "opened": 5,
+      "vs_immediate": -11769.332451210337
+    }
+  },
+  "model_version": "fe994dc096d88039d3f4cc0020400594cad019cbb72fb4151bb47c587061b3bf",
+  "posthoc_openings": {
+    "bounded95": 0,
+    "group": 63,
+    "lower95": 102,
+    "point": 986
+  },
+  "posthoc_trials": 1920,
+  "records": 720,
+  "source_sha256": {
+    "pilots/retention/by_seed.csv": "dcc41a1ec06e8c707012b23abddaac34ee6f1470f779db6e479eff9e0014732f",
+    "pilots/retention/summary.json": "05866d1b2e7c66b3b4f6d093febdedd7813e0b165585cbe7fdf0e55235cbbbc4",
+    "quality/decisions/pilot.py": "abdb2fea4ca91e4ece7ecfc486541e5c1e5ba25d93f9f1414da7910b986b42a0",
+    "quality/decisions/replay.py": "6eaf5c20b9a52fedbf03470efe9b8e45a9265b671697aeb32453ab8bb90020c4",
+    "quality/paired/reference.py": "75b3a153f6542afb189373c06eda8ed12588db65b5f3199cd09eeeb7ad7b7bd4"
+  }
+}

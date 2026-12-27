@@ -29,7 +29,9 @@ jobs:
           cache-dependency-path: requirements.lock
       - run: python -m pip install -r requirements.lock
       - run: python lab.py doctor
-      - run: python -m pytest -q tests projects research studies quality pilots training
+      - run: python -m pytest -q tests projects research studies quality pilots training tools/offline
+      - run: python -m tools.offline.build --out .cache/Studio-offline.zip
+      - run: python -m tools.offline.build --out .cache/Studio-offline.zip --check
       - run: python studies/verification/review_api.py --check-latest
       - run: python -m workbench.publication verify
       - run: python -m quality.paired.verify --folder evidence
@@ -46,4 +48,5 @@ jobs:
       - run: python extended.py verify all --profile smoke
       - run: git diff --exit-code -- FINAL.md runs/summary.csv reports/extended/README.md reports/extended/summary.csv
       - run: python reports/source/slides/verify.py
+      - run: python reports/studio/slides/verify.py
       - run: python lab.py integrated --profile small --seed 42

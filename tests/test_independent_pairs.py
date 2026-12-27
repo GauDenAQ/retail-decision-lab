@@ -317,6 +317,16 @@ def test_command_on_isolated_synthetic_repository(example):
     for path in Path(verify.__file__).parent.glob("*.py"):
         (target / path.name).write_bytes(path.read_bytes())
     command = [sys.executable, "-B", "-m", "quality.paired.verify", "--folder", "evidence"]
+    if sys.flags.isolated:
+        # The embedded runtime intentionally ignores the subprocess working directory.
+        # Pin module resolution to the temporary copy and assert its provenance.
+        command = [sys.executable, "-B", "-c", (
+            "import runpy, sys, pathlib, importlib.util; "
+            "root=pathlib.Path.cwd(); sys.path.insert(0,str(root)); "
+            "spec=importlib.util.find_spec('quality.paired.verify'); "
+            "assert pathlib.Path(spec.origin).resolve()==root/'quality/paired/verify.py'; "
+            "runpy.run_module('quality.paired.verify',run_name='__main__')"
+        ), "--folder", "evidence"]
 
     def invoke():
         result = subprocess.run(command, cwd=folder.parent, capture_output=True, timeout=30)
