@@ -1,0 +1,28 @@
+# RDL-37 · Kiểm tra chính sách tái tục trước biến động đường cong
+
+Mô phỏng độc lập • dữ liệu giả lập • chưa được VietinBank xác nhận
+
+Chốt ngày 27/12/2026 trước lượt phát triển đầu tiên. Mọi con số bên dưới là giả định D phục vụ nghiên cứu. Chỉ dùng 4501–4530 để phát triển. Các ví dụ nhỏ tự tạo không có nhãn xác nhận. Chỉ bộ điều phối độc lập được chọn tập kiểm định mới. Không đổi tham số sau khi so điểm để tuyên bố xác nhận.
+
+## Quyết định và tiền
+
+1. Trong 8.000 hồ sơ từ bộ sinh chung, dùng đúng điều kiện P03 về sổ có tiền, đồng ý nhận liên hệ và số lần liên hệ gần đây dưới 2. Giữ tối đa 12 nhóm phân khúc × hoạt động × nửa tháng đáo hạn. Mỗi nhóm giữ nguyên hoặc nhận một phương án 3, 6, 12 tháng cộng 10, 20, 30 điểm cơ bản năm. Lãi đơn ACT/365 cố định và ngày thực. Giữ nguyên có giá trị tăng thêm bằng 0.
+2. Đơn vị nghìn đồng, toàn kỳ hạn. Hạn mức cam kết bằng 5 điểm cơ bản trên tổng gốc đủ điều kiện. Bao gồm lãi tăng thêm nếu toàn bộ nhóm nhận và 0,40 mỗi liên hệ. Trần gốc mời theo kỳ lần lượt là 42%, 60%, 40% tổng gốc. Kiểm bằng số nguyên trên đơn vị 0,01 nghìn và mẫu số chung, không dùng dung sai tiền. Một bản ghi vi phạm hoặc không khớp phải dừng.
+3. Một khách có gốc A, số dư khác B. Cùng biến ẩn tạo tái tục khi giữ nguyên R₀ và ưu đãi R₁, R₀ ≤ R₁. Sản phẩm thêm A(R₁−R₀). Dịch chuyển nội bộ bằng min(B, 0,21A)(R₁−R₀). Trừ khoản này một lần để tính gốc ròng mới cho ngân hàng. Tính thêm chênh chi phí nền 60 điểm cơ bản năm trên khoản dịch chuyển từ nguồn rẻ hơn. Lãi ưu đãi tính trên A R₁, gồm cả người tự tái tục. Trả chi phí liên hệ dù không nhận.
+4. Cộng vốn ròng mới nhân số ngày theo từng kỳ, được Y. Nhu cầu vốn có ích Q là tổng gốc đủ điều kiện nhân lần lượt 1,8%, 3,0%, 2,2% và nhân 91, 182, 365 ngày chuẩn của kỳ đó. Lợi ích trên min(Y,Q) theo biên năm sau lãi nền. Vốn vượt nhu cầu có chi phí ròng 25 điểm cơ bản năm. Quy đổi mọi tích vốn-ngày × điểm cơ bản bằng cách chia 3.650.000. Không phạt hụt cầu hay cộng lại lãi gốc. So với giữ nguyên, lấy trung bình thu ròng trên các đường ẩn, điểm càng cao càng tốt. Báo cả số đường lỗ, phân vị 10%, chi tiết các khoản và vi phạm lúc cam kết.
+5. Ca tay một năm với A = 100.000, B = 12.000, không tự tái tục, chấp nhận ưu đãi 10 điểm, biên 200 và cầu tương đương 80.000 cả năm. Sản phẩm thêm 100.000, toàn ngân hàng thêm 88.000. Lợi ích 1.600, tốn 20 vốn dư, 72 tiền nội bộ, 100 ưu đãi và 0,40 liên hệ. Điểm 1.407,60. Nếu tự tái tục chắc chắn, điểm −100,40. Kiểm sổ tiền này tách khỏi kiểm ràng buộc toàn danh mục.
+
+## Các phương án đã chốt
+
+- `baseline` giữ nguyên, `uniform` cộng 10 điểm ở 6 tháng theo mã nhóm tới hạn mức. `balance` ưu tiên nhóm có số dư lớn, `marginal` ưu tiên tăng giá trị trên quỹ cam kết. Hai quy tắc sau chỉ nhận bước có lợi danh nghĩa, cập nhật phần cầu còn lại. Không lọc lựa chọn theo kết quả tương lai.
+- `reference` tối ưu rời rạc theo kỳ vọng danh nghĩa. Giữ nguyên xác suất, độ nhạy và kỳ hạn của P03 khi lập kế hoạch. Thay định giá trên toàn bộ dòng bằng cùng sổ tiền ở trên, gồm trần giá trị theo cầu và chi phí liên hệ. Tính dịch chuyển trên từng sự kiện trước khi lấy kỳ vọng. Áp hàm chặn cầu lên dòng trung bình.
+- `candidate` dùng cùng xác suất biên, thêm nhân tố chuẩn chung tỷ trọng phương sai 0,16. Tích phân có điều kiện bằng năm nút Gauss–Hermite chuẩn. Ở mỗi nút tính lợi ích trên dòng kỳ vọng có điều kiện, xấp xỉ bỏ biến thiên riêng còn lại khi chặn cầu. Bốn đường biên theo kỳ là (165, 190, 215), (120, 145, 170), (205, 170, 125), (205, 230, 255), trọng số (0,4, 0,2, 0,2, 0,2). Tối đa hóa 80% điểm trung bình có trọng số cộng 20% điểm đường bất lợi nhất sau tích phân. Không có bước hiệu chỉnh theo nhãn.
+- Giải mô hình hữu hạn bằng quy hoạch nguyên trên một luồng. Kiểm bằng vét cạn với ca nhỏ. Cận giải tích kiểm lại từ giá đối ngẫu chỉ áp dụng cho mục tiêu lập kế hoạch tương ứng. Dừng nếu không tìm được nghiệm đáp ứng yêu cầu của bộ giải hoặc có vi phạm. Không tuyên bố tối ưu ngoài mẫu.
+
+## Cách chấm
+
+- Chốt một bộ quyết định cho cả ba điều kiện. Chỉ sau khi chọn mới lấy hai nhiễu ẩn nhu cầu và độ nhạy từ P03. Dùng xác suất p₀ và p₁ đã lệch như P03. Với nhân tố chung Z và nhiễu riêng ε chuẩn độc lập, biến ngưỡng của từng người bằng Φ(√ρ Z + √(1−ρ) ε). Một khách có cùng ngưỡng cho mọi phương án. Dùng 128 hàng chuẩn độc lập và hàng đối dấu của từng hàng. Dùng chung nhiễu cho tất cả phương pháp và điều kiện. ρ mô tả biến chuẩn tiềm ẩn, không phải tương quan của biến nhị phân tái tục.
+- `base` dùng biên (165, 190, 215) và ρ = 0,08. `shift` giảm 60 điểm đồng loạt còn (105, 130, 155) và ρ = 0,36. `reversal` đảo dốc thành (235, 165, 75) và ρ = 0,36. Mỗi lần chỉ thay biên và ρ ở khâu chấm, giữ cùng nhiễu gốc. Không giả định tần suất thật của ba điều kiện.
+- Phép chính là điểm `candidate − reference` trên `base`. Báo thêm từng đối chứng và từng điều kiện riêng, trung bình, độ lệch chuẩn, trung vị, phân vị 10%, min, max, thắng/hòa/thua với sai số 10⁻⁸ và khoảng t 95% mô tả theo hạt. Đơn vị thống kê là hạt giống. Tuyệt đối không coi 256 đường trong một hạt hoặc ba điều kiện là quan sát độc lập. Điểm âm vẫn là lỗ ngay cả khi hơn đối chứng.
+- Phân tích phát triển 30 hạt. Bỏ riêng kịch bản biên, tương quan chung hoặc thành phần bất lợi nhất của phương án mới. Tách dịch chuyển của từng đường biên khỏi thay đổi tương quan bằng cách chấm lại ở ρ gốc và thay riêng ρ trên đường gốc. Tìm lượt thua lớn nhất của từng điều kiện. Không đổi tên chính sách thắng. Đo riêng thời gian lập phương án và kiểm, một luồng.
+- Kết quả dùng để thiết kế phép kiểm mới. Phải đánh giá hành vi rút trước hạn, chi phí nền, nguồn gốc tiền, độ bền của tỷ lệ tái tục và quy tắc áp dụng trước mọi quyết định thực tế. Không có dữ liệu khách hàng thật.

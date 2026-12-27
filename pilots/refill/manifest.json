@@ -1,0 +1,46 @@
+{
+  "disclaimer": "Mô phỏng độc lập • dữ liệu giả lập • chưa được VietinBank xác nhận",
+  "start_utc": "2026-12-27T04:26:35.516312+00:00",
+  "python": "3.10.7",
+  "numpy": "2.2.6",
+  "scipy": "1.15.3",
+  "threads": [
+    1,
+    1
+  ],
+  "source": {
+    "lab.py": "5817a6555c30c37e2c1947b66c6fa263d09a02f907dc2336e9732471bdb04b96",
+    "pilots/CONTRACT.md": "b6aab7ff254bd6a1354d6400350539355828a059b168079ef88a9d52ee4d0ef5",
+    "pilots/refill/__init__.py": "b77cb7feaf1534b1404069700743f6be7668d52d34d89dd75bd99e3fcee3807b",
+    "pilots/refill/api.py": "8cdf7cdd0bc8bb940571db83b6f3bf1410bc141edae0b36eb26aac83728d9ce2",
+    "pilots/refill/audit.py": "8e035b05e89c0b7b8f1a3d3d2abcdc042df63c78086cc115329d35f25a774eb3",
+    "pilots/refill/engine.py": "9441fe5e8e9f7fbb91073a8ba866e03f23add27b4b4f3441b9b51dc452bd22a9",
+    "pilots/refill/policy.py": "af095f987cff1723dfa90a8f16d36687c268e3d9b9f0f12652bfd68992b71c58",
+    "pilots/refill/PROTOCOL.md": "1a5ed814959a57788a648fb3c69e058f377075f8768829c7c9984b9669d3b952",
+    "pilots/refill/spec.py": "3f9c404b36f8859af3e26914e611406246f93c637596f3081d5aadb7debb4b72",
+    "pilots/refill/study.py": "5ec700d2a029fb21177beb9876635fd61e63636512b9c9d43d3e4afb48a29199",
+    "pilots/refill/test_refill.py": "98fe0793c697455db729c88acc0d7ea3ac8bab88041cbc120ae82415f1be3992",
+    "projects/P13/model.py": "e9b8d26decf9b219ef86ec07a5a74997537e8ab1f1fa73661ac6a50fbe02c59c",
+    "requirements.lock": "2cc03d4e9469f6ba6d4554a32ff9de267b95e981582ed383f6e8ea88aa1cc277",
+    "src/retail_lab/__init__.py": "f60712e8518818559778818ccb89eee40521564ed88b661a7544281e32249c72",
+    "src/retail_lab/world.py": "0a0edb12fb67788eeabc11394a95f2939a239c1fe9623cdaf662732b1679ff4e",
+    "studies/inventory/forecast.py": "65969f55734712d9c329cf4cfa8c9df2ef73675ff79a31d0bc4501b9c3b03e83",
+    "studies/inventory/policy.py": "6e27d4e09fe563a0b4b06232e2e30141d0f24bfaf869c00d71fe64a247db269a",
+    "studies/inventory/spec.py": "edda91e743dd2df4bc0ef6c003c10f5b38c6db505f9fe0529d563e88d950da9a"
+  },
+  "output": {
+    "summary.json": "c3dd84d79314090254811e1fb2d739431530c770b0ad3122a8454c4f2e4691ef",
+    "pairs.json": "73c2477a8ea4f32e49374a4ffc9a9f4a419e468c5c66f56bb3040f92f98c406e"
+  },
+  "stats": {
+    "api_calls": 90,
+    "mean_s": 0.6515048911117548,
+    "p95_s": 0.753928414999973,
+    "max_s": 0.8454834000003757,
+    "audit_mean_s": 0.03612933666590834,
+    "max_record_bytes": 48157,
+    "wall_s": 85.4174570000032,
+    "cpu_s": 83.828125,
+    "peak_rss_mib": 72.51953125
+  }
+}

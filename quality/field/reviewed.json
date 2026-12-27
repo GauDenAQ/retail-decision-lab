@@ -1,0 +1,185 @@
+{
+  "disclaimer": "Mô phỏng độc lập • dữ liệu giả lập • chưa được VietinBank xác nhận",
+  "stage": "development",
+  "records": 180,
+  "summary": {
+    "shifts": {
+      "base": {
+        "means": {
+          "baseline": 623.9866666666666,
+          "reference": 621.5866666666666,
+          "candidate": 621.5866666666666,
+          "threshold": 621.5866666666666,
+          "old_candidate": 625.615,
+          "staged": 621.5866666666666,
+          "delayed": 621.5866666666666
+        },
+        "mean_delta": 0.0,
+        "losses": 0,
+        "ties": 30,
+        "worst": {
+          "study": "shifts",
+          "seed": 4301,
+          "scenario": "base",
+          "baseline": 636.57,
+          "reference": 634.17,
+          "threshold": 634.17,
+          "old_candidate": 633.91,
+          "staged": 634.17,
+          "delayed": 634.17,
+          "candidate": 634.17,
+          "delta": 0.0,
+          "notice": "Mô phỏng độc lập • dữ liệu giả lập • chưa được VietinBank xác nhận"
+        }
+      },
+      "shift": {
+        "means": {
+          "baseline": 106.962,
+          "reference": 663.7080000000001,
+          "candidate": 633.827,
+          "threshold": 663.7080000000001,
+          "old_candidate": 674.937,
+          "staged": 647.065,
+          "delayed": 594.0333333333333
+        },
+        "mean_delta": -29.881000000000004,
+        "losses": 28,
+        "ties": 0,
+        "worst": {
+          "study": "shifts",
+          "seed": 4320,
+          "scenario": "shift",
+          "baseline": 29.47,
+          "reference": 639.67,
+          "threshold": 639.67,
+          "old_candidate": 656.42,
+          "staged": 598.32,
+          "delayed": 536.22,
+          "candidate": 572.12,
+          "delta": -67.54999999999995,
+          "notice": "Mô phỏng độc lập • dữ liệu giả lập • chưa được VietinBank xác nhận"
+        }
+      },
+      "reversal": {
+        "means": {
+          "baseline": 526.821,
+          "reference": 323.4293333333333,
+          "candidate": 440.704,
+          "threshold": 323.4293333333333,
+          "old_candidate": 345.164,
+          "staged": 421.8383333333333,
+          "delayed": 490.60266666666666
+        },
+        "mean_delta": 117.27466666666668,
+        "losses": 0,
+        "ties": 0,
+        "worst": {
+          "study": "shifts",
+          "seed": 4327,
+          "scenario": "reversal",
+          "baseline": 400.77,
+          "reference": 311.65,
+          "threshold": 311.65,
+          "old_candidate": 350.95,
+          "staged": 350.79,
+          "delayed": 362.46,
+          "candidate": 347.76,
+          "delta": 36.110000000000014,
+          "notice": "Mô phỏng độc lập • dữ liệu giả lập • chưa được VietinBank xác nhận"
+        }
+      },
+      "grouped": {
+        "mean_delta": 29.13122222222222,
+        "mean_worst_change": 117.27466666666668,
+        "losses": 2,
+        "min_delta": -8.846666666666692
+      }
+    },
+    "refill": {
+      "base": {
+        "means": {
+          "baseline": -51909.6,
+          "reference": -48837.96666666667,
+          "candidate": -46257.833333333336,
+          "state": -46054.03333333333,
+          "naive": -46412.8,
+          "simple": -47439.73333333333
+        },
+        "mean_delta": 2580.133333333333,
+        "losses": 0,
+        "ties": 0,
+        "worst": {
+          "study": "refill",
+          "seed": 4404,
+          "scenario": "base",
+          "baseline": -57341.0,
+          "reference": -51517.0,
+          "simple": -54695.0,
+          "state": -49099.0,
+          "naive": -51698.0,
+          "candidate": -51265.0,
+          "delta": 252.0,
+          "notice": "Mô phỏng độc lập • dữ liệu giả lập • chưa được VietinBank xác nhận"
+        }
+      },
+      "shift": {
+        "means": {
+          "baseline": -50615.566666666666,
+          "reference": -54989.26666666667,
+          "candidate": -38066.13333333333,
+          "state": -46830.333333333336,
+          "naive": -38007.333333333336,
+          "simple": -37869.8
+        },
+        "mean_delta": 16923.133333333335,
+        "losses": 0,
+        "ties": 0,
+        "worst": {
+          "study": "refill",
+          "seed": 4415,
+          "scenario": "shift",
+          "baseline": -48841.0,
+          "reference": -53253.0,
+          "simple": -38087.0,
+          "state": -45632.0,
+          "naive": -38305.0,
+          "candidate": -38551.0,
+          "delta": 14702.0,
+          "notice": "Mô phỏng độc lập • dữ liệu giả lập • chưa được VietinBank xác nhận"
+        }
+      },
+      "reversal": {
+        "means": {
+          "baseline": -77101.46666666666,
+          "reference": -71035.7,
+          "candidate": -62645.933333333334,
+          "state": -64496.433333333334,
+          "naive": -70380.56666666667,
+          "simple": -74369.93333333333
+        },
+        "mean_delta": 8389.766666666666,
+        "losses": 0,
+        "ties": 0,
+        "worst": {
+          "study": "refill",
+          "seed": 4420,
+          "scenario": "reversal",
+          "baseline": -61937.0,
+          "reference": -57096.0,
+          "simple": -59702.0,
+          "state": -52459.0,
+          "naive": -57163.0,
+          "candidate": -55377.0,
+          "delta": 1719.0,
+          "notice": "Mô phỏng độc lập • dữ liệu giả lập • chưa được VietinBank xác nhận"
+        }
+      },
+      "grouped": {
+        "mean_delta": 9297.677777777777,
+        "mean_worst_change": 8389.766666666666,
+        "losses": 0,
+        "min_delta": 6824.0
+      }
+    }
+  }
+}

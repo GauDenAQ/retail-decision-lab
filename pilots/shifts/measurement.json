@@ -1,0 +1,19 @@
+{
+  "audit_max_s": 0.1883440000092378,
+  "audit_mean_s": 0.13853143444462654,
+  "calendars": 2520,
+  "cpu_s": 111.8125,
+  "disclaimer": "Mô phỏng độc lập • dữ liệu giả lập • chưa được VietinBank xác nhận",
+  "max_record_bytes": 88202,
+  "peak_wset_bytes": 87666688,
+  "pool_threads": [
+    1,
+    1
+  ],
+  "python": "3.10.7",
+  "records": 90,
+  "run_max_s": 0.17648569999437314,
+  "run_mean_s": 0.11982213555570019,
+  "system": "Windows",
+  "wall_s": 113.58521869999822
+}
