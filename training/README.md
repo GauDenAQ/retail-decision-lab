@@ -4,6 +4,8 @@ Mô phỏng độc lập • dữ liệu giả lập • chưa được VietinBa
 
 Mỗi tuần có một sản phẩm nộp được vào Git. Làm trên nhánh cá nhân, ghi phiên bản Python, lệnh, seed, cấu hình và cách phát hiện một kết luận sai. Chạy các lệnh từ gốc sau [bước cài đặt](../README.md). Chỉ chạy bài nộp của chính mình. Bộ chấm chạy mã trực tiếp trên máy.
 
+**Tự chấm từng kỹ năng.** [Định giá, rủi ro và phân công](labs/README.md) cùng [đánh giá chính sách P10](impact/README.md) yêu cầu ít nhất 80/100 và qua các điều kiện bắt buộc của từng bài. Mốc 75/100 phía dưới dành riêng cho hồ sơ tổng kết bốn tuần.
+
 ## Tuần 1 · Chọn đúng đối chứng
 
 Đọc [đề hai kênh](starter/README.md). Với mỗi khách, ghi giá trị khi gọi, nhắn và không liên hệ. Thử hai chiến lược là gọi người có lợi ích lớn nhất và gọi người mất nhiều nhất nếu phải chuyển sang nhắn. Hãy tìm ví dụ chiến lược thứ hai cũng sai khi thiếu cả hai kênh.

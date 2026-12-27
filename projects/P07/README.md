@@ -4,6 +4,8 @@ Mô phỏng độc lập • dữ liệu giả lập • chưa được VietinBa
 
 Chạy `.\.venv\Scripts\python.exe lab.py run P07 --profile small --seed 42` tại thư mục gốc.
 
+**[Bài tự chấm · Phân công dưới ràng buộc](../../training/labs/p07/README.md)**
+
 ## Kiến thức cần biết
 
 Trưởng ca chốt phân công trước ca. Mỗi hồ sơ được giao trọn vẹn cho một người đủ kỹ năng tại địa bàn hoặc đưa vào hàng chờ. Tối đa hóa giá trị phục vụ dự báo sau chi phí đổi người, đơn vị nghìn đồng. Số phút khả dụng là ràng buộc cứng, hạn xử lý là chỉ số giám sát. So với chia đều theo số việc và ưu tiên giá trị mỗi phút trên cùng hồ sơ.

@@ -12,6 +12,8 @@ Mở [P13](https://gaudenaq.github.io/retail-decision-lab/#evidence/P13/9001/bas
 
 **Mô phỏng độc lập • dữ liệu giả lập • chưa được VietinBank xác nhận**
 
+**[Tải bản ngoại tuyến 1,81 MB](https://github.com/GauDenAQ/retail-decision-lab/releases/download/v2.4.1/Lab-offline-v2.4.1.zip)**. Giải nén trọn gói và mở `index.html` để tra 16 đề tài, đổi đối chứng và đọc bảng 335 dòng. Không cần cài Python. [Hướng dẫn và phạm vi](tools/portable_catalog/README.md) · [Đính chính](research/ERRATA.md)
+
 ## Chạy trên máy
 
 Trên Windows x64, tải [mã nguồn từ GitHub Releases](https://github.com/GauDenAQ/retail-decision-lab/releases), giải nén vào thư mục có quyền ghi, chạy [Setup_Lab.cmd](Setup_Lab.cmd) một lần với kết nối mạng rồi mở [Open_Lab.cmd](Open_Lab.cmd). [Hướng dẫn Windows](tools/windows/README.md) ghi rõ thành phần tải về.

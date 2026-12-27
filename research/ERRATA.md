@@ -4,6 +4,13 @@ Mô phỏng độc lập • dữ liệu giả lập • chưa được VietinBa
 
 Một hồ sơ đổi trạng thái lúc đang chấm, một bảng ghi sai số lần liên hệ và một mô hình thua đối chứng có hậu quả khác nhau. Nhật ký này chỉ ra kết quả nào cần đọc lại và quyết định nào còn đứng vững. Các bảng ban đầu vẫn nằm ở đường dẫn cũ để đối chiếu.
 
+## Bản 2.4.1
+
+- [P01, hạt 42, MILP](../projects/P01/study.csv) có thời gian 0,4224538 giây, hiển thị 0,422 thay cho 0,423. [P03, hạt 17, quỹ 10 điểm](../projects/P03/study.csv) có điểm chấm ẩn 8.359,924667 nghìn đồng, làm tròn 8.359,92 thay cho 8.359,93. [Bộ kiểm số liệu bài học](../quality/education_review/README.md) đối chiếu trực tiếp với tệp gốc. Giữ nguyên dữ liệu, lịch chọn và xếp hạng.
+- [Lỗi phản hồi trên Windows](https://github.com/GauDenAQ/retail-decision-lab/issues/23) khiến một yêu cầu mới đôi khi gặp báo bận sau khi đã nhận kết quả trước. Đã chuyển thao tác nhả khóa tính toán lên trước thao tác trả phản hồi ở ba ứng dụng cục bộ. [29 phép thử](../tests/test_compute_lock.py) quan sát khóa ngay trước khi gửi dữ liệu. Trên Windows, chạy tách từng yêu cầu có 21 trường hợp lỗi trước sửa, không còn lỗi sau sửa. Đây là bộ tình huống chủ động tạo, tỷ lệ lỗi trên máy người dùng chưa được đo.
+
+## Các đợt trước
+
 | Bài | Điều đã kiểm | Điều thay đổi | Cách dùng |
 |---|---|---|---|
 | [P09 · hàng đợi](../commercial/operations/README.md) | Một ngày 750 hồ sơ, 68 người, 850 dòng sổ lượt của ca đêm (gồm hồ sơ gốc, sửa và tồn) | Dữ liệu thiếu hoặc sai phải chặn trước khi đo. Cắt một nửa nhân sự khiến nhu cầu gốc 20.270 phút, chưa kể làm lại, vượt 11.730 phút hữu dụng | Đọc [phiếu kiểm lô](../commercial/operations/REPORT.md). READY chỉ cho phép diễn tập |
