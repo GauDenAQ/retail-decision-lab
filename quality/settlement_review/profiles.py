@@ -76,7 +76,7 @@ def compare_truth(original, fresh, claimed):
     same(digest(candidate["u"]),DRAW,"reimbursements")
     need(claimed in (HIDDEN,LINUX_HIDDEN,LINUX_AVX2),"unregistered settlement stream")
     if claimed == LINUX_AVX2:
-        # The two 3.10/3.13 runs had zero offsets vs 90-digit exp rounded to double.
+        # The two 3.10/3.13 runs had zero offsets after rounding and clipping.
         same(dump(numerical_reference()),dump(candidate),"AVX2 settlement stream")
     if claimed == LINUX_HIDDEN:
         known = with_offsets(numerical_reference(),LINUX_DATA,LINUX_HIDDEN)
