@@ -57,7 +57,7 @@ Giữ lại lệnh, phiên bản, `public_error`, `probe` và vị trí sai đ�
 | Ô số tiền khác trên 396 ô ở cấp liên hệ | 34 | 20 |
 | Trường khác ở sổ tổng hai lịch cố định | 0 | 0 |
 
-Cột cuối dùng [dấu, đối số và kết quả P02](linux_avx2.json) của hai lần chạy AVX2. Đối chiếu 240 giá trị hàm mũ với phép tính 90 chữ số thập phân rồi làm tròn về số thực 64 bit cho kết quả trùng cả 240. So với hồ sơ Windows 3.10, chỉ `default[75]` giảm một nấc biểu diễn. Cả 80 lượt rút ngẫu nhiên để tính hoàn tiền giữ nguyên.
+Cột cuối dùng [dấu, đối số và kết quả P02](linux_avx2.json) của hai lần chạy AVX2. Cả 240 hệ số sau khi lấy hàm mũ và chặn từ 0,3 đến 2 đều trùng với phép tính tham chiếu dùng 90 chữ số thập phân, làm tròn về số thực 64 bit và chặn như trên. Năm hệ số chạm trần 2 nên không suy ra được độ khớp của giá trị trước khi chặn. So với hồ sơ Windows 3.10, chỉ `default[75]` giảm một nấc biểu diễn. Cả 80 lượt rút ngẫu nhiên để tính hoàn tiền giữ nguyên.
 
 Mỗi lịch có 33 lượt liên hệ, mỗi lượt có 6 trường tiền được so sánh. Với hai lịch, mẫu số là 396 ô, tính cả những người có mặt ở cả hai lịch. Hồ sơ đầu có 17 ô thay đổi trên mỗi lịch, ứng với 4 khách khác nhau khi gộp cả hai lịch. AVX2 có 10 ô thay đổi trên mỗi lịch, ứng với 2 khách.
 
