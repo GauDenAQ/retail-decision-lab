@@ -30,7 +30,7 @@ Lịch chính ước tính giá trị tiền giữ tới ngày 4 và xét cả h
 | Giảm xuống 40% rồi lên 160% | 20/32 | 23/32 | 2.647,00 |
 | Giảm còn 40% suốt kỳ | 32/32 | 32/32 | 1.680,75 |
 
-Khi đổi sang [lịch cũ chốt cả 14 ngày](../../quality/contingent_review/README.md), kết luận lại khác. Ở đường gốc lịch cũ đạt **29/32** và rẻ hơn. Khi cầu bật tăng, lịch cũ chỉ đạt **12/32**. Cần nêu đúng cặp so sánh khi trình bày.
+Nếu chọn [lịch `joint-180-150`](../../research/early_service/README.md) làm đối chứng, kết luận thay đổi. Lịch này lập từ đầu cho 14 ngày và cho phép sửa vào đầu các ngày 4, 7 và 10. Với nhu cầu gốc, lịch đạt **29/32** kỳ và tốn ít hơn lịch chính. Khi cầu bật tăng, lịch chỉ đạt **12/32**. Lịch cố định `reference` đạt **0/32** ở cả hai tình huống. Có thể [đối chiếu từng kỳ](../../research/contingent_refill/observations.csv) bằng cách lọc theo `method` và `scene`, rồi đếm các dòng có `met` bằng `True`.
 
 **Quyết định nghiên cứu.** Chưa dùng lịch này làm cam kết vận hành. Không lịch nào trong 23 lịch đạt ít nhất 29/32 kỳ ở cả ba đường cầu. Trong 23 kỳ đạt của lịch chính khi cầu bật tăng, cả 23 vẫn có máy phục vụ dưới 90%. Nếu biết trước tương lai, xếp lại từ ngày 10 có thể cứu 8 trong 9 kỳ trượt. Con số đó chỉ là cận có lợi cho người biết trước.
 
