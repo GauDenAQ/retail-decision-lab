@@ -1,0 +1,1239 @@
+{
+  "attempts": 0,
+  "cases": {
+    "100k": [
+      {
+        "attempts": 2,
+        "bytes": 14448,
+        "check_s": 0.12273750000167638,
+        "cpu_s": 0.609375,
+        "elapsed_s": 0.7089906000037445,
+        "head": "cab4da5150785a4d682534a9849541935bc4177523c188b4e6a7a1e248beddcc",
+        "last_build_s": 0.2438016000087373,
+        "lp_s": 0.007627200000570156,
+        "metrics": {
+          "edges": 17792,
+          "final": {
+            "gap_vnd": 129,
+            "lower_vnd": 1697500,
+            "upper_vnd": 1697629,
+            "winner": "free"
+          },
+          "free_blocks": 2,
+          "free_max": [
+            0,
+            0,
+            0,
+            23200
+          ],
+          "g0": 4050,
+          "g1": 346,
+          "gain": [
+            3427,
+            3789
+          ],
+          "hit": true,
+          "loss": [
+            16,
+            491
+          ],
+          "lower": {
+            "free": 1697500,
+            "pooled": 1697138,
+            "v0": 1693711
+          },
+          "prefix": {
+            "gap_vnd": 346,
+            "lower_vnd": 1697138,
+            "upper_vnd": 1697484,
+            "winner": "pooled"
+          },
+          "relative": {
+            "final": 7.59941089837997e-05,
+            "prefix": 0.0002038726373459318
+          },
+          "search_codes": {
+            "free": [
+              4,
+              0,
+              0,
+              0
+            ],
+            "pooled": [
+              4,
+              0,
+              0,
+              0
+            ],
+            "v0": [
+              4,
+              0,
+              0,
+              0
+            ]
+          },
+          "slack": {
+            "free": [
+              32,
+              91,
+              35,
+              0
+            ],
+            "pooled": [
+              32,
+              90,
+              36,
+              200
+            ],
+            "v0": [
+              32,
+              93,
+              28,
+              250
+            ]
+          },
+          "stopped": [],
+          "tighten": [
+            277,
+            132
+          ],
+          "upper": {
+            "nested": 1697484,
+            "shared": 1697629,
+            "v0": 1697761
+          }
+        },
+        "peak_mib": 71.52,
+        "plan": "a28b628f889ca65754f63a5279b7d8cf6616b8743bbe3a9509016a654cee536b",
+        "steps": 11,
+        "v0_build_s": 0.0725244999921415,
+        "v0_check_s": 0.06488829999580048,
+        "v0_s": 0.13741309999022633,
+        "v0_temp_bytes": 3023
+      },
+      {
+        "attempts": 1,
+        "bytes": 13981,
+        "check_s": 0.1061389000096824,
+        "cpu_s": 0.53125,
+        "elapsed_s": 0.5725810000003548,
+        "head": "b5a48e6f03795f5ef3dbe78596d33f4fc14ac3a84aae30ac0524fdc9840dcc78",
+        "last_build_s": 0.2881028999981936,
+        "lp_s": 0.01011639999342151,
+        "metrics": {
+          "edges": 17712,
+          "final": {
+            "gap_vnd": 374,
+            "lower_vnd": 1762926,
+            "upper_vnd": 1763300,
+            "winner": "pooled"
+          },
+          "free_blocks": 0,
+          "free_max": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "g0": 12634,
+          "g1": 374,
+          "gain": [
+            7014,
+            7014
+          ],
+          "hit": true,
+          "loss": [
+            0,
+            374
+          ],
+          "lower": {
+            "free": 1762926,
+            "pooled": 1762926,
+            "v0": 1755912
+          },
+          "prefix": {
+            "gap_vnd": 374,
+            "lower_vnd": 1762926,
+            "upper_vnd": 1763300,
+            "winner": "pooled"
+          },
+          "relative": {
+            "final": 0.0002121473051052625,
+            "prefix": 0.0002121473051052625
+          },
+          "search_codes": {
+            "free": [
+              4,
+              0,
+              0,
+              0
+            ],
+            "pooled": [
+              4,
+              0,
+              0,
+              0
+            ],
+            "v0": [
+              2,
+              0,
+              2,
+              0
+            ]
+          },
+          "slack": {
+            "free": [
+              35,
+              92,
+              22,
+              0
+            ],
+            "pooled": [
+              35,
+              92,
+              22,
+              0
+            ],
+            "v0": [
+              35,
+              89,
+              25,
+              50
+            ]
+          },
+          "stopped": [
+            [
+              1,
+              "v0",
+              2,
+              9
+            ],
+            [
+              4,
+              "v0",
+              2,
+              7
+            ]
+          ],
+          "tighten": [
+            5246,
+            5246
+          ],
+          "upper": {
+            "nested": 1763300,
+            "shared": 1763300,
+            "v0": 1768546
+          }
+        },
+        "peak_mib": 72.129,
+        "plan": "43d04a546cc0601bb0742e34abb6715d7502e704fe37cf5cddd7fd27023819bc",
+        "steps": 11,
+        "v0_build_s": 0.07970269999350421,
+        "v0_check_s": 0.055903000000398606,
+        "v0_s": 0.13560579999466427,
+        "v0_temp_bytes": 3039
+      },
+      {
+        "attempts": 1,
+        "bytes": 14035,
+        "check_s": 0.10930240000016056,
+        "cpu_s": 0.546875,
+        "elapsed_s": 0.5721563999977661,
+        "head": "02e0d03c7e951ee0a088eeb13376563f0db4c20e98fc3bef261e2ea604159ffe",
+        "last_build_s": 0.2729042999999365,
+        "lp_s": 0.0076792000036221,
+        "metrics": {
+          "edges": 17376,
+          "final": {
+            "gap_vnd": 23,
+            "lower_vnd": 1670740,
+            "upper_vnd": 1670763,
+            "winner": "free"
+          },
+          "free_blocks": 1,
+          "free_max": [
+            0,
+            0,
+            0,
+            15600
+          ],
+          "g0": 2534,
+          "g1": 497,
+          "gain": [
+            1629,
+            2254
+          ],
+          "hit": true,
+          "loss": [
+            128,
+            648
+          ],
+          "lower": {
+            "free": 1670740,
+            "pooled": 1670115,
+            "v0": 1668486
+          },
+          "prefix": {
+            "gap_vnd": 497,
+            "lower_vnd": 1670115,
+            "upper_vnd": 1670612,
+            "winner": "pooled"
+          },
+          "relative": {
+            "final": 1.3766355028310809e-05,
+            "prefix": 0.00029758429808725745
+          },
+          "search_codes": {
+            "free": [
+              4,
+              0,
+              0,
+              0
+            ],
+            "pooled": [
+              3,
+              0,
+              1,
+              0
+            ],
+            "v0": [
+              3,
+              0,
+              1,
+              0
+            ]
+          },
+          "slack": {
+            "free": [
+              36,
+              85,
+              36,
+              0
+            ],
+            "pooled": [
+              35,
+              88,
+              34,
+              0
+            ],
+            "v0": [
+              35,
+              87,
+              36,
+              1050
+            ]
+          },
+          "stopped": [
+            [
+              4,
+              "v0",
+              2,
+              8
+            ],
+            [
+              4,
+              "pooled",
+              2,
+              6
+            ]
+          ],
+          "tighten": [
+            408,
+            257
+          ],
+          "upper": {
+            "nested": 1670612,
+            "shared": 1670763,
+            "v0": 1671020
+          }
+        },
+        "peak_mib": 72.129,
+        "plan": "8bf974e791ed1d89d8fd09867f49325533cfdb14229a8c6be2658c636b3b003c",
+        "steps": 11,
+        "v0_build_s": 0.08587129999068566,
+        "v0_check_s": 0.056449700001394376,
+        "v0_s": 0.14232129999436438,
+        "v0_temp_bytes": 3001
+      }
+    ],
+    "10m": [
+      {
+        "attempts": 1,
+        "bytes": 87519,
+        "check_s": 5.618098799997824,
+        "cpu_s": 18.46875,
+        "elapsed_s": 20.85662279999815,
+        "head": "5880df81b34214dae72b8005e1b22d37f21b9e855a59b7b089ab190eb56e9499",
+        "last_build_s": 8.358007000002544,
+        "lp_s": 0.023135900002671406,
+        "metrics": {
+          "edges": 890776,
+          "final": {
+            "gap_vnd": 368,
+            "lower_vnd": 85528886,
+            "upper_vnd": 85529254,
+            "winner": "free"
+          },
+          "free_blocks": 4,
+          "free_max": [
+            0,
+            0,
+            0,
+            791500
+          ],
+          "g0": 29482,
+          "g1": 651,
+          "gain": [
+            1080,
+            7410
+          ],
+          "hit": true,
+          "loss": [
+            5679,
+            6698
+          ],
+          "lower": {
+            "free": 85528886,
+            "pooled": 85522556,
+            "v0": 85521476
+          },
+          "prefix": {
+            "gap_vnd": 651,
+            "lower_vnd": 85522556,
+            "upper_vnd": 85523207,
+            "winner": "pooled"
+          },
+          "relative": {
+            "final": 4.302639929157969e-06,
+            "prefix": 7.612026937080786e-06
+          },
+          "search_codes": {
+            "free": [
+              5,
+              0,
+              0,
+              0
+            ],
+            "pooled": [
+              5,
+              0,
+              0,
+              0
+            ],
+            "v0": [
+              5,
+              0,
+              0,
+              0
+            ]
+          },
+          "slack": {
+            "free": [
+              1975,
+              4241,
+              1287,
+              0
+            ],
+            "pooled": [
+              1974,
+              4239,
+              1299,
+              0
+            ],
+            "v0": [
+              1975,
+              4235,
+              1297,
+              250
+            ]
+          },
+          "stopped": [],
+          "tighten": [
+            27751,
+            21704
+          ],
+          "upper": {
+            "nested": 85523207,
+            "shared": 85529254,
+            "v0": 85550958
+          }
+        },
+        "peak_mib": 115.004,
+        "plan": "e396514c6d4382c77e343fed84aa68628296fe6ae52b72cf46e899325e6bd8ca",
+        "steps": 13,
+        "v0_build_s": 2.6035147000075085,
+        "v0_check_s": 4.221620600001188,
+        "v0_s": 6.825135599996429,
+        "v0_temp_bytes": 95043
+      },
+      {
+        "attempts": 1,
+        "bytes": 86188,
+        "check_s": 5.114535100001376,
+        "cpu_s": 18.46875,
+        "elapsed_s": 21.783924100003787,
+        "head": "5f19f469eb4459c63b956d32a602a0fe466afd0aa55b1b4af4e890fc6ebea9f7",
+        "last_build_s": 8.96421520000149,
+        "lp_s": 0.013053899994702078,
+        "metrics": {
+          "edges": 891000,
+          "final": {
+            "gap_vnd": 832,
+            "lower_vnd": 85687508,
+            "upper_vnd": 85688340,
+            "winner": "free"
+          },
+          "free_blocks": 1,
+          "free_max": [
+            0,
+            0,
+            0,
+            17800
+          ],
+          "g0": 2296,
+          "g1": 680,
+          "gain": [
+            798,
+            832
+          ],
+          "hit": true,
+          "loss": [
+            0,
+            866
+          ],
+          "lower": {
+            "free": 85687508,
+            "pooled": 85687474,
+            "v0": 85686676
+          },
+          "prefix": {
+            "gap_vnd": 680,
+            "lower_vnd": 85687474,
+            "upper_vnd": 85688154,
+            "winner": "pooled"
+          },
+          "relative": {
+            "final": 9.709700041691024e-06,
+            "prefix": 7.935815682931673e-06
+          },
+          "search_codes": {
+            "free": [
+              5,
+              0,
+              0,
+              0
+            ],
+            "pooled": [
+              5,
+              0,
+              0,
+              0
+            ],
+            "v0": [
+              5,
+              0,
+              0,
+              0
+            ]
+          },
+          "slack": {
+            "free": [
+              2003,
+              4243,
+              1290,
+              0
+            ],
+            "pooled": [
+              2003,
+              4244,
+              1293,
+              0
+            ],
+            "v0": [
+              2003,
+              4244,
+              1289,
+              1600
+            ]
+          },
+          "stopped": [],
+          "tighten": [
+            818,
+            632
+          ],
+          "upper": {
+            "nested": 85688154,
+            "shared": 85688340,
+            "v0": 85688972
+          }
+        },
+        "peak_mib": 117.199,
+        "plan": "6b8cb3463346c1029d1a46dc79ba6370a020d35819c152debd7dcd9752c2ba70",
+        "steps": 13,
+        "v0_build_s": 2.838307400001213,
+        "v0_check_s": 4.807916000005207,
+        "v0_s": 7.646223700008704,
+        "v0_temp_bytes": 95000
+      },
+      {
+        "attempts": 1,
+        "bytes": 86289,
+        "check_s": 6.881829999998445,
+        "cpu_s": 19.265625,
+        "elapsed_s": 23.937045300001046,
+        "head": "1cef25caf9e1759fc0c5ad8d5d6e4e36fbb0a602a6f72093923833274df3984f",
+        "last_build_s": 9.345407100001466,
+        "lp_s": 0.020693300000857562,
+        "metrics": {
+          "edges": 885724,
+          "final": {
+            "gap_vnd": 378,
+            "lower_vnd": 85325344,
+            "upper_vnd": 85325722,
+            "winner": "free"
+          },
+          "free_blocks": 1,
+          "free_max": [
+            0,
+            0,
+            0,
+            54800
+          ],
+          "g0": 30425,
+          "g1": 400,
+          "gain": [
+            6472,
+            6512
+          ],
+          "hit": true,
+          "loss": [
+            0,
+            418
+          ],
+          "lower": {
+            "free": 85325344,
+            "pooled": 85325304,
+            "v0": 85318832
+          },
+          "prefix": {
+            "gap_vnd": 400,
+            "lower_vnd": 85325304,
+            "upper_vnd": 85325704,
+            "winner": "pooled"
+          },
+          "relative": {
+            "final": 4.430102268324872e-06,
+            "prefix": 4.687941105958439e-06
+          },
+          "search_codes": {
+            "free": [
+              5,
+              0,
+              0,
+              0
+            ],
+            "pooled": [
+              5,
+              0,
+              0,
+              0
+            ],
+            "v0": [
+              4,
+              0,
+              1,
+              0
+            ]
+          },
+          "slack": {
+            "free": [
+              1995,
+              4171,
+              1345,
+              0
+            ],
+            "pooled": [
+              1995,
+              4173,
+              1342,
+              0
+            ],
+            "v0": [
+              1992,
+              4180,
+              1340,
+              1450
+            ]
+          },
+          "stopped": [
+            [
+              1,
+              "v0",
+              2,
+              7
+            ]
+          ],
+          "tighten": [
+            23553,
+            23535
+          ],
+          "upper": {
+            "nested": 85325704,
+            "shared": 85325722,
+            "v0": 85349257
+          }
+        },
+        "peak_mib": 117.199,
+        "plan": "104786706b8bdf213ff5217b17336434847972814dce3fff4968a345137b78e2",
+        "steps": 13,
+        "v0_build_s": 3.5748158999922452,
+        "v0_check_s": 4.064691200008383,
+        "v0_s": 7.639507300002151,
+        "v0_temp_bytes": 95147
+      }
+    ],
+    "1m": [
+      {
+        "attempts": 1,
+        "bytes": 36228,
+        "check_s": 1.5758325000060722,
+        "cpu_s": 5.90625,
+        "elapsed_s": 6.12846669999999,
+        "head": "b4a956f79c20f11c606f6b7e1b498357e4d3aa2ae08536734d2a9c0b7d703edf",
+        "last_build_s": 2.5511912000074517,
+        "lp_s": 0.005747599992901087,
+        "metrics": {
+          "edges": 358708,
+          "final": {
+            "gap_vnd": 789,
+            "lower_vnd": 34492318,
+            "upper_vnd": 34493107,
+            "winner": "free"
+          },
+          "free_blocks": 1,
+          "free_max": [
+            0,
+            0,
+            0,
+            429050
+          ],
+          "g0": 5507,
+          "g1": 263,
+          "gain": [
+            257,
+            2848
+          ],
+          "hit": true,
+          "loss": [
+            2328,
+            3380
+          ],
+          "lower": {
+            "free": 34492318,
+            "pooled": 34489727,
+            "v0": 34489470
+          },
+          "prefix": {
+            "gap_vnd": 263,
+            "lower_vnd": 34489727,
+            "upper_vnd": 34489990,
+            "winner": "pooled"
+          },
+          "relative": {
+            "final": 2.2874658641382118e-05,
+            "prefix": 7.625459024363979e-06
+          },
+          "search_codes": {
+            "free": [
+              2,
+              0,
+              0,
+              0
+            ],
+            "pooled": [
+              2,
+              0,
+              0,
+              0
+            ],
+            "v0": [
+              2,
+              0,
+              0,
+              0
+            ]
+          },
+          "slack": {
+            "free": [
+              778,
+              1737,
+              522,
+              0
+            ],
+            "pooled": [
+              777,
+              1739,
+              522,
+              0
+            ],
+            "v0": [
+              777,
+              1739,
+              521,
+              200
+            ]
+          },
+          "stopped": [],
+          "tighten": [
+            4987,
+            1870
+          ],
+          "upper": {
+            "nested": 34489990,
+            "shared": 34493107,
+            "v0": 34494977
+          }
+        },
+        "peak_mib": 105.156,
+        "plan": "67ed350d84eff9516f6db20a311ef546265cbde93d287eae10a39dc6281bb963",
+        "steps": 7,
+        "v0_build_s": 0.7608053000003565,
+        "v0_check_s": 1.1901030000008177,
+        "v0_s": 1.950908500002697,
+        "v0_temp_bytes": 37833
+      },
+      {
+        "attempts": 1,
+        "bytes": 35582,
+        "check_s": 1.644757900008699,
+        "cpu_s": 5.890625,
+        "elapsed_s": 6.113674199994421,
+        "head": "fc9b644f747d66d986d5550815209f79693c2b96d461ec54eefcc67907338629",
+        "last_build_s": 2.408346399999573,
+        "lp_s": 0.0064550000097369775,
+        "metrics": {
+          "edges": 356306,
+          "final": {
+            "gap_vnd": 280,
+            "lower_vnd": 34282435,
+            "upper_vnd": 34282715,
+            "winner": "pooled"
+          },
+          "free_blocks": 0,
+          "free_max": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "g0": 980,
+          "g1": 280,
+          "gain": [
+            601,
+            601
+          ],
+          "hit": true,
+          "loss": [
+            0,
+            280
+          ],
+          "lower": {
+            "free": 34282435,
+            "pooled": 34282435,
+            "v0": 34281834
+          },
+          "prefix": {
+            "gap_vnd": 280,
+            "lower_vnd": 34282435,
+            "upper_vnd": 34282715,
+            "winner": "pooled"
+          },
+          "relative": {
+            "final": 8.167447849022393e-06,
+            "prefix": 8.167447849022393e-06
+          },
+          "search_codes": {
+            "free": [
+              2,
+              0,
+              0,
+              0
+            ],
+            "pooled": [
+              2,
+              0,
+              0,
+              0
+            ],
+            "v0": [
+              2,
+              0,
+              0,
+              0
+            ]
+          },
+          "slack": {
+            "free": [
+              818,
+              1717,
+              449,
+              0
+            ],
+            "pooled": [
+              818,
+              1717,
+              449,
+              0
+            ],
+            "v0": [
+              817,
+              1718,
+              449,
+              1250
+            ]
+          },
+          "stopped": [],
+          "tighten": [
+            99,
+            99
+          ],
+          "upper": {
+            "nested": 34282715,
+            "shared": 34282715,
+            "v0": 34282814
+          }
+        },
+        "peak_mib": 111.969,
+        "plan": "4ad1e6914feecd37a5017388e1880ad47ba08943ba9649f6fbe1d36468230e55",
+        "steps": 7,
+        "v0_build_s": 0.865687199999229,
+        "v0_check_s": 1.1512867999990704,
+        "v0_s": 2.0169743000005838,
+        "v0_temp_bytes": 38186
+      },
+      {
+        "attempts": 1,
+        "bytes": 35677,
+        "check_s": 1.5883143999963067,
+        "cpu_s": 5.90625,
+        "elapsed_s": 6.045683400006965,
+        "head": "97a015d932b565a6d984e4625b97b8a2d31f35779d3d308f2fce2810c548cd10",
+        "last_build_s": 2.5167452999885427,
+        "lp_s": 0.005686499993316829,
+        "metrics": {
+          "edges": 354346,
+          "final": {
+            "gap_vnd": 193,
+            "lower_vnd": 34067343,
+            "upper_vnd": 34067536,
+            "winner": "pooled"
+          },
+          "free_blocks": 0,
+          "free_max": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "g0": 8997,
+          "g1": 193,
+          "gain": [
+            4119,
+            4119
+          ],
+          "hit": true,
+          "loss": [
+            0,
+            193
+          ],
+          "lower": {
+            "free": 34067343,
+            "pooled": 34067343,
+            "v0": 34063224
+          },
+          "prefix": {
+            "gap_vnd": 193,
+            "lower_vnd": 34067343,
+            "upper_vnd": 34067536,
+            "winner": "pooled"
+          },
+          "relative": {
+            "final": 5.665249561728369e-06,
+            "prefix": 5.665249561728369e-06
+          },
+          "search_codes": {
+            "free": [
+              1,
+              0,
+              1,
+              0
+            ],
+            "pooled": [
+              2,
+              0,
+              0,
+              0
+            ],
+            "v0": [
+              1,
+              0,
+              1,
+              0
+            ]
+          },
+          "slack": {
+            "free": [
+              822,
+              1669,
+              498,
+              0
+            ],
+            "pooled": [
+              822,
+              1669,
+              498,
+              0
+            ],
+            "v0": [
+              821,
+              1672,
+              499,
+              200
+            ]
+          },
+          "stopped": [
+            [
+              1,
+              "v0",
+              2,
+              7
+            ],
+            [
+              1,
+              "free",
+              2,
+              6
+            ]
+          ],
+          "tighten": [
+            4685,
+            4685
+          ],
+          "upper": {
+            "nested": 34067536,
+            "shared": 34067536,
+            "v0": 34072221
+          }
+        },
+        "peak_mib": 113.492,
+        "plan": "b01cf530e74af1feead78dfa1fcc0575f7ca79d675834956dc086f0bf4c3d273",
+        "steps": 7,
+        "v0_build_s": 0.7454389999911655,
+        "v0_check_s": 1.1437500000029104,
+        "v0_s": 1.8891891999955988,
+        "v0_temp_bytes": 38117
+      }
+    ]
+  },
+  "command_s": 146.00427720000152,
+  "completed": {
+    "100k": 3,
+    "10m": 3,
+    "1m": 3
+  },
+  "disclaimer": "Mô phỏng độc lập • dữ liệu giả lập • chưa được VietinBank xác nhận",
+  "dry": true,
+  "events": 29,
+  "failure": null,
+  "head": "eaf1874f60d021887257e26f104cc834a5d68a7824ea00f0b065f64fd1a11060",
+  "history": [
+    "GATE",
+    "OPEN",
+    "PAUSE",
+    "OPEN",
+    "DONE",
+    "OPEN",
+    "DONE",
+    "OPEN",
+    "DONE",
+    "VERIFY_OPEN",
+    "CHECKED",
+    "GATE",
+    "OPEN",
+    "DONE",
+    "OPEN",
+    "DONE",
+    "OPEN",
+    "DONE",
+    "VERIFY_OPEN",
+    "CHECKED",
+    "GATE",
+    "OPEN",
+    "DONE",
+    "OPEN",
+    "DONE",
+    "OPEN",
+    "DONE",
+    "VERIFY_OPEN",
+    "CHECKED"
+  ],
+  "interruptions": [
+    {
+      "cpu_s": 0.078125,
+      "head": "77c40882f91b6dffb89d9f4f47f5c2cb900a0a137648093a29432562e902419c",
+      "lp_s": 0.0,
+      "peak_mib": 68.742,
+      "reason": "checkpoint",
+      "spent": 0.07358949999616016
+    }
+  ],
+  "layout": {
+    "100k": {
+      "block": 250,
+      "count": 3,
+      "disk_mib": 16,
+      "memory_mib": 512,
+      "n": 1000,
+      "seconds": 180
+    },
+    "10m": {
+      "block": 10000,
+      "count": 3,
+      "disk_mib": 128,
+      "memory_mib": 1024,
+      "n": 50000,
+      "seconds": 7200
+    },
+    "1m": {
+      "block": 10000,
+      "count": 3,
+      "disk_mib": 32,
+      "memory_mib": 768,
+      "n": 20000,
+      "seconds": 600
+    }
+  },
+  "machine": {
+    "arch": "AMD64",
+    "build": "10.0.26300",
+    "compiler": "MSC v.1933 64 bit (AMD64)",
+    "implementation": "cpython",
+    "libraries": [
+      {
+        "architecture": "Haswell",
+        "internal_api": "openblas",
+        "threading_layer": "pthreads",
+        "version": "0.3.29"
+      },
+      {
+        "architecture": "Haswell",
+        "internal_api": "openblas",
+        "threading_layer": "pthreads",
+        "version": "0.3.28"
+      }
+    ],
+    "logical_cpu": 12,
+    "os": "Windows",
+    "python": "3.10.7",
+    "ram_mib": 32600,
+    "release": "10",
+    "versions": {
+      "numpy": "2.2.6",
+      "orjson": "3.11.5",
+      "psutil": "7.1.3",
+      "scipy": "1.15.3",
+      "threadpoolctl": "3.6.0"
+    }
+  },
+  "mode": "CHECKED",
+  "ok": true,
+  "primary": {
+    "confirmed": false,
+    "hits": 3,
+    "inference": null,
+    "zero": 0
+  },
+  "rechecks": {
+    "100k": [
+      {
+        "cpu_s": 0.328125,
+        "elapsed_s": 1.0537896000023466,
+        "lp_s": 0.00660789999528788,
+        "peak_mib": 72.129,
+        "recheck_s": 0.3447989999986021,
+        "replay_s": 0.23303410000517033
+      },
+      {
+        "cpu_s": 0.375,
+        "elapsed_s": 0.9497284999961266,
+        "lp_s": 0.009493200006545521,
+        "peak_mib": 72.305,
+        "recheck_s": 0.3771474999957718,
+        "replay_s": 0.2632437000138452
+      },
+      {
+        "cpu_s": 0.34375,
+        "elapsed_s": 0.917299799999455,
+        "lp_s": 0.008365999994566664,
+        "peak_mib": 72.355,
+        "recheck_s": 0.34514340000168886,
+        "replay_s": 0.2383244999946328
+      }
+    ],
+    "10m": [
+      {
+        "cpu_s": 13.359375,
+        "elapsed_s": 36.860541300004115,
+        "lp_s": 0.010156700009247288,
+        "peak_mib": 118.941,
+        "recheck_s": 16.003918500005966,
+        "replay_s": 9.50951730000088
+      },
+      {
+        "cpu_s": 12.0625,
+        "elapsed_s": 35.462773899998865,
+        "lp_s": 0.01665570000477601,
+        "peak_mib": 118.941,
+        "recheck_s": 13.678849799995078,
+        "replay_s": 8.03271830000449
+      },
+      {
+        "cpu_s": 12.84375,
+        "elapsed_s": 38.9448138000007,
+        "lp_s": 0.017800700006773695,
+        "peak_mib": 120.324,
+        "recheck_s": 15.007768499999656,
+        "replay_s": 9.235269599987078
+      }
+    ],
+    "1m": [
+      {
+        "cpu_s": 4.078125,
+        "elapsed_s": 10.305826499999966,
+        "lp_s": 0.007512999989558011,
+        "peak_mib": 113.492,
+        "recheck_s": 4.1773597999999765,
+        "replay_s": 2.6078484000026947
+      },
+      {
+        "cpu_s": 4.09375,
+        "elapsed_s": 10.365655599991442,
+        "lp_s": 0.007240199993248098,
+        "peak_mib": 113.492,
+        "recheck_s": 4.251981399997021,
+        "replay_s": 2.7026812999974936
+      },
+      {
+        "cpu_s": 4.046875,
+        "elapsed_s": 10.231295300007332,
+        "lp_s": 0.008447499989415519,
+        "peak_mib": 114.082,
+        "recheck_s": 4.185611900000367,
+        "replay_s": 2.5951758999872254
+      }
+    ]
+  },
+  "registration": "3f9d4d514893f03d9823837814d29db1f9382da3df1b4ee688fa902fbce13a86",
+  "stage": "10m",
+  "startup_s": 0.4642020000028424
+}

@@ -1,0 +1,47 @@
+{
+  "disclaimer": "Mô phỏng độc lập • dữ liệu giả lập • chưa được VietinBank xác nhận",
+  "case": [
+    17,
+    1000,
+    250
+  ],
+  "local_customer": 61,
+  "offer": 786,
+  "tests": {
+    "consent": {
+      "rejected": false,
+      "record_unchanged": true,
+      "still_chosen": true,
+      "clean_source_audit_passed": true
+    },
+    "recent": {
+      "rejected": false,
+      "record_unchanged": true,
+      "still_chosen": true,
+      "clean_source_audit_passed": true
+    },
+    "days": {
+      "rejected": false,
+      "record_unchanged": true,
+      "still_chosen": true,
+      "clean_source_audit_passed": true
+    },
+    "value": {
+      "rejected": true,
+      "reason": "changed stream"
+    },
+    "float_9e_8": {
+      "rejected": false
+    },
+    "bad_solver_status": {
+      "rejected": false,
+      "accepted_picks": 68
+    },
+    "duplicate_run": {
+      "rejected": false,
+      "code": 0,
+      "seed": 59
+    }
+  },
+  "pass_gate": false
+}

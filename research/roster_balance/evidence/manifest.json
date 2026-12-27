@@ -1,0 +1,61 @@
+{
+  "notice": "Mô phỏng độc lập • dữ liệu giả lập • chưa được VietinBank xác nhận",
+  "schema": "roster_balance/1",
+  "protocol_sha256": "eeecfdfb6cc97def8cce10980a8a12c45aa3ffeab835afce6ded48c73193bdbf",
+  "source_hash": "387d12d86a17995580d825518b081bc7a8724f52cf39988ac73a1c5ce3b85424",
+  "scripts": {
+    "__init__.py": "c94a8dd98eb40ab77b0c6c0fcecd5df267bd2ae9eeffb1e6d1090505f41836f8",
+    "__main__.py": "42bec35e97dc5973719b958f052fc7f6c837f134e0cb56af07a3f450d73ab8ff",
+    "archive.py": "539daa5c17e397ef7d01bfdf17d28cc6fe3e989899afcd5eaaad2457fab870d2",
+    "certificate.py": "f4eb0a4668115833f1430c2580ddb9e672fb8c53d49faa8e7f65c35bc6afbf6b",
+    "policy.py": "3d7e5e09e9b730caaf8c589347797926fb40425618d08d7653c18733e7462df5",
+    "experiment.py": "c690def1aca17717ce2a4bbfa5f1e6454fcfd623843bebf2ef4310b9f210fc9b",
+    "report.py": "445c4524e3712af401ee2eaffd9622a58c94c7be757e5549999f1d5c75522e38"
+  },
+  "previous": {
+    "days.csv": "e5bddc2cd15e1ce2d0c029f194d19eb96ece80c544ba17ba5390e20b48537b5f",
+    "summary.json": "0ab7ba948c79f1744acf933b20d038ce4f49d09c3a35ac67ad9c6295c7e53a5f",
+    "trace.py": "ac64269b2c1d5f5e86a2591ce75722bc1907578744adb5b6a49fc8f1aedf201e"
+  },
+  "seeds": [
+    2201,
+    2202,
+    2203,
+    2204,
+    2205,
+    2206,
+    2207,
+    2208,
+    2209,
+    2210,
+    2211,
+    2212,
+    2213,
+    2214,
+    2215,
+    2216,
+    2217,
+    2218,
+    2219,
+    2220
+  ],
+  "deltas": [
+    -2,
+    -1,
+    0,
+    1,
+    2
+  ],
+  "policies": [
+    "fixed",
+    "roster",
+    "balanced"
+  ],
+  "traces": 300,
+  "members_sha256": "b07c8eb6a86eccd875b2b63866317b476d7eafe5923da3823ae6953289fb239c",
+  "text_sha256_lf": {
+    "plans.json": "21b24a9020f43bd17fae4054f1b1644b518667b9f56b63d67eb4a4cff0c77960",
+    "days.csv": "7276634dcca813fecefcd733203ac9651b795be4f2151ae5baca2a3b27f21351",
+    "summary.json": "12b90068b240ad1e0f592fdcd223e4540a787a8936cf9e166a95c4c628730ef3"
+  }
+}

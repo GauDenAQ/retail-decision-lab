@@ -21,6 +21,25 @@ Mở [P13](https://gaudenaq.github.io/retail-decision-lab/#evidence/P13/9001/bas
 | Giải bài mới | [Cài trên Windows](tools/windows/README.md) hoặc dùng Python như dưới đây | Vào phòng lập lại lịch. Thay ngân sách và kiểm số vi phạm. |
 | Kiểm số đã báo cáo | [Sổ 100 cặp](publication/evidence/README.md) · [Căn cứ P13](reports/refill/README.md) | Đọc đúng hạt, đơn vị, đối chứng và giới hạn của từng nghiên cứu. [Đính chính](research/ERRATA.md) |
 
+## Câu hỏi đầu tiên khi đọc kết quả
+
+Trong 16 bài, có bao nhiêu bài có điểm trung bình cao hơn đối chứng? Câu trả lời thay đổi ngay cả khi giữ nguyên 100 cặp trong [sổ nghiệm thu](runs/summary.csv).
+
+| Cách so | Cao hơn | Hòa | Thấp hơn |
+|---|---:|---:|---:|
+| So với quy tắc ban đầu | 15 | 0 | 1 |
+| So với một đối chứng có điểm trung bình tốt nhất trong cả bài | 11 | 2 | 3 |
+| So với đối chứng tốt nhất chọn lại từng lượt | 10 | 3 | 3 |
+
+Hai hàng dưới sử dụng kết quả sau chấm. Chúng cho thấy kết luận nhạy với lựa chọn đối chứng. Ví dụ ở P09, từ hơn 164,2 hồ sơ đúng hạn mỗi ngày so với quy tắc gốc thành kém 15,4 so với lịch dự báo. [Tự kiểm cách tính](quality/acceptance/README.md) rồi [thử ba lịch mới và cũ](https://gaudenaq.github.io/retail-decision-lab/roster/) trên [20 ngày phát triển](research/roster_balance/README.md). Mẫu thăm dò này được lưu riêng với sổ nghiệm thu.
+
+```sh
+python -B -S -X utf8 -m quality.acceptance
+python -B -X utf8 -m commercial.demo_run --seed 57 --budget 1.75
+```
+
+Lệnh đầu kiểm biên bản, số liệu và dấu trong bản phát hành. Lệnh sau thực hiện [năm phép thử tại máy](commercial/DEMO.md) trên đầu vào giả lập và lưu phiếu để soát lại. Có thể tự nộp [bài thực hành](training/README.md) để kiểm tra khả năng giải thích kết quả.
+
 ## Chạy trên máy
 
 Trên Windows x64, tải [mã nguồn từ GitHub Releases](https://github.com/GauDenAQ/retail-decision-lab/releases), giải nén vào thư mục có quyền ghi, chạy [Setup_Lab.cmd](Setup_Lab.cmd) một lần với kết nối mạng rồi mở [Open_Lab.cmd](Open_Lab.cmd). [Hướng dẫn Windows](tools/windows/README.md) ghi rõ thành phần tải về.
@@ -39,6 +58,7 @@ Bản kiểm thử dùng Python 3.10. Nhấn Ctrl+C để dừng. [Sổ tay](GUI
 
 | Tình huống | Thao tác | Kết quả để kiểm |
 |---|---|---|
+| [Thử tải P01](https://gaudenaq.github.io/retail-decision-lab/scale/) | So hai lịch, kiểm quỹ ở khối 990 trong 1.000 khối | Ca 10 triệu hồ sơ tăng 0,005273% giá trị dự báo, khoảng cận hẹp hơn 94,0803%. [Đọc đúng hai tỷ lệ](reports/scale_study/README.md) |
 | [Đổi lịch P07](https://gaudenaq.github.io/retail-decision-lab/shift/) | Ca 19727 thiếu người. So theo thời lượng với theo hạn hẹn | Hồ sơ 26 làm mất 71.727 đồng trong mô phỏng. [Kiểm cả ca](reports/shift/README.md) |
 | [Chi phí giữ hẹn](https://gaudenaq.github.io/retail-decision-lab/appointments/) | Ca 19710, thử 4.548 rồi 4.549 đồng. Chọn lịch trước khi xem kết quả | Quy tắc thận trọng đổi quyết định khi mức trừ tăng một đồng. [Cách tính](quality/appointment_cost/README.md) |
 | [Tiếp quỹ ATM](https://gaudenaq.github.io/retail-decision-lab/refill/) | Kỳ 1, máy 65, chọn ngày 12 rồi ngày 13 | Mạng đạt 98,031% nhưng máy 65 chỉ giao 74,026%. [Đối chiếu 32 kỳ phát triển](reports/refill/README.md) |
@@ -91,6 +111,7 @@ python -m publication.portal
 | Decision Studio | [Word](reports/studio/Decision_Studio.docx) | [PowerPoint](reports/studio/Decision_Studio.pptx) | [1.200 lượt](evidence/REPORT.md) |
 | Độ bền khi dự báo sai | [Word](reports/adaptive/word/Adaptive_Review.docx) | [PowerPoint](reports/adaptive/slides/Adaptive_Brief.pptx) | [1.500 lượt](adaptive/REPORT.md) |
 | Điều phối lại | [Word](reports/dispatch/word/Dispatch_Review.docx) | [PowerPoint](reports/dispatch/slides/Dispatch_Brief.pptx) | [400 tình huống](dispatch/evidence/REPORT.md) |
+| 10 triệu hồ sơ | [Word](reports/scale_study/word/Scale_Review.docx) | [PowerPoint](reports/scale_study/slides/Scale_Brief.pptx) | [30 ca kiểm định và 4 ca đo tải lồng](reports/scale_study/README.md) |
 | Đổi lịch tại quầy | [Word](reports/shift/word/Shift_Review.docx) | [PowerPoint](reports/shift/slides/Shift_Brief.pptx) | [30 ca thiếu người và ba tình huống đối chiếu](reports/shift/README.md) |
 | Đổi lịch tiếp quỹ ATM | [Word](reports/refill/word/Refill_Review.docx) | [PowerPoint](reports/refill/slides/Refill_Brief.pptx) | [23 lịch trên 32 kỳ](reports/refill/README.md) |
 | Dự phòng vốn theo vùng | [Word](reports/reserve/word/Reserve_Review.docx) | [PowerPoint](reports/reserve/slides/Reserve_Brief.pptx) | [1.000 danh mục](reports/reserve/README.md) |

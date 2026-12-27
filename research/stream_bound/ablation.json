@@ -1,0 +1,106 @@
+{
+  "disclaimer": "Mô phỏng độc lập • dữ liệu giả lập • chưa được VietinBank xác nhận",
+  "unit": "VND",
+  "post_hoc": true,
+  "rows": [
+    {
+      "n": 1000,
+      "seed": 17,
+      "polish_only": 138,
+      "pooled_only": 1376,
+      "free_only": 3603,
+      "pooled_with_polish": 3427,
+      "free_with_polish": 3789,
+      "decomposition_low": 16,
+      "decomposition_high": 491
+    },
+    {
+      "n": 1000,
+      "seed": 42,
+      "polish_only": 532,
+      "pooled_only": 5736,
+      "free_only": 5736,
+      "pooled_with_polish": 7014,
+      "free_with_polish": 7014,
+      "decomposition_low": 0,
+      "decomposition_high": 374
+    },
+    {
+      "n": 1000,
+      "seed": 59,
+      "polish_only": 42,
+      "pooled_only": 471,
+      "free_only": 1008,
+      "pooled_with_polish": 1629,
+      "free_with_polish": 2254,
+      "decomposition_low": 128,
+      "decomposition_high": 648
+    },
+    {
+      "n": 5000,
+      "seed": 17,
+      "polish_only": 1842,
+      "pooled_only": 6398,
+      "free_only": 6920,
+      "pooled_with_polish": 6608,
+      "free_with_polish": 7104,
+      "decomposition_low": 379,
+      "decomposition_high": 795
+    },
+    {
+      "n": 5000,
+      "seed": 42,
+      "polish_only": 879,
+      "pooled_only": 2926,
+      "free_only": 2926,
+      "pooled_with_polish": 3204,
+      "free_with_polish": 3204,
+      "decomposition_low": 0,
+      "decomposition_high": 58
+    },
+    {
+      "n": 5000,
+      "seed": 59,
+      "polish_only": 473,
+      "pooled_only": -171,
+      "free_only": 1880,
+      "pooled_with_polish": 1097,
+      "free_with_polish": 2248,
+      "decomposition_low": 985,
+      "decomposition_high": 1250
+    },
+    {
+      "n": 10000,
+      "seed": 17,
+      "polish_only": 2380,
+      "pooled_only": 15273,
+      "free_only": 16810,
+      "pooled_with_polish": 15350,
+      "free_with_polish": 18556,
+      "decomposition_low": 2845,
+      "decomposition_high": 3580
+    },
+    {
+      "n": 10000,
+      "seed": 42,
+      "polish_only": -97,
+      "pooled_only": 3861,
+      "free_only": 3588,
+      "pooled_with_polish": 3829,
+      "free_with_polish": 3938,
+      "decomposition_low": 0,
+      "decomposition_high": 226
+    },
+    {
+      "n": 10000,
+      "seed": 59,
+      "polish_only": 110,
+      "pooled_only": 15440,
+      "free_only": 15200,
+      "pooled_with_polish": 15926,
+      "free_with_polish": 15952,
+      "decomposition_low": 0,
+      "decomposition_high": 275
+    }
+  ]
+}

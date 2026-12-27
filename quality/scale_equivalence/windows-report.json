@@ -1,0 +1,1180 @@
+{
+  "disclaimer": "Mô phỏng độc lập • dữ liệu giả lập • chưa được VietinBank xác nhận",
+  "post_hoc": true,
+  "ok": true,
+  "status": "EXACT",
+  "system": "Windows",
+  "python": "3.10.7",
+  "versions": {
+    "numpy": "2.2.6",
+    "scipy": "1.15.3",
+    "threadpoolctl": "3.6.0"
+  },
+  "windows_sha256_lf": "fa819979ddfe32ccdc0faaf922268f1da4042ee6da03aeaa6fee3f541e8502de",
+  "archive_sha256_lf": "5901aeafa251e31f6db93e0ad430b40f8f58a86be299ac9d59a681543dd1cc2a",
+  "journal_manifest_lf": "f05944bac78b4fc4c1c88712ecf51c9ea8c3c3920707a8a3c868702cd02c69b6",
+  "review_sha256_lf": [
+    "24570df8b1235759272e0a217dda081291d32b5650fd810eac4e7807bd61b075",
+    "262f73d801cb828cfc5394c20b57b298fd604e16e46fa386d109404dc9914dea",
+    "864f6ea98a0b620eae745774854d2cbf500a3108fa6058b873f0ec07c1e2f57b"
+  ],
+  "cases": [
+    {
+      "seed": 17,
+      "n": 20000,
+      "block": 10000,
+      "issues": [],
+      "observations": [
+        {
+          "start": 0,
+          "saved": "d9f5bdd74d5658fd6481ca18052211ae00a42324392a1030a539a98da5fb5ce0",
+          "live": "d9f5bdd74d5658fd6481ca18052211ae00a42324392a1030a539a98da5fb5ce0",
+          "changed": []
+        },
+        {
+          "start": 10000,
+          "saved": "3a099bbb59c26f1e94648b39536a7113cd1830aae4b0be3c798b68b730e90853",
+          "live": "3a099bbb59c26f1e94648b39536a7113cd1830aae4b0be3c798b68b730e90853",
+          "changed": []
+        }
+      ],
+      "float_changes": [],
+      "saved_sha256": "4d8d36c21d1dc03231f4dae8420f43a1014be6a26d37aba64775b1e9884830fb",
+      "live_sha256": "4d8d36c21d1dc03231f4dae8420f43a1014be6a26d37aba64775b1e9884830fb",
+      "trace": {
+        "seed": 17,
+        "n": 20000,
+        "head": "4d8d36c21d1dc03231f4dae8420f43a1014be6a26d37aba64775b1e9884830fb",
+        "reads": 4,
+        "calls": 6,
+        "lp": 2,
+        "min_variables": 99731,
+        "lbfgsb": {
+          "0: CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH": 5,
+          "0: CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL": 1
+        },
+        "abnormal": []
+      },
+      "independent_sha256": "c77c9236efdbda8bd38a4007ad005954715cf264726011dafd3ca1e51e3dab6a",
+      "edges": 358708,
+      "ticks": {
+        "free": 34492318085658,
+        "pooled": 34489727651188,
+        "v0": 34489470672268
+      },
+      "bounds": {
+        "nested": 34489990,
+        "shared": 34493107,
+        "v0": 34494977
+      },
+      "prefix": {
+        "gap_vnd": 263,
+        "lower_vnd": 34489727,
+        "upper_vnd": 34489990,
+        "winner": "pooled"
+      },
+      "final": {
+        "gap_vnd": 789,
+        "lower_vnd": 34492318,
+        "upper_vnd": 34493107,
+        "winner": "free"
+      },
+      "exact_record": true,
+      "ok": true
+    },
+    {
+      "seed": 42,
+      "n": 20000,
+      "block": 10000,
+      "issues": [],
+      "observations": [
+        {
+          "start": 0,
+          "saved": "9170452d50eb1fb9359604075a849e575632159f8c11d8ac5bd0b4204b6f79c4",
+          "live": "9170452d50eb1fb9359604075a849e575632159f8c11d8ac5bd0b4204b6f79c4",
+          "changed": []
+        },
+        {
+          "start": 10000,
+          "saved": "14883eceff9c229fdbade0b292a7fdac1472ecf21f360baf811eb9ddbad91fdd",
+          "live": "14883eceff9c229fdbade0b292a7fdac1472ecf21f360baf811eb9ddbad91fdd",
+          "changed": []
+        }
+      ],
+      "float_changes": [],
+      "saved_sha256": "07753505251cd318b0b22cdf85dfa129c8ffbe89e152ce8805806b4791431207",
+      "live_sha256": "07753505251cd318b0b22cdf85dfa129c8ffbe89e152ce8805806b4791431207",
+      "trace": {
+        "seed": 42,
+        "n": 20000,
+        "head": "07753505251cd318b0b22cdf85dfa129c8ffbe89e152ce8805806b4791431207",
+        "reads": 4,
+        "calls": 6,
+        "lp": 2,
+        "min_variables": 98098,
+        "lbfgsb": {
+          "0: CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH": 4,
+          "0: CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL": 2
+        },
+        "abnormal": []
+      },
+      "independent_sha256": "94e11573171fa36b3bcbc6c59a73a6e93ceb37f3cd040d26a53b2e4c5c486c49",
+      "edges": 356306,
+      "ticks": {
+        "free": 34282435951206,
+        "pooled": 34282435951206,
+        "v0": 34281834764040
+      },
+      "bounds": {
+        "nested": 34282715,
+        "shared": 34282715,
+        "v0": 34282814
+      },
+      "prefix": {
+        "gap_vnd": 280,
+        "lower_vnd": 34282435,
+        "upper_vnd": 34282715,
+        "winner": "pooled"
+      },
+      "final": {
+        "gap_vnd": 280,
+        "lower_vnd": 34282435,
+        "upper_vnd": 34282715,
+        "winner": "pooled"
+      },
+      "exact_record": true,
+      "ok": true
+    },
+    {
+      "seed": 59,
+      "n": 20000,
+      "block": 10000,
+      "issues": [],
+      "observations": [
+        {
+          "start": 0,
+          "saved": "d76854a02f47d0c97a18b7d45a5b814dbc495e277b73c8f6c37075ae515cff9a",
+          "live": "d76854a02f47d0c97a18b7d45a5b814dbc495e277b73c8f6c37075ae515cff9a",
+          "changed": []
+        },
+        {
+          "start": 10000,
+          "saved": "978bc9e5e5cc0ef68b6d95cbeb1a5a33de28bbde44b4ab9b4ae5b8ac10c4d37c",
+          "live": "978bc9e5e5cc0ef68b6d95cbeb1a5a33de28bbde44b4ab9b4ae5b8ac10c4d37c",
+          "changed": []
+        }
+      ],
+      "float_changes": [],
+      "saved_sha256": "1c5d30c2dcc12c74107d0673a157dd81d45b8fe31bb0c53c161469f5322978fd",
+      "live_sha256": "1c5d30c2dcc12c74107d0673a157dd81d45b8fe31bb0c53c161469f5322978fd",
+      "trace": {
+        "seed": 59,
+        "n": 20000,
+        "head": "1c5d30c2dcc12c74107d0673a157dd81d45b8fe31bb0c53c161469f5322978fd",
+        "reads": 4,
+        "calls": 6,
+        "lp": 2,
+        "min_variables": 97816,
+        "lbfgsb": {
+          "2: ABNORMAL:": 2,
+          "0: CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH": 2,
+          "0: CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL": 2
+        },
+        "abnormal": [
+          {
+            "mode": "v0",
+            "start": 0,
+            "status": 2,
+            "iterations": 7,
+            "finite": true
+          },
+          {
+            "mode": "free",
+            "start": 0,
+            "status": 2,
+            "iterations": 6,
+            "finite": true
+          }
+        ]
+      },
+      "independent_sha256": "bd7f1e99a05720da031170665211fce01d37189b382cfbd59db53f238b03b74b",
+      "edges": 354346,
+      "ticks": {
+        "free": 34067343988489,
+        "pooled": 34067343988489,
+        "v0": 34063224410826
+      },
+      "bounds": {
+        "nested": 34067536,
+        "shared": 34067536,
+        "v0": 34072221
+      },
+      "prefix": {
+        "gap_vnd": 193,
+        "lower_vnd": 34067343,
+        "upper_vnd": 34067536,
+        "winner": "pooled"
+      },
+      "final": {
+        "gap_vnd": 193,
+        "lower_vnd": 34067343,
+        "upper_vnd": 34067536,
+        "winner": "pooled"
+      },
+      "exact_record": true,
+      "ok": true
+    },
+    {
+      "seed": 17,
+      "n": 50000,
+      "block": 10000,
+      "issues": [],
+      "observations": [
+        {
+          "start": 0,
+          "saved": "d9f5bdd74d5658fd6481ca18052211ae00a42324392a1030a539a98da5fb5ce0",
+          "live": "d9f5bdd74d5658fd6481ca18052211ae00a42324392a1030a539a98da5fb5ce0",
+          "changed": []
+        },
+        {
+          "start": 10000,
+          "saved": "3a099bbb59c26f1e94648b39536a7113cd1830aae4b0be3c798b68b730e90853",
+          "live": "3a099bbb59c26f1e94648b39536a7113cd1830aae4b0be3c798b68b730e90853",
+          "changed": []
+        },
+        {
+          "start": 20000,
+          "saved": "b40540afdcaee5e7db44d71ec10ec2d6bdb9aba6c01d96d8204618684872e739",
+          "live": "b40540afdcaee5e7db44d71ec10ec2d6bdb9aba6c01d96d8204618684872e739",
+          "changed": []
+        },
+        {
+          "start": 30000,
+          "saved": "f674a9be7bd6536a49d1896c8c2bf04af681199c9b55227dc4d9d5e20f82755b",
+          "live": "f674a9be7bd6536a49d1896c8c2bf04af681199c9b55227dc4d9d5e20f82755b",
+          "changed": []
+        },
+        {
+          "start": 40000,
+          "saved": "d50b89aa34bc76bece2c0c481523cbfeceb26cb9b19306fe9a1839e1e4c515fd",
+          "live": "d50b89aa34bc76bece2c0c481523cbfeceb26cb9b19306fe9a1839e1e4c515fd",
+          "changed": []
+        }
+      ],
+      "float_changes": [],
+      "saved_sha256": "8ce30546d2cbc695467454a0dc0f44f99e1a93e82b7e69b62a40c1b132c34e1f",
+      "live_sha256": "8ce30546d2cbc695467454a0dc0f44f99e1a93e82b7e69b62a40c1b132c34e1f",
+      "trace": {
+        "seed": 17,
+        "n": 50000,
+        "head": "8ce30546d2cbc695467454a0dc0f44f99e1a93e82b7e69b62a40c1b132c34e1f",
+        "reads": 10,
+        "calls": 15,
+        "lp": 2,
+        "min_variables": 96267,
+        "lbfgsb": {
+          "0: CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH": 9,
+          "0: CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL": 6
+        },
+        "abnormal": []
+      },
+      "independent_sha256": "cae04626d8e34510d22a08601c2edf7455c5f3c44508b7778a52ed4fdd6ef889",
+      "edges": 890776,
+      "ticks": {
+        "free": 85528886170133,
+        "pooled": 85522556918562,
+        "v0": 85521476124670
+      },
+      "bounds": {
+        "nested": 85523207,
+        "shared": 85529254,
+        "v0": 85550958
+      },
+      "prefix": {
+        "gap_vnd": 651,
+        "lower_vnd": 85522556,
+        "upper_vnd": 85523207,
+        "winner": "pooled"
+      },
+      "final": {
+        "gap_vnd": 368,
+        "lower_vnd": 85528886,
+        "upper_vnd": 85529254,
+        "winner": "free"
+      },
+      "exact_record": true,
+      "ok": true
+    },
+    {
+      "seed": 42,
+      "n": 50000,
+      "block": 10000,
+      "issues": [],
+      "observations": [
+        {
+          "start": 0,
+          "saved": "9170452d50eb1fb9359604075a849e575632159f8c11d8ac5bd0b4204b6f79c4",
+          "live": "9170452d50eb1fb9359604075a849e575632159f8c11d8ac5bd0b4204b6f79c4",
+          "changed": []
+        },
+        {
+          "start": 10000,
+          "saved": "14883eceff9c229fdbade0b292a7fdac1472ecf21f360baf811eb9ddbad91fdd",
+          "live": "14883eceff9c229fdbade0b292a7fdac1472ecf21f360baf811eb9ddbad91fdd",
+          "changed": []
+        },
+        {
+          "start": 20000,
+          "saved": "95f54b43abca4985f025393bd42252ddab78a5995e40753da57fd89cb52f39e6",
+          "live": "95f54b43abca4985f025393bd42252ddab78a5995e40753da57fd89cb52f39e6",
+          "changed": []
+        },
+        {
+          "start": 30000,
+          "saved": "83e123c85d7ddfc77cbbdaffd5b565997b3cd75b0f5df1cfceef75a0456280e7",
+          "live": "83e123c85d7ddfc77cbbdaffd5b565997b3cd75b0f5df1cfceef75a0456280e7",
+          "changed": []
+        },
+        {
+          "start": 40000,
+          "saved": "5df29a671c38e010e14e5064f2b8f076d0b50b4dbe8dd64503a7e8360ec3b6c7",
+          "live": "5df29a671c38e010e14e5064f2b8f076d0b50b4dbe8dd64503a7e8360ec3b6c7",
+          "changed": []
+        }
+      ],
+      "float_changes": [],
+      "saved_sha256": "8c6e9ecf77749d491f84da4dd64c9e5e65604f55a9672fbaa6303e6a78b2ca1d",
+      "live_sha256": "8c6e9ecf77749d491f84da4dd64c9e5e65604f55a9672fbaa6303e6a78b2ca1d",
+      "trace": {
+        "seed": 42,
+        "n": 50000,
+        "head": "8c6e9ecf77749d491f84da4dd64c9e5e65604f55a9672fbaa6303e6a78b2ca1d",
+        "reads": 10,
+        "calls": 15,
+        "lp": 2,
+        "min_variables": 97882,
+        "lbfgsb": {
+          "0: CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH": 10,
+          "0: CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL": 5
+        },
+        "abnormal": []
+      },
+      "independent_sha256": "63992afd554ba21758964336f34b6fa782a288c7e1ae1b910876643ca024e8a7",
+      "edges": 891000,
+      "ticks": {
+        "free": 85687508444370,
+        "pooled": 85687474110706,
+        "v0": 85686676079192
+      },
+      "bounds": {
+        "nested": 85688154,
+        "shared": 85688340,
+        "v0": 85688972
+      },
+      "prefix": {
+        "gap_vnd": 680,
+        "lower_vnd": 85687474,
+        "upper_vnd": 85688154,
+        "winner": "pooled"
+      },
+      "final": {
+        "gap_vnd": 832,
+        "lower_vnd": 85687508,
+        "upper_vnd": 85688340,
+        "winner": "free"
+      },
+      "exact_record": true,
+      "ok": true
+    },
+    {
+      "seed": 59,
+      "n": 50000,
+      "block": 10000,
+      "issues": [],
+      "observations": [
+        {
+          "start": 0,
+          "saved": "d76854a02f47d0c97a18b7d45a5b814dbc495e277b73c8f6c37075ae515cff9a",
+          "live": "d76854a02f47d0c97a18b7d45a5b814dbc495e277b73c8f6c37075ae515cff9a",
+          "changed": []
+        },
+        {
+          "start": 10000,
+          "saved": "978bc9e5e5cc0ef68b6d95cbeb1a5a33de28bbde44b4ab9b4ae5b8ac10c4d37c",
+          "live": "978bc9e5e5cc0ef68b6d95cbeb1a5a33de28bbde44b4ab9b4ae5b8ac10c4d37c",
+          "changed": []
+        },
+        {
+          "start": 20000,
+          "saved": "8967ca899b52bcb8b51a8d4033184b6b8bcc993a25ee77c8c7393df6092cc297",
+          "live": "8967ca899b52bcb8b51a8d4033184b6b8bcc993a25ee77c8c7393df6092cc297",
+          "changed": []
+        },
+        {
+          "start": 30000,
+          "saved": "96106b9b2d98eed9e12eef3929d1d5b8e0e582e5b4c966a155c96af5ad2adb74",
+          "live": "96106b9b2d98eed9e12eef3929d1d5b8e0e582e5b4c966a155c96af5ad2adb74",
+          "changed": []
+        },
+        {
+          "start": 40000,
+          "saved": "1ba83c38982c82bc1a2ffc57f9dc06c3d4a052b78c0d9cd86fb23b616e95ae52",
+          "live": "1ba83c38982c82bc1a2ffc57f9dc06c3d4a052b78c0d9cd86fb23b616e95ae52",
+          "changed": []
+        }
+      ],
+      "float_changes": [],
+      "saved_sha256": "b5c5e190afdaefc0c396324fcd54197118a85ab2a4f70ff9cb844e81cf1ac6c4",
+      "live_sha256": "b5c5e190afdaefc0c396324fcd54197118a85ab2a4f70ff9cb844e81cf1ac6c4",
+      "trace": {
+        "seed": 59,
+        "n": 50000,
+        "head": "b5c5e190afdaefc0c396324fcd54197118a85ab2a4f70ff9cb844e81cf1ac6c4",
+        "reads": 10,
+        "calls": 15,
+        "lp": 2,
+        "min_variables": 97628,
+        "lbfgsb": {
+          "2: ABNORMAL:": 1,
+          "0: CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH": 7,
+          "0: CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL": 7
+        },
+        "abnormal": [
+          {
+            "mode": "v0",
+            "start": 0,
+            "status": 2,
+            "iterations": 7,
+            "finite": true
+          }
+        ]
+      },
+      "independent_sha256": "223c7893d9702d5c2c09b9ad488bc809027b131c1b57e072882aab20479d60ec",
+      "edges": 885724,
+      "ticks": {
+        "free": 85325344509630,
+        "pooled": 85325304608601,
+        "v0": 85318832674648
+      },
+      "bounds": {
+        "nested": 85325704,
+        "shared": 85325722,
+        "v0": 85349257
+      },
+      "prefix": {
+        "gap_vnd": 400,
+        "lower_vnd": 85325304,
+        "upper_vnd": 85325704,
+        "winner": "pooled"
+      },
+      "final": {
+        "gap_vnd": 378,
+        "lower_vnd": 85325344,
+        "upper_vnd": 85325722,
+        "winner": "free"
+      },
+      "exact_record": true,
+      "ok": true
+    },
+    {
+      "seed": 17,
+      "n": 1000,
+      "block": 250,
+      "issues": [],
+      "observations": [
+        {
+          "start": 0,
+          "saved": "4814ea0195460e4579f98aa02b2f3a2f73d7227d6fb507a416706196fac165ed",
+          "live": "4814ea0195460e4579f98aa02b2f3a2f73d7227d6fb507a416706196fac165ed",
+          "changed": []
+        },
+        {
+          "start": 250,
+          "saved": "1a75bdd66b022399e4e3674a430e6f1453838581cf820f89f94a54a17c6031d4",
+          "live": "1a75bdd66b022399e4e3674a430e6f1453838581cf820f89f94a54a17c6031d4",
+          "changed": []
+        },
+        {
+          "start": 500,
+          "saved": "c9fd260c734aac3a12cdc22a65d5982590634fbcb9a953bb50121c5b4e7e4541",
+          "live": "c9fd260c734aac3a12cdc22a65d5982590634fbcb9a953bb50121c5b4e7e4541",
+          "changed": []
+        },
+        {
+          "start": 750,
+          "saved": "a2a9e135f37f17ac9d1dd8dbdbb3310d5a1f72d2c06c07be425e8d507deeb311",
+          "live": "a2a9e135f37f17ac9d1dd8dbdbb3310d5a1f72d2c06c07be425e8d507deeb311",
+          "changed": []
+        }
+      ],
+      "float_changes": [],
+      "saved_sha256": "9e44d637c4e9d32f5c784d27671332d976dcba3a492043647be39c6b64d0f9c2",
+      "live_sha256": "9e44d637c4e9d32f5c784d27671332d976dcba3a492043647be39c6b64d0f9c2",
+      "independent_sha256": "d738f18daf217ed9936ca3bcac49c4dbea8b0a4431015f239d3967883a99177a",
+      "edges": 17792,
+      "ticks": {
+        "v0": 1693711805578,
+        "pooled": 1697138004841,
+        "free": 1697500187787
+      },
+      "bounds": {
+        "v0": 1697761,
+        "shared": 1697629,
+        "nested": 1697484
+      },
+      "prefix": {
+        "winner": "pooled",
+        "lower_vnd": 1697138,
+        "upper_vnd": 1697484,
+        "gap_vnd": 346
+      },
+      "final": {
+        "winner": "free",
+        "lower_vnd": 1697500,
+        "upper_vnd": 1697629,
+        "gap_vnd": 129
+      },
+      "exact_record": true,
+      "ok": true
+    },
+    {
+      "seed": 42,
+      "n": 1000,
+      "block": 250,
+      "issues": [],
+      "observations": [
+        {
+          "start": 0,
+          "saved": "b148b84893b5e53cafd0c97712e52c7c6e67cabba7236235dd7a8567a804188b",
+          "live": "b148b84893b5e53cafd0c97712e52c7c6e67cabba7236235dd7a8567a804188b",
+          "changed": []
+        },
+        {
+          "start": 250,
+          "saved": "bf23c8ec1d37c8f60237e4c48eef88e424e9cc04b415e149f0a19b4cbfa031f5",
+          "live": "bf23c8ec1d37c8f60237e4c48eef88e424e9cc04b415e149f0a19b4cbfa031f5",
+          "changed": []
+        },
+        {
+          "start": 500,
+          "saved": "7f4bca589f1d281077c19bf7a424e0134d0cbc3171dc96f1acb654bd9b9889f3",
+          "live": "7f4bca589f1d281077c19bf7a424e0134d0cbc3171dc96f1acb654bd9b9889f3",
+          "changed": []
+        },
+        {
+          "start": 750,
+          "saved": "7ca2e714ade7aa0867dd4f684737218df940347603e83368627e8944a721a9c7",
+          "live": "7ca2e714ade7aa0867dd4f684737218df940347603e83368627e8944a721a9c7",
+          "changed": []
+        }
+      ],
+      "float_changes": [],
+      "saved_sha256": "85fc53eeb48e9327ac6c4797dd3eeea668445f775e956e210241637749aa9526",
+      "live_sha256": "85fc53eeb48e9327ac6c4797dd3eeea668445f775e956e210241637749aa9526",
+      "independent_sha256": "b57b53fbb99644fad8ddcb6b1472be2b463aef5493df2a20b1cea4bd8b6b8543",
+      "edges": 17712,
+      "ticks": {
+        "v0": 1755912090660,
+        "pooled": 1762926620238,
+        "free": 1762926620238
+      },
+      "bounds": {
+        "v0": 1768546,
+        "shared": 1763300,
+        "nested": 1763300
+      },
+      "prefix": {
+        "winner": "pooled",
+        "lower_vnd": 1762926,
+        "upper_vnd": 1763300,
+        "gap_vnd": 374
+      },
+      "final": {
+        "winner": "pooled",
+        "lower_vnd": 1762926,
+        "upper_vnd": 1763300,
+        "gap_vnd": 374
+      },
+      "exact_record": true,
+      "ok": true
+    },
+    {
+      "seed": 59,
+      "n": 1000,
+      "block": 250,
+      "issues": [],
+      "observations": [
+        {
+          "start": 0,
+          "saved": "d6c47a0433ba0626ab5df755d883827061d2b9e0f88046935ba763db02edac2b",
+          "live": "d6c47a0433ba0626ab5df755d883827061d2b9e0f88046935ba763db02edac2b",
+          "changed": []
+        },
+        {
+          "start": 250,
+          "saved": "5b27ce38a39891857a0fc2938dbbc3d495d8fe0babb6b59ed4e48be7b7fb4394",
+          "live": "5b27ce38a39891857a0fc2938dbbc3d495d8fe0babb6b59ed4e48be7b7fb4394",
+          "changed": []
+        },
+        {
+          "start": 500,
+          "saved": "104097d8b08a9e0ede626b76e42b2751fb5a0112007cea18c0574f2e1efd2815",
+          "live": "104097d8b08a9e0ede626b76e42b2751fb5a0112007cea18c0574f2e1efd2815",
+          "changed": []
+        },
+        {
+          "start": 750,
+          "saved": "183a48efbd313b756f65b48a2bb63f520497e06ae9c387cfaeaf9cb5eed7c05e",
+          "live": "183a48efbd313b756f65b48a2bb63f520497e06ae9c387cfaeaf9cb5eed7c05e",
+          "changed": []
+        }
+      ],
+      "float_changes": [],
+      "saved_sha256": "b28eec0cb915a7cf034f967373b0f439e8bfd6ae6181d2666190ba499b1860c2",
+      "live_sha256": "b28eec0cb915a7cf034f967373b0f439e8bfd6ae6181d2666190ba499b1860c2",
+      "independent_sha256": "a14a1feaa4fcd650fa423a3d0cfd77b3a93ec793274520424d33089efbed89c5",
+      "edges": 17376,
+      "ticks": {
+        "v0": 1668486929953,
+        "pooled": 1670115321132,
+        "free": 1670740565886
+      },
+      "bounds": {
+        "v0": 1671020,
+        "shared": 1670763,
+        "nested": 1670612
+      },
+      "prefix": {
+        "winner": "pooled",
+        "lower_vnd": 1670115,
+        "upper_vnd": 1670612,
+        "gap_vnd": 497
+      },
+      "final": {
+        "winner": "free",
+        "lower_vnd": 1670740,
+        "upper_vnd": 1670763,
+        "gap_vnd": 23
+      },
+      "exact_record": true,
+      "ok": true
+    },
+    {
+      "seed": 17,
+      "n": 5000,
+      "block": 1000,
+      "issues": [],
+      "observations": [
+        {
+          "start": 0,
+          "saved": "65c61cd614097f9c0d1f0b370b09f6ee19d6ace32251115a710d1615b4ee1518",
+          "live": "65c61cd614097f9c0d1f0b370b09f6ee19d6ace32251115a710d1615b4ee1518",
+          "changed": []
+        },
+        {
+          "start": 1000,
+          "saved": "350d472a0124e5d5747aede0d90ecf93c6238c82180cbe92581be7132848c155",
+          "live": "350d472a0124e5d5747aede0d90ecf93c6238c82180cbe92581be7132848c155",
+          "changed": []
+        },
+        {
+          "start": 2000,
+          "saved": "57e8f68361fecde6c3508e1944280977055e60d7f22b12765ff2b7699241c2f4",
+          "live": "57e8f68361fecde6c3508e1944280977055e60d7f22b12765ff2b7699241c2f4",
+          "changed": []
+        },
+        {
+          "start": 3000,
+          "saved": "891a0e89701bdca4017823227e6590a890368c83ec55f22bef98aabc52172242",
+          "live": "891a0e89701bdca4017823227e6590a890368c83ec55f22bef98aabc52172242",
+          "changed": []
+        },
+        {
+          "start": 4000,
+          "saved": "835d9538eb70dc4fafa2a01dc22c4a7d76da677438a5bedd80fe5654a5a1e7c1",
+          "live": "835d9538eb70dc4fafa2a01dc22c4a7d76da677438a5bedd80fe5654a5a1e7c1",
+          "changed": []
+        }
+      ],
+      "float_changes": [],
+      "saved_sha256": "dede5bb9bc6aa25374fda1e66e6de2707bc7ff7531f24240ff6fe07321913c1f",
+      "live_sha256": "dede5bb9bc6aa25374fda1e66e6de2707bc7ff7531f24240ff6fe07321913c1f",
+      "independent_sha256": "838f5317c69e07355a4be3379d584f8782eb70f17d33eb516918bd408ae54e83",
+      "edges": 90342,
+      "ticks": {
+        "v0": 8644880341562,
+        "pooled": 8651488679535,
+        "free": 8651984933436
+      },
+      "bounds": {
+        "v0": 8654817,
+        "shared": 8652283,
+        "nested": 8651605
+      },
+      "prefix": {
+        "winner": "pooled",
+        "lower_vnd": 8651488,
+        "upper_vnd": 8651605,
+        "gap_vnd": 117
+      },
+      "final": {
+        "winner": "free",
+        "lower_vnd": 8651984,
+        "upper_vnd": 8652283,
+        "gap_vnd": 299
+      },
+      "exact_record": true,
+      "ok": true
+    },
+    {
+      "seed": 42,
+      "n": 5000,
+      "block": 1000,
+      "issues": [],
+      "observations": [
+        {
+          "start": 0,
+          "saved": "900ea01a74e128b6c0e2df49714a590318357b1c57e815a482c3d3bed5158fae",
+          "live": "900ea01a74e128b6c0e2df49714a590318357b1c57e815a482c3d3bed5158fae",
+          "changed": []
+        },
+        {
+          "start": 1000,
+          "saved": "b40529dd972be839a77ab868e0bf66607cbc61c36858cbb428fd78dfeea51b80",
+          "live": "b40529dd972be839a77ab868e0bf66607cbc61c36858cbb428fd78dfeea51b80",
+          "changed": []
+        },
+        {
+          "start": 2000,
+          "saved": "7b12315a30abc33f4761c03c6769a6541e9df5e9a400879fc082c7b4ec581a61",
+          "live": "7b12315a30abc33f4761c03c6769a6541e9df5e9a400879fc082c7b4ec581a61",
+          "changed": []
+        },
+        {
+          "start": 3000,
+          "saved": "b0a4736628ca1188205ef607a8d7530826fd718082bfee3339528f2b098d0336",
+          "live": "b0a4736628ca1188205ef607a8d7530826fd718082bfee3339528f2b098d0336",
+          "changed": []
+        },
+        {
+          "start": 4000,
+          "saved": "2c0ec39cc9cf376f6c2300083aabd0c4613a416395a4cde12c2825ec3b0ac525",
+          "live": "2c0ec39cc9cf376f6c2300083aabd0c4613a416395a4cde12c2825ec3b0ac525",
+          "changed": []
+        }
+      ],
+      "float_changes": [],
+      "saved_sha256": "6c33637fba54fc770de28bb503e5cf8353fd9503429cf79bc365514b110ff8c8",
+      "live_sha256": "6c33637fba54fc770de28bb503e5cf8353fd9503429cf79bc365514b110ff8c8",
+      "independent_sha256": "1e366e5dbd6d305ae8825d633aadebb02454aa0cee9c973b75bfd36e48d3f7d4",
+      "edges": 89646,
+      "ticks": {
+        "v0": 8657050150782,
+        "pooled": 8660254247737,
+        "free": 8660254247737
+      },
+      "bounds": {
+        "v0": 8660312,
+        "shared": 8660325,
+        "nested": 8660325
+      },
+      "prefix": {
+        "winner": "pooled",
+        "lower_vnd": 8660254,
+        "upper_vnd": 8660312,
+        "gap_vnd": 58
+      },
+      "final": {
+        "winner": "pooled",
+        "lower_vnd": 8660254,
+        "upper_vnd": 8660312,
+        "gap_vnd": 58
+      },
+      "exact_record": true,
+      "ok": true
+    },
+    {
+      "seed": 59,
+      "n": 5000,
+      "block": 1000,
+      "issues": [],
+      "observations": [
+        {
+          "start": 0,
+          "saved": "dc30d50d0b614cd2aa6c943b98b693a50b899be8ddddc5f34ee7a5e4f0655e3f",
+          "live": "dc30d50d0b614cd2aa6c943b98b693a50b899be8ddddc5f34ee7a5e4f0655e3f",
+          "changed": []
+        },
+        {
+          "start": 1000,
+          "saved": "2903a83c97dd546aa5867e16f68c9e5a15bc7f27dfa6981d9ffe9d92956ee34e",
+          "live": "2903a83c97dd546aa5867e16f68c9e5a15bc7f27dfa6981d9ffe9d92956ee34e",
+          "changed": []
+        },
+        {
+          "start": 2000,
+          "saved": "a4265be4fcc336b404530c98ff1783963b66c16dd87b401b606ee3a00f3476c9",
+          "live": "a4265be4fcc336b404530c98ff1783963b66c16dd87b401b606ee3a00f3476c9",
+          "changed": []
+        },
+        {
+          "start": 3000,
+          "saved": "6ccc2e2361c63c01a9b305f6e16b931d7a91b0ea5d352ab0cae4ed68436d58d6",
+          "live": "6ccc2e2361c63c01a9b305f6e16b931d7a91b0ea5d352ab0cae4ed68436d58d6",
+          "changed": []
+        },
+        {
+          "start": 4000,
+          "saved": "18e3d8cb3b38d6cd85b5dd6586a88bd83b8eeecaa4030658a2723371cf41e3f0",
+          "live": "18e3d8cb3b38d6cd85b5dd6586a88bd83b8eeecaa4030658a2723371cf41e3f0",
+          "changed": []
+        }
+      ],
+      "float_changes": [],
+      "saved_sha256": "2121a1280ace80dec270c330a294bc42bc8be499f78ed18ed989fdee5437558e",
+      "live_sha256": "2121a1280ace80dec270c330a294bc42bc8be499f78ed18ed989fdee5437558e",
+      "independent_sha256": "d3ba25844b5732f9a06a4814d44d8a0d8bfb3fb67260f181820c2eccbfbef3f6",
+      "edges": 87168,
+      "ticks": {
+        "v0": 8266739514798,
+        "pooled": 8267836346143,
+        "free": 8268987168580
+      },
+      "bounds": {
+        "v0": 8269183,
+        "shared": 8269086,
+        "nested": 8268002
+      },
+      "prefix": {
+        "winner": "pooled",
+        "lower_vnd": 8267836,
+        "upper_vnd": 8268002,
+        "gap_vnd": 166
+      },
+      "final": {
+        "winner": "free",
+        "lower_vnd": 8268987,
+        "upper_vnd": 8269086,
+        "gap_vnd": 99
+      },
+      "exact_record": true,
+      "ok": true
+    },
+    {
+      "seed": 17,
+      "n": 10000,
+      "block": 1000,
+      "issues": [],
+      "observations": [
+        {
+          "start": 0,
+          "saved": "65c61cd614097f9c0d1f0b370b09f6ee19d6ace32251115a710d1615b4ee1518",
+          "live": "65c61cd614097f9c0d1f0b370b09f6ee19d6ace32251115a710d1615b4ee1518",
+          "changed": []
+        },
+        {
+          "start": 1000,
+          "saved": "350d472a0124e5d5747aede0d90ecf93c6238c82180cbe92581be7132848c155",
+          "live": "350d472a0124e5d5747aede0d90ecf93c6238c82180cbe92581be7132848c155",
+          "changed": []
+        },
+        {
+          "start": 2000,
+          "saved": "57e8f68361fecde6c3508e1944280977055e60d7f22b12765ff2b7699241c2f4",
+          "live": "57e8f68361fecde6c3508e1944280977055e60d7f22b12765ff2b7699241c2f4",
+          "changed": []
+        },
+        {
+          "start": 3000,
+          "saved": "891a0e89701bdca4017823227e6590a890368c83ec55f22bef98aabc52172242",
+          "live": "891a0e89701bdca4017823227e6590a890368c83ec55f22bef98aabc52172242",
+          "changed": []
+        },
+        {
+          "start": 4000,
+          "saved": "835d9538eb70dc4fafa2a01dc22c4a7d76da677438a5bedd80fe5654a5a1e7c1",
+          "live": "835d9538eb70dc4fafa2a01dc22c4a7d76da677438a5bedd80fe5654a5a1e7c1",
+          "changed": []
+        },
+        {
+          "start": 5000,
+          "saved": "bbd4ec051de870a193addb5b99de0fa1429e2623e0d179bea1082849d78eba3b",
+          "live": "bbd4ec051de870a193addb5b99de0fa1429e2623e0d179bea1082849d78eba3b",
+          "changed": []
+        },
+        {
+          "start": 6000,
+          "saved": "2a7e5e57d73da2248c5c21152e7ecd6086f0a2f80c5e42434f361db173494b32",
+          "live": "2a7e5e57d73da2248c5c21152e7ecd6086f0a2f80c5e42434f361db173494b32",
+          "changed": []
+        },
+        {
+          "start": 7000,
+          "saved": "8b8fe247769a46585c2343fbac0c449696708c163f25e9b90a44f86d133f76d1",
+          "live": "8b8fe247769a46585c2343fbac0c449696708c163f25e9b90a44f86d133f76d1",
+          "changed": []
+        },
+        {
+          "start": 8000,
+          "saved": "af2ee2032d676b219f964c2cc18df69795a633dcfd5db5f88fe6bb4b8dcde4d7",
+          "live": "af2ee2032d676b219f964c2cc18df69795a633dcfd5db5f88fe6bb4b8dcde4d7",
+          "changed": []
+        },
+        {
+          "start": 9000,
+          "saved": "2b427b384e646622195ce1fa0be76ebd946385d3e3c2277d99dc809f2f377668",
+          "live": "2b427b384e646622195ce1fa0be76ebd946385d3e3c2277d99dc809f2f377668",
+          "changed": []
+        }
+      ],
+      "float_changes": [],
+      "saved_sha256": "bf81ed3b29cc098c8bcecef9246155ede3a93a6e4f5a1aa9a9cdf367f8ca0ab2",
+      "live_sha256": "bf81ed3b29cc098c8bcecef9246155ede3a93a6e4f5a1aa9a9cdf367f8ca0ab2",
+      "independent_sha256": "5faa89b38c76479ccacc611e17b098f96c432d19f493041c12d5665ac835a98c",
+      "edges": 180334,
+      "ticks": {
+        "v0": 17268741049129,
+        "pooled": 17284091391609,
+        "free": 17287297309201
+      },
+      "bounds": {
+        "v0": 17289235,
+        "shared": 17287671,
+        "nested": 17284452
+      },
+      "prefix": {
+        "winner": "pooled",
+        "lower_vnd": 17284091,
+        "upper_vnd": 17284452,
+        "gap_vnd": 361
+      },
+      "final": {
+        "winner": "free",
+        "lower_vnd": 17287297,
+        "upper_vnd": 17287671,
+        "gap_vnd": 374
+      },
+      "exact_record": true,
+      "ok": true
+    },
+    {
+      "seed": 42,
+      "n": 10000,
+      "block": 1000,
+      "issues": [],
+      "observations": [
+        {
+          "start": 0,
+          "saved": "900ea01a74e128b6c0e2df49714a590318357b1c57e815a482c3d3bed5158fae",
+          "live": "900ea01a74e128b6c0e2df49714a590318357b1c57e815a482c3d3bed5158fae",
+          "changed": []
+        },
+        {
+          "start": 1000,
+          "saved": "b40529dd972be839a77ab868e0bf66607cbc61c36858cbb428fd78dfeea51b80",
+          "live": "b40529dd972be839a77ab868e0bf66607cbc61c36858cbb428fd78dfeea51b80",
+          "changed": []
+        },
+        {
+          "start": 2000,
+          "saved": "7b12315a30abc33f4761c03c6769a6541e9df5e9a400879fc082c7b4ec581a61",
+          "live": "7b12315a30abc33f4761c03c6769a6541e9df5e9a400879fc082c7b4ec581a61",
+          "changed": []
+        },
+        {
+          "start": 3000,
+          "saved": "b0a4736628ca1188205ef607a8d7530826fd718082bfee3339528f2b098d0336",
+          "live": "b0a4736628ca1188205ef607a8d7530826fd718082bfee3339528f2b098d0336",
+          "changed": []
+        },
+        {
+          "start": 4000,
+          "saved": "2c0ec39cc9cf376f6c2300083aabd0c4613a416395a4cde12c2825ec3b0ac525",
+          "live": "2c0ec39cc9cf376f6c2300083aabd0c4613a416395a4cde12c2825ec3b0ac525",
+          "changed": []
+        },
+        {
+          "start": 5000,
+          "saved": "0f7431bd9ed985a8bd39e17e0c0039132486d31fb76ba45cc3a9134abec7e50a",
+          "live": "0f7431bd9ed985a8bd39e17e0c0039132486d31fb76ba45cc3a9134abec7e50a",
+          "changed": []
+        },
+        {
+          "start": 6000,
+          "saved": "53f6bd7d151eab5eeb3176512039e63c7327303c9ddbbce77e920bbb091029a2",
+          "live": "53f6bd7d151eab5eeb3176512039e63c7327303c9ddbbce77e920bbb091029a2",
+          "changed": []
+        },
+        {
+          "start": 7000,
+          "saved": "5f8c65463c630c722539adeab4085b583655f1dd62ebc9c6fb300131bd5638ee",
+          "live": "5f8c65463c630c722539adeab4085b583655f1dd62ebc9c6fb300131bd5638ee",
+          "changed": []
+        },
+        {
+          "start": 8000,
+          "saved": "2255b1a9faf34181552378b474f1f9c7aaba06ab109299b66fe3c7e3f9a34952",
+          "live": "2255b1a9faf34181552378b474f1f9c7aaba06ab109299b66fe3c7e3f9a34952",
+          "changed": []
+        },
+        {
+          "start": 9000,
+          "saved": "f2cc4e2109e6d65dcb7e77bf33f85dbcdaac7c4b357592ea280c3243b9095c28",
+          "live": "f2cc4e2109e6d65dcb7e77bf33f85dbcdaac7c4b357592ea280c3243b9095c28",
+          "changed": []
+        }
+      ],
+      "float_changes": [],
+      "saved_sha256": "f387bd588575529795e08bb283975098ec7c6c3f9e1d072ee44e354d97d2e537",
+      "live_sha256": "f387bd588575529795e08bb283975098ec7c6c3f9e1d072ee44e354d97d2e537",
+      "independent_sha256": "20a2f91773ddc92031fad9201bd7a99a6090c3530a289f288a18591843e3cb39",
+      "edges": 178046,
+      "ticks": {
+        "v0": 17200299900587,
+        "pooled": 17204128917502,
+        "free": 17204237943768
+      },
+      "bounds": {
+        "v0": 17204412,
+        "shared": 17204354,
+        "nested": 17204325
+      },
+      "prefix": {
+        "winner": "pooled",
+        "lower_vnd": 17204128,
+        "upper_vnd": 17204325,
+        "gap_vnd": 197
+      },
+      "final": {
+        "winner": "free",
+        "lower_vnd": 17204237,
+        "upper_vnd": 17204354,
+        "gap_vnd": 117
+      },
+      "exact_record": true,
+      "ok": true
+    },
+    {
+      "seed": 59,
+      "n": 10000,
+      "block": 1000,
+      "issues": [],
+      "observations": [
+        {
+          "start": 0,
+          "saved": "dc30d50d0b614cd2aa6c943b98b693a50b899be8ddddc5f34ee7a5e4f0655e3f",
+          "live": "dc30d50d0b614cd2aa6c943b98b693a50b899be8ddddc5f34ee7a5e4f0655e3f",
+          "changed": []
+        },
+        {
+          "start": 1000,
+          "saved": "2903a83c97dd546aa5867e16f68c9e5a15bc7f27dfa6981d9ffe9d92956ee34e",
+          "live": "2903a83c97dd546aa5867e16f68c9e5a15bc7f27dfa6981d9ffe9d92956ee34e",
+          "changed": []
+        },
+        {
+          "start": 2000,
+          "saved": "a4265be4fcc336b404530c98ff1783963b66c16dd87b401b606ee3a00f3476c9",
+          "live": "a4265be4fcc336b404530c98ff1783963b66c16dd87b401b606ee3a00f3476c9",
+          "changed": []
+        },
+        {
+          "start": 3000,
+          "saved": "6ccc2e2361c63c01a9b305f6e16b931d7a91b0ea5d352ab0cae4ed68436d58d6",
+          "live": "6ccc2e2361c63c01a9b305f6e16b931d7a91b0ea5d352ab0cae4ed68436d58d6",
+          "changed": []
+        },
+        {
+          "start": 4000,
+          "saved": "18e3d8cb3b38d6cd85b5dd6586a88bd83b8eeecaa4030658a2723371cf41e3f0",
+          "live": "18e3d8cb3b38d6cd85b5dd6586a88bd83b8eeecaa4030658a2723371cf41e3f0",
+          "changed": []
+        },
+        {
+          "start": 5000,
+          "saved": "a4091078232aa7fbd6fde3dfb644cce4dab576cf551af1b62875448079af6d38",
+          "live": "a4091078232aa7fbd6fde3dfb644cce4dab576cf551af1b62875448079af6d38",
+          "changed": []
+        },
+        {
+          "start": 6000,
+          "saved": "e54d0c11a8563aa23ca135a7350650b41f3c4f90ea6255ec9d22b71434695de9",
+          "live": "e54d0c11a8563aa23ca135a7350650b41f3c4f90ea6255ec9d22b71434695de9",
+          "changed": []
+        },
+        {
+          "start": 7000,
+          "saved": "8ff6aad420dc095c02ec0613ec3879b2e43e74d0a4d3d1ba967e12c82b382b76",
+          "live": "8ff6aad420dc095c02ec0613ec3879b2e43e74d0a4d3d1ba967e12c82b382b76",
+          "changed": []
+        },
+        {
+          "start": 8000,
+          "saved": "cd8444b31787ce9d6c7027f747c12d1fe7f1112f0c6c194cbbd6fb0ee593f487",
+          "live": "cd8444b31787ce9d6c7027f747c12d1fe7f1112f0c6c194cbbd6fb0ee593f487",
+          "changed": []
+        },
+        {
+          "start": 9000,
+          "saved": "8f194b9004834608b7d00894673031535090e92afc933751ed80a124b1ae883c",
+          "live": "8f194b9004834608b7d00894673031535090e92afc933751ed80a124b1ae883c",
+          "changed": []
+        }
+      ],
+      "float_changes": [],
+      "saved_sha256": "990f35a5e8ec34d92349079d93fb29db9aacc97c638005fad403e3b7b2f3ef8b",
+      "live_sha256": "990f35a5e8ec34d92349079d93fb29db9aacc97c638005fad403e3b7b2f3ef8b",
+      "independent_sha256": "4dd80cdf2438ec37b1e46d8f79688202c55b34a84c46f0fc5d3d484be8b20b10",
+      "edges": 176300,
+      "ticks": {
+        "v0": 16825001050701,
+        "pooled": 16840927670763,
+        "free": 16840953702330
+      },
+      "bounds": {
+        "v0": 16843855,
+        "shared": 16841202,
+        "nested": 16841191
+      },
+      "prefix": {
+        "winner": "pooled",
+        "lower_vnd": 16840927,
+        "upper_vnd": 16841191,
+        "gap_vnd": 264
+      },
+      "final": {
+        "winner": "free",
+        "lower_vnd": 16840953,
+        "upper_vnd": 16841202,
+        "gap_vnd": 249
+      },
+      "exact_record": true,
+      "ok": true
+    }
+  ],
+  "libraries": [
+    {
+      "user_api": "blas",
+      "internal_api": "openblas",
+      "prefix": "libscipy_openblas",
+      "version": "0.3.29",
+      "threading_layer": "pthreads",
+      "architecture": "Haswell",
+      "num_threads": 1
+    },
+    {
+      "user_api": "blas",
+      "internal_api": "openblas",
+      "prefix": "libscipy_openblas",
+      "version": "0.3.28",
+      "threading_layer": "pthreads",
+      "architecture": "Haswell",
+      "num_threads": 1
+    }
+  ],
+  "exact_records": 15,
+  "exact_observations": 78,
+  "blocks": 78,
+  "max_ulp": 0,
+  "max_abs_kvnd": 0.0
+}

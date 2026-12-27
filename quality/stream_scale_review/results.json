@@ -1,0 +1,407 @@
+{
+  "disclaimer": "Mô phỏng độc lập • dữ liệu giả lập • chưa được VietinBank xác nhận",
+  "manifest": "f05944bac78b4fc4c1c88712ecf51c9ea8c3c3920707a8a3c868702cd02c69b6",
+  "plan": "82f5d50513a1301e02e3bd447d103037da5e59305e8c3f030bf53dee9b4f3373",
+  "cases": [
+    {
+      "n": 20000,
+      "seed": 17,
+      "edges": 358708,
+      "free_violations": [
+        [
+          10000,
+          0,
+          0,
+          0,
+          429050
+        ]
+      ],
+      "bounds": {
+        "v0": 34494977,
+        "shared": 34493107,
+        "nested": 34489990
+      },
+      "lower": {
+        "v0": 34489470,
+        "pooled": 34489727,
+        "free": 34492318
+      },
+      "channel_max": {
+        "v0": 0,
+        "shared": 0,
+        "nested": 1
+      },
+      "prefix": {
+        "winner": "pooled",
+        "lower_vnd": 34489727,
+        "upper_vnd": 34489990,
+        "gap_vnd": 263,
+        "cash": {
+          "ceil_vnd": 34489733,
+          "fractional_people": 2,
+          "fits_channels": true
+        }
+      },
+      "final": {
+        "winner": "free",
+        "lower_vnd": 34492318,
+        "upper_vnd": 34493107,
+        "gap_vnd": 789,
+        "cash": {
+          "ceil_vnd": 34492362,
+          "fractional_people": 1,
+          "fits_channels": true
+        }
+      },
+      "criterion": {
+        "g0": 5507,
+        "g1": 263,
+        "gain": 257,
+        "meets": true
+      },
+      "loss": [
+        2328,
+        3380
+      ],
+      "tight_loss": [
+        2585,
+        2635
+      ]
+    },
+    {
+      "n": 20000,
+      "seed": 42,
+      "edges": 356306,
+      "free_violations": [],
+      "bounds": {
+        "v0": 34282814,
+        "shared": 34282715,
+        "nested": 34282715
+      },
+      "lower": {
+        "v0": 34281834,
+        "pooled": 34282435,
+        "free": 34282435
+      },
+      "channel_max": {
+        "v0": 0,
+        "shared": 1,
+        "nested": 0
+      },
+      "prefix": {
+        "winner": "pooled",
+        "lower_vnd": 34282435,
+        "upper_vnd": 34282715,
+        "gap_vnd": 280,
+        "cash": {
+          "ceil_vnd": 34282672,
+          "fractional_people": 1,
+          "fits_channels": true
+        }
+      },
+      "final": {
+        "winner": "pooled",
+        "lower_vnd": 34282435,
+        "upper_vnd": 34282715,
+        "gap_vnd": 280,
+        "cash": {
+          "ceil_vnd": 34282672,
+          "fractional_people": 1,
+          "fits_channels": true
+        }
+      },
+      "criterion": {
+        "g0": 980,
+        "g1": 280,
+        "gain": 601,
+        "meets": true
+      },
+      "loss": [
+        0,
+        280
+      ],
+      "tight_loss": [
+        0,
+        237
+      ]
+    },
+    {
+      "n": 20000,
+      "seed": 59,
+      "edges": 354346,
+      "free_violations": [],
+      "bounds": {
+        "v0": 34072221,
+        "shared": 34067536,
+        "nested": 34067536
+      },
+      "lower": {
+        "v0": 34063224,
+        "pooled": 34067343,
+        "free": 34067343
+      },
+      "channel_max": {
+        "v0": 0,
+        "shared": 1,
+        "nested": 1
+      },
+      "prefix": {
+        "winner": "pooled",
+        "lower_vnd": 34067343,
+        "upper_vnd": 34067536,
+        "gap_vnd": 193,
+        "cash": {
+          "ceil_vnd": 34067469,
+          "fractional_people": 1,
+          "fits_channels": true
+        }
+      },
+      "final": {
+        "winner": "pooled",
+        "lower_vnd": 34067343,
+        "upper_vnd": 34067536,
+        "gap_vnd": 193,
+        "cash": {
+          "ceil_vnd": 34067469,
+          "fractional_people": 1,
+          "fits_channels": true
+        }
+      },
+      "criterion": {
+        "g0": 8997,
+        "g1": 193,
+        "gain": 4119,
+        "meets": true
+      },
+      "loss": [
+        0,
+        193
+      ],
+      "tight_loss": [
+        0,
+        126
+      ]
+    },
+    {
+      "n": 50000,
+      "seed": 17,
+      "edges": 890776,
+      "free_violations": [
+        [
+          10000,
+          0,
+          0,
+          0,
+          791500
+        ],
+        [
+          20000,
+          0,
+          0,
+          0,
+          787550
+        ],
+        [
+          30000,
+          0,
+          0,
+          0,
+          427350
+        ],
+        [
+          40000,
+          0,
+          0,
+          0,
+          432750
+        ]
+      ],
+      "bounds": {
+        "v0": 85550958,
+        "shared": 85529254,
+        "nested": 85523207
+      },
+      "lower": {
+        "v0": 85521476,
+        "pooled": 85522556,
+        "free": 85528886
+      },
+      "channel_max": {
+        "v0": 0,
+        "shared": 0,
+        "nested": 0
+      },
+      "prefix": {
+        "winner": "pooled",
+        "lower_vnd": 85522556,
+        "upper_vnd": 85523207,
+        "gap_vnd": 651,
+        "cash": {
+          "ceil_vnd": 85522654,
+          "fractional_people": 4,
+          "fits_channels": true
+        }
+      },
+      "final": {
+        "winner": "free",
+        "lower_vnd": 85528886,
+        "upper_vnd": 85529254,
+        "gap_vnd": 368,
+        "cash": {
+          "ceil_vnd": 85529183,
+          "fractional_people": 1,
+          "fits_channels": true
+        }
+      },
+      "criterion": {
+        "g0": 29482,
+        "g1": 651,
+        "gain": 1080,
+        "meets": true
+      },
+      "loss": [
+        5679,
+        6698
+      ],
+      "tight_loss": [
+        6232,
+        6627
+      ]
+    },
+    {
+      "n": 50000,
+      "seed": 42,
+      "edges": 891000,
+      "free_violations": [
+        [
+          30000,
+          0,
+          0,
+          0,
+          17800
+        ]
+      ],
+      "bounds": {
+        "v0": 85688972,
+        "shared": 85688340,
+        "nested": 85688154
+      },
+      "lower": {
+        "v0": 85686676,
+        "pooled": 85687474,
+        "free": 85687508
+      },
+      "channel_max": {
+        "v0": 0,
+        "shared": 0,
+        "nested": 0
+      },
+      "prefix": {
+        "winner": "pooled",
+        "lower_vnd": 85687474,
+        "upper_vnd": 85688154,
+        "gap_vnd": 680,
+        "cash": {
+          "ceil_vnd": 85688142,
+          "fractional_people": 2,
+          "fits_channels": true
+        }
+      },
+      "final": {
+        "winner": "free",
+        "lower_vnd": 85687508,
+        "upper_vnd": 85688340,
+        "gap_vnd": 832,
+        "cash": {
+          "ceil_vnd": 85688293,
+          "fractional_people": 1,
+          "fits_channels": true
+        }
+      },
+      "criterion": {
+        "g0": 2296,
+        "g1": 680,
+        "gain": 798,
+        "meets": true
+      },
+      "loss": [
+        0,
+        866
+      ],
+      "tight_loss": [
+        0,
+        819
+      ]
+    },
+    {
+      "n": 50000,
+      "seed": 59,
+      "edges": 885724,
+      "free_violations": [
+        [
+          30000,
+          0,
+          0,
+          0,
+          54800
+        ]
+      ],
+      "bounds": {
+        "v0": 85349257,
+        "shared": 85325722,
+        "nested": 85325704
+      },
+      "lower": {
+        "v0": 85318832,
+        "pooled": 85325304,
+        "free": 85325344
+      },
+      "channel_max": {
+        "v0": 0,
+        "shared": 0,
+        "nested": 0
+      },
+      "prefix": {
+        "winner": "pooled",
+        "lower_vnd": 85325304,
+        "upper_vnd": 85325704,
+        "gap_vnd": 400,
+        "cash": {
+          "ceil_vnd": 85325691,
+          "fractional_people": 2,
+          "fits_channels": true
+        }
+      },
+      "final": {
+        "winner": "free",
+        "lower_vnd": 85325344,
+        "upper_vnd": 85325722,
+        "gap_vnd": 378,
+        "cash": {
+          "ceil_vnd": 85325716,
+          "fractional_people": 1,
+          "fits_channels": true
+        }
+      },
+      "criterion": {
+        "g0": 30425,
+        "g1": 400,
+        "gain": 6472,
+        "meets": true
+      },
+      "loss": [
+        0,
+        418
+      ],
+      "tight_loss": [
+        0,
+        412
+      ]
+    }
+  ],
+  "unit": "VND",
+  "edges": 3736860,
+  "blocks": 21,
+  "files": 60,
+  "bytes": 343461
+}
