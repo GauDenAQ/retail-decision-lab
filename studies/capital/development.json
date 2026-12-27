@@ -1,0 +1,3527 @@
+{
+  "disclaimer": "Mô phỏng độc lập • dữ liệu giả lập • chưa được VietinBank xác nhận",
+  "unit": "nghìn đồng / 12 tháng",
+  "n": 3000,
+  "source_hashes": {
+    "projects/P04/model.py": "d2386b10cac0e3c744f2e4a800a78c767fee9cc8148fd30ed326d2238f298ff6",
+    "requirements.lock": "2cc03d4e9469f6ba6d4554a32ff9de267b95e981582ed383f6e8ea88aa1cc277",
+    "research/p04_audit/audit.py": "1fa7333405509552285f3bb864090e0354d74f8a3a091dee2b629fb3854af0d5",
+    "src/retail_lab/world.py": "0a0edb12fb67788eeabc11394a95f2939a239c1fe9623cdaf662732b1679ff4e",
+    "studies/capital/__init__.py": "7d81bb7d35a4a7141acdaf3e0dcf39c6fb1fb5e79c57ebbd3d1fae38fd54b002",
+    "studies/capital/api.py": "8debd74fb4b130eb7ab9dd7e16f60b76bc40c733e0af0fe901e3e58b8ce12c4d",
+    "studies/capital/contract.py": "03a870c37377d89814f06349a98de26a6bbf6b2e5b289196adb75302f3135f5d",
+    "studies/capital/experiment.py": "d4db17912b72cf79660c9516f604fda38432e6139bb2cda4102a5f0c7880dfe1",
+    "studies/capital/policy.py": "e5e3b88101319c5e90828e8664c39ee82933ed9c4efc6628196e6b9886174b27",
+    "studies/capital/PROTOCOL.md": "e6d143378fb7b309e3f9ff265c0ddf17ee949854b3a3715a969c3a4e5811aa19",
+    "studies/capital/test_api.py": "c01402d0b826250e184874665b67a30eb6fe37dd1d1f9722876b9a320a6ce325",
+    "studies/capital/test_policy.py": "bf4ff2719d624ab96c6e2448335ee9adc3a387ce861d4603560d60f5ec7cc2fe",
+    "studies/capital/verify.py": "b36621f480211665b98a48f10ea10520f8fc06f3672bdbec528a655d4f50e2f0"
+  },
+  "seeds": [
+    3301,
+    3330
+  ],
+  "version": {
+    "python": "3.10.7",
+    "numpy": "2.2.6",
+    "scipy": "1.15.3"
+  },
+  "verified_records": 60,
+  "violations": 0,
+  "scenarios": {
+    "base": {
+      "outputs": {
+        "baseline": {
+          "mean": {
+            "score": 33875.325551966074,
+            "net_k": 36884.27559911997,
+            "fee_k": 0.23719026919376726,
+            "excess_k": 3008.7128568847043,
+            "region_excess_k": 77.80016124035076,
+            "shortfall_k": 3008.7128568847043,
+            "net_delta_k": 0.0,
+            "plan_capital_k": 164988.1404865403,
+            "plan_score_k": 33372.73892502819,
+            "reserve_pct": 0.007187583914962645,
+            "reviews_count": 60,
+            "increases_count": 271.96666666666664,
+            "el_k": 9038.691716882193,
+            "el_excess_k": 0.0
+          },
+          "total_over": 18,
+          "any_region_over": 3,
+          "any_shortfall": 18,
+          "el_over": 0,
+          "max_excess_k": 16046.120615904394,
+          "max_shortfall_k": 16046.120615904394,
+          "min_reserve_pct": 0.00024026372665751048,
+          "max_reserve_pct": 0.029024939944113915
+        },
+        "reference": {
+          "mean": {
+            "score": 34938.716050556664,
+            "net_k": 35575.94789432974,
+            "fee_k": 165.37834293156106,
+            "excess_k": 471.8535008415163,
+            "region_excess_k": 0.0,
+            "shortfall_k": 471.8535008415163,
+            "net_delta_k": -1308.3277047902238,
+            "plan_capital_k": 156731.08285342195,
+            "plan_score_k": 35274.7733291119,
+            "reserve_pct": 5.011464937320032,
+            "reviews_count": 60,
+            "increases_count": 256.8,
+            "el_k": 8296.019475138735,
+            "el_excess_k": 0.0
+          },
+          "total_over": 4,
+          "any_region_over": 0,
+          "any_shortfall": 4,
+          "el_over": 0,
+          "max_excess_k": 7345.988300473342,
+          "max_shortfall_k": 7345.988300473342,
+          "min_reserve_pct": 5.000790269006886,
+          "max_reserve_pct": 5.032149241490565
+        },
+        "candidate": {
+          "mean": {
+            "score": 35004.736787606045,
+            "net_k": 35706.19721305573,
+            "fee_k": 150.3608185450636,
+            "excess_k": 551.0996069046242,
+            "region_excess_k": 0.0,
+            "shortfall_k": 551.0996069046242,
+            "net_delta_k": -1178.078386064238,
+            "plan_capital_k": 157481.95907274683,
+            "plan_score_k": 35342.175372446836,
+            "reserve_pct": 4.556388440759504,
+            "reviews_count": 60,
+            "increases_count": 257.26666666666665,
+            "el_k": 8322.752409908575,
+            "el_excess_k": 0.0
+          },
+          "total_over": 4,
+          "any_region_over": 0,
+          "any_shortfall": 4,
+          "el_over": 0,
+          "max_excess_k": 7957.925889268721,
+          "max_shortfall_k": 7957.925889268721,
+          "min_reserve_pct": 4.294315874401611,
+          "max_reserve_pct": 4.653315986848549
+        },
+        "tier": {
+          "mean": {
+            "score": 24624.52969783797,
+            "net_k": 27523.459973351,
+            "fee_k": 1.944824203117246,
+            "excess_k": 2896.9854513099117,
+            "region_excess_k": 285.8538386184824,
+            "shortfall_k": 2896.9854513099117,
+            "net_delta_k": -9360.81562576897,
+            "plan_capital_k": 164902.75878984414,
+            "plan_score_k": 23891.826913811317,
+            "reserve_pct": 0.058934066761128674,
+            "reviews_count": 60,
+            "increases_count": 238.4,
+            "el_k": 12084.198677247507,
+            "el_excess_k": 69.38112092843943
+          },
+          "total_over": 16,
+          "any_region_over": 5,
+          "any_shortfall": 16,
+          "el_over": 2,
+          "max_excess_k": 16217.913027085713,
+          "max_shortfall_k": 16217.913027085713,
+          "min_reserve_pct": 3.654139156975417e-05,
+          "max_reserve_pct": 1.325158094353339
+        },
+        "fixed_2.5": {
+          "mean": {
+            "score": 35035.00462417057,
+            "net_k": 36234.53214994259,
+            "fee_k": 82.75990960208202,
+            "excess_k": 1116.7676161699424,
+            "region_excess_k": 0.0,
+            "shortfall_k": 1116.7676161699424,
+            "net_delta_k": -649.743449177376,
+            "plan_capital_k": 160862.0045198959,
+            "plan_score_k": 34866.50150041152,
+            "reserve_pct": 2.5078760485479403,
+            "reviews_count": 60,
+            "increases_count": 264.7,
+            "el_k": 8669.66116667234,
+            "el_excess_k": 0.0
+          },
+          "total_over": 7,
+          "any_region_over": 0,
+          "any_shortfall": 7,
+          "el_over": 0,
+          "max_excess_k": 11703.080598065979,
+          "max_shortfall_k": 11703.080598065979,
+          "min_reserve_pct": 2.500075036462495,
+          "max_reserve_pct": 2.531300719021855
+        },
+        "fixed_7.5": {
+          "mean": {
+            "score": 34574.197083919295,
+            "net_k": 34912.42525059098,
+            "fee_k": 247.762622338073,
+            "excess_k": 90.46554433361841,
+            "region_excess_k": 0.0,
+            "shortfall_k": 90.46554433361841,
+            "net_delta_k": -1971.8503485289855,
+            "plan_capital_k": 152611.86888309635,
+            "plan_score_k": 34792.81012535401,
+            "reserve_pct": 7.507958252668878,
+            "reviews_count": 60,
+            "increases_count": 249.8,
+            "el_k": 7931.527155561525,
+            "el_excess_k": 0.0
+          },
+          "total_over": 1,
+          "any_region_over": 0,
+          "any_shortfall": 1,
+          "el_over": 0,
+          "max_excess_k": 2713.966330008552,
+          "max_shortfall_k": 2713.966330008552,
+          "min_reserve_pct": 7.500214197289615,
+          "max_reserve_pct": 7.527659916332817
+        },
+        "fixed_10": {
+          "mean": {
+            "score": 33940.240403291886,
+            "net_k": 34270.58238828869,
+            "fee_k": 330.34198499680167,
+            "excess_k": 0.0,
+            "region_excess_k": 0.0,
+            "shortfall_k": 0.0,
+            "net_delta_k": -2613.693210831278,
+            "plan_capital_k": 148482.90075015993,
+            "plan_score_k": 34037.53078352992,
+            "reserve_pct": 10.010363181721262,
+            "reviews_count": 60,
+            "increases_count": 242.56666666666666,
+            "el_k": 7547.131250385731,
+            "el_excess_k": 0.0
+          },
+          "total_over": 0,
+          "any_region_over": 0,
+          "any_shortfall": 0,
+          "el_over": 0,
+          "max_excess_k": 0.0,
+          "max_shortfall_k": 0.0,
+          "min_reserve_pct": 10.000015395350973,
+          "max_reserve_pct": 10.03101160392481
+        },
+        "grid3": {
+          "mean": {
+            "score": 34738.41954666663,
+            "net_k": 36526.82079598053,
+            "fee_k": 45.79542388223808,
+            "excess_k": 1742.6058254316642,
+            "region_excess_k": 19.79500112349706,
+            "shortfall_k": 1742.6058254316642,
+            "net_delta_k": -357.45480313943773,
+            "plan_capital_k": 162710.2288058881,
+            "plan_score_k": 34611.286720614065,
+            "reserve_pct": 1.3877401176435782,
+            "reviews_count": 60,
+            "increases_count": 267.6,
+            "el_k": 8802.503868208092,
+            "el_excess_k": 0.0
+          },
+          "total_over": 13,
+          "any_region_over": 1,
+          "any_shortfall": 13,
+          "el_over": 0,
+          "max_excess_k": 13772.586357912922,
+          "max_shortfall_k": 13772.586357912922,
+          "min_reserve_pct": 1.3414281731385695,
+          "max_reserve_pct": 1.4337996615573172
+        },
+        "grid9": {
+          "mean": {
+            "score": 35010.494100063625,
+            "net_k": 35712.32524103282,
+            "fee_k": 150.73153406457183,
+            "excess_k": 551.0996069046222,
+            "region_excess_k": 0.0,
+            "shortfall_k": 551.0996069046222,
+            "net_delta_k": -1171.950358087152,
+            "plan_capital_k": 157463.42329677142,
+            "plan_score_k": 35344.566216274725,
+            "reserve_pct": 4.567622244380964,
+            "reviews_count": 60,
+            "increases_count": 257.3,
+            "el_k": 8319.884819244071,
+            "el_excess_k": 0.0
+          },
+          "total_over": 4,
+          "any_region_over": 0,
+          "any_shortfall": 4,
+          "el_over": 0,
+          "max_excess_k": 7957.92588926875,
+          "max_shortfall_k": 7957.92588926875,
+          "min_reserve_pct": 4.294315874401663,
+          "max_reserve_pct": 4.64716716165164
+        },
+        "no_private": {
+          "mean": {
+            "score": 34974.89802372243,
+            "net_k": 35567.83799946981,
+            "fee_k": 168.68472264813056,
+            "excess_k": 424.25525309924654,
+            "region_excess_k": 0.0,
+            "shortfall_k": 424.25525309924654,
+            "net_delta_k": -1316.4375996501592,
+            "plan_capital_k": 156565.76386759346,
+            "plan_score_k": 35260.649801572086,
+            "reserve_pct": 5.111658262064563,
+            "reviews_count": 60,
+            "increases_count": 255.66666666666666,
+            "el_k": 8174.103737890919,
+            "el_excess_k": 0.0
+          },
+          "total_over": 3,
+          "any_region_over": 0,
+          "any_shortfall": 3,
+          "el_over": 0,
+          "max_excess_k": 7025.4727862654545,
+          "max_shortfall_k": 7025.4727862654545,
+          "min_reserve_pct": 4.990398234824674,
+          "max_reserve_pct": 5.2134478322513385
+        },
+        "no_common": {
+          "mean": {
+            "score": 34731.59088057225,
+            "net_k": 36550.54197943151,
+            "fee_k": 44.6659137757145,
+            "excess_k": 1774.2851850835461,
+            "region_excess_k": 26.12930655352587,
+            "shortfall_k": 1774.2851850835461,
+            "net_delta_k": -333.73361968845944,
+            "plan_capital_k": 162766.70431121427,
+            "plan_score_k": 34589.60138895304,
+            "reserve_pct": 1.3535125386580151,
+            "reviews_count": 60,
+            "increases_count": 268.06666666666666,
+            "el_k": 8833.192993481136,
+            "el_excess_k": 0.0
+          },
+          "total_over": 13,
+          "any_region_over": 2,
+          "any_shortfall": 13,
+          "el_over": 0,
+          "max_excess_k": 13513.927376879437,
+          "max_shortfall_k": 13513.927376879437,
+          "min_reserve_pct": 1.1510997058380268,
+          "max_reserve_pct": 1.4271094658535157
+        }
+      },
+      "paired": {
+        "baseline": {
+          "mean": 1129.4112356399723,
+          "sd": 2639.1232225811195,
+          "ci95": [
+            143.94642866736956,
+            2114.876042612575
+          ],
+          "median": 588.1168050037668,
+          "p10": -1171.057733709368,
+          "worst": -1574.7860131396956,
+          "best": 6459.526808433511,
+          "wtl": [
+            16,
+            0,
+            14
+          ],
+          "wtl_protocol": [
+            16,
+            0,
+            14
+          ],
+          "worst_seed": 3323,
+          "best_seed": 3305
+        },
+        "reference": {
+          "mean": 66.02073704937624,
+          "sd": 244.69577555727597,
+          "ci95": [
+            -25.350167182493266,
+            157.39164128124574
+          ],
+          "median": 122.95588557059637,
+          "p10": -347.31830425731596,
+          "worst": -549.0339605120462,
+          "best": 350.75916408429475,
+          "wtl": [
+            24,
+            0,
+            6
+          ],
+          "wtl_protocol": [
+            24,
+            0,
+            6
+          ],
+          "worst_seed": 3304,
+          "best_seed": 3321
+        },
+        "tier": {
+          "mean": 10380.207089768073,
+          "sd": 3460.582917444332,
+          "ci95": [
+            9088.00419163411,
+            11672.409987902036
+          ],
+          "median": 10182.17234326782,
+          "p10": 6346.657440427001,
+          "worst": 5554.150224764551,
+          "best": 17728.30632651544,
+          "wtl": [
+            30,
+            0,
+            0
+          ],
+          "wtl_protocol": [
+            30,
+            0,
+            0
+          ],
+          "worst_seed": 3308,
+          "best_seed": 3304
+        },
+        "fixed_2.5": {
+          "mean": -30.26783656452559,
+          "sd": 1214.108339012528,
+          "ci95": [
+            -483.62334104098716,
+            423.087667911936
+          ],
+          "median": -484.12617677528397,
+          "p10": -715.859045758684,
+          "worst": -802.2749335019544,
+          "best": 2998.041694798325,
+          "wtl": [
+            6,
+            0,
+            24
+          ],
+          "wtl_protocol": [
+            6,
+            0,
+            24
+          ],
+          "worst_seed": 3320,
+          "best_seed": 3305
+        },
+        "fixed_7.5": {
+          "mean": 430.5397036867519,
+          "sd": 1290.016444579096,
+          "ci95": [
+            -51.160353237947845,
+            912.2397606114516
+          ],
+          "median": 807.3769168136296,
+          "p10": 258.7561346546922,
+          "worst": -3985.2344251380637,
+          "best": 1490.281390960714,
+          "wtl": [
+            27,
+            0,
+            3
+          ],
+          "wtl_protocol": [
+            27,
+            0,
+            3
+          ],
+          "worst_seed": 3304,
+          "best_seed": 3317
+        },
+        "fixed_10": {
+          "mean": 1064.4963843141547,
+          "sd": 1608.683382248594,
+          "ci95": [
+            463.8041372817536,
+            1665.188631346556
+          ],
+          "median": 1548.9080147466702,
+          "p10": 891.5777612115568,
+          "worst": -5963.708000947037,
+          "best": 2167.873531653153,
+          "wtl": [
+            27,
+            0,
+            3
+          ],
+          "wtl_protocol": [
+            27,
+            0,
+            3
+          ],
+          "worst_seed": 3305,
+          "best_seed": 3317
+        },
+        "grid3": {
+          "mean": 266.3172409394145,
+          "sd": 1862.60065753274,
+          "ci95": [
+            -429.1892749129826,
+            961.8237567918115
+          ],
+          "median": -681.9045791711578,
+          "p10": -1003.7766811721616,
+          "worst": -1088.7528056409355,
+          "best": 4560.6559716711345,
+          "wtl": [
+            10,
+            0,
+            20
+          ],
+          "wtl_protocol": [
+            10,
+            0,
+            20
+          ],
+          "worst_seed": 3315,
+          "best_seed": 3305
+        },
+        "grid9": {
+          "mean": -5.757312457579853,
+          "sd": 23.695901842077614,
+          "ci95": [
+            -14.605507621429197,
+            3.0908827062694924
+          ],
+          "median": -5.4569682106375694e-12,
+          "p10": -3.710738383233547e-11,
+          "worst": -112.40249041283823,
+          "best": 7.287789616584632,
+          "wtl": [
+            2,
+            26,
+            2
+          ],
+          "wtl_protocol": [
+            2,
+            26,
+            2
+          ],
+          "worst_seed": 3330,
+          "best_seed": 3318
+        },
+        "no_private": {
+          "mean": 29.838763883610834,
+          "sd": 308.58508118700934,
+          "ci95": [
+            -85.38879914361493,
+            145.0663269108366
+          ],
+          "median": 125.37662097433531,
+          "p10": -572.3390285939836,
+          "worst": -802.8717793336036,
+          "best": 330.38721789739793,
+          "wtl": [
+            25,
+            0,
+            5
+          ],
+          "wtl_protocol": [
+            25,
+            0,
+            5
+          ],
+          "worst_seed": 3304,
+          "best_seed": 3326
+        },
+        "no_common": {
+          "mean": 273.1459070337946,
+          "sd": 1892.092319932664,
+          "ci95": [
+            -433.37297654193225,
+            979.6647906095213
+          ],
+          "median": -656.5815810647618,
+          "p10": -1076.852783117992,
+          "worst": -1163.5844725516654,
+          "best": 4518.785625000382,
+          "wtl": [
+            10,
+            0,
+            20
+          ],
+          "wtl_protocol": [
+            10,
+            0,
+            20
+          ],
+          "worst_seed": 3323,
+          "best_seed": 3303
+        }
+      },
+      "penalty_sensitivity": {
+        "0": {
+          "baseline": -1328.2020143401076,
+          "reference": 145.26684311248417,
+          "tier": 8034.321245362786
+        },
+        "0.5": {
+          "baseline": -99.39538935006762,
+          "reference": 105.64379008093019,
+          "tier": 9207.264167565429
+        },
+        "1": {
+          "baseline": 1129.4112356399723,
+          "reference": 66.02073704937624,
+          "tier": 10380.207089768073
+        },
+        "2": {
+          "baseline": 3587.0244856200525,
+          "reference": -13.225369013731688,
+          "tier": 12726.09293417336
+        }
+      }
+    },
+    "shift": {
+      "outputs": {
+        "baseline": {
+          "mean": {
+            "score": 34963.894660183265,
+            "net_k": 41649.66815325893,
+            "fee_k": 0.23719026919376726,
+            "excess_k": 6685.536302806467,
+            "region_excess_k": 376.37207967430294,
+            "shortfall_k": 6685.536302806467,
+            "net_delta_k": 0.0,
+            "plan_capital_k": 164988.1404865403,
+            "plan_score_k": 33372.73892502819,
+            "reserve_pct": 0.007187583914962645,
+            "reviews_count": 60,
+            "increases_count": 271.96666666666664,
+            "el_k": 9354.19311125865,
+            "el_excess_k": 0.0
+          },
+          "total_over": 21,
+          "any_region_over": 7,
+          "any_shortfall": 21,
+          "el_over": 0,
+          "max_excess_k": 21372.378135192906,
+          "max_shortfall_k": 21372.378135192906,
+          "min_reserve_pct": 0.00024026372665751048,
+          "max_reserve_pct": 0.029024939944113915
+        },
+        "reference": {
+          "mean": {
+            "score": 38464.68091801321,
+            "net_k": 40111.0635616744,
+            "fee_k": 165.37834293156106,
+            "excess_k": 1481.0043007296288,
+            "region_excess_k": 40.79187132418689,
+            "shortfall_k": 1481.0043007296288,
+            "net_delta_k": -1538.6045915845284,
+            "plan_capital_k": 156731.08285342195,
+            "plan_score_k": 35274.7733291119,
+            "reserve_pct": 5.011464937320032,
+            "reviews_count": 60,
+            "increases_count": 256.8,
+            "el_k": 8584.597296541413,
+            "el_excess_k": 0.0
+          },
+          "total_over": 10,
+          "any_region_over": 1,
+          "any_shortfall": 10,
+          "el_over": 0,
+          "max_excess_k": 12376.184695349453,
+          "max_shortfall_k": 12376.184695349453,
+          "min_reserve_pct": 5.000790269006886,
+          "max_reserve_pct": 5.032149241490565
+        },
+        "candidate": {
+          "mean": {
+            "score": 38312.935943447425,
+            "net_k": 40261.35151721915,
+            "fee_k": 150.3608185450636,
+            "excess_k": 1798.0547552266605,
+            "region_excess_k": 81.88658935025208,
+            "shortfall_k": 1798.0547552266605,
+            "net_delta_k": -1388.316636039777,
+            "plan_capital_k": 157481.95907274683,
+            "plan_score_k": 35342.175372446836,
+            "reserve_pct": 4.556388440759504,
+            "reviews_count": 60,
+            "increases_count": 257.26666666666665,
+            "el_k": 8612.345611731713,
+            "el_excess_k": 0.0
+          },
+          "total_over": 15,
+          "any_region_over": 2,
+          "any_shortfall": 15,
+          "el_over": 0,
+          "max_excess_k": 13007.280043024424,
+          "max_shortfall_k": 13007.280043024424,
+          "min_reserve_pct": 4.294315874401611,
+          "max_reserve_pct": 4.653315986848549
+        },
+        "tier": {
+          "mean": {
+            "score": 25464.38870342741,
+            "net_k": 31891.844263171453,
+            "fee_k": 1.944824203117246,
+            "excess_k": 6425.510735540928,
+            "region_excess_k": 669.6064730119989,
+            "shortfall_k": 6425.510735540928,
+            "net_delta_k": -9757.823890087473,
+            "plan_capital_k": 164902.75878984414,
+            "plan_score_k": 23891.826913811317,
+            "reserve_pct": 0.058934066761128674,
+            "reviews_count": 60,
+            "increases_count": 238.4,
+            "el_k": 12470.704861023729,
+            "el_excess_k": 116.82315717450832
+          },
+          "total_over": 22,
+          "any_region_over": 9,
+          "any_shortfall": 22,
+          "el_over": 3,
+          "max_excess_k": 21817.453901396424,
+          "max_shortfall_k": 21817.453901396424,
+          "min_reserve_pct": 3.654139156975417e-05,
+          "max_reserve_pct": 1.325158094353339
+        },
+        "fixed_2.5": {
+          "mean": {
+            "score": 36959.648387738125,
+            "net_k": 40887.08049165029,
+            "fee_k": 82.75990960208202,
+            "excess_k": 3844.6721943100797,
+            "region_excess_k": 144.37301091531893,
+            "shortfall_k": 3844.6721943100797,
+            "net_delta_k": -762.5876616086391,
+            "plan_capital_k": 160862.0045198959,
+            "plan_score_k": 34866.50150041152,
+            "reserve_pct": 2.5078760485479403,
+            "reviews_count": 60,
+            "increases_count": 264.7,
+            "el_k": 8971.963991184644,
+            "el_excess_k": 0.0
+          },
+          "total_over": 18,
+          "any_region_over": 5,
+          "any_shortfall": 18,
+          "el_over": 0,
+          "max_excess_k": 16888.119932719157,
+          "max_shortfall_k": 16888.119932719157,
+          "min_reserve_pct": 2.500075036462495,
+          "max_reserve_pct": 2.531300719021855
+        },
+        "fixed_7.5": {
+          "mean": {
+            "score": 38515.79842986616,
+            "net_k": 39335.97900148672,
+            "fee_k": 247.762622338073,
+            "excess_k": 572.4179492824857,
+            "region_excess_k": 1.3840492679174834,
+            "shortfall_k": 572.4179492824857,
+            "net_delta_k": -2313.689151772208,
+            "plan_capital_k": 152611.86888309635,
+            "plan_score_k": 34792.81012535401,
+            "reserve_pct": 7.507958252668878,
+            "reviews_count": 60,
+            "increases_count": 249.8,
+            "el_k": 8207.774377573176,
+            "el_excess_k": 0.0
+          },
+          "total_over": 4,
+          "any_region_over": 1,
+          "any_shortfall": 4,
+          "el_over": 0,
+          "max_excess_k": 7564.900877081585,
+          "max_shortfall_k": 7564.900877081585,
+          "min_reserve_pct": 7.500214197289615,
+          "max_reserve_pct": 7.527659916332817
+        },
+        "fixed_10": {
+          "mean": {
+            "score": 38135.51055187461,
+            "net_k": 38580.0474841279,
+            "fee_k": 330.34198499680167,
+            "excess_k": 114.19494725648741,
+            "region_excess_k": 1.3840492679174834,
+            "shortfall_k": 114.19494725648741,
+            "net_delta_k": -3069.6206691310263,
+            "plan_capital_k": 148482.90075015993,
+            "plan_score_k": 34037.53078352992,
+            "reserve_pct": 10.010363181721262,
+            "reviews_count": 60,
+            "increases_count": 242.56666666666666,
+            "el_k": 7809.674910758293,
+            "el_excess_k": 0.0
+          },
+          "total_over": 2,
+          "any_region_over": 1,
+          "any_shortfall": 2,
+          "el_over": 0,
+          "max_excess_k": 3114.914321781922,
+          "max_shortfall_k": 3114.914321781922,
+          "min_reserve_pct": 10.000015395350973,
+          "max_reserve_pct": 10.03101160392481
+        },
+        "grid3": {
+          "mean": {
+            "score": 36115.05336674215,
+            "net_k": 41225.211930521546,
+            "fee_k": 45.79542388223808,
+            "excess_k": 5064.363139897157,
+            "region_excess_k": 230.960349855092,
+            "shortfall_k": 5064.363139897157,
+            "net_delta_k": -424.4562227373841,
+            "plan_capital_k": 162710.2288058881,
+            "plan_score_k": 34611.286720614065,
+            "reserve_pct": 1.3877401176435782,
+            "reviews_count": 60,
+            "increases_count": 267.6,
+            "el_k": 9109.027148584888,
+            "el_excess_k": 0.0
+          },
+          "total_over": 19,
+          "any_region_over": 6,
+          "any_shortfall": 19,
+          "el_over": 0,
+          "max_excess_k": 19013.222451402253,
+          "max_shortfall_k": 19013.222451402253,
+          "min_reserve_pct": 1.3414281731385695,
+          "max_reserve_pct": 1.4337996615573172
+        },
+        "grid9": {
+          "mean": {
+            "score": 38324.60986876521,
+            "net_k": 40267.621405999256,
+            "fee_k": 150.73153406457183,
+            "excess_k": 1792.2800031694758,
+            "region_excess_k": 81.88658935025256,
+            "shortfall_k": 1792.2800031694758,
+            "net_delta_k": -1382.046747259668,
+            "plan_capital_k": 157463.42329677142,
+            "plan_score_k": 35344.566216274725,
+            "reserve_pct": 4.567622244380964,
+            "reviews_count": 60,
+            "increases_count": 257.3,
+            "el_k": 8609.438068911846,
+            "el_excess_k": 0.0
+          },
+          "total_over": 15,
+          "any_region_over": 2,
+          "any_shortfall": 15,
+          "el_over": 0,
+          "max_excess_k": 13007.280043024337,
+          "max_shortfall_k": 13007.280043024337,
+          "min_reserve_pct": 4.294315874401663,
+          "max_reserve_pct": 4.64716716165164
+        },
+        "no_private": {
+          "mean": {
+            "score": 38536.15341542993,
+            "net_k": 40099.277169223285,
+            "fee_k": 168.68472264813056,
+            "excess_k": 1394.4390311452212,
+            "region_excess_k": 41.39036252709799,
+            "shortfall_k": 1394.4390311452212,
+            "net_delta_k": -1550.3909840356418,
+            "plan_capital_k": 156565.76386759346,
+            "plan_score_k": 35260.649801572086,
+            "reserve_pct": 5.111658262064563,
+            "reviews_count": 60,
+            "increases_count": 255.66666666666666,
+            "el_k": 8458.71965308512,
+            "el_excess_k": 0.0
+          },
+          "total_over": 10,
+          "any_region_over": 2,
+          "any_shortfall": 10,
+          "el_over": 0,
+          "max_excess_k": 12046.258526240767,
+          "max_shortfall_k": 12046.258526240767,
+          "min_reserve_pct": 4.990398234824674,
+          "max_reserve_pct": 5.2134478322513385
+        },
+        "no_common": {
+          "mean": {
+            "score": 36090.692769740504,
+            "net_k": 41252.97170497373,
+            "fee_k": 44.6659137757145,
+            "excess_k": 5117.613021457508,
+            "region_excess_k": 283.8105276645913,
+            "shortfall_k": 5117.613021457508,
+            "net_delta_k": -396.69644828519716,
+            "plan_capital_k": 162766.70431121427,
+            "plan_score_k": 34589.60138895304,
+            "reserve_pct": 1.3535125386580151,
+            "reviews_count": 60,
+            "increases_count": 268.06666666666666,
+            "el_k": 9140.846627858085,
+            "el_excess_k": 0.0
+          },
+          "total_over": 19,
+          "any_region_over": 7,
+          "any_shortfall": 19,
+          "el_over": 0,
+          "max_excess_k": 18770.10485867766,
+          "max_shortfall_k": 18770.10485867766,
+          "min_reserve_pct": 1.1510997058380268,
+          "max_reserve_pct": 1.4271094658535157
+        }
+      },
+      "paired": {
+        "baseline": {
+          "mean": 3349.0412832641605,
+          "sd": 3553.6457529747668,
+          "ci95": [
+            2022.088151239024,
+            4675.994415289297
+          ],
+          "median": 5890.6645856327195,
+          "p10": -1290.506831259979,
+          "worst": -1813.1705480646888,
+          "best": 6636.397027995452,
+          "wtl": [
+            20,
+            0,
+            10
+          ],
+          "wtl_protocol": [
+            20,
+            0,
+            10
+          ],
+          "worst_seed": 3323,
+          "best_seed": 3329
+        },
+        "reference": {
+          "mean": -151.74497456578223,
+          "sd": 356.2259071143237,
+          "ci95": [
+            -284.7619143544916,
+            -18.728034777072878
+          ],
+          "median": 3.586236412276776,
+          "p10": -598.7796003857213,
+          "worst": -751.5122918160341,
+          "best": 335.9991177277843,
+          "wtl": [
+            15,
+            0,
+            15
+          ],
+          "wtl_protocol": [
+            15,
+            0,
+            15
+          ],
+          "worst_seed": 3317,
+          "best_seed": 3310
+        },
+        "tier": {
+          "mean": 12848.547240020018,
+          "sd": 4121.769214474148,
+          "ci95": [
+            11309.453321034758,
+            14387.641159005278
+          ],
+          "median": 14819.38337987593,
+          "p10": 7140.637111077843,
+          "worst": 5930.7080094409175,
+          "best": 17900.029192358605,
+          "wtl": [
+            30,
+            0,
+            0
+          ],
+          "wtl_protocol": [
+            30,
+            0,
+            0
+          ],
+          "worst_seed": 3323,
+          "best_seed": 3304
+        },
+        "fixed_2.5": {
+          "mean": 1353.2875557092998,
+          "sd": 1675.4945250593676,
+          "ci95": [
+            727.647617947534,
+            1978.9274934710656
+          ],
+          "median": 2444.137166795186,
+          "p10": -701.800361145645,
+          "worst": -877.1191558948994,
+          "best": 3025.3122801029895,
+          "wtl": [
+            18,
+            0,
+            12
+          ],
+          "wtl_protocol": [
+            18,
+            0,
+            12
+          ],
+          "worst_seed": 3314,
+          "best_seed": 3305
+        },
+        "fixed_7.5": {
+          "mean": -202.86248641873354,
+          "sd": 1744.4841296142306,
+          "ci95": [
+            -854.2635658937998,
+            448.53859305633273
+          ],
+          "median": 674.5758745474159,
+          "p10": -3857.42331969894,
+          "worst": -4119.275762184399,
+          "best": 1287.1816593345284,
+          "wtl": [
+            20,
+            0,
+            10
+          ],
+          "wtl_protocol": [
+            20,
+            0,
+            10
+          ],
+          "worst_seed": 3304,
+          "best_seed": 3320
+        },
+        "fixed_10": {
+          "mean": 177.4253915728151,
+          "sd": 2786.963922874787,
+          "ci95": [
+            -863.2440401520581,
+            1218.0948232976884
+          ],
+          "median": 1379.0785506569573,
+          "p10": -4035.204520262753,
+          "worst": -7639.885704307286,
+          "best": 2128.1716198503273,
+          "wtl": [
+            23,
+            0,
+            7
+          ],
+          "wtl_protocol": [
+            23,
+            0,
+            7
+          ],
+          "worst_seed": 3305,
+          "best_seed": 3320
+        },
+        "grid3": {
+          "mean": 2197.882576705278,
+          "sd": 2557.4976571487814,
+          "ci95": [
+            1242.89725678146,
+            3152.8678966290963
+          ],
+          "median": 4023.3639556939597,
+          "p10": -941.7277854292398,
+          "worst": -1229.032746945879,
+          "best": 4642.864160875302,
+          "wtl": [
+            19,
+            0,
+            11
+          ],
+          "wtl_protocol": [
+            19,
+            0,
+            11
+          ],
+          "worst_seed": 3324,
+          "best_seed": 3329
+        },
+        "grid9": {
+          "mean": -11.67392531778496,
+          "sd": 54.354164657600926,
+          "ci95": [
+            -31.970103959293372,
+            8.622253323723452
+          ],
+          "median": 3.637978807091713e-12,
+          "p10": -1.1204974725842475e-10,
+          "worst": -291.773582031703,
+          "best": 7.226229182997486,
+          "wtl": [
+            2,
+            26,
+            2
+          ],
+          "wtl_protocol": [
+            2,
+            26,
+            2
+          ],
+          "worst_seed": 3330,
+          "best_seed": 3318
+        },
+        "no_private": {
+          "mean": -223.2174719825073,
+          "sd": 455.63676809807026,
+          "ci95": [
+            -393.355037322954,
+            -53.07990664206062
+          ],
+          "median": 72.61159398650852,
+          "p10": -811.0962000982864,
+          "worst": -891.6052032311854,
+          "best": 291.222338335916,
+          "wtl": [
+            16,
+            0,
+            14
+          ],
+          "wtl_protocol": [
+            16,
+            0,
+            14
+          ],
+          "worst_seed": 3317,
+          "best_seed": 3319
+        },
+        "no_common": {
+          "mean": 2222.2431737069187,
+          "sd": 2583.9845772012486,
+          "ci95": [
+            1257.3674752916882,
+            3187.1188721221492
+          ],
+          "median": 4057.4856914976262,
+          "p10": -965.0971014350936,
+          "worst": -1336.7301179018214,
+          "best": 4818.458151357314,
+          "wtl": [
+            19,
+            0,
+            11
+          ],
+          "wtl_protocol": [
+            19,
+            0,
+            11
+          ],
+          "worst_seed": 3323,
+          "best_seed": 3306
+        }
+      },
+      "penalty_sensitivity": {
+        "0": {
+          "baseline": -1538.4402643156461,
+          "reference": 165.30547993124952,
+          "tier": 8221.09125970575
+        },
+        "0.5": {
+          "baseline": 905.3005094742572,
+          "reference": 6.78025268273365,
+          "tier": 10534.819249862885
+        },
+        "1": {
+          "baseline": 3349.0412832641605,
+          "reference": -151.74497456578223,
+          "tier": 12848.547240020018
+        },
+        "2": {
+          "baseline": 8236.522830843967,
+          "reference": -468.795429062814,
+          "tier": 17476.003220334285
+        }
+      }
+    }
+  },
+  "quality": {
+    "main": {
+      "frac": {
+        "mean": 1.2,
+        "maximum": 3
+      },
+      "floor_gain": {
+        "mean": 45.05403252346878,
+        "maximum": 169.61849943540437
+      },
+      "safeguard_gain": {
+        "mean": -2.4253192047278086e-13,
+        "maximum": 7.275957614183426e-12
+      },
+      "gap": {
+        "mean": 13.84609108469255,
+        "maximum": 67.70385420482489
+      },
+      "gap_pct": {
+        "mean": 0.03873570182910811,
+        "maximum": 0.17539221895288135
+      },
+      "swaps": {
+        "mean": 0,
+        "maximum": 0
+      }
+    },
+    "grid3": {
+      "frac": {
+        "mean": 1.1666666666666667,
+        "maximum": 2
+      },
+      "floor_gain": {
+        "mean": 13.249998750282248,
+        "maximum": 36.31002928262751
+      },
+      "safeguard_gain": {
+        "mean": 1.697723443309466e-12,
+        "maximum": 2.1827872842550278e-11
+      },
+      "gap": {
+        "mean": 4.143927688754047,
+        "maximum": 22.736382201692322
+      },
+      "gap_pct": {
+        "mean": 0.011675472290255038,
+        "maximum": 0.06533511785068451
+      },
+      "swaps": {
+        "mean": 11.333333333333334,
+        "maximum": 16
+      }
+    },
+    "grid9": {
+      "frac": {
+        "mean": 1.2,
+        "maximum": 3
+      },
+      "floor_gain": {
+        "mean": 23.790050519342913,
+        "maximum": 85.13308703197254
+      },
+      "safeguard_gain": {
+        "mean": 4.850638409455617e-13,
+        "maximum": 7.275957614183426e-12
+      },
+      "gap": {
+        "mean": 5.661823619361288,
+        "maximum": 29.6406164307773
+      },
+      "gap_pct": {
+        "mean": 0.01579058071042144,
+        "maximum": 0.07686692980561452
+      },
+      "swaps": {
+        "mean": 0.3,
+        "maximum": 3
+      }
+    },
+    "no_private": {
+      "frac": {
+        "mean": 1.3,
+        "maximum": 3
+      },
+      "floor_gain": {
+        "mean": 43.93373991827854,
+        "maximum": 143.23401392929372
+      },
+      "safeguard_gain": {
+        "mean": 0.19074120783261606,
+        "maximum": 5.651538955033175
+      },
+      "gap": {
+        "mean": 13.272207390111241,
+        "maximum": 59.71266559624928
+      },
+      "gap_pct": {
+        "mean": 0.03740964886963059,
+        "maximum": 0.15575203232563842
+      },
+      "swaps": {
+        "mean": 4.4,
+        "maximum": 10
+      }
+    },
+    "no_common": {
+      "frac": {
+        "mean": 1.1666666666666667,
+        "maximum": 2
+      },
+      "floor_gain": {
+        "mean": 54.97184369946117,
+        "maximum": 190.95640572827688
+      },
+      "safeguard_gain": {
+        "mean": 1.697723443309466e-12,
+        "maximum": 2.9103830456733704e-11
+      },
+      "gap": {
+        "mean": 29.193537030944572,
+        "maximum": 310.0543328868953
+      },
+      "gap_pct": {
+        "mean": 0.08042907827159697,
+        "maximum": 0.8646456733730199
+      },
+      "swaps": {
+        "mean": 11.8,
+        "maximum": 17
+      }
+    }
+  },
+  "performance": {
+    "threads": 1,
+    "peak_mib": 114.703125,
+    "max_json_bytes": 10087,
+    "loads": [
+      {
+        "n": 1000,
+        "offers": 1090,
+        "variables": 1115,
+        "generate_s": 0.00572049999027513,
+        "controls_s": 0.030572800009394996,
+        "candidate_s": 0.016093699989141896,
+        "candidate_score_s": 0.0005636999994749203,
+        "cumulative_peak_mib": 114.703125
+      },
+      {
+        "n": 2000,
+        "offers": 2299,
+        "variables": 2324,
+        "generate_s": 0.018768800000543706,
+        "controls_s": 0.05849080000189133,
+        "candidate_s": 0.02681019999727141,
+        "candidate_score_s": 0.0009182000067085028,
+        "cumulative_peak_mib": 114.703125
+      },
+      {
+        "n": 3000,
+        "offers": 3542,
+        "variables": 3567,
+        "generate_s": 0.010190000000875443,
+        "controls_s": 0.09665409999433905,
+        "candidate_s": 0.042507299993303604,
+        "candidate_score_s": 0.0018623000069055706,
+        "cumulative_peak_mib": 114.703125
+      }
+    ],
+    "elapsed_s": 23.012392600008752,
+    "cpu_s": 22.65625,
+    "run_s": {
+      "first": 0.17477969999890774,
+      "mean": 0.16035853000018202,
+      "maximum": 0.1913836000021547
+    },
+    "roundtrip_s": {
+      "first": 0.0005124000017531216,
+      "mean": 0.000377266665843005,
+      "maximum": 0.000564200003282167
+    },
+    "audit_s": {
+      "first": 0.02079280000180006,
+      "mean": 0.02048591166676488,
+      "maximum": 0.030629599990788847
+    }
+  },
+  "paired_fields": [
+    "score",
+    "net_k",
+    "fee_k",
+    "excess_k",
+    "region_excess_k",
+    "reserve_pct"
+  ],
+  "trace": [
+    {
+      "seed": 3301,
+      "input_hash": "3ebfa575bc640293b585f4a2b84c70c8de256f35952ccb49ce983624a20b640d",
+      "decisions_hash": "1780e95ddcabbcccd6b5cf0a0fb00d4f9e969d7958a115891ea74f43a16cfa25",
+      "base": {
+        "baseline": [
+          35311.94794481,
+          37827.47455432,
+          0.02334144,
+          2515.50326807,
+          0.0,
+          0.00070732
+        ],
+        "reference": [
+          36351.23216199,
+          36516.4146648,
+          165.18250281,
+          0.0,
+          0.0,
+          5.00553039
+        ],
+        "candidate": [
+          36386.81121762,
+          36539.16259984,
+          152.35138222,
+          0.0,
+          0.0,
+          4.61670855
+        ],
+        "tier": [
+          25045.59620918,
+          27893.48059114,
+          0.03176816,
+          2847.8526138,
+          2067.66201461,
+          0.00096267
+        ]
+      },
+      "shift": {
+        "baseline": [
+          34362.29156537,
+          42862.026834,
+          0.02334144,
+          8499.71192719,
+          1259.07170909,
+          0.00070732
+        ],
+        "reference": [
+          41127.62337601,
+          41292.80587882,
+          165.18250281,
+          0.0,
+          0.0,
+          5.00553039
+        ],
+        "candidate": [
+          40770.59687781,
+          41326.53263296,
+          152.35138222,
+          403.58437294,
+          0.0,
+          4.61670855
+        ],
+        "tier": [
+          24045.23074897,
+          32417.23221549,
+          0.03176816,
+          8371.96969836,
+          3934.24087509,
+          0.00096267
+        ]
+      }
+    },
+    {
+      "seed": 3302,
+      "input_hash": "f5eb63ff9e3200ef4a9b478e51c3233fbed6a4bd0c829ab07abb81b0171ecaaa",
+      "decisions_hash": "6a70ee71cca479b2122e48c2ceb462396a55b05711438f08d3062600a924df8c",
+      "base": {
+        "baseline": [
+          34999.69481538,
+          38592.91674609,
+          0.266588,
+          3592.95534271,
+          0.0,
+          0.00807842
+        ],
+        "reference": [
+          36994.44059224,
+          37159.57371987,
+          165.13312763,
+          0.0,
+          0.0,
+          5.00403417
+        ],
+        "candidate": [
+          37095.74764749,
+          37246.6192391,
+          150.8715916,
+          0.0,
+          0.0,
+          4.57186641
+        ],
+        "tier": [
+          25351.76424085,
+          28993.10558359,
+          0.1515513,
+          3641.18979144,
+          0.0,
+          0.00459246
+        ]
+      },
+      "shift": {
+        "baseline": [
+          34069.40720931,
+          43520.23890684,
+          0.266588,
+          9450.56510953,
+          0.0,
+          0.00807842
+        ],
+        "reference": [
+          41031.10293661,
+          41823.91896454,
+          165.13312763,
+          627.6829003,
+          0.0,
+          5.00403417
+        ],
+        "candidate": [
+          40420.64297845,
+          41930.37959643,
+          150.8715916,
+          1358.86502638,
+          0.0,
+          4.57186641
+        ],
+        "tier": [
+          24362.6244277,
+          33548.79923351,
+          0.1515513,
+          9186.02325451,
+          0.0,
+          0.00459246
+        ]
+      }
+    },
+    {
+      "seed": 3303,
+      "input_hash": "9f9703ff0a402286fe4a952c1ff237e8bba87df7f7ec3e8ee4a10c120b8415e5",
+      "decisions_hash": "2b4c4e492f37744c8c8db7f8dd753601da7e66484ed6766e012c903eb0f46f3a",
+      "base": {
+        "baseline": [
+          35217.64712249,
+          46049.86271242,
+          0.36206051,
+          10831.85352942,
+          0.0,
+          0.01097153
+        ],
+        "reference": [
+          42144.28907768,
+          44370.07425346,
+          165.08984058,
+          2060.69533519,
+          0.0,
+          5.00272244
+        ],
+        "candidate": [
+          41603.32183503,
+          44487.3443214,
+          153.35651633,
+          2730.66597004,
+          0.0,
+          4.64716716
+        ],
+        "tier": [
+          24923.99957896,
+          34783.62212457,
+          0.23001788,
+          9859.39252772,
+          1767.73641734,
+          0.00697024
+        ]
+      },
+      "shift": {
+        "baseline": [
+          34297.80018847,
+          51177.52975293,
+          0.36206051,
+          16879.36750394,
+          490.86831883,
+          0.01097153
+        ],
+        "reference": [
+          41274.17267638,
+          49263.00009435,
+          165.08984058,
+          7823.73757738,
+          0.0,
+          5.00272244
+        ],
+        "candidate": [
+          40732.39960909,
+          49380.25081856,
+          153.35651633,
+          8494.49469313,
+          0.0,
+          4.64716716
+        ],
+        "tier": [
+          23869.38814532,
+          39598.87532562,
+          0.23001788,
+          15729.25716242,
+          3585.42256797,
+          0.00697024
+        ]
+      }
+    },
+    {
+      "seed": 3304,
+      "input_hash": "8993e38e34e65f732f952e04c7e1555a055e1811633b47bc773e5cb7c922d90e",
+      "decisions_hash": "4dfc550a7b3340251ef1264432e87affce8fa787e7a44f69cdb4e8ddcdefbcfe",
+      "base": {
+        "baseline": [
+          34861.80688996,
+          48090.37696358,
+          0.04821938,
+          13228.52185423,
+          477.21971251,
+          0.00146119
+        ],
+        "reference": [
+          41762.94545045,
+          46341.50226266,
+          165.31010365,
+          4413.24670856,
+          0.0,
+          5.00939708
+        ],
+        "candidate": [
+          41213.91148993,
+          46374.680975,
+          151.31576591,
+          5009.45371916,
+          0.0,
+          4.58532624
+        ],
+        "tier": [
+          23485.60516342,
+          36695.13240908,
+          0.91800041,
+          13208.60924526,
+          3781.50333908,
+          0.02781819
+        ]
+      },
+      "shift": {
+        "baseline": [
+          34015.00949609,
+          52871.5316665,
+          0.04821938,
+          18856.47395103,
+          1972.66528614,
+          0.00146119
+        ],
+        "reference": [
+          40968.46435634,
+          50893.11380776,
+          165.31010365,
+          9759.33934777,
+          0.0,
+          5.00939708
+        ],
+        "candidate": [
+          40422.48786909,
+          50931.31069442,
+          151.31576591,
+          10357.50705942,
+          875.45885765,
+          4.58532624
+        ],
+        "tier": [
+          22522.45867673,
+          41220.41554817,
+          0.91800041,
+          18697.03887103,
+          5231.01052547,
+          0.02781819
+        ]
+      }
+    },
+    {
+      "seed": 3305,
+      "input_hash": "f00311e929f21db344a0fea70162ed8b486d8fde4e21954df5d95506e6b5d065",
+      "decisions_hash": "57495166d0d020ef5da85e884907e7267030c0cef25ed81b290d292d248f2b6d",
+      "base": {
+        "baseline": [
+          32647.92909948,
+          48694.26157944,
+          0.21186405,
+          16046.1206159,
+          1414.87621104,
+          0.00642012
+        ],
+        "reference": [
+          39638.3585386,
+          47150.19258873,
+          165.84574966,
+          7345.98830047,
+          0.0,
+          5.02562878
+        ],
+        "candidate": [
+          39107.45590792,
+          47218.31348011,
+          152.93168292,
+          7957.92588927,
+          0.0,
+          4.63429342
+        ],
+        "tier": [
+          22952.31768564,
+          39171.25086723,
+          1.0201545,
+          16217.91302709,
+          0.0,
+          0.03091377
+        ]
+      },
+      "shift": {
+        "baseline": [
+          31773.19194963,
+          53145.78194887,
+          0.21186405,
+          21372.37813519,
+          3108.96263712,
+          0.00642012
+        ],
+        "reference": [
+          38821.54632941,
+          51363.57677442,
+          165.84574966,
+          12376.18469535,
+          1223.75613973,
+          5.02562878
+        ],
+        "candidate": [
+          38286.58860218,
+          51446.80032813,
+          152.93168292,
+          13007.28004302,
+          1581.13882286,
+          4.63429342
+        ],
+        "tier": [
+          21911.23498258,
+          43729.70903848,
+          1.0201545,
+          21817.4539014,
+          0.0,
+          0.03091377
+        ]
+      }
+    },
+    {
+      "seed": 3306,
+      "input_hash": "933dd2fb1ce94daad838eac0fb39485a233b155ef5667e55a314d4d5529906e6",
+      "decisions_hash": "c13d01aeead585bf6d45c98b54b20a5a7a0eb992f9a31bf68d0427661cc270d3",
+      "base": {
+        "baseline": [
+          34816.69396893,
+          40420.31626238,
+          0.30196146,
+          5603.32033199,
+          0.0,
+          0.00915035
+        ],
+        "reference": [
+          38691.83792777,
+          38857.21147513,
+          165.37354735,
+          0.0,
+          0.0,
+          5.01131962
+        ],
+        "candidate": [
+          38865.79438354,
+          39018.80797948,
+          153.01359594,
+          0.0,
+          0.0,
+          4.63677563
+        ],
+        "tier": [
+          25031.2626872,
+          29508.74071248,
+          0.12386216,
+          4477.35416312,
+          0.0,
+          0.0037534
+        ]
+      },
+      "shift": {
+        "baseline": [
+          33870.17994534,
+          45433.43117164,
+          0.30196146,
+          11562.94926483,
+          1179.61278121,
+          0.00915035
+        ],
+        "reference": [
+          40728.07316096,
+          43613.07546113,
+          165.37354735,
+          2719.62875281,
+          0.0,
+          5.01131962
+        ],
+        "candidate": [
+          40230.33902101,
+          43797.98731887,
+          153.01359594,
+          3414.63470192,
+          0.0,
+          4.63677563
+        ],
+        "tier": [
+          24137.17460568,
+          34010.22496215,
+          0.12386216,
+          9872.92649431,
+          1111.04197874,
+          0.0037534
+        ]
+      }
+    },
+    {
+      "seed": 3307,
+      "input_hash": "306e98d48e6ef9632dbdf1b001c03c1c6c54a631afb1c1419263214a25d6844a",
+      "decisions_hash": "552204997b88f391a5aea59a020b4070b6a2d138549b1924128494a76123421f",
+      "base": {
+        "baseline": [
+          35239.75346112,
+          40562.765759,
+          0.03738785,
+          5322.97491004,
+          0.0,
+          0.00113297
+        ],
+        "reference": [
+          38654.84242101,
+          38820.90334598,
+          166.06092497,
+          0.0,
+          0.0,
+          5.03214924
+        ],
+        "candidate": [
+          38977.70504703,
+          39128.15876399,
+          150.45371696,
+          0.0,
+          0.0,
+          4.55920354
+        ],
+        "tier": [
+          25250.51101298,
+          30071.11171585,
+          0.93056639,
+          4819.67013647,
+          0.0,
+          0.02819898
+        ]
+      },
+      "shift": {
+        "baseline": [
+          34289.88245614,
+          45603.75978029,
+          0.03738785,
+          11313.8399363,
+          0.0,
+          0.00113297
+        ],
+        "reference": [
+          41255.06751982,
+          43612.21806338,
+          166.06092497,
+          2191.08961859,
+          0.0,
+          5.03214924
+        ],
+        "candidate": [
+          40702.17014754,
+          43953.44795893,
+          150.45371696,
+          3100.82409442,
+          0.0,
+          4.55920354
+        ],
+        "tier": [
+          24245.17254541,
+          34702.50224802,
+          0.93056639,
+          10456.39913622,
+          0.0,
+          0.02819898
+        ]
+      }
+    },
+    {
+      "seed": 3308,
+      "input_hash": "590c9744b90caadd65914323ae1aeeadd71697afd5518adc19116da7cbbbdd02",
+      "decisions_hash": "4e7993232f5091b2619e3c04af7abe5eb1a7c31d18d463ecb742cdcc789fa6a0",
+      "base": {
+        "baseline": [
+          34835.09136273,
+          34835.15362068,
+          0.06225795,
+          0.0,
+          0.0,
+          0.0018866
+        ],
+        "reference": [
+          33450.67715803,
+          33615.89739656,
+          165.22023853,
+          0.0,
+          0.0,
+          5.00667389
+        ],
+        "candidate": [
+          33591.70468718,
+          33741.01215204,
+          149.30746486,
+          0.0,
+          0.0,
+          4.52446863
+        ],
+        "tier": [
+          28037.55446242,
+          28037.55566829,
+          0.00120587,
+          0.0,
+          0.0,
+          3.654e-05
+        ]
+      },
+      "shift": {
+        "baseline": [
+          39592.1329748,
+          39592.19523275,
+          0.06225795,
+          0.0,
+          0.0,
+          0.0018866
+        ],
+        "reference": [
+          37973.44027028,
+          38138.66050882,
+          165.22023853,
+          0.0,
+          0.0,
+          5.00667389
+        ],
+        "candidate": [
+          38136.5427949,
+          38285.85025976,
+          149.30746486,
+          0.0,
+          0.0,
+          4.52446863
+        ],
+        "tier": [
+          31769.19691021,
+          32454.28469157,
+          0.00120587,
+          685.08657549,
+          0.0,
+          3.654e-05
+        ]
+      }
+    },
+    {
+      "seed": 3309,
+      "input_hash": "c7890e0d7393a36291305aef6d8e22018cfd942f44519feddb69b572cea47496",
+      "decisions_hash": "4945a6d68ff327efa1c4f46d4a6ad8c3727497bc4cd51ed26f15fda73d08295b",
+      "base": {
+        "baseline": [
+          36616.50996768,
+          37649.45448242,
+          0.3721688,
+          1032.57234594,
+          0.0,
+          0.01127784
+        ],
+        "reference": [
+          36125.92414351,
+          36291.53905575,
+          165.61491223,
+          0.0,
+          0.0,
+          5.0186337
+        ],
+        "candidate": [
+          36199.03428646,
+          36351.45087567,
+          152.41658921,
+          0.0,
+          0.0,
+          4.61868452
+        ],
+        "tier": [
+          27171.33274326,
+          27171.55544938,
+          0.22270612,
+          0.0,
+          0.0,
+          0.00674867
+        ]
+      },
+      "shift": {
+        "baseline": [
+          35736.12283613,
+          42561.47285106,
+          0.3721688,
+          6824.97784612,
+          1022.43403107,
+          0.01127784
+        ],
+        "reference": [
+          40792.27472449,
+          40957.88963672,
+          165.61491223,
+          0.0,
+          0.0,
+          5.0186337
+        ],
+        "candidate": [
+          40877.9114046,
+          41030.32799381,
+          152.41658921,
+          0.0,
+          0.0,
+          4.61868452
+        ],
+        "tier": [
+          27669.83138253,
+          31640.68000455,
+          0.22270612,
+          3970.6259159,
+          0.0,
+          0.00674867
+        ]
+      }
+    },
+    {
+      "seed": 3310,
+      "input_hash": "ad0cb07ff70b456c31ab632ad6ba5d56614f49a4b73e56d9e93ca48078f6faae",
+      "decisions_hash": "0aeaf1389aca8fe679bb6f36e12ac4c7f07d0ecb46b5b828957bc4ba52c6b1b7",
+      "base": {
+        "baseline": [
+          29848.33426418,
+          29848.76490947,
+          0.43064529,
+          0.0,
+          0.0,
+          0.01304986
+        ],
+        "reference": [
+          28519.39570315,
+          28684.9698298,
+          165.57412665,
+          0.0,
+          0.0,
+          5.01739778
+        ],
+        "candidate": [
+          28830.42920348,
+          28980.25736384,
+          149.82816035,
+          0.0,
+          0.0,
+          4.54024728
+        ],
+        "tier": [
+          21867.69100164,
+          21867.83177097,
+          0.14076933,
+          0.0,
+          0.0,
+          0.00426574
+        ]
+      },
+      "shift": {
+        "baseline": [
+          34235.10010642,
+          34235.53075171,
+          0.43064529,
+          0.0,
+          0.0,
+          0.01304986
+        ],
+        "reference": [
+          32699.19898228,
+          32864.77310893,
+          165.57412665,
+          0.0,
+          0.0,
+          5.01739778
+        ],
+        "candidate": [
+          33035.1981,
+          33185.02626036,
+          149.82816035,
+          0.0,
+          0.0,
+          4.54024728
+        ],
+        "tier": [
+          25837.93895171,
+          25838.07972104,
+          0.14076933,
+          0.0,
+          0.0,
+          0.00426574
+        ]
+      }
+    },
+    {
+      "seed": 3311,
+      "input_hash": "1855eeef4915552802a5d78819f8deeacd9a96cdf631d8f38fb63b0a756a0d17",
+      "decisions_hash": "5ddcd3f6eaf976e4c00829281bb16c136d2448c7dede3426f322e48225263a53",
+      "base": {
+        "baseline": [
+          34698.21528856,
+          36585.87469207,
+          0.48390188,
+          1887.17550162,
+          0.0,
+          0.01466369
+        ],
+        "reference": [
+          35202.60940667,
+          35367.87768371,
+          165.26827705,
+          0.0,
+          0.0,
+          5.00812961
+        ],
+        "candidate": [
+          35296.92778414,
+          35449.61238437,
+          152.68460023,
+          0.0,
+          0.0,
+          4.62680607
+        ],
+        "tier": [
+          24552.72323164,
+          24596.45344875,
+          43.73021711,
+          0.0,
+          0.0,
+          1.32515809
+        ]
+      },
+      "shift": {
+        "baseline": [
+          33670.25825344,
+          41603.01111874,
+          0.48390188,
+          7932.26896341,
+          0.0,
+          0.01466369
+        ],
+        "reference": [
+          39993.09016814,
+          40158.35844519,
+          165.26827705,
+          0.0,
+          0.0,
+          5.00812961
+        ],
+        "candidate": [
+          40085.63886154,
+          40257.27520389,
+          152.68460023,
+          18.95174211,
+          0.0,
+          4.62680607
+        ],
+        "tier": [
+          24322.03026705,
+          29110.9388632,
+          43.73021711,
+          4745.17837904,
+          1510.69119687,
+          1.32515809
+        ]
+      }
+    },
+    {
+      "seed": 3312,
+      "input_hash": "adccc358e925176bab119ed22823838e8b3ecc8db39aa357ab71f370bcaed0a8",
+      "decisions_hash": "efb87407a25b8fbc6fe81dcb311479eee6233c4dab3dd0f774fe0a80a9bd2ff7",
+      "base": {
+        "baseline": [
+          27658.55649648,
+          27658.72875832,
+          0.17226184,
+          0.0,
+          0.0,
+          0.00522006
+        ],
+        "reference": [
+          26431.7586653,
+          26596.82812663,
+          165.06946133,
+          0.0,
+          0.0,
+          5.00210489
+        ],
+        "candidate": [
+          26561.35207142,
+          26709.02583862,
+          147.6737672,
+          0.0,
+          0.0,
+          4.47496264
+        ],
+        "tier": [
+          18655.59690983,
+          18655.91006078,
+          0.31315095,
+          0.0,
+          0.0,
+          0.00948942
+        ]
+      },
+      "shift": {
+        "baseline": [
+          32050.07298986,
+          32050.24525169,
+          0.17226184,
+          0.0,
+          0.0,
+          0.00522006
+        ],
+        "reference": [
+          30608.19930868,
+          30773.26877001,
+          165.06946133,
+          0.0,
+          0.0,
+          5.00210489
+        ],
+        "candidate": [
+          30761.04804591,
+          30908.72181311,
+          147.6737672,
+          0.0,
+          0.0,
+          4.47496264
+        ],
+        "tier": [
+          22457.41638827,
+          22457.72953922,
+          0.31315095,
+          0.0,
+          0.0,
+          0.00948942
+        ]
+      }
+    },
+    {
+      "seed": 3313,
+      "input_hash": "ff965c831c5e50819f628da618428d87faf4b45bd99457440224134f9f7e19da",
+      "decisions_hash": "3e4e733418c03e0bac0d0d59ff2f2a8c96a63bfc61547550fba04f3a1cbcaddf",
+      "base": {
+        "baseline": [
+          32956.61624062,
+          32956.68113042,
+          0.0648898,
+          0.0,
+          0.0,
+          0.00196636
+        ],
+        "reference": [
+          31858.70992851,
+          32023.84118087,
+          165.13125236,
+          0.0,
+          0.0,
+          5.00397734
+        ],
+        "candidate": [
+          31934.52084594,
+          32086.28781198,
+          151.76696604,
+          0.0,
+          0.0,
+          4.59899897
+        ],
+        "tier": [
+          23856.20001129,
+          23856.2883402,
+          0.08832891,
+          0.0,
+          0.0,
+          0.00267663
+        ]
+      },
+      "shift": {
+        "baseline": [
+          37028.63664741,
+          37689.59242056,
+          0.0648898,
+          660.89088335,
+          0.0,
+          0.00196636
+        ],
+        "reference": [
+          36391.21091604,
+          36556.34216841,
+          165.13125236,
+          0.0,
+          0.0,
+          5.00397734
+        ],
+        "candidate": [
+          36480.81022362,
+          36632.57718966,
+          151.76696604,
+          0.0,
+          0.0,
+          4.59899897
+        ],
+        "tier": [
+          26020.38206837,
+          28138.90106024,
+          0.08832891,
+          2118.43066296,
+          0.0,
+          0.00267663
+        ]
+      }
+    },
+    {
+      "seed": 3314,
+      "input_hash": "e7ec625518b69b963da8b27b0a202c98e695990fef61d7ee171286fcf20f65c3",
+      "decisions_hash": "24505823f83ea137e70a0586f99363e77e3a55982167ddd07c6d1eeebf58112d",
+      "base": {
+        "baseline": [
+          34052.34286517,
+          34052.60393301,
+          0.26106784,
+          0.0,
+          0.0,
+          0.00791115
+        ],
+        "reference": [
+          32720.7653357,
+          32886.16485238,
+          165.39951668,
+          0.0,
+          0.0,
+          5.01210657
+        ],
+        "candidate": [
+          32889.32168056,
+          33041.91838403,
+          152.59670347,
+          0.0,
+          0.0,
+          4.62414253
+        ],
+        "tier": [
+          24809.62920218,
+          24810.51064787,
+          0.88144569,
+          0.0,
+          0.0,
+          0.02671048
+        ]
+      },
+      "shift": {
+        "baseline": [
+          35580.111644,
+          38906.92222743,
+          0.26106784,
+          3326.54951559,
+          0.0,
+          0.00791115
+        ],
+        "reference": [
+          37349.57596058,
+          37514.97547726,
+          165.39951668,
+          0.0,
+          0.0,
+          5.01210657
+        ],
+        "candidate": [
+          37537.87021486,
+          37690.46691833,
+          152.59670347,
+          0.0,
+          0.0,
+          4.62414253
+        ],
+        "tier": [
+          26204.17788238,
+          29135.6048974,
+          0.88144569,
+          2930.54556933,
+          0.0,
+          0.02671048
+        ]
+      }
+    },
+    {
+      "seed": 3315,
+      "input_hash": "43a33d6217b83f11135f4c7b6f6fc386ecabd383416e567d542074a52cb3144a",
+      "decisions_hash": "529613cb220dfb2d4714cc7279589ccf2aaf25d8d7279f6a66878c11b0207d69",
+      "base": {
+        "baseline": [
+          37166.31217269,
+          39163.66991046,
+          0.09314966,
+          1997.26458811,
+          0.0,
+          0.00282272
+        ],
+        "reference": [
+          37501.69177464,
+          37667.22652513,
+          165.53475048,
+          0.0,
+          0.0,
+          5.01620456
+        ],
+        "candidate": [
+          37743.83328712,
+          37896.71561527,
+          152.88232816,
+          0.0,
+          0.0,
+          4.63279782
+        ],
+        "tier": [
+          26814.48674006,
+          30115.99415263,
+          1.1313492,
+          3300.37606338,
+          0.0,
+          0.03428331
+        ]
+      },
+      "shift": {
+        "baseline": [
+          36352.57535156,
+          43782.715772,
+          0.09314966,
+          7430.04727077,
+          0.0,
+          0.00282272
+        ],
+        "reference": [
+          41872.05930659,
+          42037.59405707,
+          165.53475048,
+          0.0,
+          0.0,
+          5.01620456
+        ],
+        "candidate": [
+          42145.9099686,
+          42298.79229675,
+          152.88232816,
+          0.0,
+          0.0,
+          4.63279782
+        ],
+        "tier": [
+          25889.27219174,
+          34568.79863827,
+          1.1313492,
+          8678.39509733,
+          409.11379382,
+          0.03428331
+        ]
+      }
+    },
+    {
+      "seed": 3316,
+      "input_hash": "d76a555322775b1af047aa3decf3bb437df2d14a392c7ae52c9ab13991c07906",
+      "decisions_hash": "1ab7c3ccc67c8b14a24872d7907da75a0c5083363c0772ac5916e07d4a4d6a4b",
+      "base": {
+        "baseline": [
+          31373.84465316,
+          31374.05274853,
+          0.20809537,
+          0.0,
+          0.0,
+          0.00630592
+        ],
+        "reference": [
+          30137.57253769,
+          30303.17119053,
+          165.59865284,
+          0.0,
+          0.0,
+          5.018141
+        ],
+        "candidate": [
+          30302.61760566,
+          30455.40809939,
+          152.79049374,
+          0.0,
+          0.0,
+          4.63001496
+        ],
+        "tier": [
+          20881.39766138,
+          20882.1650513,
+          0.76738992,
+          0.0,
+          0.0,
+          0.02325424
+        ]
+      },
+      "shift": {
+        "baseline": [
+          35871.34506475,
+          35871.55316012,
+          0.20809537,
+          0.0,
+          0.0,
+          0.00630592
+        ],
+        "reference": [
+          34407.50848834,
+          34573.10714118,
+          165.59865284,
+          0.0,
+          0.0,
+          5.018141
+        ],
+        "candidate": [
+          34595.9258563,
+          34748.71635004,
+          152.79049374,
+          0.0,
+          0.0,
+          4.63001496
+        ],
+        "tier": [
+          24772.9726938,
+          24773.74008373,
+          0.76738992,
+          0.0,
+          0.0,
+          0.02325424
+        ]
+      }
+    },
+    {
+      "seed": 3317,
+      "input_hash": "b3c0f810c7cefb7314af8b03e617bad53dffa9ba98f1393cc3756d3dcd553a81",
+      "decisions_hash": "2d05aa596a51c2f4b3f6ac85507fb1ad25da7577b1242864bfa76ae49fab7523",
+      "base": {
+        "baseline": [
+          37424.68501741,
+          41561.97247011,
+          0.17418955,
+          4137.11326315,
+          0.0,
+          0.00527847
+        ],
+        "reference": [
+          39908.52216229,
+          40073.87021797,
+          165.34805567,
+          0.0,
+          0.0,
+          5.01054714
+        ],
+        "candidate": [
+          40003.50887308,
+          40149.54893238,
+          146.0400593,
+          0.0,
+          0.0,
+          4.42545634
+        ],
+        "tier": [
+          26288.31219015,
+          30908.98086077,
+          0.26942223,
+          4620.39924839,
+          13.46838301,
+          0.00816431
+        ]
+      },
+      "shift": {
+        "baseline": [
+          36599.96361304,
+          46294.11578927,
+          0.17418955,
+          9693.97798668,
+          0.0,
+          0.00527847
+        ],
+        "reference": [
+          43385.78136321,
+          44573.93117165,
+          165.34805567,
+          1022.80175276,
+          0.0,
+          5.01054714
+        ],
+        "candidate": [
+          42634.2690714,
+          44664.65200786,
+          146.0400593,
+          1884.34287717,
+          0.0,
+          4.42545634
+        ],
+        "tier": [
+          25369.69915466,
+          35440.2640362,
+          0.26942223,
+          10070.29545931,
+          1703.79192339,
+          0.00816431
+        ]
+      }
+    },
+    {
+      "seed": 3318,
+      "input_hash": "61f2e871d7d863c6787597e3aec70ffc099709dd58d254240e3af8fea78134c3",
+      "decisions_hash": "f111a62dca6f1d0f61ac0f1f018c7a9d14f6b95425b955e4922802f798c12b5c",
+      "base": {
+        "baseline": [
+          28769.41106853,
+          28769.41899724,
+          0.0079287,
+          0.0,
+          0.0,
+          0.00024026
+        ],
+        "reference": [
+          27674.65033978,
+          27839.76233317,
+          165.11199339,
+          0.0,
+          0.0,
+          5.00339374
+        ],
+        "candidate": [
+          27858.78586751,
+          28012.34529507,
+          153.55942757,
+          0.0,
+          0.0,
+          4.65331599
+        ],
+        "tier": [
+          20003.19999127,
+          20003.23758093,
+          0.03758966,
+          0.0,
+          0.0,
+          0.00113908
+        ]
+      },
+      "shift": {
+        "baseline": [
+          33117.93670181,
+          33117.94463051,
+          0.0079287,
+          0.0,
+          0.0,
+          0.00024026
+        ],
+        "reference": [
+          31830.8929082,
+          31996.0049016,
+          165.11199339,
+          0.0,
+          0.0,
+          5.00339374
+        ],
+        "candidate": [
+          32037.34333822,
+          32190.90276579,
+          153.55942757,
+          0.0,
+          0.0,
+          4.65331599
+        ],
+        "tier": [
+          23915.89884586,
+          23915.93643552,
+          0.03758966,
+          0.0,
+          0.0,
+          0.00113908
+        ]
+      }
+    },
+    {
+      "seed": 3319,
+      "input_hash": "10aa5ec68b0a60c0609ee3e9ae2d4eb966b5584ea8509c72ab378a4c78d5e580",
+      "decisions_hash": "aafb7d03190406cc4636a87d7e3e37deb4c6cd27d8e50dc23a6d579bcdce38f9",
+      "base": {
+        "baseline": [
+          32094.91327935,
+          32095.1865277,
+          0.27324835,
+          0.0,
+          0.0,
+          0.00828025
+        ],
+        "reference": [
+          30989.40938136,
+          31155.27433139,
+          165.86495003,
+          0.0,
+          0.0,
+          5.02621061
+        ],
+        "candidate": [
+          31250.78179342,
+          31392.49421727,
+          141.71242386,
+          0.0,
+          0.0,
+          4.29431587
+        ],
+        "tier": [
+          24847.24563818,
+          24848.4299176,
+          1.18427943,
+          0.0,
+          0.0,
+          0.03588726
+        ]
+      },
+      "shift": {
+        "baseline": [
+          36642.62237787,
+          36642.89562623,
+          0.27324835,
+          0.0,
+          0.0,
+          0.00828025
+        ],
+        "reference": [
+          35341.55238794,
+          35507.41733797,
+          165.86495003,
+          0.0,
+          0.0,
+          5.02621061
+        ],
+        "candidate": [
+          35632.77472627,
+          35774.48715013,
+          141.71242386,
+          0.0,
+          0.0,
+          4.29431587
+        ],
+        "tier": [
+          29001.73595016,
+          29002.92022958,
+          1.18427943,
+          0.0,
+          0.0,
+          0.03588726
+        ]
+      }
+    },
+    {
+      "seed": 3320,
+      "input_hash": "900c963c0964e5edb4664a1bad585637996fe334ad1310045c36d7232108729f",
+      "decisions_hash": "5994d861774f6d939bd8501c79570ce27769dc31ef2eb091da170e362be81930",
+      "base": {
+        "baseline": [
+          36288.2078024,
+          36831.49973948,
+          0.19561792,
+          543.09631916,
+          0.0,
+          0.00592782
+        ],
+        "reference": [
+          35280.25596247,
+          35445.37843561,
+          165.12247314,
+          0.0,
+          0.0,
+          5.00371131
+        ],
+        "candidate": [
+          35367.29356685,
+          35520.49387179,
+          153.20030494,
+          0.0,
+          0.0,
+          4.64243348
+        ],
+        "tier": [
+          25268.4862424,
+          27689.42396352,
+          0.10857156,
+          2420.82914956,
+          0.0,
+          0.00329005
+        ]
+      },
+      "shift": {
+        "baseline": [
+          35410.01919642,
+          41664.52774897,
+          0.19561792,
+          6254.31293463,
+          0.0,
+          0.00592782
+        ],
+        "reference": [
+          39883.10128314,
+          40048.22375628,
+          165.12247314,
+          0.0,
+          0.0,
+          5.00371131
+        ],
+        "candidate": [
+          39990.13657407,
+          40143.33687902,
+          153.20030494,
+          0.0,
+          0.0,
+          4.64243348
+        ],
+        "tier": [
+          24351.76109094,
+          32128.02002902,
+          0.10857156,
+          7776.15036652,
+          0.0,
+          0.00329005
+        ]
+      }
+    },
+    {
+      "seed": 3321,
+      "input_hash": "0ffee1a23d7fce7b40065aad297bd51b7e470b2ca92e1671dce92d9654e48e0f",
+      "decisions_hash": "53a1f9a1446cbf16bb19eccb201ee6b4a2179e4f6cf0a9a794cbd52e3379a3e3",
+      "base": {
+        "baseline": [
+          36474.1092131,
+          39263.66109595,
+          0.15257452,
+          2789.39930833,
+          0.0,
+          0.00462347
+        ],
+        "reference": [
+          37641.85614249,
+          37806.98780038,
+          165.13165789,
+          0.0,
+          0.0,
+          5.00398963
+        ],
+        "candidate": [
+          37992.61530657,
+          38136.88909402,
+          144.27378745,
+          0.0,
+          0.0,
+          4.37193295
+        ],
+        "tier": [
+          27727.07794449,
+          29772.37034564,
+          0.97163362,
+          2044.32076753,
+          945.24500452,
+          0.02944344
+        ]
+      },
+      "shift": {
+        "baseline": [
+          35573.36204925,
+          44039.3336479,
+          0.15257452,
+          8465.81902413,
+          0.0,
+          0.00462347
+        ],
+        "reference": [
+          42158.83838633,
+          42323.97004422,
+          165.13165789,
+          0.0,
+          0.0,
+          5.00398963
+        ],
+        "candidate": [
+          41561.35660348,
+          42696.71421795,
+          144.27378745,
+          991.08382703,
+          0.0,
+          4.37193295
+        ],
+        "tier": [
+          26843.62844975,
+          34158.63713292,
+          0.97163362,
+          7314.03704956,
+          2542.9294985,
+          0.02944344
+        ]
+      }
+    },
+    {
+      "seed": 3322,
+      "input_hash": "a8232e10107009ef91eb09986313058afcf02e33d1d23e45ab388be0535aedee",
+      "decisions_hash": "e30580b2460e1b26c5736b37c13752d8f2b46915f80a2db9cb7d536ccfbe7586",
+      "base": {
+        "baseline": [
+          33950.24010482,
+          38297.7601263,
+          0.38929176,
+          4347.13072972,
+          0.0,
+          0.01179672
+        ],
+        "reference": [
+          36707.51204084,
+          36873.19466908,
+          165.68262824,
+          0.0,
+          0.0,
+          5.0206857
+        ],
+        "candidate": [
+          36960.61261828,
+          37112.55381135,
+          151.94119306,
+          0.0,
+          0.0,
+          4.60427858
+        ],
+        "tier": [
+          23428.21131905,
+          28695.16227084,
+          0.10562472,
+          5266.84532708,
+          0.0,
+          0.00320075
+        ]
+      },
+      "shift": {
+        "baseline": [
+          32966.67517785,
+          43376.82010222,
+          0.38929176,
+          10409.7556326,
+          0.0,
+          0.01179672
+        ],
+        "reference": [
+          40054.35843222,
+          41707.49672751,
+          165.68262824,
+          1487.45566705,
+          0.0,
+          5.0206857
+        ],
+        "candidate": [
+          39485.11258791,
+          41982.14813482,
+          151.94119306,
+          2345.09435385,
+          0.0,
+          4.60427858
+        ],
+        "tier": [
+          22356.85382722,
+          33423.55574421,
+          0.10562472,
+          11066.59629227,
+          0.0,
+          0.00320075
+        ]
+      }
+    },
+    {
+      "seed": 3323,
+      "input_hash": "af243b24d46a5c51df50bc584d95f67e6b8600f7128856a6a60444b3c25533cf",
+      "decisions_hash": "87e1efe1bfe5880a510d1b7666d26b630986d8855cfc2d50cbf8494a68f73ffa",
+      "base": {
+        "baseline": [
+          29921.20848831,
+          29921.39262152,
+          0.18413321,
+          0.0,
+          0.0,
+          0.00557979
+        ],
+        "reference": [
+          28230.10411015,
+          28395.25981594,
+          165.15570579,
+          0.0,
+          0.0,
+          5.00471836
+        ],
+        "candidate": [
+          28346.42247517,
+          28494.06098881,
+          147.63851364,
+          0.0,
+          0.0,
+          4.47389435
+        ],
+        "tier": [
+          22633.44638223,
+          22633.95878108,
+          0.51239885,
+          0.0,
+          0.0,
+          0.01552724
+        ]
+      },
+      "shift": {
+        "baseline": [
+          34320.44924409,
+          34320.6333773,
+          0.18413321,
+          0.0,
+          0.0,
+          0.00557979
+        ],
+        "reference": [
+          32371.70551244,
+          32536.86121824,
+          165.15570579,
+          0.0,
+          0.0,
+          5.00471836
+        ],
+        "candidate": [
+          32507.27869603,
+          32654.91720967,
+          147.63851364,
+          0.0,
+          0.0,
+          4.47389435
+        ],
+        "tier": [
+          26576.57068659,
+          26577.08308543,
+          0.51239885,
+          0.0,
+          0.0,
+          0.01552724
+        ]
+      }
+    },
+    {
+      "seed": 3324,
+      "input_hash": "16ffea8db7a1bbed906a3b07b48e5eb35e06a17ebf7764177aca8d364ed5b611",
+      "decisions_hash": "afee694d8c96a7732ebe8629c75b895f7440d81549bac281cd32538ec6ed6ae1",
+      "base": {
+        "baseline": [
+          34921.68214198,
+          34922.07567932,
+          0.39353734,
+          0.0,
+          0.0,
+          0.01192537
+        ],
+        "reference": [
+          33396.65972276,
+          33562.18980757,
+          165.53008481,
+          0.0,
+          0.0,
+          5.01606318
+        ],
+        "candidate": [
+          33448.06214091,
+          33599.70035488,
+          151.63821397,
+          0.0,
+          0.0,
+          4.59509739
+        ],
+        "tier": [
+          27613.3131338,
+          27614.41741678,
+          1.10428298,
+          0.0,
+          0.0,
+          0.03346312
+        ]
+      },
+      "shift": {
+        "baseline": [
+          37959.15971194,
+          39849.24522824,
+          0.39353734,
+          1889.69197895,
+          0.0,
+          0.01192537
+        ],
+        "reference": [
+          38091.60622776,
+          38257.13631257,
+          165.53008481,
+          0.0,
+          0.0,
+          5.01606318
+        ],
+        "candidate": [
+          38151.9964869,
+          38303.63470087,
+          151.63821397,
+          0.0,
+          0.0,
+          4.59509739
+        ],
+        "tier": [
+          28937.19332619,
+          32093.28441214,
+          1.10428298,
+          3154.98680296,
+          0.0,
+          0.03346312
+        ]
+      }
+    },
+    {
+      "seed": 3325,
+      "input_hash": "b9f8c4328de9849859d031384f418bcd7b957f10fb67ec9646799ca937d06740",
+      "decisions_hash": "50866af0a993b5f9f7ec1ec62a10acef1982390c121f6959b1408be250423bb5",
+      "base": {
+        "baseline": [
+          29658.85828394,
+          29658.88476038,
+          0.02647645,
+          0.0,
+          0.0,
+          0.00080232
+        ],
+        "reference": [
+          28690.67374534,
+          28856.02959816,
+          165.35585282,
+          0.0,
+          0.0,
+          5.01078342
+        ],
+        "candidate": [
+          28621.74100441,
+          28771.65945407,
+          149.91844966,
+          0.0,
+          0.0,
+          4.54298332
+        ],
+        "tier": [
+          21688.96592854,
+          21689.57254631,
+          0.60661776,
+          0.0,
+          0.0,
+          0.01838236
+        ]
+      },
+      "shift": {
+        "baseline": [
+          34088.25011847,
+          34088.27659492,
+          0.02647645,
+          0.0,
+          0.0,
+          0.00080232
+        ],
+        "reference": [
+          32932.91298119,
+          33098.26883401,
+          165.35585282,
+          0.0,
+          0.0,
+          5.01078342
+        ],
+        "candidate": [
+          32879.69519488,
+          33029.61364454,
+          149.91844966,
+          0.0,
+          0.0,
+          4.54298332
+        ],
+        "tier": [
+          25540.58395858,
+          25541.19057635,
+          0.60661776,
+          0.0,
+          0.0,
+          0.01838236
+        ]
+      }
+    },
+    {
+      "seed": 3326,
+      "input_hash": "95de3ed8060c40786cefb2d9fa68235528e7940203b8b180b4d02a4193eaa10c",
+      "decisions_hash": "6216b01601e77a322986a4e153265d7d1f10d8f4740695cb33fc0fb840774585",
+      "base": {
+        "baseline": [
+          37723.85838615,
+          40863.49258555,
+          0.00913102,
+          3139.62506838,
+          0.0,
+          0.0002767
+        ],
+        "reference": [
+          39407.07207067,
+          39572.09814955,
+          165.02607888,
+          0.0,
+          0.0,
+          5.00079027
+        ],
+        "candidate": [
+          39545.30765913,
+          39694.21694829,
+          148.90928917,
+          0.0,
+          0.0,
+          4.5124027
+        ],
+        "tier": [
+          28883.72253161,
+          31885.61464088,
+          0.27488362,
+          3001.61722565,
+          0.0,
+          0.00832981
+        ]
+      },
+      "shift": {
+        "baseline": [
+          36885.59421798,
+          45730.78375143,
+          0.00913102,
+          8845.18040243,
+          0.0,
+          0.0002767
+        ],
+        "reference": [
+          43613.00378147,
+          44212.55279697,
+          165.02607888,
+          434.52293662,
+          0.0,
+          5.00079027
+        ],
+        "candidate": [
+          42949.82844803,
+          44354.07827091,
+          148.90928917,
+          1255.34053371,
+          0.0,
+          4.5124027
+        ],
+        "tier": [
+          28028.78984201,
+          36350.94417486,
+          0.27488362,
+          8321.87944923,
+          0.0,
+          0.00832981
+        ]
+      }
+    },
+    {
+      "seed": 3327,
+      "input_hash": "399ce72718e41ccbdf70fd554e4b1282217bd7f96da1ca2103891db46ef93d8c",
+      "decisions_hash": "7c1bd58624b9c7573e358f27b9575f2f2b58ea8a940fd4416c0d553aeb6dda18",
+      "base": {
+        "baseline": [
+          36295.0437373,
+          44817.13944086,
+          0.68923931,
+          8521.40646425,
+          0.0,
+          0.02088604
+        ],
+        "reference": [
+          42942.15236595,
+          43443.51640612,
+          165.68935916,
+          335.67468101,
+          0.0,
+          5.02088967
+        ],
+        "candidate": [
+          42615.23232018,
+          43601.35752023,
+          151.18257137,
+          834.94262868,
+          0.0,
+          4.58129004
+        ],
+        "tier": [
+          26960.74627973,
+          35386.07743273,
+          0.40150166,
+          8424.92965134,
+          0.0,
+          0.01216672
+        ]
+      },
+      "shift": {
+        "baseline": [
+          35419.45514953,
+          49880.15999297,
+          0.68923931,
+          14460.01560413,
+          0.0,
+          0.02088604
+        ],
+        "reference": [
+          42124.94365495,
+          48278.31878735,
+          165.68935916,
+          5987.68577325,
+          0.0,
+          5.02088967
+        ],
+        "candidate": [
+          41793.53175734,
+          48461.92116555,
+          151.18257137,
+          6517.20683684,
+          0.0,
+          4.58129004
+        ],
+        "tier": [
+          26013.28230739,
+          40261.28475985,
+          0.40150166,
+          14247.6009508,
+          0.0,
+          0.01216672
+        ]
+      }
+    },
+    {
+      "seed": 3328,
+      "input_hash": "16e562a22499034deb67e256ea1ab1835aadd99e5a304206d3364c6ec5dc9d27",
+      "decisions_hash": "710abd473ad98ec73a878174ec66f96224556362ddd7c0be8b076c8369ee58f9",
+      "base": {
+        "baseline": [
+          30768.05212497,
+          30768.11889654,
+          0.06677157,
+          0.0,
+          0.0,
+          0.00202338
+        ],
+        "reference": [
+          29521.3051738,
+          29686.47704606,
+          165.17187226,
+          0.0,
+          0.0,
+          5.00520825
+        ],
+        "candidate": [
+          29664.01294014,
+          29812.32735403,
+          148.31441389,
+          0.0,
+          0.0,
+          4.49437618
+        ],
+        "tier": [
+          22591.56823955,
+          22591.91160767,
+          0.34336812,
+          0.0,
+          0.0,
+          0.01040509
+        ]
+      },
+      "shift": {
+        "baseline": [
+          35361.09411977,
+          35361.16089134,
+          0.06677157,
+          0.0,
+          0.0,
+          0.00202338
+        ],
+        "reference": [
+          33900.62967118,
+          34065.80154344,
+          165.17187226,
+          0.0,
+          0.0,
+          5.00520825
+        ],
+        "candidate": [
+          34057.25030264,
+          34205.56471653,
+          148.31441389,
+          0.0,
+          0.0,
+          4.49437618
+        ],
+        "tier": [
+          26749.58220412,
+          26749.92557224,
+          0.34336812,
+          0.0,
+          0.0,
+          0.01040509
+        ]
+      }
+    },
+    {
+      "seed": 3329,
+      "input_hash": "0c42f4d3a2bdd10301c14deeb85173bcb98216427f820079f124075ab7ab0c97",
+      "decisions_hash": "ee7fe041714ef8257c8a20e550c03936a33d0ae17150266a3dc9eb3f136eac2f",
+      "base": {
+        "baseline": [
+          34534.84278951,
+          37224.81694388,
+          0.19588423,
+          2689.77827015,
+          0.0,
+          0.00593589
+        ],
+        "reference": [
+          35668.25894966,
+          35833.3735947,
+          165.11464504,
+          0.0,
+          0.0,
+          5.00347409
+        ],
+        "candidate": [
+          35989.01532307,
+          36139.79175267,
+          150.7764296,
+          0.0,
+          0.0,
+          4.56898272
+        ],
+        "tier": [
+          25000.57890237,
+          26875.58553055,
+          0.60359936,
+          1874.40302883,
+          0.0,
+          0.01829089
+        ]
+      },
+      "shift": {
+        "baseline": [
+          33582.59114232,
+          42157.37527846,
+          0.19588423,
+          8574.58825191,
+          0.0,
+          0.00593589
+        ],
+        "reference": [
+          40380.99037414,
+          40546.10501918,
+          165.11464504,
+          0.0,
+          0.0,
+          5.00347409
+        ],
+        "candidate": [
+          40218.98817032,
+          40881.92731006,
+          150.7764296,
+          512.16271013,
+          0.0,
+          4.56898272
+        ],
+        "tier": [
+          24043.99959186,
+          31294.38446078,
+          0.60359936,
+          7249.78126956,
+          0.0,
+          0.01829089
+        ]
+      }
+    },
+    {
+      "seed": 3330,
+      "input_hash": "e6de367bf43e3b42635a3c615bdf60c01f2be95e5b58f05b2fe6c1fc0af0162e",
+      "decisions_hash": "32c2d3a2d54eb58bca8956726518949d5f8ea6f8315f83a2a105448b3082b059",
+      "base": {
+        "baseline": [
+          35133.35750779,
+          37169.88932616,
+          0.95782302,
+          2035.57399535,
+          441.90891365,
+          0.02902494
+        ],
+        "reference": [
+          35915.99852618,
+          36081.6364722,
+          165.63794602,
+          0.0,
+          0.0,
+          5.0193317
+        ],
+        "candidate": [
+          35878.22275895,
+          36023.70091267,
+          145.47815372,
+          0.0,
+          0.0,
+          4.4084289
+        ],
+        "tier": [
+          27113.34766985,
+          27998.34771114,
+          1.13846863,
+          883.86157266,
+          0.0,
+          0.03449905
+        ]
+      },
+      "shift": {
+        "baseline": [
+          34195.54830642,
+          42059.23309092,
+          0.95782302,
+          7862.72696148,
+          2257.54762676,
+          0.02902494
+        ],
+        "reference": [
+          40577.50209525,
+          40743.14004127,
+          165.63794602,
+          0.0,
+          0.0,
+          5.0193317
+        ],
+        "candidate": [
+          40266.43577042,
+          40692.18370888,
+          145.47815372,
+          280.26978473,
+          0.0,
+          4.4084289
+        ],
+        "tier": [
+          26165.57899905,
+          32471.38117538,
+          1.13846863,
+          6304.6637077,
+          59.95183052,
+          0.03449905
+        ]
+      }
+    }
+  ]
+}

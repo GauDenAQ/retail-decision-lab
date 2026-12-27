@@ -1,0 +1,3077 @@
+{
+  "notice": "Mô phỏng độc lập • dữ liệu giả lập • chưa được VietinBank xác nhận",
+  "unit": "nghìn đồng cho hai đợt, mỗi đợt đo 90 ngày",
+  "code": "fe994dc096d88039d3f4cc0020400594cad019cbb72fb4151bb47c587061b3bf",
+  "seeds": [
+    4101,
+    4102,
+    4103,
+    4104,
+    4105,
+    4106,
+    4107,
+    4108,
+    4109,
+    4110,
+    4111,
+    4112,
+    4113,
+    4114,
+    4115,
+    4116,
+    4117,
+    4118,
+    4119,
+    4120,
+    4121,
+    4122,
+    4123,
+    4124,
+    4125,
+    4126,
+    4127,
+    4128,
+    4129,
+    4130
+  ],
+  "posthoc_break_even": {
+    "repeats_per_seed": 64,
+    "results": {
+      "point": {
+        "opened": 986,
+        "proportion": 0.5135416666666667,
+        "by_seed_ci95": [
+          0.4960226129883134,
+          0.5310607203450199
+        ],
+        "by_seed": [
+          35,
+          36,
+          31,
+          36,
+          33,
+          35,
+          31,
+          40,
+          28,
+          32,
+          32,
+          34,
+          36,
+          29,
+          33,
+          29,
+          32,
+          36,
+          35,
+          29,
+          35,
+          34,
+          32,
+          36,
+          32,
+          34,
+          27,
+          32,
+          28,
+          34
+        ]
+      },
+      "lower95": {
+        "opened": 102,
+        "proportion": 0.053125,
+        "by_seed_ci95": [
+          0.043729683852533854,
+          0.06252031614746614
+        ],
+        "by_seed": [
+          4,
+          6,
+          3,
+          6,
+          4,
+          2,
+          2,
+          3,
+          2,
+          1,
+          3,
+          3,
+          3,
+          7,
+          3,
+          1,
+          3,
+          5,
+          3,
+          0,
+          5,
+          2,
+          3,
+          4,
+          4,
+          4,
+          2,
+          4,
+          6,
+          4
+        ]
+      },
+      "bounded95": {
+        "opened": 0,
+        "proportion": 0.0,
+        "by_seed_ci95": null,
+        "by_seed": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "group": {
+        "opened": 63,
+        "proportion": 0.0328125,
+        "by_seed_ci95": [
+          0.02423350828166163,
+          0.04139149171833838
+        ],
+        "by_seed": [
+          0,
+          5,
+          1,
+          3,
+          0,
+          0,
+          2,
+          3,
+          1,
+          4,
+          2,
+          5,
+          3,
+          2,
+          0,
+          1,
+          2,
+          5,
+          2,
+          2,
+          4,
+          3,
+          2,
+          2,
+          2,
+          2,
+          1,
+          2,
+          2,
+          0
+        ]
+      }
+    }
+  },
+  "scenarios": {
+    "stable": {
+      "diagnostics": {
+        "target_net": 19.947871851049282,
+        "pilot_estimated_net": 18.240950449866784,
+        "true_activity": 0.1665393812509438,
+        "naive_vs_rejected": 0.2827958354369038,
+        "randomized_estimate": 0.16086071887217157,
+        "naive_bias": 0.11625645418596002,
+        "randomized_bias": -0.005678662378772234,
+        "naive_rmse": 0.12418400049212673,
+        "randomized_rmse": 0.05360047982441131,
+        "normal_coverage": 30,
+        "bounded_coverage": 30
+      },
+      "methods": {
+        "none": {
+          "total": 0.0,
+          "realized": 0.0,
+          "harmful": 0.0,
+          "realized_backfire": 0.0,
+          "negative_total": 0,
+          "pilot": {
+            "contacts": 0.0,
+            "overhead": 0.0,
+            "total_cost": 0.0,
+            "score": 0.0,
+            "realized": 0.0,
+            "expected_activity": 0.0,
+            "realized_activity": 0.0,
+            "harmful": 0.0,
+            "realized_backfire": 0.0,
+            "unprofitable": 0.0,
+            "groups": [
+              {
+                "eligible": 8540,
+                "target": 1758,
+                "target_net": 30543.672884960943,
+                "contacts": 0,
+                "harmful": 0,
+                "realized_backfire": 0,
+                "net_before_overhead": 0.0
+              },
+              {
+                "eligible": 10865,
+                "target": 6042,
+                "target_net": 125049.72755322348,
+                "contacts": 0,
+                "harmful": 0,
+                "realized_backfire": 0,
+                "net_before_overhead": 0.0
+              }
+            ]
+          },
+          "later": {
+            "contacts": 0.0,
+            "overhead": 0.0,
+            "total_cost": 0.0,
+            "score": 0.0,
+            "realized": 0.0,
+            "expected_activity": 0.0,
+            "realized_activity": 0.0,
+            "harmful": 0.0,
+            "realized_backfire": 0.0,
+            "unprofitable": 0.0,
+            "groups": [
+              {
+                "eligible": 43154,
+                "target": 8762,
+                "target_net": 149803.13909387068,
+                "contacts": 0,
+                "harmful": 0,
+                "realized_backfire": 0,
+                "net_before_overhead": 0.0
+              },
+              {
+                "eligible": 53918,
+                "target": 30238,
+                "target_net": 614432.6989284927,
+                "contacts": 0,
+                "harmful": 0,
+                "realized_backfire": 0,
+                "net_before_overhead": 0.0
+              }
+            ]
+          },
+          "any_open": 0,
+          "both_open": 0,
+          "opened_negative": 0,
+          "closed_positive": 30,
+          "group_decisions": [
+            {
+              "opened": 0,
+              "opened_negative": 0,
+              "closed_positive": 30
+            },
+            {
+              "opened": 0,
+              "opened_negative": 0,
+              "closed_positive": 30
+            }
+          ],
+          "later_gap_if_group_effects_known": 25474.52793407878,
+          "vs_immediate": {
+            "mean": -30660.97461535159,
+            "sd": 2649.3590769919565,
+            "median": -30722.300285032652,
+            "p10": -33513.78122999487,
+            "lo": -36034.31909284562,
+            "hi": -24918.133198239855,
+            "wins": 0,
+            "ties": 0,
+            "losses": 30,
+            "ci95": [
+              -31650.261553176162,
+              -29671.68767752702
+            ]
+          },
+          "vs_none": {
+            "mean": 0.0,
+            "sd": 0.0,
+            "median": 0.0,
+            "p10": 0.0,
+            "lo": 0.0,
+            "hi": 0.0,
+            "wins": 0,
+            "ties": 30,
+            "losses": 0,
+            "ci95": null
+          }
+        },
+        "immediate": {
+          "total": 30660.97461535159,
+          "realized": 30419.127469333336,
+          "harmful": 1.4333333333333333,
+          "realized_backfire": 0.0,
+          "negative_total": 0,
+          "pilot": {
+            "contacts": 260.0,
+            "overhead": 0.0,
+            "total_cost": 1300.0,
+            "score": 5186.446681272814,
+            "realized": 5104.996396666666,
+            "expected_activity": 43.3002391252454,
+            "realized_activity": 43.3,
+            "harmful": 0.13333333333333333,
+            "realized_backfire": 0.0,
+            "unprofitable": 1.5333333333333334,
+            "groups": [
+              {
+                "eligible": 8540,
+                "target": 1758,
+                "target_net": 30543.672884960943,
+                "contacts": 1758,
+                "harmful": 3,
+                "realized_backfire": 0,
+                "net_before_overhead": 30543.672884960943
+              },
+              {
+                "eligible": 10865,
+                "target": 6042,
+                "target_net": 125049.72755322348,
+                "contacts": 6042,
+                "harmful": 1,
+                "realized_backfire": 0,
+                "net_before_overhead": 125049.72755322348
+              }
+            ]
+          },
+          "later": {
+            "contacts": 1300.0,
+            "overhead": 0.0,
+            "total_cost": 6500.0,
+            "score": 25474.52793407878,
+            "realized": 25314.131072666667,
+            "expected_activity": 213.99606522418114,
+            "realized_activity": 213.23333333333332,
+            "harmful": 1.3,
+            "realized_backfire": 0.0,
+            "unprofitable": 6.566666666666666,
+            "groups": [
+              {
+                "eligible": 43154,
+                "target": 8762,
+                "target_net": 149803.13909387068,
+                "contacts": 8762,
+                "harmful": 21,
+                "realized_backfire": 0,
+                "net_before_overhead": 149803.13909387068
+              },
+              {
+                "eligible": 53918,
+                "target": 30238,
+                "target_net": 614432.6989284927,
+                "contacts": 30238,
+                "harmful": 18,
+                "realized_backfire": 0,
+                "net_before_overhead": 614432.6989284927
+              }
+            ]
+          },
+          "any_open": 30,
+          "both_open": 30,
+          "opened_negative": 0,
+          "closed_positive": 0,
+          "group_decisions": [
+            {
+              "opened": 30,
+              "opened_negative": 0,
+              "closed_positive": 0
+            },
+            {
+              "opened": 30,
+              "opened_negative": 0,
+              "closed_positive": 0
+            }
+          ],
+          "later_gap_if_group_effects_known": -6.063298011819521e-13,
+          "vs_immediate": {
+            "mean": 0.0,
+            "sd": 0.0,
+            "median": 0.0,
+            "p10": 0.0,
+            "lo": 0.0,
+            "hi": 0.0,
+            "wins": 0,
+            "ties": 30,
+            "losses": 0,
+            "ci95": null
+          },
+          "vs_none": {
+            "mean": 30660.97461535159,
+            "sd": 2649.3590769919565,
+            "median": 30722.300285032652,
+            "p10": 27508.627126645217,
+            "lo": 24918.133198239855,
+            "hi": 36034.31909284562,
+            "wins": 30,
+            "ties": 0,
+            "losses": 0,
+            "ci95": [
+              29671.68767752702,
+              31650.261553176162
+            ]
+          }
+        },
+        "point": {
+          "total": 26852.15961745156,
+          "realized": 26673.708178333338,
+          "harmful": 1.2666666666666666,
+          "realized_backfire": 0.0,
+          "negative_total": 0,
+          "pilot": {
+            "contacts": 130.1,
+            "overhead": 250.0,
+            "total_cost": 900.5,
+            "score": 2343.3219402689047,
+            "realized": 2382.2008183333332,
+            "expected_activity": 21.700606731220187,
+            "realized_activity": 22.333333333333332,
+            "harmful": 0.06666666666666667,
+            "realized_backfire": 0.0,
+            "unprofitable": 0.7,
+            "groups": [
+              {
+                "eligible": 8540,
+                "target": 1758,
+                "target_net": 30543.672884960943,
+                "contacts": 880,
+                "harmful": 2,
+                "realized_backfire": 0,
+                "net_before_overhead": 14989.51165334636
+              },
+              {
+                "eligible": 10865,
+                "target": 6042,
+                "target_net": 125049.72755322348,
+                "contacts": 3023,
+                "harmful": 0,
+                "realized_backfire": 0,
+                "net_before_overhead": 62810.146554720784
+              }
+            ]
+          },
+          "later": {
+            "contacts": 1256.6666666666667,
+            "overhead": 0.0,
+            "total_cost": 6283.333333333333,
+            "score": 24508.837677182662,
+            "realized": 24291.50736,
+            "expected_activity": 206.22267068344246,
+            "realized_activity": 205.3,
+            "harmful": 1.2,
+            "realized_backfire": 0.0,
+            "unprofitable": 6.333333333333333,
+            "groups": [
+              {
+                "eligible": 43154,
+                "target": 8762,
+                "target_net": 149803.13909387068,
+                "contacts": 8514,
+                "harmful": 21,
+                "realized_backfire": 0,
+                "net_before_overhead": 144649.35679365194
+              },
+              {
+                "eligible": 53918,
+                "target": 30238,
+                "target_net": 614432.6989284927,
+                "contacts": 29186,
+                "harmful": 15,
+                "realized_backfire": 0,
+                "net_before_overhead": 590615.773521828
+              }
+            ]
+          },
+          "any_open": 29,
+          "both_open": 29,
+          "opened_negative": 0,
+          "closed_positive": 1,
+          "group_decisions": [
+            {
+              "opened": 29,
+              "opened_negative": 0,
+              "closed_positive": 1
+            },
+            {
+              "opened": 29,
+              "opened_negative": 0,
+              "closed_positive": 1
+            }
+          ],
+          "later_gap_if_group_effects_known": 965.6902568961148,
+          "vs_immediate": {
+            "mean": -3808.8149979000245,
+            "sd": 5231.037646502569,
+            "median": -2872.7872082326194,
+            "p10": -3198.1757426244485,
+            "lo": -31471.36672612339,
+            "hi": -2271.5447763455086,
+            "wins": 0,
+            "ties": 0,
+            "losses": 30,
+            "ci95": [
+              -5762.116556716732,
+              -1855.513439083317
+            ]
+          },
+          "vs_none": {
+            "mean": 26852.15961745156,
+            "sd": 5385.274098618818,
+            "median": 27452.174813796053,
+            "p10": 22698.22456359226,
+            "lo": 2012.5531063239496,
+            "hi": 33762.77431650011,
+            "wins": 30,
+            "ties": 0,
+            "losses": 0,
+            "ci95": [
+              24841.26522090285,
+              28863.054014000274
+            ]
+          }
+        },
+        "lower95": {
+          "total": 20943.47588908112,
+          "realized": 20780.435042666664,
+          "harmful": 0.9666666666666667,
+          "realized_backfire": 0.0,
+          "negative_total": 0,
+          "pilot": {
+            "contacts": 130.1,
+            "overhead": 250.0,
+            "total_cost": 900.5,
+            "score": 2343.3219402689047,
+            "realized": 2382.2008183333332,
+            "expected_activity": 21.700606731220187,
+            "realized_activity": 22.333333333333332,
+            "harmful": 0.06666666666666667,
+            "realized_backfire": 0.0,
+            "unprofitable": 0.7,
+            "groups": [
+              {
+                "eligible": 8540,
+                "target": 1758,
+                "target_net": 30543.672884960943,
+                "contacts": 880,
+                "harmful": 2,
+                "realized_backfire": 0,
+                "net_before_overhead": 14989.51165334636
+              },
+              {
+                "eligible": 10865,
+                "target": 6042,
+                "target_net": 125049.72755322348,
+                "contacts": 3023,
+                "harmful": 0,
+                "realized_backfire": 0,
+                "net_before_overhead": 62810.146554720784
+              }
+            ]
+          },
+          "later": {
+            "contacts": 953.3333333333334,
+            "overhead": 0.0,
+            "total_cost": 4766.666666666667,
+            "score": 18600.153948812214,
+            "realized": 18398.23422433333,
+            "expected_activity": 156.61592390095808,
+            "realized_activity": 155.6,
+            "harmful": 0.9,
+            "realized_backfire": 0.0,
+            "unprofitable": 4.866666666666666,
+            "groups": [
+              {
+                "eligible": 43154,
+                "target": 8762,
+                "target_net": 149803.13909387068,
+                "contacts": 6569,
+                "harmful": 15,
+                "realized_backfire": 0,
+                "net_before_overhead": 110741.62435090647
+              },
+              {
+                "eligible": 53918,
+                "target": 30238,
+                "target_net": 614432.6989284927,
+                "contacts": 22031,
+                "harmful": 12,
+                "realized_backfire": 0,
+                "net_before_overhead": 447262.99411346007
+              }
+            ]
+          },
+          "any_open": 22,
+          "both_open": 22,
+          "opened_negative": 0,
+          "closed_positive": 8,
+          "group_decisions": [
+            {
+              "opened": 22,
+              "opened_negative": 0,
+              "closed_positive": 8
+            },
+            {
+              "opened": 22,
+              "opened_negative": 0,
+              "closed_positive": 8
+            }
+          ],
+          "later_gap_if_group_effects_known": 6874.373985266563,
+          "vs_immediate": {
+            "mean": -9717.498726270473,
+            "sd": 11712.424212928901,
+            "median": -3014.4480788895835,
+            "p10": -28506.520908414284,
+            "lo": -34047.26675798823,
+            "hi": -2350.002867388823,
+            "wins": 0,
+            "ties": 0,
+            "losses": 30,
+            "ci95": [
+              -14090.989803692282,
+              -5344.007648848663
+            ]
+          },
+          "vs_none": {
+            "mean": 20943.47588908112,
+            "sd": 11587.784560703232,
+            "median": 27011.731528154618,
+            "p10": 2240.027930791852,
+            "lo": 1987.0523348573838,
+            "hi": 32937.95602503373,
+            "wins": 30,
+            "ties": 0,
+            "losses": 0,
+            "ci95": [
+              16616.52602268377,
+              25270.42575547847
+            ]
+          }
+        },
+        "bounded95": {
+          "total": 2343.3219402689047,
+          "realized": 2382.2008183333332,
+          "harmful": 0.06666666666666667,
+          "realized_backfire": 0.0,
+          "negative_total": 0,
+          "pilot": {
+            "contacts": 130.1,
+            "overhead": 250.0,
+            "total_cost": 900.5,
+            "score": 2343.3219402689047,
+            "realized": 2382.2008183333332,
+            "expected_activity": 21.700606731220187,
+            "realized_activity": 22.333333333333332,
+            "harmful": 0.06666666666666667,
+            "realized_backfire": 0.0,
+            "unprofitable": 0.7,
+            "groups": [
+              {
+                "eligible": 8540,
+                "target": 1758,
+                "target_net": 30543.672884960943,
+                "contacts": 880,
+                "harmful": 2,
+                "realized_backfire": 0,
+                "net_before_overhead": 14989.51165334636
+              },
+              {
+                "eligible": 10865,
+                "target": 6042,
+                "target_net": 125049.72755322348,
+                "contacts": 3023,
+                "harmful": 0,
+                "realized_backfire": 0,
+                "net_before_overhead": 62810.146554720784
+              }
+            ]
+          },
+          "later": {
+            "contacts": 0.0,
+            "overhead": 0.0,
+            "total_cost": 0.0,
+            "score": 0.0,
+            "realized": 0.0,
+            "expected_activity": 0.0,
+            "realized_activity": 0.0,
+            "harmful": 0.0,
+            "realized_backfire": 0.0,
+            "unprofitable": 0.0,
+            "groups": [
+              {
+                "eligible": 43154,
+                "target": 8762,
+                "target_net": 149803.13909387068,
+                "contacts": 0,
+                "harmful": 0,
+                "realized_backfire": 0,
+                "net_before_overhead": 0.0
+              },
+              {
+                "eligible": 53918,
+                "target": 30238,
+                "target_net": 614432.6989284927,
+                "contacts": 0,
+                "harmful": 0,
+                "realized_backfire": 0,
+                "net_before_overhead": 0.0
+              }
+            ]
+          },
+          "any_open": 0,
+          "both_open": 0,
+          "opened_negative": 0,
+          "closed_positive": 30,
+          "group_decisions": [
+            {
+              "opened": 0,
+              "opened_negative": 0,
+              "closed_positive": 30
+            },
+            {
+              "opened": 0,
+              "opened_negative": 0,
+              "closed_positive": 30
+            }
+          ],
+          "later_gap_if_group_effects_known": 25474.52793407878,
+          "vs_immediate": {
+            "mean": -28317.65267508269,
+            "sd": 2714.8208294064034,
+            "median": -28207.148092959615,
+            "p10": -31307.34089277198,
+            "lo": -34047.26675798823,
+            "hi": -22185.26128183987,
+            "wins": 0,
+            "ties": 0,
+            "losses": 30,
+            "ci95": [
+              -29331.383432981755,
+              -27303.921917183623
+            ]
+          },
+          "vs_none": {
+            "mean": 2343.3219402689047,
+            "sd": 283.72815525143346,
+            "median": 2352.0167374422463,
+            "p10": 1984.5165811444326,
+            "lo": 1734.3246774645831,
+            "hi": 2782.5732105097145,
+            "wins": 30,
+            "ties": 0,
+            "losses": 0,
+            "ci95": [
+              2237.3761059269646,
+              2449.2677746108448
+            ]
+          }
+        },
+        "group": {
+          "total": 9257.752106342905,
+          "realized": 9250.646360666668,
+          "harmful": 0.16666666666666666,
+          "realized_backfire": 0.0,
+          "negative_total": 0,
+          "pilot": {
+            "contacts": 130.1,
+            "overhead": 250.0,
+            "total_cost": 900.5,
+            "score": 2343.3219402689047,
+            "realized": 2382.2008183333332,
+            "expected_activity": 21.700606731220187,
+            "realized_activity": 22.333333333333332,
+            "harmful": 0.06666666666666667,
+            "realized_backfire": 0.0,
+            "unprofitable": 0.7,
+            "groups": [
+              {
+                "eligible": 8540,
+                "target": 1758,
+                "target_net": 30543.672884960943,
+                "contacts": 880,
+                "harmful": 2,
+                "realized_backfire": 0,
+                "net_before_overhead": 14989.51165334636
+              },
+              {
+                "eligible": 10865,
+                "target": 6042,
+                "target_net": 125049.72755322348,
+                "contacts": 3023,
+                "harmful": 0,
+                "realized_backfire": 0,
+                "net_before_overhead": 62810.146554720784
+              }
+            ]
+          },
+          "later": {
+            "contacts": 347.5,
+            "overhead": 0.0,
+            "total_cost": 1737.5,
+            "score": 6914.430166074003,
+            "realized": 6868.445542333336,
+            "expected_activity": 59.572958605845585,
+            "realized_activity": 59.1,
+            "harmful": 0.1,
+            "realized_backfire": 0.0,
+            "unprofitable": 1.3,
+            "groups": [
+              {
+                "eligible": 43154,
+                "target": 8762,
+                "target_net": 149803.13909387068,
+                "contacts": 302,
+                "harmful": 1,
+                "realized_backfire": 0,
+                "net_before_overhead": 5471.9929045153185
+              },
+              {
+                "eligible": 53918,
+                "target": 30238,
+                "target_net": 614432.6989284927,
+                "contacts": 10123,
+                "harmful": 2,
+                "realized_backfire": 0,
+                "net_before_overhead": 201960.91207770474
+              }
+            ]
+          },
+          "any_open": 11,
+          "both_open": 0,
+          "opened_negative": 0,
+          "closed_positive": 19,
+          "group_decisions": [
+            {
+              "opened": 1,
+              "opened_negative": 0,
+              "closed_positive": 29
+            },
+            {
+              "opened": 10,
+              "opened_negative": 0,
+              "closed_positive": 20
+            }
+          ],
+          "later_gap_if_group_effects_known": 18560.097768004773,
+          "vs_immediate": {
+            "mean": -21403.222509008683,
+            "sd": 9988.844795361294,
+            "median": -27052.31730773965,
+            "p10": -30653.4404071411,
+            "lo": -34047.26675798823,
+            "hi": -5978.832773265258,
+            "wins": 0,
+            "ties": 0,
+            "losses": 30,
+            "ci95": [
+              -25133.118454720796,
+              -17673.32656329657
+            ]
+          },
+          "vs_none": {
+            "mean": 9257.752106342905,
+            "sd": 9714.596398991778,
+            "median": 2592.752419426064,
+            "p10": 2009.2721827643586,
+            "lo": 1734.3246774645831,
+            "hi": 25083.370840941363,
+            "wins": 30,
+            "ties": 0,
+            "losses": 0,
+            "ci95": [
+              5630.262194831236,
+              12885.242017854573
+            ]
+          }
+        }
+      }
+    },
+    "decline": {
+      "diagnostics": {
+        "target_net": -6.775173567338996,
+        "pilot_estimated_net": -8.54476811679988,
+        "true_activity": -0.005962714212587067,
+        "naive_vs_rejected": 0.10653274745073867,
+        "randomized_estimate": -0.015549537538084838,
+        "naive_bias": 0.11249546166332576,
+        "randomized_bias": -0.009586823325497767,
+        "naive_rmse": 0.12316283862716876,
+        "randomized_rmse": 0.056715021210770385,
+        "normal_coverage": 29,
+        "bounded_coverage": 30
+      },
+      "methods": {
+        "none": {
+          "total": 0.0,
+          "realized": 0.0,
+          "harmful": 0.0,
+          "realized_backfire": 0.0,
+          "negative_total": 0,
+          "pilot": {
+            "contacts": 0.0,
+            "overhead": 0.0,
+            "total_cost": 0.0,
+            "score": 0.0,
+            "realized": 0.0,
+            "expected_activity": 0.0,
+            "realized_activity": 0.0,
+            "harmful": 0.0,
+            "realized_backfire": 0.0,
+            "unprofitable": 0.0,
+            "groups": [
+              {
+                "eligible": 8540,
+                "target": 1758,
+                "target_net": -23603.79185994103,
+                "contacts": 0,
+                "harmful": 0,
+                "realized_backfire": 0,
+                "net_before_overhead": 0.0
+              },
+              {
+                "eligible": 10865,
+                "target": 6042,
+                "target_net": -29242.561965303135,
+                "contacts": 0,
+                "harmful": 0,
+                "realized_backfire": 0,
+                "net_before_overhead": 0.0
+              }
+            ]
+          },
+          "later": {
+            "contacts": 0.0,
+            "overhead": 0.0,
+            "total_cost": 0.0,
+            "score": 0.0,
+            "realized": 0.0,
+            "expected_activity": 0.0,
+            "realized_activity": 0.0,
+            "harmful": 0.0,
+            "realized_backfire": 0.0,
+            "unprofitable": 0.0,
+            "groups": [
+              {
+                "eligible": 43154,
+                "target": 8762,
+                "target_net": -120069.35133260432,
+                "contacts": 0,
+                "harmful": 0,
+                "realized_backfire": 0,
+                "net_before_overhead": 0.0
+              },
+              {
+                "eligible": 53918,
+                "target": 30238,
+                "target_net": -157515.05666747977,
+                "contacts": 0,
+                "harmful": 0,
+                "realized_backfire": 0,
+                "net_before_overhead": 0.0
+              }
+            ]
+          },
+          "any_open": 0,
+          "both_open": 0,
+          "opened_negative": 0,
+          "closed_positive": 0,
+          "group_decisions": [
+            {
+              "opened": 0,
+              "opened_negative": 0,
+              "closed_positive": 0
+            },
+            {
+              "opened": 0,
+              "opened_negative": 0,
+              "closed_positive": 0
+            }
+          ],
+          "later_gap_if_group_effects_known": 0.0,
+          "vs_immediate": {
+            "mean": 11014.35872751094,
+            "sd": 3251.2653480174836,
+            "median": 10799.559892765912,
+            "p10": 7672.776620412113,
+            "lo": 5360.560079155027,
+            "hi": 18722.67427177972,
+            "wins": 30,
+            "ties": 0,
+            "losses": 0,
+            "ci95": [
+              9800.316294332253,
+              12228.401160689627
+            ]
+          },
+          "vs_none": {
+            "mean": 0.0,
+            "sd": 0.0,
+            "median": 0.0,
+            "p10": 0.0,
+            "lo": 0.0,
+            "hi": 0.0,
+            "wins": 0,
+            "ties": 30,
+            "losses": 0,
+            "ci95": null
+          }
+        },
+        "immediate": {
+          "total": -11014.35872751094,
+          "realized": -11172.386906666663,
+          "harmful": 923.4,
+          "realized_backfire": 56.8,
+          "negative_total": 30,
+          "pilot": {
+            "contacts": 260.0,
+            "overhead": 0.0,
+            "total_cost": 1300.0,
+            "score": -1761.5451275081384,
+            "realized": -1728.5038633333331,
+            "expected_activity": -1.5503056952726373,
+            "realized_activity": -1.4666666666666666,
+            "harmful": 152.33333333333334,
+            "realized_backfire": 9.566666666666666,
+            "unprofitable": 189.66666666666666,
+            "groups": [
+              {
+                "eligible": 8540,
+                "target": 1758,
+                "target_net": -23603.79185994103,
+                "contacts": 1758,
+                "harmful": 1406,
+                "realized_backfire": 106,
+                "net_before_overhead": -23603.79185994103
+              },
+              {
+                "eligible": 10865,
+                "target": 6042,
+                "target_net": -29242.561965303135,
+                "contacts": 6042,
+                "harmful": 3164,
+                "realized_backfire": 181,
+                "net_before_overhead": -29242.561965303135
+              }
+            ]
+          },
+          "later": {
+            "contacts": 1300.0,
+            "overhead": 0.0,
+            "total_cost": 6500.0,
+            "score": -9252.8136000028,
+            "realized": -9443.883043333333,
+            "expected_activity": -10.488363957457782,
+            "realized_activity": -11.433333333333334,
+            "harmful": 771.0666666666667,
+            "realized_backfire": 47.233333333333334,
+            "unprofitable": 964.3666666666667,
+            "groups": [
+              {
+                "eligible": 43154,
+                "target": 8762,
+                "target_net": -120069.35133260432,
+                "contacts": 8762,
+                "harmful": 7097,
+                "realized_backfire": 493,
+                "net_before_overhead": -120069.35133260432
+              },
+              {
+                "eligible": 53918,
+                "target": 30238,
+                "target_net": -157515.05666747977,
+                "contacts": 30238,
+                "harmful": 16035,
+                "realized_backfire": 924,
+                "net_before_overhead": -157515.05666747977
+              }
+            ]
+          },
+          "any_open": 30,
+          "both_open": 30,
+          "opened_negative": 30,
+          "closed_positive": 0,
+          "group_decisions": [
+            {
+              "opened": 30,
+              "opened_negative": 30,
+              "closed_positive": 0
+            },
+            {
+              "opened": 30,
+              "opened_negative": 30,
+              "closed_positive": 0
+            }
+          ],
+          "later_gap_if_group_effects_known": 9252.8136000028,
+          "vs_immediate": {
+            "mean": 0.0,
+            "sd": 0.0,
+            "median": 0.0,
+            "p10": 0.0,
+            "lo": 0.0,
+            "hi": 0.0,
+            "wins": 0,
+            "ties": 30,
+            "losses": 0,
+            "ci95": null
+          },
+          "vs_none": {
+            "mean": -11014.35872751094,
+            "sd": 3251.2653480174836,
+            "median": -10799.559892765912,
+            "p10": -15517.441227632195,
+            "lo": -18722.67427177972,
+            "hi": -5360.560079155027,
+            "wins": 0,
+            "ties": 0,
+            "losses": 30,
+            "ci95": [
+              -12228.401160689627,
+              -9800.316294332253
+            ]
+          }
+        },
+        "point": {
+          "total": -2328.4922751227755,
+          "realized": -2354.493500333333,
+          "harmful": 177.73333333333332,
+          "realized_backfire": 10.766666666666667,
+          "negative_total": 30,
+          "pilot": {
+            "contacts": 130.1,
+            "overhead": 250.0,
+            "total_cost": 900.5,
+            "score": -1126.7360574555958,
+            "realized": -1099.9425953333334,
+            "expected_activity": -0.7233432417713407,
+            "realized_activity": -0.6,
+            "harmful": 76.16666666666667,
+            "realized_backfire": 4.833333333333333,
+            "unprofitable": 94.7,
+            "groups": [
+              {
+                "eligible": 8540,
+                "target": 1758,
+                "target_net": -23603.79185994103,
+                "contacts": 880,
+                "harmful": 720,
+                "realized_backfire": 52,
+                "net_before_overhead": -11986.84975474934
+              },
+              {
+                "eligible": 10865,
+                "target": 6042,
+                "target_net": -29242.561965303135,
+                "contacts": 3023,
+                "harmful": 1565,
+                "realized_backfire": 93,
+                "net_before_overhead": -14315.23196891852
+              }
+            ]
+          },
+          "later": {
+            "contacts": 173.33333333333334,
+            "overhead": 0.0,
+            "total_cost": 866.6666666666666,
+            "score": -1201.7562176671795,
+            "realized": -1254.550905,
+            "expected_activity": -1.2355864583731122,
+            "realized_activity": -1.4333333333333333,
+            "harmful": 101.56666666666666,
+            "realized_backfire": 5.933333333333334,
+            "unprofitable": 128.73333333333332,
+            "groups": [
+              {
+                "eligible": 43154,
+                "target": 8762,
+                "target_net": -120069.35133260432,
+                "contacts": 1020,
+                "harmful": 776,
+                "realized_backfire": 59,
+                "net_before_overhead": -12980.910049086086
+              },
+              {
+                "eligible": 53918,
+                "target": 30238,
+                "target_net": -157515.05666747977,
+                "contacts": 4180,
+                "harmful": 2271,
+                "realized_backfire": 119,
+                "net_before_overhead": -23071.776480929293
+              }
+            ]
+          },
+          "any_open": 4,
+          "both_open": 4,
+          "opened_negative": 4,
+          "closed_positive": 0,
+          "group_decisions": [
+            {
+              "opened": 4,
+              "opened_negative": 4,
+              "closed_positive": 0
+            },
+            {
+              "opened": 4,
+              "opened_negative": 4,
+              "closed_positive": 0
+            }
+          ],
+          "later_gap_if_group_effects_known": 1201.7562176671795,
+          "vs_immediate": {
+            "mean": 8685.866452388165,
+            "sd": 4560.979931821329,
+            "median": 9413.618479939834,
+            "p10": 718.712447763615,
+            "lo": 354.19103849760904,
+            "hi": 17407.995681012806,
+            "wins": 30,
+            "ties": 0,
+            "losses": 0,
+            "ci95": [
+              6982.768556215541,
+              10388.964348560788
+            ]
+          },
+          "vs_none": {
+            "mean": -2328.4922751227755,
+            "sd": 3171.037636541531,
+            "median": -1269.8883355834469,
+            "p10": -7072.371473300988,
+            "lo": -11905.695532815167,
+            "hi": -551.1848024836063,
+            "wins": 0,
+            "ties": 0,
+            "losses": 30,
+            "ci95": [
+              -3512.577188498284,
+              -1144.4073617472668
+            ]
+          }
+        },
+        "lower95": {
+          "total": -1126.7360574555958,
+          "realized": -1099.9425953333334,
+          "harmful": 76.16666666666667,
+          "realized_backfire": 4.833333333333333,
+          "negative_total": 30,
+          "pilot": {
+            "contacts": 130.1,
+            "overhead": 250.0,
+            "total_cost": 900.5,
+            "score": -1126.7360574555958,
+            "realized": -1099.9425953333334,
+            "expected_activity": -0.7233432417713407,
+            "realized_activity": -0.6,
+            "harmful": 76.16666666666667,
+            "realized_backfire": 4.833333333333333,
+            "unprofitable": 94.7,
+            "groups": [
+              {
+                "eligible": 8540,
+                "target": 1758,
+                "target_net": -23603.79185994103,
+                "contacts": 880,
+                "harmful": 720,
+                "realized_backfire": 52,
+                "net_before_overhead": -11986.84975474934
+              },
+              {
+                "eligible": 10865,
+                "target": 6042,
+                "target_net": -29242.561965303135,
+                "contacts": 3023,
+                "harmful": 1565,
+                "realized_backfire": 93,
+                "net_before_overhead": -14315.23196891852
+              }
+            ]
+          },
+          "later": {
+            "contacts": 0.0,
+            "overhead": 0.0,
+            "total_cost": 0.0,
+            "score": 0.0,
+            "realized": 0.0,
+            "expected_activity": 0.0,
+            "realized_activity": 0.0,
+            "harmful": 0.0,
+            "realized_backfire": 0.0,
+            "unprofitable": 0.0,
+            "groups": [
+              {
+                "eligible": 43154,
+                "target": 8762,
+                "target_net": -120069.35133260432,
+                "contacts": 0,
+                "harmful": 0,
+                "realized_backfire": 0,
+                "net_before_overhead": 0.0
+              },
+              {
+                "eligible": 53918,
+                "target": 30238,
+                "target_net": -157515.05666747977,
+                "contacts": 0,
+                "harmful": 0,
+                "realized_backfire": 0,
+                "net_before_overhead": 0.0
+              }
+            ]
+          },
+          "any_open": 0,
+          "both_open": 0,
+          "opened_negative": 0,
+          "closed_positive": 0,
+          "group_decisions": [
+            {
+              "opened": 0,
+              "opened_negative": 0,
+              "closed_positive": 0
+            },
+            {
+              "opened": 0,
+              "opened_negative": 0,
+              "closed_positive": 0
+            }
+          ],
+          "later_gap_if_group_effects_known": 0.0,
+          "vs_immediate": {
+            "mean": 9887.622670055347,
+            "sd": 3266.746199731708,
+            "median": 9901.048230438397,
+            "p10": 6403.793817242335,
+            "lo": 3767.78709711047,
+            "hi": 17407.995681012806,
+            "wins": 30,
+            "ties": 0,
+            "losses": 0,
+            "ci95": [
+              8667.799591844327,
+              11107.445748266367
+            ]
+          },
+          "vs_none": {
+            "mean": -1126.7360574555958,
+            "sd": 373.48258071734875,
+            "median": -1060.3619237633015,
+            "p10": -1600.2550791730416,
+            "lo": -1789.4266747449167,
+            "hi": -551.1848024836063,
+            "wins": 0,
+            "ties": 0,
+            "losses": 30,
+            "ci95": [
+              -1266.1967450677062,
+              -987.2753698434854
+            ]
+          }
+        },
+        "bounded95": {
+          "total": -1126.7360574555958,
+          "realized": -1099.9425953333334,
+          "harmful": 76.16666666666667,
+          "realized_backfire": 4.833333333333333,
+          "negative_total": 30,
+          "pilot": {
+            "contacts": 130.1,
+            "overhead": 250.0,
+            "total_cost": 900.5,
+            "score": -1126.7360574555958,
+            "realized": -1099.9425953333334,
+            "expected_activity": -0.7233432417713407,
+            "realized_activity": -0.6,
+            "harmful": 76.16666666666667,
+            "realized_backfire": 4.833333333333333,
+            "unprofitable": 94.7,
+            "groups": [
+              {
+                "eligible": 8540,
+                "target": 1758,
+                "target_net": -23603.79185994103,
+                "contacts": 880,
+                "harmful": 720,
+                "realized_backfire": 52,
+                "net_before_overhead": -11986.84975474934
+              },
+              {
+                "eligible": 10865,
+                "target": 6042,
+                "target_net": -29242.561965303135,
+                "contacts": 3023,
+                "harmful": 1565,
+                "realized_backfire": 93,
+                "net_before_overhead": -14315.23196891852
+              }
+            ]
+          },
+          "later": {
+            "contacts": 0.0,
+            "overhead": 0.0,
+            "total_cost": 0.0,
+            "score": 0.0,
+            "realized": 0.0,
+            "expected_activity": 0.0,
+            "realized_activity": 0.0,
+            "harmful": 0.0,
+            "realized_backfire": 0.0,
+            "unprofitable": 0.0,
+            "groups": [
+              {
+                "eligible": 43154,
+                "target": 8762,
+                "target_net": -120069.35133260432,
+                "contacts": 0,
+                "harmful": 0,
+                "realized_backfire": 0,
+                "net_before_overhead": 0.0
+              },
+              {
+                "eligible": 53918,
+                "target": 30238,
+                "target_net": -157515.05666747977,
+                "contacts": 0,
+                "harmful": 0,
+                "realized_backfire": 0,
+                "net_before_overhead": 0.0
+              }
+            ]
+          },
+          "any_open": 0,
+          "both_open": 0,
+          "opened_negative": 0,
+          "closed_positive": 0,
+          "group_decisions": [
+            {
+              "opened": 0,
+              "opened_negative": 0,
+              "closed_positive": 0
+            },
+            {
+              "opened": 0,
+              "opened_negative": 0,
+              "closed_positive": 0
+            }
+          ],
+          "later_gap_if_group_effects_known": 0.0,
+          "vs_immediate": {
+            "mean": 9887.622670055347,
+            "sd": 3266.746199731708,
+            "median": 9901.048230438397,
+            "p10": 6403.793817242335,
+            "lo": 3767.78709711047,
+            "hi": 17407.995681012806,
+            "wins": 30,
+            "ties": 0,
+            "losses": 0,
+            "ci95": [
+              8667.799591844327,
+              11107.445748266367
+            ]
+          },
+          "vs_none": {
+            "mean": -1126.7360574555958,
+            "sd": 373.48258071734875,
+            "median": -1060.3619237633015,
+            "p10": -1600.2550791730416,
+            "lo": -1789.4266747449167,
+            "hi": -551.1848024836063,
+            "wins": 0,
+            "ties": 0,
+            "losses": 30,
+            "ci95": [
+              -1266.1967450677062,
+              -987.2753698434854
+            ]
+          }
+        },
+        "group": {
+          "total": -1126.7360574555958,
+          "realized": -1099.9425953333334,
+          "harmful": 76.16666666666667,
+          "realized_backfire": 4.833333333333333,
+          "negative_total": 30,
+          "pilot": {
+            "contacts": 130.1,
+            "overhead": 250.0,
+            "total_cost": 900.5,
+            "score": -1126.7360574555958,
+            "realized": -1099.9425953333334,
+            "expected_activity": -0.7233432417713407,
+            "realized_activity": -0.6,
+            "harmful": 76.16666666666667,
+            "realized_backfire": 4.833333333333333,
+            "unprofitable": 94.7,
+            "groups": [
+              {
+                "eligible": 8540,
+                "target": 1758,
+                "target_net": -23603.79185994103,
+                "contacts": 880,
+                "harmful": 720,
+                "realized_backfire": 52,
+                "net_before_overhead": -11986.84975474934
+              },
+              {
+                "eligible": 10865,
+                "target": 6042,
+                "target_net": -29242.561965303135,
+                "contacts": 3023,
+                "harmful": 1565,
+                "realized_backfire": 93,
+                "net_before_overhead": -14315.23196891852
+              }
+            ]
+          },
+          "later": {
+            "contacts": 0.0,
+            "overhead": 0.0,
+            "total_cost": 0.0,
+            "score": 0.0,
+            "realized": 0.0,
+            "expected_activity": 0.0,
+            "realized_activity": 0.0,
+            "harmful": 0.0,
+            "realized_backfire": 0.0,
+            "unprofitable": 0.0,
+            "groups": [
+              {
+                "eligible": 43154,
+                "target": 8762,
+                "target_net": -120069.35133260432,
+                "contacts": 0,
+                "harmful": 0,
+                "realized_backfire": 0,
+                "net_before_overhead": 0.0
+              },
+              {
+                "eligible": 53918,
+                "target": 30238,
+                "target_net": -157515.05666747977,
+                "contacts": 0,
+                "harmful": 0,
+                "realized_backfire": 0,
+                "net_before_overhead": 0.0
+              }
+            ]
+          },
+          "any_open": 0,
+          "both_open": 0,
+          "opened_negative": 0,
+          "closed_positive": 0,
+          "group_decisions": [
+            {
+              "opened": 0,
+              "opened_negative": 0,
+              "closed_positive": 0
+            },
+            {
+              "opened": 0,
+              "opened_negative": 0,
+              "closed_positive": 0
+            }
+          ],
+          "later_gap_if_group_effects_known": 0.0,
+          "vs_immediate": {
+            "mean": 9887.622670055347,
+            "sd": 3266.746199731708,
+            "median": 9901.048230438397,
+            "p10": 6403.793817242335,
+            "lo": 3767.78709711047,
+            "hi": 17407.995681012806,
+            "wins": 30,
+            "ties": 0,
+            "losses": 0,
+            "ci95": [
+              8667.799591844327,
+              11107.445748266367
+            ]
+          },
+          "vs_none": {
+            "mean": -1126.7360574555958,
+            "sd": 373.48258071734875,
+            "median": -1060.3619237633015,
+            "p10": -1600.2550791730416,
+            "lo": -1789.4266747449167,
+            "hi": -551.1848024836063,
+            "wins": 0,
+            "ties": 0,
+            "losses": 30,
+            "ci95": [
+              -1266.1967450677062,
+              -987.2753698434854
+            ]
+          }
+        }
+      }
+    },
+    "reversal": {
+      "diagnostics": {
+        "target_net": 19.947871851049282,
+        "pilot_estimated_net": 18.240950449866784,
+        "true_activity": 0.1665393812509438,
+        "naive_vs_rejected": 0.2827958354369038,
+        "randomized_estimate": 0.16086071887217157,
+        "naive_bias": 0.11625645418596002,
+        "randomized_bias": -0.005678662378772234,
+        "naive_rmse": 0.12418400049212673,
+        "randomized_rmse": 0.05360047982441131,
+        "normal_coverage": 30,
+        "bounded_coverage": 30
+      },
+      "methods": {
+        "none": {
+          "total": 0.0,
+          "realized": 0.0,
+          "harmful": 0.0,
+          "realized_backfire": 0.0,
+          "negative_total": 0,
+          "pilot": {
+            "contacts": 0.0,
+            "overhead": 0.0,
+            "total_cost": 0.0,
+            "score": 0.0,
+            "realized": 0.0,
+            "expected_activity": 0.0,
+            "realized_activity": 0.0,
+            "harmful": 0.0,
+            "realized_backfire": 0.0,
+            "unprofitable": 0.0,
+            "groups": [
+              {
+                "eligible": 8540,
+                "target": 1758,
+                "target_net": 30543.672884960943,
+                "contacts": 0,
+                "harmful": 0,
+                "realized_backfire": 0,
+                "net_before_overhead": 0.0
+              },
+              {
+                "eligible": 10865,
+                "target": 6042,
+                "target_net": 125049.72755322348,
+                "contacts": 0,
+                "harmful": 0,
+                "realized_backfire": 0,
+                "net_before_overhead": 0.0
+              }
+            ]
+          },
+          "later": {
+            "contacts": 0.0,
+            "overhead": 0.0,
+            "total_cost": 0.0,
+            "score": 0.0,
+            "realized": 0.0,
+            "expected_activity": 0.0,
+            "realized_activity": 0.0,
+            "harmful": 0.0,
+            "realized_backfire": 0.0,
+            "unprofitable": 0.0,
+            "groups": [
+              {
+                "eligible": 43154,
+                "target": 8762,
+                "target_net": -120069.35133260432,
+                "contacts": 0,
+                "harmful": 0,
+                "realized_backfire": 0,
+                "net_before_overhead": 0.0
+              },
+              {
+                "eligible": 53918,
+                "target": 30238,
+                "target_net": -157515.05666747977,
+                "contacts": 0,
+                "harmful": 0,
+                "realized_backfire": 0,
+                "net_before_overhead": 0.0
+              }
+            ]
+          },
+          "any_open": 0,
+          "both_open": 0,
+          "opened_negative": 0,
+          "closed_positive": 0,
+          "group_decisions": [
+            {
+              "opened": 0,
+              "opened_negative": 0,
+              "closed_positive": 0
+            },
+            {
+              "opened": 0,
+              "opened_negative": 0,
+              "closed_positive": 0
+            }
+          ],
+          "later_gap_if_group_effects_known": 0.0,
+          "vs_immediate": {
+            "mean": 4066.3669187299897,
+            "sd": 3219.001958602685,
+            "median": 4132.785362799914,
+            "p10": 892.7262951572062,
+            "lo": -1905.4143243340777,
+            "hi": 11575.35272496744,
+            "wins": 28,
+            "ties": 0,
+            "losses": 2,
+            "ci95": [
+              2864.371833151404,
+              5268.362004308576
+            ]
+          },
+          "vs_none": {
+            "mean": 0.0,
+            "sd": 0.0,
+            "median": 0.0,
+            "p10": 0.0,
+            "lo": 0.0,
+            "hi": 0.0,
+            "wins": 0,
+            "ties": 30,
+            "losses": 0,
+            "ci95": null
+          }
+        },
+        "immediate": {
+          "total": -4066.3669187299897,
+          "realized": -4338.886646666666,
+          "harmful": 771.2,
+          "realized_backfire": 47.233333333333334,
+          "negative_total": 28,
+          "pilot": {
+            "contacts": 260.0,
+            "overhead": 0.0,
+            "total_cost": 1300.0,
+            "score": 5186.446681272814,
+            "realized": 5104.996396666666,
+            "expected_activity": 43.3002391252454,
+            "realized_activity": 43.3,
+            "harmful": 0.13333333333333333,
+            "realized_backfire": 0.0,
+            "unprofitable": 1.5333333333333334,
+            "groups": [
+              {
+                "eligible": 8540,
+                "target": 1758,
+                "target_net": 30543.672884960943,
+                "contacts": 1758,
+                "harmful": 3,
+                "realized_backfire": 0,
+                "net_before_overhead": 30543.672884960943
+              },
+              {
+                "eligible": 10865,
+                "target": 6042,
+                "target_net": 125049.72755322348,
+                "contacts": 6042,
+                "harmful": 1,
+                "realized_backfire": 0,
+                "net_before_overhead": 125049.72755322348
+              }
+            ]
+          },
+          "later": {
+            "contacts": 1300.0,
+            "overhead": 0.0,
+            "total_cost": 6500.0,
+            "score": -9252.8136000028,
+            "realized": -9443.883043333333,
+            "expected_activity": -10.488363957457782,
+            "realized_activity": -11.433333333333334,
+            "harmful": 771.0666666666667,
+            "realized_backfire": 47.233333333333334,
+            "unprofitable": 964.3666666666667,
+            "groups": [
+              {
+                "eligible": 43154,
+                "target": 8762,
+                "target_net": -120069.35133260432,
+                "contacts": 8762,
+                "harmful": 7097,
+                "realized_backfire": 493,
+                "net_before_overhead": -120069.35133260432
+              },
+              {
+                "eligible": 53918,
+                "target": 30238,
+                "target_net": -157515.05666747977,
+                "contacts": 30238,
+                "harmful": 16035,
+                "realized_backfire": 924,
+                "net_before_overhead": -157515.05666747977
+              }
+            ]
+          },
+          "any_open": 30,
+          "both_open": 30,
+          "opened_negative": 30,
+          "closed_positive": 0,
+          "group_decisions": [
+            {
+              "opened": 30,
+              "opened_negative": 30,
+              "closed_positive": 0
+            },
+            {
+              "opened": 30,
+              "opened_negative": 30,
+              "closed_positive": 0
+            }
+          ],
+          "later_gap_if_group_effects_known": 9252.8136000028,
+          "vs_immediate": {
+            "mean": 0.0,
+            "sd": 0.0,
+            "median": 0.0,
+            "p10": 0.0,
+            "lo": 0.0,
+            "hi": 0.0,
+            "wins": 0,
+            "ties": 30,
+            "losses": 0,
+            "ci95": null
+          },
+          "vs_none": {
+            "mean": -4066.3669187299897,
+            "sd": 3219.001958602685,
+            "median": -4132.785362799914,
+            "p10": -8362.14306148666,
+            "lo": -11575.35272496744,
+            "hi": 1905.4143243340777,
+            "wins": 2,
+            "ties": 0,
+            "losses": 28,
+            "ci95": [
+              -5268.362004308576,
+              -2864.371833151404
+            ]
+          }
+        },
+        "point": {
+          "total": -6720.212521368147,
+          "realized": -6784.936206333333,
+          "harmful": 749.5,
+          "realized_backfire": 46.13333333333333,
+          "negative_total": 29,
+          "pilot": {
+            "contacts": 130.1,
+            "overhead": 250.0,
+            "total_cost": 900.5,
+            "score": 2343.3219402689047,
+            "realized": 2382.2008183333332,
+            "expected_activity": 21.700606731220187,
+            "realized_activity": 22.333333333333332,
+            "harmful": 0.06666666666666667,
+            "realized_backfire": 0.0,
+            "unprofitable": 0.7,
+            "groups": [
+              {
+                "eligible": 8540,
+                "target": 1758,
+                "target_net": 30543.672884960943,
+                "contacts": 880,
+                "harmful": 2,
+                "realized_backfire": 0,
+                "net_before_overhead": 14989.51165334636
+              },
+              {
+                "eligible": 10865,
+                "target": 6042,
+                "target_net": 125049.72755322348,
+                "contacts": 3023,
+                "harmful": 0,
+                "realized_backfire": 0,
+                "net_before_overhead": 62810.146554720784
+              }
+            ]
+          },
+          "later": {
+            "contacts": 1256.6666666666667,
+            "overhead": 0.0,
+            "total_cost": 6283.333333333333,
+            "score": -9063.53446163705,
+            "realized": -9167.137024666668,
+            "expected_activity": -10.965727142711426,
+            "realized_activity": -11.4,
+            "harmful": 749.4333333333333,
+            "realized_backfire": 46.13333333333333,
+            "unprofitable": 935.8333333333334,
+            "groups": [
+              {
+                "eligible": 43154,
+                "target": 8762,
+                "target_net": -120069.35133260432,
+                "contacts": 8514,
+                "harmful": 6918,
+                "realized_backfire": 486,
+                "net_before_overhead": -117223.73554622279
+              },
+              {
+                "eligible": 53918,
+                "target": 30238,
+                "target_net": -157515.05666747977,
+                "contacts": 29186,
+                "harmful": 15565,
+                "realized_backfire": 898,
+                "net_before_overhead": -154682.29830288872
+              }
+            ]
+          },
+          "any_open": 29,
+          "both_open": 29,
+          "opened_negative": 29,
+          "closed_positive": 0,
+          "group_decisions": [
+            {
+              "opened": 29,
+              "opened_negative": 29,
+              "closed_positive": 0
+            },
+            {
+              "opened": 29,
+              "opened_negative": 29,
+              "closed_positive": 0
+            }
+          ],
+          "later_gap_if_group_effects_known": 9063.53446163705,
+          "vs_immediate": {
+            "mean": -2653.8456026381564,
+            "sd": 1131.4485212446114,
+            "median": -2855.8593896934053,
+            "p10": -3165.019086261137,
+            "lo": -3313.3199140758243,
+            "hi": 3177.7151317326516,
+            "wins": 1,
+            "ties": 0,
+            "losses": 29,
+            "ci95": [
+              -3076.3354238967718,
+              -2231.355781379541
+            ]
+          },
+          "vs_none": {
+            "mean": -6720.212521368147,
+            "sd": 3610.840982854759,
+            "median": -6990.603842962235,
+            "p10": -10954.994294253922,
+            "lo": -14264.733336576002,
+            "hi": 2012.5531063239496,
+            "wins": 1,
+            "ties": 0,
+            "losses": 29,
+            "ci95": [
+              -8068.522703223763,
+              -5371.9023395125305
+            ]
+          }
+        },
+        "lower95": {
+          "total": -4498.987982756159,
+          "realized": -4603.406319,
+          "harmful": 567.1333333333333,
+          "realized_backfire": 34.733333333333334,
+          "negative_total": 22,
+          "pilot": {
+            "contacts": 130.1,
+            "overhead": 250.0,
+            "total_cost": 900.5,
+            "score": 2343.3219402689047,
+            "realized": 2382.2008183333332,
+            "expected_activity": 21.700606731220187,
+            "realized_activity": 22.333333333333332,
+            "harmful": 0.06666666666666667,
+            "realized_backfire": 0.0,
+            "unprofitable": 0.7,
+            "groups": [
+              {
+                "eligible": 8540,
+                "target": 1758,
+                "target_net": 30543.672884960943,
+                "contacts": 880,
+                "harmful": 2,
+                "realized_backfire": 0,
+                "net_before_overhead": 14989.51165334636
+              },
+              {
+                "eligible": 10865,
+                "target": 6042,
+                "target_net": 125049.72755322348,
+                "contacts": 3023,
+                "harmful": 0,
+                "realized_backfire": 0,
+                "net_before_overhead": 62810.146554720784
+              }
+            ]
+          },
+          "later": {
+            "contacts": 953.3333333333334,
+            "overhead": 0.0,
+            "total_cost": 4766.666666666667,
+            "score": -6842.309923025064,
+            "realized": -6985.607137333333,
+            "expected_activity": -8.110231353663956,
+            "realized_activity": -8.866666666666667,
+            "harmful": 567.0666666666667,
+            "realized_backfire": 34.733333333333334,
+            "unprofitable": 710.6,
+            "groups": [
+              {
+                "eligible": 43154,
+                "target": 8762,
+                "target_net": -120069.35133260432,
+                "contacts": 6569,
+                "harmful": 5342,
+                "realized_backfire": 375,
+                "net_before_overhead": -90572.15013106959
+              },
+              {
+                "eligible": 53918,
+                "target": 30238,
+                "target_net": -157515.05666747977,
+                "contacts": 22031,
+                "harmful": 11670,
+                "realized_backfire": 667,
+                "net_before_overhead": -114697.14755968231
+              }
+            ]
+          },
+          "any_open": 22,
+          "both_open": 22,
+          "opened_negative": 22,
+          "closed_positive": 0,
+          "group_decisions": [
+            {
+              "opened": 22,
+              "opened_negative": 22,
+              "closed_positive": 0
+            },
+            {
+              "opened": 22,
+              "opened_negative": 22,
+              "closed_positive": 0
+            }
+          ],
+          "later_gap_if_group_effects_known": 6842.309923025064,
+          "vs_immediate": {
+            "mean": -432.6210640261698,
+            "sd": 4552.496254392051,
+            "median": -2714.1263694077315,
+            "p10": -3130.916621232099,
+            "lo": -3211.056193579211,
+            "hi": 13913.374537538386,
+            "wins": 8,
+            "ties": 0,
+            "losses": 22,
+            "ci95": [
+              -2132.5511029844256,
+              1267.3089749320861
+            ]
+          },
+          "vs_none": {
+            "mean": -4498.987982756159,
+            "sd": 4933.090262208552,
+            "median": -5153.192079795934,
+            "p10": -9522.089689614906,
+            "lo": -14264.733336576002,
+            "hi": 2732.871916399983,
+            "wins": 8,
+            "ties": 0,
+            "losses": 22,
+            "ci95": [
+              -6341.0341598464565,
+              -2656.9418056658615
+            ]
+          }
+        },
+        "bounded95": {
+          "total": 2343.3219402689047,
+          "realized": 2382.2008183333332,
+          "harmful": 0.06666666666666667,
+          "realized_backfire": 0.0,
+          "negative_total": 0,
+          "pilot": {
+            "contacts": 130.1,
+            "overhead": 250.0,
+            "total_cost": 900.5,
+            "score": 2343.3219402689047,
+            "realized": 2382.2008183333332,
+            "expected_activity": 21.700606731220187,
+            "realized_activity": 22.333333333333332,
+            "harmful": 0.06666666666666667,
+            "realized_backfire": 0.0,
+            "unprofitable": 0.7,
+            "groups": [
+              {
+                "eligible": 8540,
+                "target": 1758,
+                "target_net": 30543.672884960943,
+                "contacts": 880,
+                "harmful": 2,
+                "realized_backfire": 0,
+                "net_before_overhead": 14989.51165334636
+              },
+              {
+                "eligible": 10865,
+                "target": 6042,
+                "target_net": 125049.72755322348,
+                "contacts": 3023,
+                "harmful": 0,
+                "realized_backfire": 0,
+                "net_before_overhead": 62810.146554720784
+              }
+            ]
+          },
+          "later": {
+            "contacts": 0.0,
+            "overhead": 0.0,
+            "total_cost": 0.0,
+            "score": 0.0,
+            "realized": 0.0,
+            "expected_activity": 0.0,
+            "realized_activity": 0.0,
+            "harmful": 0.0,
+            "realized_backfire": 0.0,
+            "unprofitable": 0.0,
+            "groups": [
+              {
+                "eligible": 43154,
+                "target": 8762,
+                "target_net": -120069.35133260432,
+                "contacts": 0,
+                "harmful": 0,
+                "realized_backfire": 0,
+                "net_before_overhead": 0.0
+              },
+              {
+                "eligible": 53918,
+                "target": 30238,
+                "target_net": -157515.05666747977,
+                "contacts": 0,
+                "harmful": 0,
+                "realized_backfire": 0,
+                "net_before_overhead": 0.0
+              }
+            ]
+          },
+          "any_open": 0,
+          "both_open": 0,
+          "opened_negative": 0,
+          "closed_positive": 0,
+          "group_decisions": [
+            {
+              "opened": 0,
+              "opened_negative": 0,
+              "closed_positive": 0
+            },
+            {
+              "opened": 0,
+              "opened_negative": 0,
+              "closed_positive": 0
+            }
+          ],
+          "later_gap_if_group_effects_known": 0.0,
+          "vs_immediate": {
+            "mean": 6409.688858998894,
+            "sd": 3268.185467113318,
+            "median": 6607.6259431644285,
+            "p10": 3036.5474683788875,
+            "lo": 81.6380105233061,
+            "hi": 13913.374537538386,
+            "wins": 30,
+            "ties": 0,
+            "losses": 0,
+            "ci95": [
+              5189.328349515144,
+              7630.049368482644
+            ]
+          },
+          "vs_none": {
+            "mean": 2343.3219402689047,
+            "sd": 283.72815525143346,
+            "median": 2352.0167374422463,
+            "p10": 1984.5165811444326,
+            "lo": 1734.3246774645831,
+            "hi": 2782.5732105097145,
+            "wins": 30,
+            "ties": 0,
+            "losses": 0,
+            "ci95": [
+              2237.3761059269646,
+              2449.2677746108448
+            ]
+          }
+        },
+        "group": {
+          "total": 370.10817763313764,
+          "realized": 476.9482216666665,
+          "harmful": 190.1,
+          "realized_backfire": 10.866666666666667,
+          "negative_total": 11,
+          "pilot": {
+            "contacts": 130.1,
+            "overhead": 250.0,
+            "total_cost": 900.5,
+            "score": 2343.3219402689047,
+            "realized": 2382.2008183333332,
+            "expected_activity": 21.700606731220187,
+            "realized_activity": 22.333333333333332,
+            "harmful": 0.06666666666666667,
+            "realized_backfire": 0.0,
+            "unprofitable": 0.7,
+            "groups": [
+              {
+                "eligible": 8540,
+                "target": 1758,
+                "target_net": 30543.672884960943,
+                "contacts": 880,
+                "harmful": 2,
+                "realized_backfire": 0,
+                "net_before_overhead": 14989.51165334636
+              },
+              {
+                "eligible": 10865,
+                "target": 6042,
+                "target_net": 125049.72755322348,
+                "contacts": 3023,
+                "harmful": 0,
+                "realized_backfire": 0,
+                "net_before_overhead": 62810.146554720784
+              }
+            ]
+          },
+          "later": {
+            "contacts": 347.5,
+            "overhead": 0.0,
+            "total_cost": 1737.5,
+            "score": -1973.2137626357667,
+            "realized": -1905.2525966666667,
+            "expected_activity": 0.0730082729626016,
+            "realized_activity": 0.36666666666666664,
+            "harmful": 190.03333333333333,
+            "realized_backfire": 10.866666666666667,
+            "unprofitable": 246.96666666666667,
+            "groups": [
+              {
+                "eligible": 43154,
+                "target": 8762,
+                "target_net": -120069.35133260432,
+                "contacts": 302,
+                "harmful": 242,
+                "realized_backfire": 11,
+                "net_before_overhead": -4425.051047480338
+              },
+              {
+                "eligible": 53918,
+                "target": 30238,
+                "target_net": -157515.05666747977,
+                "contacts": 10123,
+                "harmful": 5459,
+                "realized_backfire": 315,
+                "net_before_overhead": -54771.36183159266
+              }
+            ]
+          },
+          "any_open": 11,
+          "both_open": 0,
+          "opened_negative": 11,
+          "closed_positive": 0,
+          "group_decisions": [
+            {
+              "opened": 1,
+              "opened_negative": 1,
+              "closed_positive": 0
+            },
+            {
+              "opened": 10,
+              "opened_negative": 10,
+              "closed_positive": 0
+            }
+          ],
+          "later_gap_if_group_effects_known": 1973.2137626357667,
+          "vs_immediate": {
+            "mean": 4436.475096363128,
+            "sd": 3868.156256559163,
+            "median": 3874.6499890063724,
+            "p10": 466.10396907513814,
+            "lo": -1483.7832334960449,
+            "hi": 13913.374537538386,
+            "wins": 28,
+            "ties": 0,
+            "losses": 2,
+            "ci95": [
+              2992.0818122246974,
+              5880.868380501558
+            ]
+          },
+          "vs_none": {
+            "mean": 370.10817763313764,
+            "sd": 2956.9164373729286,
+            "median": 2012.147080538986,
+            "p10": -4148.565014022143,
+            "lo": -6339.926434919507,
+            "hi": 2732.871916399983,
+            "wins": 19,
+            "ties": 0,
+            "losses": 11,
+            "ci95": [
+              -734.0225659628117,
+              1474.2389212290868
+            ]
+          }
+        }
+      }
+    },
+    "uneven": {
+      "diagnostics": {
+        "target_net": 9.958828104465336,
+        "pilot_estimated_net": 8.13698877294371,
+        "true_activity": 0.10807807802844803,
+        "naive_vs_rejected": 0.22335371650747243,
+        "randomized_estimate": 0.1013735393849921,
+        "naive_bias": 0.11527563847902439,
+        "randomized_bias": -0.006704538643455907,
+        "naive_rmse": 0.12441669404979369,
+        "randomized_rmse": 0.05530530888408344,
+        "normal_coverage": 30,
+        "bounded_coverage": 30
+      },
+      "methods": {
+        "none": {
+          "total": 0.0,
+          "realized": 0.0,
+          "harmful": 0.0,
+          "realized_backfire": 0.0,
+          "negative_total": 0,
+          "pilot": {
+            "contacts": 0.0,
+            "overhead": 0.0,
+            "total_cost": 0.0,
+            "score": 0.0,
+            "realized": 0.0,
+            "expected_activity": 0.0,
+            "realized_activity": 0.0,
+            "harmful": 0.0,
+            "realized_backfire": 0.0,
+            "unprofitable": 0.0,
+            "groups": [
+              {
+                "eligible": 8540,
+                "target": 1758,
+                "target_net": -47370.86833839384,
+                "contacts": 0,
+                "harmful": 0,
+                "realized_backfire": 0,
+                "net_before_overhead": 0.0
+              },
+              {
+                "eligible": 10865,
+                "target": 6042,
+                "target_net": 125049.72755322348,
+                "contacts": 0,
+                "harmful": 0,
+                "realized_backfire": 0,
+                "net_before_overhead": 0.0
+              }
+            ]
+          },
+          "later": {
+            "contacts": 0.0,
+            "overhead": 0.0,
+            "total_cost": 0.0,
+            "score": 0.0,
+            "realized": 0.0,
+            "expected_activity": 0.0,
+            "realized_activity": 0.0,
+            "harmful": 0.0,
+            "realized_backfire": 0.0,
+            "unprofitable": 0.0,
+            "groups": [
+              {
+                "eligible": 43154,
+                "target": 8762,
+                "target_net": -238202.1990118331,
+                "contacts": 0,
+                "harmful": 0,
+                "realized_backfire": 0,
+                "net_before_overhead": 0.0
+              },
+              {
+                "eligible": 53918,
+                "target": 30238,
+                "target_net": 614432.6989284927,
+                "contacts": 0,
+                "harmful": 0,
+                "realized_backfire": 0,
+                "net_before_overhead": 0.0
+              }
+            ]
+          },
+          "any_open": 0,
+          "both_open": 0,
+          "opened_negative": 0,
+          "closed_positive": 30,
+          "group_decisions": [
+            {
+              "opened": 0,
+              "opened_negative": 0,
+              "closed_positive": 0
+            },
+            {
+              "opened": 0,
+              "opened_negative": 0,
+              "closed_positive": 30
+            }
+          ],
+          "later_gap_if_group_effects_known": 20481.08996428309,
+          "vs_immediate": {
+            "mean": -15130.31197104964,
+            "sd": 3931.638511856164,
+            "median": -16080.160999430853,
+            "p10": -19503.117630213394,
+            "lo": -21734.765110358567,
+            "hi": -5923.284120977025,
+            "wins": 0,
+            "ties": 0,
+            "losses": 30,
+            "ci95": [
+              -16598.409918891215,
+              -13662.214023208064
+            ]
+          },
+          "vs_none": {
+            "mean": 0.0,
+            "sd": 0.0,
+            "median": 0.0,
+            "p10": 0.0,
+            "lo": 0.0,
+            "hi": 0.0,
+            "wins": 0,
+            "ties": 30,
+            "losses": 0,
+            "ci95": null
+          }
+        },
+        "immediate": {
+          "total": 15130.31197104964,
+          "realized": 15077.546748666666,
+          "harmful": 340.6333333333333,
+          "realized_backfire": 43.56666666666667,
+          "negative_total": 0,
+          "pilot": {
+            "contacts": 260.0,
+            "overhead": 0.0,
+            "total_cost": 1300.0,
+            "score": 2589.2953071609877,
+            "realized": 2493.074543,
+            "expected_activity": 28.10030028739648,
+            "realized_activity": 28.0,
+            "harmful": 56.7,
+            "realized_backfire": 7.366666666666666,
+            "unprofitable": 58.46666666666667,
+            "groups": [
+              {
+                "eligible": 8540,
+                "target": 1758,
+                "target_net": -47370.86833839384,
+                "contacts": 1758,
+                "harmful": 1700,
+                "realized_backfire": 221,
+                "net_before_overhead": -47370.86833839384
+              },
+              {
+                "eligible": 10865,
+                "target": 6042,
+                "target_net": 125049.72755322348,
+                "contacts": 6042,
+                "harmful": 1,
+                "realized_backfire": 0,
+                "net_before_overhead": 125049.72755322348
+              }
+            ]
+          },
+          "later": {
+            "contacts": 1300.0,
+            "overhead": 0.0,
+            "total_cost": 6500.0,
+            "score": 12541.016663888651,
+            "realized": 12584.47220566667,
+            "expected_activity": 138.32573018123875,
+            "realized_activity": 139.0,
+            "harmful": 283.93333333333334,
+            "realized_backfire": 36.2,
+            "unprofitable": 291.76666666666665,
+            "groups": [
+              {
+                "eligible": 43154,
+                "target": 8762,
+                "target_net": -238202.1990118331,
+                "contacts": 8762,
+                "harmful": 8500,
+                "realized_backfire": 1086,
+                "net_before_overhead": -238202.1990118331
+              },
+              {
+                "eligible": 53918,
+                "target": 30238,
+                "target_net": 614432.6989284927,
+                "contacts": 30238,
+                "harmful": 18,
+                "realized_backfire": 0,
+                "net_before_overhead": 614432.6989284927
+              }
+            ]
+          },
+          "any_open": 30,
+          "both_open": 30,
+          "opened_negative": 0,
+          "closed_positive": 0,
+          "group_decisions": [
+            {
+              "opened": 30,
+              "opened_negative": 30,
+              "closed_positive": 0
+            },
+            {
+              "opened": 30,
+              "opened_negative": 0,
+              "closed_positive": 0
+            }
+          ],
+          "later_gap_if_group_effects_known": 7940.073300394435,
+          "vs_immediate": {
+            "mean": 0.0,
+            "sd": 0.0,
+            "median": 0.0,
+            "p10": 0.0,
+            "lo": 0.0,
+            "hi": 0.0,
+            "wins": 0,
+            "ties": 30,
+            "losses": 0,
+            "ci95": null
+          },
+          "vs_none": {
+            "mean": 15130.31197104964,
+            "sd": 3931.638511856164,
+            "median": 16080.160999430853,
+            "p10": 10425.653599251222,
+            "lo": 5923.284120977025,
+            "hi": 21734.765110358567,
+            "wins": 30,
+            "ties": 0,
+            "losses": 0,
+            "ci95": [
+              13662.214023208064,
+              16598.409918891215
+            ]
+          }
+        },
+        "point": {
+          "total": 10815.987585683459,
+          "realized": 10796.348705000002,
+          "harmful": 255.5,
+          "realized_backfire": 32.63333333333333,
+          "negative_total": 0,
+          "pilot": {
+            "contacts": 130.1,
+            "overhead": 250.0,
+            "total_cost": 900.5,
+            "score": 1049.2205069581303,
+            "realized": 1068.6858003333334,
+            "expected_activity": 14.083662275072736,
+            "realized_activity": 14.6,
+            "harmful": 28.666666666666668,
+            "realized_backfire": 3.7,
+            "unprofitable": 29.366666666666667,
+            "groups": [
+              {
+                "eligible": 8540,
+                "target": 1758,
+                "target_net": -47370.86833839384,
+                "contacts": 880,
+                "harmful": 860,
+                "realized_backfire": 111,
+                "net_before_overhead": -23833.531345976862
+              },
+              {
+                "eligible": 10865,
+                "target": 6042,
+                "target_net": 125049.72755322348,
+                "contacts": 3023,
+                "harmful": 0,
+                "realized_backfire": 0,
+                "net_before_overhead": 62810.146554720784
+              }
+            ]
+          },
+          "later": {
+            "contacts": 1040.0,
+            "overhead": 0.0,
+            "total_cost": 5200.0,
+            "score": 9766.767078725328,
+            "realized": 9727.662904666668,
+            "expected_activity": 109.13905575145492,
+            "realized_activity": 109.63333333333334,
+            "harmful": 226.83333333333334,
+            "realized_backfire": 28.933333333333334,
+            "unprofitable": 233.06666666666666,
+            "groups": [
+              {
+                "eligible": 43154,
+                "target": 8762,
+                "target_net": -238202.1990118331,
+                "contacts": 6983,
+                "harmful": 6790,
+                "realized_backfire": 868,
+                "net_before_overhead": -191581.05011075587
+              },
+              {
+                "eligible": 53918,
+                "target": 30238,
+                "target_net": 614432.6989284927,
+                "contacts": 24217,
+                "harmful": 15,
+                "realized_backfire": 0,
+                "net_before_overhead": 484584.0624725159
+              }
+            ]
+          },
+          "any_open": 24,
+          "both_open": 24,
+          "opened_negative": 0,
+          "closed_positive": 6,
+          "group_decisions": [
+            {
+              "opened": 24,
+              "opened_negative": 24,
+              "closed_positive": 0
+            },
+            {
+              "opened": 24,
+              "opened_negative": 0,
+              "closed_positive": 6
+            }
+          ],
+          "later_gap_if_group_effects_known": 10714.32288555776,
+          "vs_immediate": {
+            "mean": -4314.3243853661825,
+            "sd": 5781.476171967736,
+            "median": -1798.4519883885478,
+            "p10": -16569.804650363654,
+            "lo": -18650.450005262224,
+            "hi": -1079.0960811169398,
+            "wins": 0,
+            "ties": 0,
+            "losses": 30,
+            "ci95": [
+              -6473.163067499663,
+              -2155.4857032327022
+            ]
+          },
+          "vs_none": {
+            "mean": 10815.987585683459,
+            "sd": 6073.0605698905265,
+            "median": 13071.40301774827,
+            "p10": 702.2045806998381,
+            "lo": 208.59485965415115,
+            "hi": 19442.155752918694,
+            "wins": 30,
+            "ties": 0,
+            "losses": 0,
+            "ci95": [
+              8548.269499982693,
+              13083.705671384225
+            ]
+          }
+        },
+        "lower95": {
+          "total": 3360.9795198393035,
+          "realized": 3099.951399666666,
+          "harmful": 67.5,
+          "realized_backfire": 9.466666666666667,
+          "negative_total": 0,
+          "pilot": {
+            "contacts": 130.1,
+            "overhead": 250.0,
+            "total_cost": 900.5,
+            "score": 1049.2205069581303,
+            "realized": 1068.6858003333334,
+            "expected_activity": 14.083662275072736,
+            "realized_activity": 14.6,
+            "harmful": 28.666666666666668,
+            "realized_backfire": 3.7,
+            "unprofitable": 29.366666666666667,
+            "groups": [
+              {
+                "eligible": 8540,
+                "target": 1758,
+                "target_net": -47370.86833839384,
+                "contacts": 880,
+                "harmful": 860,
+                "realized_backfire": 111,
+                "net_before_overhead": -23833.531345976862
+              },
+              {
+                "eligible": 10865,
+                "target": 6042,
+                "target_net": 125049.72755322348,
+                "contacts": 3023,
+                "harmful": 0,
+                "realized_backfire": 0,
+                "net_before_overhead": 62810.146554720784
+              }
+            ]
+          },
+          "later": {
+            "contacts": 216.66666666666666,
+            "overhead": 0.0,
+            "total_cost": 1083.3333333333333,
+            "score": 2311.759012881173,
+            "realized": 2031.2655993333333,
+            "expected_activity": 24.923021119458618,
+            "realized_activity": 23.4,
+            "harmful": 38.833333333333336,
+            "realized_backfire": 5.766666666666667,
+            "unprofitable": 40.53333333333333,
+            "groups": [
+              {
+                "eligible": 43154,
+                "target": 8762,
+                "target_net": -238202.1990118331,
+                "contacts": 1206,
+                "harmful": 1163,
+                "realized_backfire": 173,
+                "net_before_overhead": -33097.45341374306
+              },
+              {
+                "eligible": 53918,
+                "target": 30238,
+                "target_net": 614432.6989284927,
+                "contacts": 5294,
+                "harmful": 2,
+                "realized_backfire": 0,
+                "net_before_overhead": 102450.22380017824
+              }
+            ]
+          },
+          "any_open": 5,
+          "both_open": 5,
+          "opened_negative": 0,
+          "closed_positive": 25,
+          "group_decisions": [
+            {
+              "opened": 5,
+              "opened_negative": 5,
+              "closed_positive": 0
+            },
+            {
+              "opened": 5,
+              "opened_negative": 0,
+              "closed_positive": 25
+            }
+          ],
+          "later_gap_if_group_effects_known": 18169.330951401917,
+          "vs_immediate": {
+            "mean": -11769.332451210339,
+            "sd": 5682.7245578260545,
+            "median": -13558.340682000697,
+            "p10": -17774.86143193172,
+            "lo": -19521.928579754494,
+            "hi": -1104.3250535879815,
+            "wins": 0,
+            "ties": 0,
+            "losses": 30,
+            "ci95": [
+              -13891.296674608548,
+              -9647.36822781213
+            ]
+          },
+          "vs_none": {
+            "mean": 3360.9795198393035,
+            "sd": 5567.916296264344,
+            "median": 1206.8358716834834,
+            "p10": 573.3962602939329,
+            "lo": 208.59485965415115,
+            "hi": 19442.155752918694,
+            "wins": 30,
+            "ties": 0,
+            "losses": 0,
+            "ci95": [
+              1281.8854058587667,
+              5440.07363381984
+            ]
+          }
+        },
+        "bounded95": {
+          "total": 1049.2205069581303,
+          "realized": 1068.6858003333334,
+          "harmful": 28.666666666666668,
+          "realized_backfire": 3.7,
+          "negative_total": 0,
+          "pilot": {
+            "contacts": 130.1,
+            "overhead": 250.0,
+            "total_cost": 900.5,
+            "score": 1049.2205069581303,
+            "realized": 1068.6858003333334,
+            "expected_activity": 14.083662275072736,
+            "realized_activity": 14.6,
+            "harmful": 28.666666666666668,
+            "realized_backfire": 3.7,
+            "unprofitable": 29.366666666666667,
+            "groups": [
+              {
+                "eligible": 8540,
+                "target": 1758,
+                "target_net": -47370.86833839384,
+                "contacts": 880,
+                "harmful": 860,
+                "realized_backfire": 111,
+                "net_before_overhead": -23833.531345976862
+              },
+              {
+                "eligible": 10865,
+                "target": 6042,
+                "target_net": 125049.72755322348,
+                "contacts": 3023,
+                "harmful": 0,
+                "realized_backfire": 0,
+                "net_before_overhead": 62810.146554720784
+              }
+            ]
+          },
+          "later": {
+            "contacts": 0.0,
+            "overhead": 0.0,
+            "total_cost": 0.0,
+            "score": 0.0,
+            "realized": 0.0,
+            "expected_activity": 0.0,
+            "realized_activity": 0.0,
+            "harmful": 0.0,
+            "realized_backfire": 0.0,
+            "unprofitable": 0.0,
+            "groups": [
+              {
+                "eligible": 43154,
+                "target": 8762,
+                "target_net": -238202.1990118331,
+                "contacts": 0,
+                "harmful": 0,
+                "realized_backfire": 0,
+                "net_before_overhead": 0.0
+              },
+              {
+                "eligible": 53918,
+                "target": 30238,
+                "target_net": 614432.6989284927,
+                "contacts": 0,
+                "harmful": 0,
+                "realized_backfire": 0,
+                "net_before_overhead": 0.0
+              }
+            ]
+          },
+          "any_open": 0,
+          "both_open": 0,
+          "opened_negative": 0,
+          "closed_positive": 30,
+          "group_decisions": [
+            {
+              "opened": 0,
+              "opened_negative": 0,
+              "closed_positive": 0
+            },
+            {
+              "opened": 0,
+              "opened_negative": 0,
+              "closed_positive": 30
+            }
+          ],
+          "later_gap_if_group_effects_known": 20481.08996428309,
+          "vs_immediate": {
+            "mean": -14081.09146409151,
+            "sd": 3761.8999173237385,
+            "median": -14804.473191995647,
+            "p10": -18556.2163684032,
+            "lo": -19861.435168798085,
+            "hi": -5476.152064567464,
+            "wins": 0,
+            "ties": 0,
+            "losses": 30,
+            "ci95": [
+              -15485.807979089983,
+              -12676.374949093039
+            ]
+          },
+          "vs_none": {
+            "mean": 1049.2205069581303,
+            "sd": 438.0756312966979,
+            "median": 1154.9009225089108,
+            "p10": 489.61516711331626,
+            "lo": 208.59485965415115,
+            "hi": 1873.329941560483,
+            "wins": 30,
+            "ties": 0,
+            "losses": 0,
+            "ci95": [
+              885.6403778677645,
+              1212.800636048496
+            ]
+          }
+        },
+        "group": {
+          "total": 7781.250909548288,
+          "realized": 7764.954705666667,
+          "harmful": 28.733333333333334,
+          "realized_backfire": 3.7,
+          "negative_total": 0,
+          "pilot": {
+            "contacts": 130.1,
+            "overhead": 250.0,
+            "total_cost": 900.5,
+            "score": 1049.2205069581303,
+            "realized": 1068.6858003333334,
+            "expected_activity": 14.083662275072736,
+            "realized_activity": 14.6,
+            "harmful": 28.666666666666668,
+            "realized_backfire": 3.7,
+            "unprofitable": 29.366666666666667,
+            "groups": [
+              {
+                "eligible": 8540,
+                "target": 1758,
+                "target_net": -47370.86833839384,
+                "contacts": 880,
+                "harmful": 860,
+                "realized_backfire": 111,
+                "net_before_overhead": -23833.531345976862
+              },
+              {
+                "eligible": 10865,
+                "target": 6042,
+                "target_net": 125049.72755322348,
+                "contacts": 3023,
+                "harmful": 0,
+                "realized_backfire": 0,
+                "net_before_overhead": 62810.146554720784
+              }
+            ]
+          },
+          "later": {
+            "contacts": 337.43333333333334,
+            "overhead": 0.0,
+            "total_cost": 1687.1666666666667,
+            "score": 6732.030402590159,
+            "realized": 6696.268905333334,
+            "expected_activity": 58.23623050197859,
+            "realized_activity": 57.93333333333333,
+            "harmful": 0.06666666666666667,
+            "realized_backfire": 0.0,
+            "unprofitable": 1.0333333333333334,
+            "groups": [
+              {
+                "eligible": 43154,
+                "target": 8762,
+                "target_net": -238202.1990118331,
+                "contacts": 0,
+                "harmful": 0,
+                "realized_backfire": 0,
+                "net_before_overhead": 0.0
+              },
+              {
+                "eligible": 53918,
+                "target": 30238,
+                "target_net": 614432.6989284927,
+                "contacts": 10123,
+                "harmful": 2,
+                "realized_backfire": 0,
+                "net_before_overhead": 201960.91207770474
+              }
+            ]
+          },
+          "any_open": 10,
+          "both_open": 0,
+          "opened_negative": 0,
+          "closed_positive": 20,
+          "group_decisions": [
+            {
+              "opened": 0,
+              "opened_negative": 0,
+              "closed_positive": 0
+            },
+            {
+              "opened": 10,
+              "opened_negative": 0,
+              "closed_positive": 20
+            }
+          ],
+          "later_gap_if_group_effects_known": 13749.05956169293,
+          "vs_immediate": {
+            "mean": -7349.061061501353,
+            "sd": 10247.428989093381,
+            "median": -11528.622203126783,
+            "p10": -17774.86143193172,
+            "lo": -19521.928579754494,
+            "hi": 8975.393483900016,
+            "wins": 10,
+            "ties": 0,
+            "losses": 20,
+            "ci95": [
+              -11175.513932021673,
+              -3522.608190981032
+            ]
+          },
+          "vs_none": {
+            "mean": 7781.250909548288,
+            "sd": 9852.948836102112,
+            "median": 1279.8322422449962,
+            "p10": 600.2480822134539,
+            "lo": 208.59485965415115,
+            "hi": 23994.44129911855,
+            "wins": 30,
+            "ties": 0,
+            "losses": 0,
+            "ci95": [
+              4102.099348984182,
+              11460.402470112394
+            ]
+          }
+        }
+      }
+    }
+  }
+}

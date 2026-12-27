@@ -1,0 +1,1 @@
+{"disclaimer":"Mô phỏng độc lập • dữ liệu giả lập • chưa được VietinBank xác nhận","median_s":{"narrow":0.39165939999656985,"screened":0.4520399000030011,"full":0.7076496999943629},"resources":{"process_peak_MiB":101.54,"python":"3.10.7","os":"Windows","numpy":"2.2.6","scipy":"1.15.3","threads_requested":1,"logical_cpu":12,"ram_MiB":32600}}

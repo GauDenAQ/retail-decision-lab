@@ -8,7 +8,7 @@ Trong [mẫu gốc](../p04_audit/README.md), cả ba phương pháp cùng vượ
 
 Mỗi lượt có 10.000 hồ sơ, trần dùng để chấm luôn là 550.000 nghìn đồng. Nếu dành 5%, giới hạn khi lập kế hoạch là 522.500 nghìn. Một kết quả 540.000 sau biến động vượt dự toán lập kế hoạch nhưng chưa vượt 550.000. Các vùng đều chịu giới hạn bằng 31% số vốn cho phép phân bổ, nên cùng bị thu hẹp theo tỷ lệ. Các ràng buộc khác được giữ nguyên.
 
-Chọn trước 20 seed mới từ 2301 đến 2320 sau khi thấy lỗi dự toán ở mẫu cũ. Mỗi seed có bốn mức dự phòng và hai kịch bản chấm, tổng cộng 160 lượt. Với mỗi seed, hồ sơ và đề xuất phải trùng nhau ở cả tám lượt. Chỉ đổi hệ số sử dụng khi chấm không được làm đổi quyết định. [Bộ kiểm độc lập](../p04_audit/audit.py) tính lại 480 bộ chỉ tiêu cho ba phương pháp từ quyết định và biến ngẫu nhiên gốc. Các thí nghiệm bổ sung không thay số liệu ở bảng nghiệm thu.
+Chọn 20 seed từ 2301 đến 2320 sau khi thấy lỗi dự toán ở mẫu cũ. Cả 20 nằm ngoài mười seed đánh giá gốc. Riêng 2301 cũng xuất hiện trong [phép kiểm riêng](../p04_audit/README.md) nên không tính lần kiểm đó như một mẫu bổ sung độc lập. Mỗi seed có bốn mức dự phòng và hai kịch bản chấm, tổng cộng 160 lượt. Với mỗi seed, hồ sơ và đề xuất phải trùng nhau ở cả tám lượt. Chỉ đổi hệ số sử dụng khi chấm không được làm đổi quyết định. [Bộ kiểm độc lập](../p04_audit/audit.py) tính lại 480 bộ chỉ tiêu cho ba phương pháp từ quyết định và biến ngẫu nhiên gốc. Các thí nghiệm bổ sung không thay số liệu ở bảng nghiệm thu.
 
 ## Kết quả cho phương án đề xuất
 

@@ -1,0 +1,406 @@
+{
+  "disclaimer": "Mô phỏng độc lập • dữ liệu giả lập • chưa được VietinBank xác nhận",
+  "matched": true,
+  "studies": {
+    "capital": {
+      "source_hash": "74bcf9cc7c80764e10ecb7b9a28ebcc106f7aaba598d213426164245ea87982e",
+      "seed": 3604,
+      "unit": "nghìn đồng / 12 tháng",
+      "n": 3000,
+      "mutations": {
+        "cases": [
+          "replace_hash",
+          "change_seed",
+          "change_scenario",
+          "change_size",
+          "wrong_unit",
+          "delete_explanation",
+          "delete_reference",
+          "candidate_score",
+          "reference_score",
+          "baseline_violations",
+          "wrong_type",
+          "delete_plan",
+          "wrong_plan",
+          "edit_decision",
+          "edit_certificate_or_ledger",
+          "delete_disclaimer",
+          "bad_checksum"
+        ],
+        "failed": {}
+      },
+      "same_decisions": true,
+      "same_input_hash": true,
+      "scenarios": {
+        "base": {
+          "record_hash": "c8d5b7af53ac8916621fd18b06754cf7391f371c621e9145661a7e34c684ccb2",
+          "scores": {
+            "baseline": 36026.74127887391,
+            "reference": 34656.10093792918,
+            "candidate": 34849.41138243762
+          }
+        },
+        "shift": {
+          "record_hash": "e5ddfd1c07827204846f2e0643474287f654f6043f7d7fc2c7e66e6e6cfc0549",
+          "scores": {
+            "baseline": 36536.45862527637,
+            "reference": 39298.27952384972,
+            "candidate": 39499.92417090433
+          }
+        }
+      },
+      "independent": {
+        "policy_scenarios": 8,
+        "same_proposals": true
+      },
+      "legacy_decisions_compared": 3,
+      "replication": {
+        "seed": 3615,
+        "record_hashes": {
+          "base": "cad85d3763bc1767683daf787f788c109c8ba41a1a7e3d5a1af8be1da2eb0706",
+          "shift": "451284b30b5915df7a747f1603b5dbef5eadd21b2d4720d1d63db7bcbf250621"
+        },
+        "independent": {
+          "policy_scenarios": 8,
+          "same_proposals": true
+        },
+        "legacy_decisions_compared": 3
+      }
+    },
+    "portfolio": {
+      "source_hash": "5c76920653de18d85b20f4b97544c896c35ad3c9f77a735126a5adfd48be06be",
+      "seed": 3605,
+      "unit": "triệu đồng quy đổi / năm",
+      "n": 800,
+      "mutations": {
+        "cases": [
+          "replace_hash",
+          "change_seed",
+          "change_scenario",
+          "change_size",
+          "wrong_unit",
+          "delete_explanation",
+          "delete_reference",
+          "candidate_score",
+          "reference_score",
+          "baseline_violations",
+          "wrong_type",
+          "delete_plan",
+          "wrong_plan",
+          "edit_decision",
+          "edit_certificate_or_ledger"
+        ],
+        "failed": {}
+      },
+      "same_decisions": true,
+      "same_input_hash": true,
+      "scenarios": {
+        "base": {
+          "record_hash": "986a808a78480277bd3776a797bf16fa463a080758ed4ff2ea4886be9472086c",
+          "scores": {
+            "baseline": 211.16624384214728,
+            "reference": 210.9242940021489,
+            "candidate": 213.62979348383612
+          }
+        },
+        "shift": {
+          "record_hash": "a134bef6898ab1a36bb71d9021d6534be9843eb66aea507fd2414f514ee937fc",
+          "scores": {
+            "baseline": 181.69681616238572,
+            "reference": 181.59338436139012,
+            "candidate": 183.47353974351722
+          }
+        }
+      },
+      "independent": {
+        "policy_scenarios": 6,
+        "empirical_latent_correlation": {
+          "base": {
+            "same_family_and_region": 0.860366,
+            "different_family_and_region": 0.589656
+          },
+          "shift": {
+            "same_family_and_region": 0.966175,
+            "different_family_and_region": 0.899762
+          }
+        }
+      },
+      "legacy_decisions_compared": 2,
+      "replication": {
+        "seed": 3616,
+        "record_hashes": {
+          "base": "fbf13efa0d01087e01c849c2aca6c05605cb8693b8ebf7a45dfafc7d32fa9ed6",
+          "shift": "20c39aeea014135d4d4a1db77790aa0cc63d42211d93da9e14e172c058c2570c"
+        },
+        "independent": {
+          "policy_scenarios": 6,
+          "empirical_latent_correlation": {
+            "base": {
+              "same_family_and_region": 0.866024,
+              "different_family_and_region": 0.595201
+            },
+            "shift": {
+              "same_family_and_region": 0.968037,
+              "different_family_and_region": 0.901327
+            }
+          }
+        },
+        "legacy_decisions_compared": 2
+      }
+    },
+    "queueing": {
+      "source_hash": "8d7859c0cd83e0f640a52d92394432b9844719b2f23021b9f9978be47e910ac2",
+      "seed": 3606,
+      "unit": "hồ sơ đúng hạn/ngày",
+      "n": 750,
+      "mutations": {
+        "cases": [
+          "replace_hash",
+          "change_seed",
+          "change_scenario",
+          "change_size",
+          "wrong_unit",
+          "delete_explanation",
+          "delete_reference",
+          "candidate_score",
+          "reference_score",
+          "baseline_violations",
+          "wrong_type",
+          "delete_plan",
+          "wrong_plan",
+          "edit_decision",
+          "edit_certificate_or_ledger",
+          "delete_disclaimer"
+        ],
+        "failed": {}
+      },
+      "same_decisions": false,
+      "same_input_hash": false,
+      "scenarios": {
+        "base": {
+          "record_hash": "697703ec2cb2e43ab0bd8ce9300701b50907637d7504cf6538d5886daa05d66a",
+          "scores": {
+            "baseline": 550.0,
+            "reference": 686.0,
+            "candidate": 681.0
+          }
+        },
+        "shift": {
+          "record_hash": "e8ddfd4481a8a4566031cf44f93211e2f45044af657264f22b82821f9bce0b48",
+          "scores": {
+            "baseline": 723.0,
+            "reference": 367.0,
+            "candidate": 732.0
+          }
+        }
+      },
+      "independent": {
+        "policy_scenarios": 18,
+        "prefix_before_minute": 317
+      },
+      "legacy_decisions_compared": 8,
+      "replication": {
+        "seed": 3617,
+        "record_hashes": {
+          "base": "9811a67ef2d9836a774a24318c1bb264029411a741879aff3a1a77e831fd43f0",
+          "shift": "a1661f923bae921cb114a6824a18456e41d3592e3b86a6db3fc3925c0298f57e"
+        },
+        "independent": {
+          "policy_scenarios": 18,
+          "prefix_before_minute": 317
+        },
+        "legacy_decisions_compared": 8
+      }
+    },
+    "retention": {
+      "source_hash": "bb9c39135e390703642a5f1f6673f60e0cb92f0ea8381a4cdad7a69a53bb265c",
+      "seed": 3607,
+      "unit": "nghìn đồng/90 ngày",
+      "n": 5000,
+      "mutations": {
+        "cases": [
+          "replace_hash",
+          "change_seed",
+          "change_scenario",
+          "change_size",
+          "wrong_unit",
+          "delete_explanation",
+          "delete_reference",
+          "candidate_score",
+          "reference_score",
+          "baseline_violations",
+          "wrong_type",
+          "delete_plan",
+          "wrong_plan",
+          "edit_decision",
+          "edit_certificate_or_ledger"
+        ],
+        "failed": {}
+      },
+      "same_decisions": true,
+      "same_input_hash": true,
+      "scenarios": {
+        "base": {
+          "record_hash": "f7f222bcaf636a943691ad15e398ec7a955968cedd404240917f5fa71b3fb525",
+          "scores": {
+            "baseline": -3425.058692568715,
+            "reference": 11619.322587974442,
+            "candidate": 12062.079413953303
+          }
+        },
+        "shift": {
+          "record_hash": "f4f518ce4fde8e80d9b8ee5f94dd88fd09d5e2674d9fc912a791c68a5ebcf199",
+          "scores": {
+            "baseline": -13324.362558886076,
+            "reference": -5118.760207755247,
+            "candidate": -5007.002251555157
+          }
+        }
+      },
+      "independent": {
+        "policy_scenarios": 6,
+        "fee_per_contact": 5
+      },
+      "legacy_decisions_compared": 2,
+      "replication": {
+        "seed": 3618,
+        "record_hashes": {
+          "base": "5a5e8bcfc4fedd1d8f10d025c3983c67ac237cbfe8b5431a831c2ed775558040",
+          "shift": "71b8ae5bfcb55dc9bd46ae107a9c673538f55130449a6b32afdf9e5acd454a8e"
+        },
+        "independent": {
+          "policy_scenarios": 6,
+          "fee_per_contact": 5
+        },
+        "legacy_decisions_compared": 2
+      }
+    },
+    "inventory": {
+      "source_hash": "c54ecebffe854ee73d5f9c4263c5cc6b87ff3eb4809d01a4a33c74813ad50a95",
+      "seed": 3608,
+      "unit": "nghìn đồng / 14 ngày",
+      "n": 180,
+      "mutations": {
+        "cases": [
+          "replace_hash",
+          "change_seed",
+          "change_scenario",
+          "change_size",
+          "wrong_unit",
+          "delete_explanation",
+          "delete_reference",
+          "candidate_score",
+          "reference_score",
+          "baseline_violations",
+          "wrong_type",
+          "delete_plan",
+          "wrong_plan",
+          "edit_decision",
+          "edit_certificate_or_ledger",
+          "delete_disclaimer"
+        ],
+        "failed": {}
+      },
+      "same_decisions": true,
+      "same_input_hash": true,
+      "scenarios": {
+        "base": {
+          "record_hash": "7faa43e73757a68ac6112e8a46b2913cba5e8936d2841bdb2c6e9ce4a9907554",
+          "scores": {
+            "baseline": -47060.0,
+            "reference": -46612.0,
+            "candidate": -45710.0
+          }
+        },
+        "shift": {
+          "record_hash": "91203a400279248f1c595f8ebf1b2bc8c5261371820646875a9a35bb58980d6a",
+          "scores": {
+            "baseline": -45906.0,
+            "reference": -48982.0,
+            "candidate": -50171.0
+          }
+        }
+      },
+      "independent": {
+        "policy_scenarios": 6,
+        "rolling_cutoffs": 3
+      },
+      "legacy_decisions_compared": 2,
+      "replication": {
+        "seed": 3619,
+        "record_hashes": {
+          "base": "0df2da2a4a7fb2e3668afc97c4b224a8a9fa57610c05756326603bd3315c2988",
+          "shift": "abc2a3d1b653e09d9ef9e8ebb23f0ca5707b04e61e50dade3a0587883a21cf88"
+        },
+        "independent": {
+          "policy_scenarios": 6,
+          "rolling_cutoffs": 3
+        },
+        "legacy_decisions_compared": 2
+      }
+    },
+    "coordination": {
+      "source_hash": "7dd78151156776be93e0e08e8af562734a542cfac93eabe694f5cab6a73c2e21",
+      "seed": 3609,
+      "unit": "nghìn đồng / 30 ngày",
+      "n": 1000,
+      "mutations": {
+        "cases": [
+          "replace_hash",
+          "change_seed",
+          "change_scenario",
+          "change_size",
+          "wrong_unit",
+          "delete_explanation",
+          "delete_reference",
+          "candidate_score",
+          "reference_score",
+          "baseline_violations",
+          "wrong_type",
+          "delete_plan",
+          "wrong_plan",
+          "edit_decision",
+          "edit_certificate_or_ledger",
+          "delete_disclaimer"
+        ],
+        "failed": {}
+      },
+      "same_decisions": false,
+      "same_input_hash": false,
+      "scenarios": {
+        "base": {
+          "record_hash": "c16f77dcb289e654b4e508f4fa4e230b5dc307c10ead3b726849e7b8177e5840",
+          "scores": {
+            "baseline": 1194.118319015369,
+            "reference": 1711.4291546922661,
+            "candidate": 1709.764096162498
+          }
+        },
+        "shift": {
+          "record_hash": "570b54d13e221649e496f14be82d2cf3afb82b8869cc280fbc96c48746a2a8d2",
+          "scores": {
+            "baseline": 844.0942590192369,
+            "reference": 1620.664414576076,
+            "candidate": 1698.1657447107095
+          }
+        }
+      },
+      "independent": {
+        "policy_scenarios": 8
+      },
+      "legacy_decisions_compared": 6,
+      "replication": {
+        "seed": 3620,
+        "record_hashes": {
+          "base": "25bcab97832c1b659280b0f159b66e9b3e24ab6e881b7b46d2326a2d7184d1df",
+          "shift": "63766085f879ad51a8e289b540c100f2230a995e2347931c87bbd8d73f0f4411"
+        },
+        "independent": {
+          "policy_scenarios": 8
+        },
+        "legacy_decisions_compared": 6
+      }
+    }
+  },
+  "content_hash": "42c55492ababbcffdbdb2cf7afec6b3114b8d2963ade22bfa04900b4f66ba923"
+}

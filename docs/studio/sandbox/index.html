@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#112c36">
+  <title>Xếp ca tư vấn · Retail Decision Lab</title>
+  <meta name="description" content="Thực hành phân bổ ngân sách và xếp lịch tư vấn. So sánh tham lam với quy hoạch động trên sáu hồ sơ giả lập. Chạy ngay trên trình duyệt.">
+  <link rel="icon" href="../../mark.svg">
+  <link rel="stylesheet" href="sandbox.css">
+  <script defer src="solver.js"></script>
+  <script defer src="ui.js"></script>
+</head>
+<body>
+  <a class="skip" href="#controls">Đến phần điều chỉnh</a>
+  <header>
+    <div class="wrap toolbar">
+      <a class="brand" href="../index.html" aria-label="Về Studio của Retail Decision Lab">
+        <img src="../../mark.svg" width="34" height="34" alt="">
+        <span>Retail Decision Lab</span>
+      </a>
+      <a class="back" href="../index.html"><span aria-hidden="true">←</span> Về Studio</a>
+      <div class="actions">
+        <button type="button" class="secondary" id="reset">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5v6h6M3 11a9 9 0 1 1 1 6"/></svg>
+          Đặt lại
+        </button>
+        <button type="button" class="primary" id="export" disabled>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M4 15v5h16v-5"/></svg>
+          Xuất JSON
+        </button>
+      </div>
+    </div>
+  </header>
+  <main class="wrap">
+    <div class="intro">
+      <p class="kicker">P01 + P07 <span aria-hidden="true">/</span> Phòng thực hành</p>
+      <h1>Chọn hồ sơ và xếp ca tư vấn</h1>
+      <p class="lead">Mỗi khách nhận tối đa một dịch vụ. Hãy thử đổi ngân sách hoặc kỹ năng để tìm cách đạt nhiều điểm nhất.</p>
+      <p class="notice">Mô phỏng độc lập • dữ liệu giả lập • chưa được VietinBank xác nhận</p>
+    </div>
+    <noscript>Bật JavaScript để giải bài toán trực tiếp trên thiết bị.</noscript>
+    <div class="lab">
+      <section class="panel controls" id="controls" aria-labelledby="control-title">
+        <h2 id="control-title">Nguồn lực trong ca</h2>
+        <label class="caption" for="preset">Tình huống</label>
+        <select id="preset">
+          <option value="standard">Kỹ năng khan hiếm</option>
+          <option value="tight">Ngân sách hẹp</option>
+          <option value="ample">Đủ nguồn lực</option>
+          <option value="custom" disabled>Tự điều chỉnh</option>
+        </select>
+        <div class="budget">
+          <label for="money">Ngân sách <small>nghìn đồng</small></label>
+          <input id="money" aria-describedby="message" type="number" inputmode="numeric" min="0" max="120" step="1" value="40" required>
+        </div>
+        <input type="range" id="range" aria-label="Ngân sách, nghìn đồng" min="0" max="120" step="1" value="40">
+        <div class="ends" aria-hidden="true"><span>0</span><span>120</span></div>
+        <div id="staff"></div>
+        <p class="hint">Chọn kỹ năng mỗi người có thể đảm nhiệm. Thời lượng tính theo bước 10 phút.</p>
+        <a class="jump" href="#offers">Sửa điểm và thời lượng từng đề nghị <span aria-hidden="true">↓</span></a>
+      </section>
+      <section class="panel results" aria-labelledby="result-title">
+        <div class="split result-bar">
+          <h2 id="result-title">So sánh phương án</h2>
+          <span class="verified" id="verified" hidden>Hai lịch hợp lệ</span>
+        </div>
+        <p role="alert" id="message" hidden></p>
+        <div id="output" hidden>
+          <div class="scores" aria-live="polite" aria-atomic="true">
+            <div>
+              <h3>Tham lam</h3>
+              <p class="big" id="greedy-score"></p>
+              <p class="meta" id="greedy-meta"></p>
+            </div>
+            <div>
+              <h3>Tối ưu</h3>
+              <p class="big" id="optimal-score"></p>
+              <p class="meta" id="optimal-meta"></p>
+            </div>
+            <div class="change">
+              <h3>Chênh lệch</h3>
+              <p class="big" id="gain"></p>
+              <p class="meta" id="percent"></p>
+            </div>
+          </div>
+          <div class="split schedule-title">
+            <h3>Lịch theo phút</h3>
+            <ul class="legend" aria-label="Chú giải lịch">
+              <li class="card">Thẻ</li><li class="saving">Tiền gửi</li><li class="idle">Trống</li>
+              <li class="closed" id="closed-key">Ngoài ca</li>
+            </ul>
+          </div>
+          <div id="chart"></div>
+          <p class="hint" id="job" aria-live="polite"></p>
+          <div class="reason">
+            <h3 id="reason-heading"></h3>
+            <p id="reason-text"></p>
+          </div>
+        </div>
+      </section>
+    </div>
+    <div class="secondary-grid">
+      <section class="panel offers" id="offers" aria-labelledby="offers-title">
+        <div class="split">
+          <h2 id="offers-title">Đề nghị theo hồ sơ</h2>
+          <span id="eligible" class="meta"></span>
+        </div>
+        <p class="hint">Bỏ dấu chọn nếu khách không đồng ý. Quỹ là số nghìn đồng cần giữ chỗ, không trừ lại vào điểm ròng.</p>
+        <table>
+          <caption class="sr">Chỉnh điểm ròng, quỹ cam kết và số phút của từng đề nghị</caption>
+          <thead><tr>
+            <th scope="col">Khách</th><th scope="col">Dịch vụ</th>
+            <th scope="col">Điểm</th><th scope="col">Quỹ</th><th scope="col">Phút</th>
+            <th scope="col" class="chosen">Tối ưu</th>
+          </tr></thead>
+          <tbody id="jobs"></tbody>
+        </table>
+        <p class="hint" id="bounds">Điểm từ −50 đến 300, quỹ từ 0 đến 30, thời lượng từ 10 đến 120 phút. Chỉ xét điểm dương.</p>
+        <a class="jump" href="#result-title">Xem lại hai lịch <span aria-hidden="true">↑</span></a>
+      </section>
+      <section class="panel learn" aria-labelledby="learn-title">
+        <h2 id="learn-title">Tự kiểm tra</h2>
+        <p class="hint">Các câu hỏi dùng dữ liệu gốc của tình huống được nêu. Mở từng câu để xem đáp án.</p>
+        <details>
+          <summary><span>01</span> Giữ nguyên ngân sách 40, đổi người nào?</summary>
+          <p>Ở tình huống Kỹ năng khan hiếm, chuyển A từ An sang Bình và E từ Bình sang An. An có thêm 10 phút để nhận F. Lịch mới đạt 385 thay vì 337 điểm, dùng hết 40 nghìn đồng.</p>
+        </details>
+        <details>
+          <summary><span>02</span> Nếu ngân sách giảm xuống 37?</summary>
+          <p>Từ tình huống ban đầu, sửa ngân sách thành 37. Chọn tiền gửi cho A thay vì thẻ. Mất 5 điểm ở A, tiết kiệm 3 nghìn đồng và 10 phút, đủ thêm F được 48 điểm. Tổng tăng từ 337 lên 380.</p>
+        </details>
+        <details>
+          <summary><span>03</span> Nên chọn A hay cả E và F khi quỹ chỉ có 10?</summary>
+          <p>Ở tình huống Ngân sách hẹp, thẻ của A dùng hết 10 nghìn đồng và cho 100 điểm. E và F cùng dùng 6 + 4 = 10 nghìn đồng và đem lại 62 + 48 = 110 điểm.</p>
+        </details>
+        <details>
+          <summary><span>04</span> Khi nào tham lam cũng tối ưu?</summary>
+          <p>Chọn Đủ nguồn lực. Cả sáu khách đều nhận được đề nghị có điểm cao nhất của mình. Tổng 465 đạt cận trên khi bỏ qua ngân sách và giờ làm. Một lần hòa không chứng minh tham lam luôn đúng.</p>
+        </details>
+        <details class="proof">
+          <summary>Vì sao biết phương án là tối ưu?</summary>
+          <p>Tham lam xét điểm cao trước. Nếu hòa, xét theo thứ tự hồ sơ, đề nghị, rồi An trước Bình. Khi hết tiền hoặc thiếu phút, cách này không quay lại đổi việc đã giao.</p>
+          <p>Quy hoạch động lưu bốn số gồm vị trí khách tiếp theo, quỹ còn lại và số phút còn lại của An và Bình. Ở mỗi khách, so sánh phương án bỏ qua với từng cặp đề nghị và người đủ kỹ năng còn khả thi.</p>
+          <p>Khi hết khách, điểm còn có thể kiếm là 0. Mọi lịch hợp lệ đều bắt đầu bằng một trong các lựa chọn đã xét. Các quyết định sau chỉ cần biết bốn số trên. Suy ngược từ khách cuối cho điểm lớn nhất.</p>
+          <p>Khi hòa điểm, ưu tiên quỹ ít hơn, nhiều khách hơn, rồi ít phút hơn. Mỗi việc do một người làm liên tục từ đầu đến cuối. Mọi khách đều sẵn sàng lúc bắt đầu, không có hạn riêng. Lịch ghép nối tiếp nên chỉ cần khống chế tổng phút.</p>
+          <p id="states"></p>
+        </details>
+        <details>
+          <summary>Kiểm tra và lưu kết quả</summary>
+          <p>Bộ kiểm đọc lại từng lịch, đánh dấu các khoảng 10 phút, dò việc trùng, kỹ năng, sự đồng ý, quỹ, điểm và danh sách chưa xếp. Xuất JSON lưu đầu vào cùng hai lịch và kết quả kiểm.</p>
+          <p>Đây là bài toán thu nhỏ kết hợp P01 và P07. Không có dự báo mua, địa bàn hoặc phí chuyển người. Điểm là số giả định để học, không phải lợi nhuận thật.</p>
+        </details>
+      </section>
+    </div>
+  </main>
+  <footer>
+    <div class="wrap split">
+      <span>Mô phỏng độc lập • dữ liệu giả lập • chưa được VietinBank xác nhận</span>
+      <span>Tính trực tiếp trên thiết bị</span>
+    </div>
+  </footer>
+  <p class="sr" id="download-status" role="status"></p>
+</body>
+</html>

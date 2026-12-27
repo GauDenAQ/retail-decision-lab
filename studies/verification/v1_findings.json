@@ -1,0 +1,211 @@
+{
+  "disclaimer": "Mô phỏng độc lập • dữ liệu giả lập • chưa được VietinBank xác nhận",
+  "scope": "v1.1.0, smoke, component-level in-memory probes",
+  "seed": 3601,
+  "claims": {
+    "P01": {
+      "unit": "nghìn đồng / kỳ",
+      "higher_feasible_forecast_by": 43.85719201,
+      "accepts_refuted_optimal_claim": true,
+      "accepts_impossible_bound_and_gap": false,
+      "rejects_wrong_objective": true
+    },
+    "P02": {
+      "unit": "nghìn đồng/12 tháng",
+      "higher_feasible_forecast_by": 2090.85289902,
+      "accepts_refuted_optimal_claim": false,
+      "accepts_impossible_bound_and_gap": false,
+      "rejects_wrong_objective": true
+    },
+    "P03": {
+      "unit": "nghìn đồng / toàn kỳ hạn",
+      "higher_feasible_forecast_by": 219.54700765,
+      "accepts_refuted_optimal_claim": true,
+      "accepts_impossible_bound_and_gap": false,
+      "rejects_wrong_objective": true
+    },
+    "P04": {
+      "unit": "nghìn đồng / 12 tháng",
+      "higher_feasible_forecast_by": 112.66889968,
+      "accepts_refuted_optimal_claim": true,
+      "accepts_impossible_bound_and_gap": true,
+      "rejects_wrong_objective": true
+    },
+    "P05": {
+      "unit": "lượt / 7 ngày",
+      "higher_feasible_forecast_by": 1.87983421,
+      "accepts_refuted_optimal_claim": true,
+      "accepts_impossible_bound_and_gap": true,
+      "rejects_wrong_objective": true
+    },
+    "P06": {
+      "unit": "nghìn đồng / kỳ",
+      "higher_feasible_forecast_by": 1780.749,
+      "accepts_refuted_optimal_claim": true,
+      "accepts_impossible_bound_and_gap": true,
+      "rejects_wrong_objective": true
+    },
+    "P07": {
+      "unit": "nghìn đồng / ca",
+      "higher_feasible_forecast_by": 76.73528822,
+      "accepts_refuted_optimal_claim": true,
+      "accepts_impossible_bound_and_gap": false,
+      "rejects_wrong_objective": true
+    },
+    "P08": {
+      "unit": "triệu đồng quy đổi / năm",
+      "higher_feasible_forecast_by": 29.49312062,
+      "accepts_refuted_optimal_claim": true,
+      "accepts_impossible_bound_and_gap": true,
+      "rejects_wrong_objective": true
+    },
+    "P09": {
+      "unit": "hồ sơ / ngày",
+      "higher_feasible_forecast_by": 14,
+      "accepts_refuted_optimal_claim": false,
+      "accepts_impossible_bound_and_gap": false,
+      "rejects_wrong_objective": true
+    },
+    "P10": {
+      "unit": "nghìn đồng/90 ngày",
+      "higher_feasible_forecast_by": 272.88206568,
+      "accepts_refuted_optimal_claim": false,
+      "accepts_impossible_bound_and_gap": false,
+      "rejects_wrong_objective": true
+    },
+    "P11": {
+      "unit": "nghìn đồng/90 ngày",
+      "higher_feasible_forecast_by": 1067.05539716,
+      "accepts_refuted_optimal_claim": false,
+      "accepts_impossible_bound_and_gap": false,
+      "rejects_wrong_objective": true
+    },
+    "P12": {
+      "unit": "nghìn đồng/90 ngày",
+      "higher_feasible_forecast_by": 2466.64488727,
+      "accepts_refuted_optimal_claim": true,
+      "accepts_impossible_bound_and_gap": false,
+      "rejects_wrong_objective": true
+    },
+    "P13": {
+      "unit": "nghìn đồng / kỳ",
+      "higher_feasible_forecast_by": 728,
+      "accepts_refuted_optimal_claim": false,
+      "accepts_impossible_bound_and_gap": false,
+      "rejects_wrong_objective": true
+    },
+    "P14": {
+      "unit": "khách / ngày",
+      "higher_feasible_forecast_by": 2.01778078,
+      "accepts_refuted_optimal_claim": true,
+      "accepts_impossible_bound_and_gap": false,
+      "rejects_wrong_objective": true
+    },
+    "P15": {
+      "unit": "điểm cảnh báo / 7 ngày",
+      "higher_feasible_forecast_by": 22.2,
+      "accepts_refuted_optimal_claim": false,
+      "accepts_impossible_bound_and_gap": false,
+      "rejects_wrong_objective": true
+    },
+    "P16": {
+      "unit": "triệu đồng / 6 quý",
+      "higher_feasible_forecast_by": 2,
+      "accepts_refuted_optimal_claim": true,
+      "accepts_impossible_bound_and_gap": false,
+      "rejects_wrong_objective": true
+    }
+  },
+  "integrated": {
+    "joint": {
+      "simulated_net": 140.49512357,
+      "budget": 132.0,
+      "altered_fields_accepted_separately": [
+        "simulated_net",
+        "simulated_spend",
+        "remaining_conflicts",
+        "peak_load"
+      ]
+    },
+    "repaired": {
+      "simulated_net": 103.90494899,
+      "budget": 132.0,
+      "altered_fields_accepted_separately": [
+        "simulated_net",
+        "simulated_spend",
+        "remaining_conflicts",
+        "peak_load"
+      ]
+    }
+  },
+  "p04_reuse": [
+    {
+      "seed": 2301,
+      "method": "baseline",
+      "decision_hash": "a334e2e96df01d65536fc6ff7c6a95678f32c6e54595acb021184f5ec308c26c",
+      "same_input_bytes": false
+    },
+    {
+      "seed": 2301,
+      "method": "density",
+      "decision_hash": "32e19acd9171436738e4795cb0472353a8bf2ac7421fa793f66d4549954b2957",
+      "same_input_bytes": false
+    },
+    {
+      "seed": 2301,
+      "method": "solve",
+      "decision_hash": "31a406a1835f3359fdd11672e42c7a9e1b32daef2d01c781b4c7ea60c87c08be",
+      "same_input_bytes": false
+    }
+  ],
+  "altered_scoring": {
+    "P04": {
+      "edits": {
+        "util_shock": 1.1
+      },
+      "n": 3,
+      "same_plan": 3,
+      "different_score": 3
+    },
+    "P08": {
+      "edits": {
+        "correlation": 0.85
+      },
+      "n": 3,
+      "same_plan": 3,
+      "different_score": 3
+    },
+    "P10": {
+      "edits": {
+        "shock": -0.25
+      },
+      "n": 3,
+      "same_plan": 3,
+      "different_score": 3
+    },
+    "P13": {
+      "edits": {
+        "stress_pct": 60
+      },
+      "n": 3,
+      "same_plan": 3,
+      "different_score": 3
+    }
+  },
+  "p09": {
+    "counts": {
+      "replayed": 24,
+      "forecast_consistent": 24,
+      "rework_consistent": 24,
+      "input_order_invariant": 24,
+      "no_anticipation": 24,
+      "fixed_roster": 24
+    },
+    "toy": {
+      "on_time_required_rework": 1,
+      "on_time_omitted_rework": 2,
+      "feasibility_replay_accepts_alternative": true,
+      "note": "Feasibility-only replay has no external assertion of required rework."
+    }
+  }
+}

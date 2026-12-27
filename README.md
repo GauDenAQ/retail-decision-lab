@@ -2,28 +2,56 @@
 
 [![Validation](https://github.com/GauDenAQ/retail-decision-lab/actions/workflows/validation.yml/badge.svg)](https://github.com/GauDenAQ/retail-decision-lab/actions/workflows/validation.yml)
 
-**[Mở demo](https://gaudenaq.github.io/retail-decision-lab/) · [Kết quả và bằng chứng](FINAL.md) · [Tải Word](https://raw.githubusercontent.com/GauDenAQ/retail-decision-lab/main/reports/Retail_Decision_Lab.docx) · [Tải PowerPoint](https://raw.githubusercontent.com/GauDenAQ/retail-decision-lab/main/reports/Retail_Decision_Lab.pptx)**
+**[Mở Decision Studio](https://gaudenaq.github.io/retail-decision-lab/studio/) · [Tự xếp lịch](https://gaudenaq.github.io/retail-decision-lab/studio/sandbox/) · [16 bài toán](https://gaudenaq.github.io/retail-decision-lab/#results) · [Tải bản phát hành](https://github.com/GauDenAQ/retail-decision-lab/releases)**
 
 **Mô phỏng độc lập • dữ liệu giả lập • chưa được VietinBank xác nhận**
 
-[Đối chiếu cả 16 bài](https://gaudenaq.github.io/retail-decision-lab/#results) · [Bốn bài mở rộng](reports/extended/README.md) · [Các bản phát hành](https://github.com/GauDenAQ/retail-decision-lab/releases)
+Khi nào một thuật toán phức tạp thua một quy tắc đơn giản? Thử đổi ca khi hồ sơ đến sớm hai giờ. Trên 100 ngày giả lập, phương án mới xử lý đúng hạn thêm **310,48 hồ sơ/ngày** so với lịch tối ưu cũ. Thay đối chứng bằng lịch cố định, lợi thế còn **5,42**. Cho phép đối chứng đổi ca và ưu tiên hạn gần nhất, phương án mới **kém 1,13**. Đổi lại, nó giảm số hồ sơ chờ quá 120 phút. [Xem từng ngày](https://gaudenaq.github.io/retail-decision-lab/studio/#queueing/shift/reference) và [kiểm lại cách chấm](studies/queueing/PROTOCOL.md).
 
-**16 bài toán, 100 lượt so sánh ghép cặp.** So với đối chứng có điểm trung bình cao nhất trong từng bài, 11 phương án có trung bình cao hơn, 2 bằng nhau và 3 thấp hơn (P08, P09, P13). [Lần chạy lại trong môi trường sạch](reports/reproduction.json) cho cùng dữ liệu, 335 tệp quyết định trùng khớp và cùng điểm số.
+## Mở và chạy
 
-## Chạy nhanh
+- **Xem ngay** trên web hoặc tải `Studio-offline.zip` trong [bản phát hành](https://github.com/GauDenAQ/retail-decision-lab/releases). Giải nén rồi mở `index.html`. Hai ví dụ chạy trong trình duyệt, các thí nghiệm lớn đọc số liệu đã lưu.
+- **Tự giải lại trên Windows x64** bằng bản mã nguồn. Giải nén vào thư mục có quyền ghi. Khi chưa có môi trường Python, chạy [Setup_Lab.cmd](Setup_Lab.cmd) một lần với kết nối mạng. Sau đó mở [Open_Lab.cmd](Open_Lab.cmd). Xem [thành phần được tải và giới hạn](tools/windows/README.md).
+- **Học và bảo vệ kết quả** với [Word 10 trang](reports/studio/Decision_Studio.docx), [15 slide có ghi chú](reports/studio/Decision_Studio.pptx), [ba bài tự chấm](training/labs/README.md) và [hướng dẫn thuyết trình](reports/studio/slides/README.md).
 
-Tải kho hoặc clone bằng Git. Mở PowerShell tại gốc kho trên Windows với Python 3.10 x64. Các lệnh dùng trực tiếp Python trong môi trường ảo.
+Dùng Python có sẵn cũng được. Từ gốc kho, tạo môi trường ảo theo phiên bản dùng để xác nhận.
 
 ```powershell
 py -3.10 -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.lock
 .\.venv\Scripts\python.exe lab.py doctor
-.\.venv\Scripts\python.exe lab.py demo
+.\.venv\Scripts\python.exe studio.py serve --port 0
 ```
 
-Trên Linux, chạy `python3.10 -m venv .venv`, `source .venv/bin/activate`, `python -m pip install -r requirements.lock` rồi `python lab.py demo`. Mở [127.0.0.1](http://127.0.0.1:8765/) nếu trình duyệt chưa tự bật. Dừng bằng Ctrl+C. Trên Windows thay `python` dưới đây bằng `.\.venv\Scripts\python.exe` nếu chưa kích hoạt môi trường.
+Trên Linux chạy `python3.10 -m venv .venv`, `source .venv/bin/activate`, `python -m pip install -r requirements.lock` rồi `python studio.py serve --port 0`. Nếu trình duyệt chưa mở, xem địa chỉ 127.0.0.1 được in ra. Dừng bằng Ctrl+C. Trên Windows thay `python` dưới đây bằng `.\.venv\Scripts\python.exe` hoặc `.\.local\win313\python.exe` tương ứng. Chỉ dùng dữ liệu giả lập.
 
-Trên Windows, sau khi cài đặt, có thể nhấp đúp [Open_Lab.cmd](Open_Lab.cmd) để mở ứng dụng trên một cổng còn trống. Trang công khai cho đổi giữa 44 kết quả đã tính và tự giải một ví dụ trong trình duyệt. Bản cục bộ chạy bộ giải mới khi bấm tính lại. Chọn P01, đổi ngân sách và tỷ lệ được gọi, xem lý do chọn một khách và mở bằng chứng JSON. Không nhập dữ liệu thật.
+## Sáu nghiên cứu của Studio
+
+[1.200 lượt đánh giá](evidence/REPORT.md) dùng 600 hạt độc lập giữa các nhóm. Mỗi nhóm chấm hai tình huống trên cùng 100 hạt. So sánh chính là điểm mới trừ đối chứng đã chốt ở điều kiện cơ sở. Bảng dưới làm tròn số, không cộng các đơn vị khác nhau.
+
+| Bài | Chênh trung bình cơ sở | Kết quả cần chú ý |
+|---|---:|---|
+| [P04 · Dự phòng](studies/capital/README.md) | +55,93 nghìn đồng/năm | Thắng 82 lần nhưng p sau hiệu chỉnh bằng 0,0627. Khi sử dụng tăng, chênh lệch âm. |
+| [P08 · Danh mục](studies/portfolio/README.md) | +2,665 triệu đồng quy đổi/năm | Phạt rủi ro giảm nhiều hơn phần lợi nhuận mất đi. |
+| [P09 · Xếp ca](studies/queueing/README.md) | −1,80 hồ sơ đúng hạn/ngày | Tác động phụ thuộc giờ cao điểm và quyền đổi ca. |
+| [P10 · Hỗ trợ](studies/retention/README.md) | +120,67 nghìn đồng/90 ngày | Nếu hỗ trợ kém hiệu quả thì 99 trong 100 lượt có điểm âm. |
+| [P13 · Tiếp quỹ](studies/inventory/README.md) | +1.128,62 nghìn đồng/14 ngày | Chi phí giảm ở mức cầu gốc, tăng khi cầu giảm còn 60%. |
+| [P01 + P07 · Liên thông](studies/coordination/README.md) | +0,032 nghìn đồng/30 ngày | Chênh chưa rõ khi đủ người. Tăng 7,20 nghìn đồng khi chỉ còn bốn người. |
+
+Sau hiệu chỉnh Holm ở mức 5%, ba phương án P08, P10 và P13 vượt đối chứng chính, P09 kém hơn. P04 và liên thông chưa có bằng chứng đủ rõ. Xem [quy tắc chốt trước](studies/CONTRACT.md), [lỗi cận buộc phải chạy lại một nhóm](evidence/round1/README.md), [bộ kiểm thống kê](quality/paired/README.md) và [đối chiếu 5.200 điểm](quality/decisions/README.md). [Thí điểm giữ chân](pilots/retention/README.md) là nghiên cứu riêng về khi nào thử trước vẫn có thể dẫn tới mở rộng nhầm.
+
+```sh
+python studio.py list
+python studio.py run queueing --seed 1532191479 --scenario shift
+python -m workbench.publication verify
+python -m quality.paired.verify --folder evidence
+```
+
+Lượt mẫu cho ba điểm 741, 434 và 736 theo thứ tự phương án mới, lịch tối ưu cũ và lịch cố định. Hai lệnh kiểm bảng không cần ZIP. Để tính lại từ quyết định, tải `decisions-1200.zip` đúng phiên bản và chạy `python -m workbench.publication verify --archive decisions-1200.zip`. Xem [sổ tay kiểm định](evidence/README.md).
+
+## Danh mục ban đầu
+
+**16 bài toán, 100 lượt so sánh ghép cặp.** Trước khi phát triển Studio, so với đối chứng có điểm trung bình cao nhất trong từng bài, 11 phương án có trung bình cao hơn, 2 bằng nhau và 3 thấp hơn (P08, P09, P13). [Bản nghiệm thu](FINAL.md) và [335 tệp quyết định được tái lập](reports/reproduction.json) giữ riêng số cũ. [Word](reports/Retail_Decision_Lab.docx) và [slide](reports/Retail_Decision_Lab.pptx) của vòng đầu trình bày hướng thử P07 và P01.
 
 ## What is being measured?
 
@@ -70,7 +98,7 @@ Mở thẻ **Đối chiếu** để chọn từng bài và đổi quy tắc so s
 
 ## Vì sao phương án đề xuất có thể thua?
 
-Sau khi khóa điểm, nhóm dùng 20 seed mới cho mỗi câu hỏi dưới đây. Các thí nghiệm này tách khỏi 100 lượt công bố ban đầu.
+Sau khi khóa điểm, nhóm dùng 20 hạt cho mỗi câu hỏi dưới đây. Hạt 2301 của P04 cũng có trong phép rà riêng, chỉ tính một lần. Các thí nghiệm này tách khỏi 100 lượt công bố ban đầu.
 
 - [P04](research/p04_buffer/README.md) · Dành bao nhiêu vốn dự phòng khi mức sử dụng thay đổi?
 - [P08](research/p08_followup/README.md) · Tăng số kịch bản huấn luyện có giúp kiểm soát tổn thất ở phần đuôi phân phối?
@@ -81,6 +109,6 @@ Sau khi khóa điểm, nhóm dùng 20 seed mới cho mỗi câu hỏi dưới đ
 
 - **Người học** có [lộ trình bốn tuần](training/README.md), [bài tập tự chấm](training/starter/README.md) và [cách bảo vệ dự án trên CV](training/PORTFOLIO.md).
 - **Kỹ sư** xem [từ điển 14 bảng](docs/DATA.md), [bộ sinh](src/retail_lab/world.py), [giao diện mô hình](CONTRACT.md), [luồng chạy](src/retail_lab/engine.py), [kiểm định độc lập](research/QA.md) và [các ca phản biện](research/CHALLENGE.md).
-- **Người đánh giá thử nghiệm** xem [căn cứ và giới hạn](RESEARCH.md), [kịch bản 10 phút](commercial/DEMO.md), [ba đề xuất ngoại tuyến](commercial/README.md) và [ước tính giá](commercial/COSTS.md). Báo cáo Word ưu tiên P07 khi sẵn nhật ký ca làm. Slide minh họa cách thử P01 khi có dữ liệu quyền liên hệ và nhóm đối chứng.
+- **Người đánh giá thử nghiệm** xem [căn cứ và giới hạn](RESEARCH.md), [kịch bản 10 phút](commercial/DEMO.md), [ba đề xuất ngoại tuyến](commercial/README.md) và [ước tính giá](commercial/COSTS.md). Báo cáo Word vòng đầu ưu tiên P07 khi sẵn nhật ký ca làm. Slide minh họa cách thử P01 khi có dữ liệu quyền liên hệ và nhóm đối chứng.
 
 Dự án cá nhân phát triển với trợ lý AI và các agent lập trình, kiểm định riêng. Chưa có bên kiểm toán hoặc khách hàng xác nhận. [Phạm vi sử dụng và thành phần bên ngoài](NOTICE.md).

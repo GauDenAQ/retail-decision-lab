@@ -193,6 +193,11 @@ async function start(){
  catalog=await r.json()
  if(['localhost','127.0.0.1'].includes(location.hostname)){
   try{local=(await (await fetch('api/status')).json()).local===true}catch{}
+  if(local){
+   const link=document.querySelector('#studio')
+   try{if(!(await (await fetch('api/studio/status')).json()).studio)throw Error()}
+   catch{link.href='https://gaudenaq.github.io/retail-decision-lab/studio/';link.textContent='Studio ↗'}
+  }
  }
  document.querySelector('#mode').textContent=local?'Máy cục bộ · có thể chạy lại':'Bản công khai · kết quả lưu sẵn'
  window.addEventListener('hashchange',navigate)

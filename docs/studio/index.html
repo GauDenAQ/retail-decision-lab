@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#102e36" />
+    <meta
+      name="description"
+      content="Kiểm tra sáu phương án vận hành ngân hàng trên 1.200 lượt giả lập. Đổi kịch bản, soi từng quyết định và tự giải một bài xếp lịch."
+    />
+    <title>Studio thực nghiệm · Retail Decision Lab</title>
+    <link rel="icon" href="../mark.svg" />
+    <link rel="stylesheet" href="studio.css" />
+    <script src="studio.js" defer></script>
+  </head>
+  <body>
+    <a href="#analysis" class="skip">Đến kết quả</a>
+    <header>
+      <div class="wrap top">
+        <a class="brand" href="../"
+          ><img src="../mark.svg" width="34" height="34" alt="" />Retail Decision Lab</a
+        >
+        <nav aria-label="Khu vực">
+          <a href="./" aria-current="page">Studio</a><a href="../#results">16 bài toán</a
+          ><a href="sandbox/">Thử xếp lịch</a>
+        </nav>
+        <a class="github" href="https://github.com/GauDenAQ/retail-decision-lab">GitHub ↗</a>
+      </div>
+    </header>
+    <div class="notice">
+      <div class="wrap">
+        <span>Mô phỏng độc lập • dữ liệu giả lập • chưa được VietinBank xác nhận</span
+        ><span id="mode"></span>
+      </div>
+    </div>
+    <main class="wrap main">
+      <aside>
+        <p class="eyebrow">Nghiên cứu</p>
+        <div id="rail"></div>
+        <label class="compact" for="choose">Chọn nghiên cứu</label
+        ><select id="choose" class="compact"></select>
+        <div class="lesson">
+          <p class="eyebrow">Thực hành</p>
+          <h2>Ai nhận ca tư vấn?</h2>
+          <p>Đổi ngân sách và kỹ năng của hai chuyên viên. Tìm lúc chọn điểm cao nhất làm mất cơ hội.</p>
+          <a href="sandbox/">Tự xếp lịch <span aria-hidden="true">→</span></a>
+        </div>
+        <div class="meta">
+          <a href="https://github.com/GauDenAQ/retail-decision-lab/blob/main/studies/CONTRACT.md"
+            >Giao thức nghiên cứu ↗</a
+          >
+          <a href="https://github.com/GauDenAQ/retail-decision-lab/blob/main/evidence/REPORT.md"
+            >Bảng kết quả đầy đủ ↗</a
+          >
+          <a href="https://github.com/GauDenAQ/retail-decision-lab/releases">Tải 1.200 bản ghi ↗</a>
+        </div>
+      </aside>
+      <section id="analysis" tabindex="-1">
+        <p id="loading" role="status">Đang kiểm tra dữ liệu…</p>
+        <div id="screen" hidden>
+          <div id="kicker" class="eyebrow"></div>
+          <h1 id="question"></h1>
+          <p class="lead" id="intro"></p>
+          <div class="toolbar">
+            <div class="seg" role="group" aria-label="Điều kiện mô phỏng">
+              <button type="button" id="base">Cơ sở</button><button type="button" id="shift"></button>
+            </div>
+            <div class="actions">
+              <button id="csv" title="Tải bảng các hạt đang xem">Tải CSV ↓</button
+              ><button id="copy">Chép liên kết</button>
+            </div>
+          </div>
+          <section class="panel" aria-labelledby="fig-title">
+            <div class="fig-head">
+              <div>
+                <div class="eyebrow" id="fig-title">Chênh lệch trung bình</div>
+                <div class="primary" id="delta"></div>
+                <div id="unit"></div>
+              </div>
+              <div class="ci">
+                <span>Khoảng 95% của trung bình</span><strong id="ci"></strong>
+                <div id="sig"></div>
+              </div>
+              <div class="record">
+                <span>Thắng · Hòa · Thua</span><strong id="count"></strong>
+                <div id="tally"></div>
+              </div>
+            </div>
+            <div class="compare">
+              <label for="rival" id="policy"></label
+              ><select id="rival"></select>
+            </div>
+            <div id="chart"></div>
+            <div class="chart-note">
+              <span>Chênh lệch từng lượt, xếp từ thấp đến cao</span
+              ><span><b class="good">+ Tốt hơn</b>　<b class="bad">− Kém hơn</b></span>
+            </div>
+            <label for="rank" class="sr">Xem hạt theo thứ tự chênh lệch</label
+            ><input type="range" id="rank" min="0" max="99" value="49" />
+            <div class="detail" id="reading" aria-live="polite"></div>
+          </section>
+          <div id="finding" class="finding"></div>
+          <section class="panel tabular" aria-labelledby="mean-title">
+            <h2 id="mean-title">Đặt các phương án cạnh nhau</h2>
+            <p id="units"></p>
+            <div class="table-scroll"><table id="summary"></table></div>
+            <p id="fineprint"></p>
+            <details>
+              <summary>Cách chấm điểm và giới hạn</summary>
+              <div id="notes"></div>
+            </details>
+          </section>
+          <section id="rerun" class="panel rerun">
+            <div>
+              <h2>Chạy lại một lượt</h2>
+              <p id="runHelp"></p>
+            </div>
+            <form id="runForm">
+              <label for="seed">Hạt mô phỏng</label
+              ><input type="number" id="seed" min="0" max="2147483647" step="1" required value="42" />
+              <button type="submit" id="runBtn">Tính lại</button>
+            </form>
+            <code id="command"></code>
+            <div id="runResult" role="status"></div>
+          </section>
+          <p class="foot">
+            <a id="source">Xem mã và mô hình ↗</a> · <a href="sandbox/">Thử xếp lịch ngay trên web →</a>
+          </p>
+        </div>
+      </section>
+    </main>
+    <div class="toast" id="toast" role="status" hidden></div>
+  </body>
+</html>

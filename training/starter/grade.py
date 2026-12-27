@@ -2,9 +2,13 @@
 
 from copy import deepcopy
 from itertools import product
+from pathlib import Path
 from random import Random
+from runpy import run_path
 
-from student import assign
+# Embedded Python deliberately omits the working directory from sys.path.
+# Bind this assignment's own student file even if another exercise is open.
+assign = run_path(str(Path(__file__).resolve().with_name("student.py")))["assign"]
 
 
 def score(choice, v):

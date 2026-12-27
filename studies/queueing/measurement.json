@@ -1,0 +1,16 @@
+{
+  "cpu_s": 27.4375,
+  "disclaimer": "Mô phỏng độc lập • dữ liệu giả lập • chưa được VietinBank xác nhận",
+  "max_audit_s": 0.19242,
+  "max_bytes": 119892,
+  "max_run_s": 0.20877,
+  "mean_audit_s": 0.1472,
+  "mean_run_s": 0.14804,
+  "numpy": "2.2.6",
+  "os": "Windows",
+  "peak_MiB": 93.664,
+  "python": "3.10.7",
+  "scipy": "1.15.3",
+  "threads": 1,
+  "wall_s": 27.9698
+}
