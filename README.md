@@ -27,6 +27,8 @@ Trên Linux chạy `python3.10 -m venv .venv`, `source .venv/bin/activate`, `pyt
 
 ## Điều phối lại một lịch 30 ngày
 
+[Word 10 trang](reports/dispatch/word/Dispatch_Review.docx) · [PowerPoint 16 trang có ghi chú](reports/dispatch/slides/Dispatch_Brief.pptx) · [So kết quả giữa hai phiên bản Python](quality/dispatch_portability/README.md)
+
 [Thử chốt hoặc dừng lịch](https://gaudenaq.github.io/retail-decision-lab/desk/) · [Hướng dẫn ba phút](desk/README.md) · [Kiểm lại 2.400 kết quả](dispatch/README.md)
 
 Mở danh mục **3701**, chọn **Kết hợp**. Một người vắng, quỹ giảm 20% và 60 khách rút quyền liên hệ. So sánh sáu lịch trước khi mở kết quả cuối kỳ. Lịch tính phí thay đổi hơn lịch xây lại **8.422 đồng** theo dự báo, rồi kém **7.277 đồng** sau chấm. Bản cài trên máy cho phép tự đặt tình huống và mở lại những lượt đã lưu.

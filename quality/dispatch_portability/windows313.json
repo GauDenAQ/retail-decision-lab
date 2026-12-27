@@ -1,0 +1,29 @@
+{
+  "notice": "Mô phỏng độc lập • dữ liệu giả lập • chưa được VietinBank xác nhận",
+  "python": "3.13.17",
+  "system": "Windows",
+  "table_sha256": "f365a626ca657dd97f73e74cc9595f5c85073f6903c8eb61604286c2a2baea99",
+  "supplement_sha256": "8945237def8a11a529f4a0c099e4db245828b15bd08ce71729bf3e55825c5c8b",
+  "scores": 2400,
+  "drifts": {
+    "p03.choices[].value": 5368,
+    "p03.choices[].cost": 731,
+    "p03_raw_hash": 100,
+    "book.source.offers[].raw_net": 2167,
+    "book.source.offers[].value": 2167,
+    "book.source.offers[].cost": 1355,
+    "book.source.offers[].expected": 1709,
+    "book.source.upstream.P03.policy.bound": 40,
+    "book.source.upstream.P03.policy.objective": 40
+  },
+  "max_abs": {
+    "p03.choices[].value": 4.547473508864641e-12,
+    "p03.choices[].cost": 3.637978807091713e-12,
+    "book.source.offers[].raw_net": 3.979039320256561e-13,
+    "book.source.offers[].value": 3.979039320256561e-13,
+    "book.source.offers[].cost": 1.1368683772161603e-13,
+    "book.source.offers[].expected": 5.684341886080802e-14,
+    "book.source.upstream.P03.policy.bound": 3.637978807091713e-12,
+    "book.source.upstream.P03.policy.objective": 3.637978807091713e-12
+  }
+}

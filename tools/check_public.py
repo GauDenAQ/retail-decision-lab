@@ -94,5 +94,7 @@ if __name__ == "__main__":
         check_package(ROOT / ("reports/studio/Decision_Studio." + name))
     check_package(ROOT / "reports/adaptive/word/Adaptive_Review.docx")
     check_package(ROOT / "reports/adaptive/slides/Adaptive_Brief.pptx")
+    check_package(ROOT / "reports/dispatch/word/Dispatch_Review.docx")
+    check_package(ROOT / "reports/dispatch/slides/Dispatch_Brief.pptx")
     site()
     links()

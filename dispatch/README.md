@@ -2,6 +2,8 @@
 
 Mô phỏng độc lập • dữ liệu giả lập • chưa được VietinBank xác nhận
 
+[Diễn tập trên web](https://gaudenaq.github.io/retail-decision-lab/desk/) · [Word](../reports/dispatch/word/README.md) · [PowerPoint](../reports/dispatch/slides/README.md) · [Tái lập trên Windows 3.10 và 3.13](../quality/dispatch_portability/README.md)
+
 Nếu khách rút đồng ý, nhân viên vắng mặt hoặc quỹ bị cắt **trước khi bắt đầu**, có nên giữ lịch hiện tại hay lập lại từ đầu?
 
 ```powershell
