@@ -80,4 +80,3 @@ Thử hai việc A và B trong ca 60 phút, thời lượng 25 và 30 phút, h�
 Trước khi đo chính, phản biện đã phát hiện nhật ký từng chấp nhận số bước tìm kiếm sai, trạng thái LP rỗng khi có biến và nhãn nguồn sai lúc hòa điểm. Hàm chấm nội bộ cũng từng chấp nhận thời lượng không thuộc miền cho việc dở. Tác giả đã sửa trước khi khóa. Bộ kiểm hồi quy xác nhận các biến thể đó nay bị từ chối. Không thay lịch hay hiệu chỉnh tham số theo phát hiện hậu kiểm.
 
 Mốc đo chính có 74.496 dòng hồ sơ theo bốn phương pháp và 18.624 dòng chấm thêm cho bước ghép vùng. Kiểm 18.624 giá và 1.568 giá trị chuyên viên, có cả bản dùng lại. 120 ca so sánh và 8 ca đo tải có tổng thời lượng các bước ghi trong sổ 35,1671 giây, đỉnh tiến trình 109,4336 MiB, chưa tính nạp thư viện và ghi ZIP trong thời lượng đó. Thời gian kiểm lại phụ thuộc máy. Các phép đo này chỉ mô tả thí nghiệm phát triển trên dữ liệu giả lập.
-
