@@ -1,0 +1,11 @@
+{
+  "notice": "Mô phỏng độc lập • dữ liệu giả lập • chưa được VietinBank xác nhận",
+  "seed": 4501,
+  "reference_score_k": 50086.94521193488,
+  "copied_score_k": 100000000.0,
+  "extra_fee_passes_measure": true,
+  "extra_price_passes_measure": true,
+  "keep_original_gap_k": 10997745.830000002,
+  "keep_infinite_buffer_gap_k": 0.0,
+  "reviewer_rejected_all": true
+}

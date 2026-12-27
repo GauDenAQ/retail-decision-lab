@@ -29,6 +29,7 @@ def parser():
     server = sub.add_parser("serve")
     server.add_argument("--port", default=8766, type=int)
     server.add_argument("--no-browser", action="store_true")
+    server.add_argument("--start", default="studio", choices=("home", "studio", "scheduling"))
     return ap
 
 
@@ -45,9 +46,9 @@ def main(argv=None):
         print(json.dumps(verify_folder(args.folder), ensure_ascii=False))
         return 0
     if args.cmd == "serve":
-        from desk.web import serve
+        from schedule_web.server import serve
 
-        return serve(args.port, not args.no_browser, start="studio")
+        return serve(args.port, not args.no_browser, start=args.start)
     from workbench.runner import one, replay, read, batch
 
     if args.cmd == "confirm":

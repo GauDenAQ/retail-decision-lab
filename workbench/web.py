@@ -62,6 +62,7 @@ def fields(request):
 
 
 class StudioHandler(Handler):
+    workspaces = ("studio", "adaptive")
     server_version = "RetailDecisionLab"
     sys_version = ""
     timeout = 8
@@ -102,7 +103,8 @@ class StudioHandler(Handler):
             return self.respond(
                 200,
                 canonical(
-                    dict(local=True, studio=True, studies=list(STUDIES), scenarios=SCENARIOS)
+                    dict(local=True, studio=True, studies=list(STUDIES), scenarios=SCENARIOS,
+                         workspaces=list(self.workspaces))
                 ),
             )
         match = ARTIFACT.fullmatch(path)
@@ -158,23 +160,18 @@ class StudioHandler(Handler):
             )
         try:
             answer = one(**params) if studio else solve_request(params)
-            body = canonical(answer)
+            status, body = 200, canonical(answer)
         except (KeyError, TypeError, ValueError, OverflowError) as exc:
-            if not studio:
-                return self.respond(400, canonical(dict(error=str(exc)[:150])))
-            return self.respond(
-                500, canonical(dict(error="Lượt chạy chưa qua kiểm tra. Xem thư mục runs."))
-            )
+            if studio:
+                status, body = 500, canonical(dict(error="Lượt chạy chưa qua kiểm tra. Xem thư mục runs."))
+            else:
+                status, body = 400, canonical(dict(error=str(exc)[:150]))
         except Exception:
-            return self.respond(
-                500,
-                canonical(
-                    dict(error="Không tính được. Kiểm tra môi trường và nhật ký trong runs.")
-                ),
-            )
+            status = 500
+            body = canonical(dict(error="Không tính được. Kiểm tra môi trường và nhật ký trong runs."))
         finally:
             SOLVING.release()
-        self.respond(200, body)
+        self.respond(status, body)
 
 
 def serve(port=8766, open_page=True):

@@ -2,6 +2,7 @@
 from collections import Counter, defaultdict
 from csv import DictReader
 from hashlib import sha256
+from importlib.util import module_from_spec, spec_from_file_location
 from io import StringIO
 from itertools import product
 import json
@@ -18,12 +19,14 @@ PINNED = {
 }
 METHODS = dict(protect="Giữ lịch", value="Theo giá trị", incremental="Theo phần tăng",
                density="Theo tỷ suất", rebuild="Lập từ đầu", candidate="Tính phí khi xếp")
-SCENES = dict(absence="Vắng người", withdrawals="Rút đồng ý", contraction="Quỹ còn 75%",
+SCENES = dict(absence="Vắng người", withdrawals="Chặn liên hệ", contraction="Quỹ còn 75%",
               combined="Kết hợp")
 EVENTS = dict(dropped="Bỏ chủ động", changed="Đổi đề xuất", moved="Đổi người",
-              withdrawn="Rút đồng ý", added="Thêm mới", kept="Giữ nguyên")
+              withdrawn="Hủy bắt buộc", added="Thêm mới", kept="Giữ nguyên")
 FEES = dict(zip(EVENTS, (600, 200, 50, 0, 0, 0)))
 CONTROL = tuple(METHODS)[:-1]
+WORLD = "0a0edb12fb67788eeabc11394a95f2939a239c1fe9623cdaf662732b1679ff4e"
+CONSENT = "25cd4df1bce10a5a52c66bedd01011e1cef70e128c5ef620fd4fe3df0be175f2"
 
 
 def inputs():
@@ -46,6 +49,34 @@ def fee(counts):
     return sum(counts[name]*price for name, price in FEES.items())
 
 
+def consent_groups(case):
+    """Recreate pre-change consent for the public rehearsal, without reading outcome labels."""
+    path = ROOT / "src/retail_lab/world.py"
+    require(sha256(path.read_bytes().replace(b"\r\n", b"\n")).hexdigest() == WORLD, "World source")
+    spec = spec_from_file_location("dispatch_word_world", path)
+    module = module_from_spec(spec)
+    spec.loader.exec_module(module)
+    n, seed = case["n"], case["recipe"]["seed"]
+    require((n, seed, case["recipe"]["scenario"]) == (1000,3701,"combined"), "Case")
+    world, _ = module.make_world(n,seed)
+    require(sha256(bytes(world["consent"])).hexdigest() == CONSENT, "Initial consent")
+    allowed = {int(i) for i,flag in zip(world["id"],world["consent"],strict=True) if flag}
+    # The draw is over the whole population, including people who never agreed.
+    priority = lambda i: sha256(f"redispatch/withdraw/{seed}/{i}".encode("ascii")).digest()
+    draw = sorted(range(n), key=priority)[:n*6//100]
+    ids = case["change"]["blocked"]
+    require(all(type(i) is int for i in ids) and ids == sorted(draw), "Blocked IDs")
+    blocked = set(ids)
+    old = {row[0] for row in case["original"]["rows"]}
+    require(old <= allowed and len(old) == len(case["original"]["rows"]), "Initial roster")
+    counts = dict(blocked=len(blocked), agreed=len(blocked & allowed), never=len(blocked - allowed),
+                  cancelled=len(blocked & old), unscheduled=len(blocked - old),
+                  unscheduled_agreed=len((blocked - old) & allowed))
+    require(counts == dict(blocked=60,agreed=52,never=8,cancelled=16,unscheduled=44,
+                           unscheduled_agreed=36), "Consent cross-tab")
+    return counts, allowed - blocked
+
+
 def audit_rehearsal(x, y):
     require(x["recipe"] == {"seed": 3701, "scenario": "combined"} and x["n"] == 1000, "Scope")
     require(x["notice"] == DISCLAIMER and x["change"]["absent"] == [6], "Case identity")
@@ -53,6 +84,7 @@ def audit_rehearsal(x, y):
             "Budget or penalties")
     require(set(x["plans"]) == set(y) == set(METHODS), "Missing rehearsal")
     old = {r[0]:r for r in x["original"]["rows"]}
+    split, permitted = consent_groups(x)
     blocked = set(x["change"]["blocked"])
     require(len(old) == x["original"]["contacts"] and len(blocked) == 60, "Old roster")
     samples = {}
@@ -60,6 +92,8 @@ def audit_rehearsal(x, y):
         rows = plan["rows"]
         new = {r[0]:r for r in rows}
         require(len(new) == len(rows) == plan["contacts"] and not (new.keys() & blocked), "Consent")
+        require(new.keys() <= permitted, "No initial consent")
+        require(plan["changes"]["withdrawn"] == split["cancelled"], "Forced cancellations")
         loads = [0]*len(x["staff"])
         uses = [0]*3
         for i, p, region, c, a, t, gain, reserve in rows:
@@ -217,4 +251,5 @@ def verify():
 if __name__ == "__main__":
     c, _, s, _, pairs, _, _ = verify()
     print(DISCLAIMER)
+    print("3701 combined", consent_groups(c)[0])
     print(f"{len(pairs)} matched comparisons, {len(s)} rehearsal events, 1 exact example")

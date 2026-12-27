@@ -146,7 +146,7 @@ function paragraph(s,x,y,w,title,copy,h=118) {
   const s=ppt.slides.add({layoutId:coverLayout.id});
   s.background.fill=palette.brand;
   const title='Điều phối lại\ntrước khi thực hiện';
-  const subtitle='Bạn sẽ xếp lại lịch thế nào khi một người vắng,\nquỹ bị cắt và khách rút đồng ý?';
+  const subtitle='Bạn sẽ xếp lại lịch thế nào khi một người vắng,\nquỹ giảm và danh sách liên hệ thu hẹp?';
   fillLayoutSlot(s,coverTitle,title);
   fillLayoutSlot(s,coverDeck,subtitle);
   label(s,'Product','Retail Decision Lab v2.2',pos(69,87,800,50),20,mint,true);
@@ -162,23 +162,25 @@ function paragraph(s,x,y,w,title,copy,h=118) {
 }
 // 2
 {
+  const b=proof.blocked;
   const s=page('Ca 3701 còn giữ được bao nhiêu việc?',
     'Lịch cũ có 335 việc cho 1.000 khách trong 30 ngày. Chưa ai thực hiện các việc này',
-    'Nguồn từ '+book+'.',
+    'Nguồn từ '+book+' và giao thức chọn mã bị chặn.',
     ['Mở Bàn điều phối, chọn danh mục 3701 rồi chọn Kết hợp. Đây là ca phát triển riêng, tách khỏi mẫu xác nhận.',
      'NV07 trong giao diện ứng với chỉ số 6 trong dữ liệu. Người này có 40 phút việc trên lịch cũ, nay còn 0 phút. Nhân viên khác chỉ nhận cuộc gọi nếu đủ kỹ năng và cùng vùng.',
-     'Hỏi người nghe sẽ loại 60 hay 16 việc. Lấy giao của danh sách rút quyền với lịch cũ cho đúng 16 khách. Còn 319 việc cũ để xem xét, chưa chắc đủ tài nguyên để giữ tất cả.'],
-    [ex+', original.rows, original.loads, change, staff, budget và original_budget.','dispatch/PROTOCOL.md, bảng Bốn tình huống ghép cặp.']);
-  table(s,[['Điều kiện','Ban đầu','Khi xếp lại'],['Nhân viên có mặt','8','7'],['Quỹ giữ chỗ (đồng)','1.650.000','1.320.000'],['Khách vừa rút đồng ý','0','60']],
+     'Danh sách chặn lấy từ 1.000 mã, kể cả người chưa đồng ý liên hệ. Trong '+b.outside+' mã ngoài lịch, '+b.outside_consent+' khách từng đồng ý và '+b.no_consent+' khách chưa đồng ý.',
+     'Trong '+b.consent+' khách từng đồng ý, chỉ '+b.scheduled+' người có lịch. Sau khi hủy các việc này, còn 319 việc cần xét lại theo quỹ và nhân sự hiện có.'],
+    [ex+', original.rows, original.loads, change, staff, budget và original_budget.','dispatch/PROTOCOL.md, mục Bốn tình huống ghép cặp. dispatch/market.py, change_set và eligible, trường consent của danh mục 3701.']);
+  table(s,[['Điều kiện','Ban đầu','Khi xếp lại'],['Nhân viên có mặt','8','7'],['Quỹ giữ chỗ (đồng)','1.650.000','1.320.000'],['Mã trong danh sách chặn','0',String(b.total)]],
     [286,195,193],{top:198,header:61,row:83,numeric:[1,2],highlight:[2]});
-  hero(s,788,168,415,'16 việc','buộc phải hủy',
-    'Trong 60 khách rút đồng ý, 16 người có lịch. Hủy các việc này không mất phí.');
-  closing(s,'NV07 nghỉ. Những cuộc gọi của nhân viên này cần người đủ kỹ năng trong cùng vùng tiếp nhận.',547);
+  hero(s,788,168,415,b.scheduled+' việc','phải hủy, không mất phí',
+    'Trong '+b.total+' mã bị chặn, '+b.consent+' khách từng đồng ý liên hệ và '+b.no_consent+' khách chưa đồng ý. Chỉ '+b.scheduled+' người trong nhóm đầu có lịch.');
+  closing(s,'NV07 nghỉ. Nếu giữ các cuộc gọi của NV07, hãy giao cho người cùng vùng và đủ kỹ năng.',547);
 }
 // 3
 {
-  const s=page('Phương án tính phí khi xếp giữ nguyên 310 việc',
-    'Mỗi việc cũ phát sinh tối đa một loại phí đổi lịch. Khách mới và khách rút đồng ý đều được miễn',
+  const s=page('Lịch mới giữ nguyên 310 trong 335 việc',
+    'Mỗi việc cũ chịu tối đa một loại phí đổi lịch. Thêm việc mới và hủy bắt buộc đều được miễn',
     'Nguồn từ '+book+' và quy tắc phí trong hợp đồng điều phối.',
     ['Phương án ứng viên đưa phí thay đổi vào ngay lúc xếp lịch. Đọc từ lịch cũ. Có 310 việc giữ nguyên, 6 đổi đề xuất, 2 chuyển người, 1 bỏ chủ động và 16 hủy bắt buộc. Tổng là 335.',
      'KH0007 chuyển từ cuộc gọi tái tục sang tin nhắn, tiết kiệm 16 phút. Dù đổi luôn người phụ trách, hệ thống chỉ tính 200 đồng vì ưu tiên phí đổi đề xuất.',
@@ -269,14 +271,14 @@ function paragraph(s,x,y,w,title,copy,h=118) {
   const s=page('Bộ giải chọn cả đề xuất và người thực hiện',
     'Mục tiêu là tối đa hóa tổng giá trị dự báo ròng sau khi trừ phí thay đổi lịch',
     'Nguồn từ hợp đồng điều phối và tài liệu thuật toán, mục Từ lịch cũ đến bài toán nguyên thưa.',
-    ['Mỗi khách nhận tối đa một đề xuất. P02 là gói dịch vụ, P03 là tái tục tiền gửi, P04 chỉ rà soát hồ sơ qua điện thoại. Người mất quyền liên hệ không có trong tập lựa chọn.',
+    ['Mỗi khách nhận tối đa một đề xuất. P02 là gói dịch vụ, P03 là tái tục tiền gửi, P04 chỉ rà soát hồ sơ qua điện thoại. Chỉ xét khách đã đồng ý liên hệ và có mã nằm ngoài danh sách chặn.',
      'Đặt x bằng 1 khi chọn một đề xuất và bằng 0 khi bỏ. Số cuộc gọi giao cho từng nhân viên là biến nguyên. Tổng số chỗ người đủ kỹ năng nhận phải khớp số cuộc gọi đã chọn trong mỗi nhóm.',
      'Giải bài toán nới lỏng để ước lượng giá tài nguyên, rồi loại những lựa chọn không còn khả năng cải thiện. Bộ giải thử lịch nguyên và dựng lại từng cặp trước khi chấm.',
      'Phép gom đúng vì các cuộc gọi cùng nhóm dùng cùng số phút và có cùng tập người đủ điều kiện. Nếu thời lượng phụ thuộc từng khách thì phải xem lại mô hình.'],
     ['dispatch/CONTRACT.md, Dữ liệu chuyển cho bộ lập lịch và Tối ưu và đầu ra.',
      'dispatch/ALGORITHM.md, mô hình x, y và chứng minh phép gom. dispatch/opt_model.py, dispatch/opt_flow.py.']);
   paragraph(s,61,176,535,'Điều kiện của một lịch hợp lệ',
-    'Mỗi khách nhận tối đa một đề xuất. Loại khách rút quyền, kiểm quỹ giữ chỗ và giới hạn lượt của từng kênh.',155);
+    'Mỗi khách nhận tối đa một đề xuất. Kiểm quyền liên hệ, danh sách chặn, quỹ giữ chỗ và hạn mức từng kênh.',155);
   paragraph(s,656,176,542,'Phân công cuộc gọi',
     'Gom việc theo vùng và sản phẩm. Người nhận phải đúng vùng, đủ kỹ năng và còn đủ phút cho cả kỳ.',155);
   label(s,'Panel heading','Từ bài toán tuyến tính đến lịch có thể giao',pos(61,385,1143,60),25,green,true);
@@ -301,15 +303,15 @@ function paragraph(s,x,y,w,title,copy,h=118) {
 // 9
 {
   const s=page('Mỗi danh mục trải qua bốn tình huống',
-    'Mỗi lần xếp lại đều bắt đầu từ cùng một lịch gốc. Các biến động không cộng dồn',
+    'Bốn tình huống dùng chung lịch gốc. Tỷ lệ chặn tính trên toàn bộ 1.000 mã khách',
     'Nguồn từ giao thức điều phối, phần Bốn tình huống ghép cặp và Chọn trước năm đối chứng.',
     ['Đề xuất từ P02 là gói dịch vụ, từ P03 là tái tục tiền gửi, từ P04 chỉ là việc rà soát. Cả sáu lịch dùng chung quỹ, giới hạn kênh, kỹ năng, phút và khách bị chặn của từng tình huống.',
-     'Tỷ lệ rút quyền tính trên 1.000 khách. Cùng nhân viên nghỉ ở hai tình huống có người vắng. Tập khách rút trong tình huống kết hợp là tập con của nhóm rút riêng.',
+     'Các biến động không cộng dồn. Danh sách chặn có thể gồm cả khách chưa đồng ý liên hệ. Tình huống kết hợp chặn 60 trong 100 mã của tình huống chỉ chặn liên hệ. Hai tình huống có người vắng đều chọn cùng một nhân viên.',
      'Chọn đối chứng có dự báo cao nhất trong năm cách. Khi hòa, dùng thứ tự đã quy định. Có 357 lượt chọn lập từ đầu, 43 lượt chọn ưu tiên giữ việc.',
      'Dùng hiệu cuối kỳ của ứng viên gốc trừ đối chứng vừa chọn, kể cả khi ứng viên không được khuyến nghị. Trung bình bốn hiệu trong cùng danh mục trước khi tính khoảng tin cậy.'],
     ['dispatch/PROTOCOL.md, phần Bốn tình huống ghép cặp và Kết quả và giới hạn.',field+', chọn lại theo score và thứ tự phá hòa.']);
-  table(s,[['Tình huống','Quỹ còn','Người vắng','Rút đồng ý'],
-    ['Vắng một người','100%','1','0%'],['Rút đồng ý','100%','0','10%'],
+  table(s,[['Tình huống','Quỹ còn','Người vắng','Tỷ lệ chặn'],
+    ['Vắng một người','100%','1','0%'],['Chặn liên hệ','100%','0','10%'],
     ['Cắt quỹ','75%','0','0%'],['Kết hợp','80%','1','6%']],
     [244,134,155,157],{top:183,header:59,row:76,numeric:[1,2,3],highlight:[4],bodyPt:16,headerPt:15});
   hero(s,803,169,405,'100','danh mục độc lập',
@@ -335,14 +337,14 @@ function paragraph(s,x,y,w,title,copy,h=118) {
 
 // 11
 {
-  const s=page('Khi chỉ có khách rút đồng ý, lợi thế đổi dấu',
+  const s=page('Khi chỉ chặn liên hệ, lợi thế dự báo đổi dấu',
     'Mỗi tình huống có 100 cặp. Lấy điểm của lịch tính phí khi xếp trừ điểm đối chứng',
     'Nguồn từ '+report+', bảng Chênh lệch theo tình huống.',
-    ['Khi chỉ có người rút quyền, ứng viên thắng 53 lượt nhưng hiệu trung bình vẫn âm. Số lần thắng không cho biết độ lớn của các khoản thua.',
+    ['Khi chỉ chặn liên hệ, ứng viên thắng 53 lượt nhưng hiệu trung bình cuối kỳ vẫn âm. Số lần thắng không cho biết độ lớn của các khoản thua.',
      'Đảo chiều là lúc hiệu dự báo dương và hiệu cuối kỳ âm. Tổng bốn nhóm có 138 lần như vậy. Phân tích từng nhóm mang tính mô tả.',
      'Trường hợp cắt quỹ có mức tăng trung bình lớn nhất, song vẫn thua 29 lượt. Không dùng riêng nhóm này làm kết luận chính.'],
     [ev+', mục Chênh lệch theo tình huống.',field+', score, realized và reference.']);
-  const names=['Vắng người','Rút đồng ý','Quỹ còn 75%','Kết hợp'];
+  const names=['Vắng người','Chặn liên hệ','Quỹ còn 75%','Kết hợp'];
   table(s,[['Tình huống','Dự báo (đ)','Cuối kỳ (đ)'],...sc.map((r,i)=>[names[i],signed(r.plan,2),signed(r.net,2)])],
     [194,170,170],{top:217,header:60,row:70,numeric:[1,2],bodyPt:15.5,headerPt:15,negative:[2]});
   label(s,'Panel heading','Số lượt dự báo tăng nhưng cuối kỳ giảm',pos(635,162,581,46),18,navy,true);
@@ -388,7 +390,7 @@ function paragraph(s,x,y,w,title,copy,h=118) {
     'Bộ kiểm từng quyết định và phép tính lại thống kê bằng R trả lời hai câu hỏi khác nhau',
     'Nguồn từ biên bản đối soát chiến dịch và báo cáo kiểm điểm số điều phối bằng R.',
     ['Bộ kiểm đọc lịch đã lưu, dựng lại giới hạn, xác nhận người đủ điều kiện và duyệt từng cặp để tính cận. Không gọi lại bộ tối ưu trong phép đối soát này. Một số hàm sinh và kiểm của P02 đến P04 vẫn dùng chung.',
-     'Trên tập phát triển, 116 kiểm thử đã qua. Các ca làm sai gồm thu phí khách bắt buộc hủy, sửa một đồng, thay trạng thái và chọn sau khi biết kết quả.',
+     'Trên tập phát triển, 116 kiểm thử đã qua. Các ca làm sai gồm tính phí cho việc buộc phải hủy, sửa một đồng, thay trạng thái và chọn sau khi biết kết quả.',
      'Chương trình R sắp lại các dòng, tự chọn đối chứng theo dự báo và tính khoảng t theo 100 cụm. Đây là hai cách tính trong cùng dự án. Hai phân tích độ nhạy dùng lại dữ liệu.',
      'Khi bỏ lần lượt từng danh mục, 100 ước lượng trung bình nằm trong khoảng 6.141,67 đến 7.641,02 đồng. Điều này không giải quyết bất định về mức phí hay nhu cầu ngoài mô phỏng.'],
     ['quality/replan/README.md, mục Kiểm gì và Phạm vi xác minh.','quality/dispatch_stats/verify.R, hàm describe, t.test, bootstrap và bỏ từng danh mục. quality/dispatch_stats/README.md, kết quả R 4.6.2.']);
@@ -412,7 +414,7 @@ function paragraph(s,x,y,w,title,copy,h=118) {
     ['desk/README.md, các mục Diễn tập trong ba phút và Đọc lại hồ sơ tải xuống.',
       'dispatch/PROTOCOL.md, mục Kết quả và giới hạn. dispatch/CONTRACT.md, phần đầu vào và chứng nhận.']);
   paragraph(s,61,185,515,'Với người phụ trách nghiệp vụ',
-    'Mở Bàn điều phối và thử lại ca 3701. Đối chiếu các khách buộc hủy và chi phí bàn giao trước khi chốt lịch.',166);
+    'Chọn ca 3701, tình huống Kết hợp. Kiểm tra 16 việc phải hủy và phí bàn giao trước khi chốt lịch.',166);
   paragraph(s,660,185,535,'Khi bảo vệ dự án trong CV',
     'Giải thích cách chọn đối chứng mà không nhìn trước kết quả. Dùng ca 3701 để chỉ ra giới hạn của cận dự báo.',166);
   label(s,'Decision question','Nếu chi phí đổi lịch chỉ bằng một phần tư giả định,\nbạn sẽ kiểm tra điều gì trước khi triển khai?',pos(60,406,1160,130),27,green,true);
@@ -465,10 +467,11 @@ await writeFile(candidatePath,await pack.generateAsync({type:'nodebuffer',compre
 const {receiptPath}=await finalizePresentation({
   maxTotalSlideCount:16,nativeChartContracts:['11:1:count-distribution'],requiredNativeTableOwnerSlides:tableOwners,
   requiredNativeChartOwnerSlides:chartOwners,
-  workspaceDir:root,candidatePath,finalPath,pythonExecutable:RUNTIME_PYTHON,
+  workspaceDir:resolve(TMP_DIR),candidatePath,finalPath,pythonExecutable:RUNTIME_PYTHON,
+  sourcePresentationPath:join(root,'reports/dispatch/slides/Dispatch_Brief.pptx'),
   integrityValidatorPath:join(lib,'inspect_presentation_package_integrity.py'),
   layoutValidatorPath:join(lib,'inspect_presentation_layout_geometry.py'),
-  layoutArgs:['--expected-slide-size-emu','12192000,6858000','--validate-bullet-geometry',
+  layoutArgs:['--cover-role','preserve','--expected-slide-size-emu','12192000,6858000','--validate-bullet-geometry',
     ...tableOwners.flatMap(n=>['--require-native-table-slide',String(n)])],
   fontPolicy,verifyArtifactToolImport:true,
   receiptPath:join(staging,'validation.json')

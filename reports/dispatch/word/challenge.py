@@ -2,10 +2,11 @@
 from io import BytesIO
 from zipfile import ZipFile
 
-from check import check_package, charts
+from docx import Document
+from check import check_package, charts, check_text
 from build import TARGET
 from layout import DISCLAIMER, require
-from evidence import inputs, audit_cohort, audit_rehearsal
+from evidence import inputs, audit_cohort, audit_rehearsal, consent_groups
 
 
 def rejected(fn, needle):
@@ -52,9 +53,27 @@ def test_negative():
     rejected(lambda: charts(xml), "-3561")
     xml = edit("word/_rels/document.xml.rels",b"https://gaudenaq.github.io/",b"file:///")
     rejected(lambda: check_package(xml), "External data dependency")
+    _, _, _, demo, y = inputs()
+    demo["change"]["blocked"][0] = 14  # Still 60 distinct IDs, wrong draw.
+    rejected(lambda: consent_groups(demo), "Blocked IDs")
+    demo["change"]["blocked"][0] = 15
+    blocked = set(demo["change"]["blocked"])
+    unauthorized = min(set(range(demo["n"])) - consent_groups(demo)[1] - blocked)
+    row = demo["plans"]["candidate"]["rows"][0]
+    previous = row[0]
+    row[0] = unauthorized
+    rejected(lambda: audit_rehearsal(demo,y), "No initial consent")
+    row[0] = previous
+    demo["plans"]["candidate"]["changes"]["withdrawn"] = 60
+    rejected(lambda: audit_rehearsal(demo,y), "Forced cancellations")
+    for phrase, replacement in (("52 khách","60 khách"),("36 khách","44 khách")):
+        data = edit("word/document.xml",phrase.encode(),replacement.encode())
+        rejected(lambda: check_text(Document(BytesIO(data))), "Consent text")
+    data = edit("word/document.xml", "Chặn liên hệ".encode(), "Rút đồng ý".encode())
+    rejected(lambda: check_text(Document(BytesIO(data))), "Scenario label")
 
 
 if __name__ == "__main__":
     test_negative()
     print(DISCLAIMER)
-    print("9 altered cases rejected in memory.")
+    print("15 altered cases rejected in memory.")

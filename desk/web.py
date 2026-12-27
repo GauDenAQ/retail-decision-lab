@@ -22,6 +22,8 @@ MUTATE = {"/api/desk/start", "/api/desk/decide"}
 
 
 class Handler(StudioHandler):
+    workspaces = StudioHandler.workspaces + ("desk",)
+
     def allowed(self):
         sites = self.headers.get_all("Sec-Fetch-Site", [])
         return (
@@ -88,28 +90,29 @@ class Handler(StudioHandler):
             body = json.loads(data.decode("utf8"), object_pairs_hook=unique)
         except (ValueError, TypeError, RecursionError, OSError):
             return self.fail(400, "Yêu cầu không hợp lệ.")
-        if not SOLVING.acquire(blocking=False):
-            return self.fail(409, "Đang tính lượt khác. Vui lòng thử lại.")
-        try:
-            return self.apply(self.path.rsplit("/", 1)[1], body)
-        finally:
-            SOLVING.release()
+        return self.apply(self.path.rsplit("/", 1)[1], body)
 
     def apply(self, method, *args):
+        mutating = self.path in MUTATE
+        if mutating and not SOLVING.acquire(blocking=False):
+            return self.fail(409, "Đang tính lượt khác. Vui lòng thử lại.")
         try:
             service = Exercises(getattr(self.server, "db_path", DEFAULT_PATH))
-            payload = canonical(getattr(service, method)(*args))
+            status, payload = 200, canonical(getattr(service, method)(*args))
         except Invalid:
-            return self.fail(400, "Kiểm tra lại các tham số.")
+            status, payload = 400, "Kiểm tra lại các tham số."
         except Missing:
-            return self.fail(404, "Không tìm thấy lượt này.")
+            status, payload = 404, "Không tìm thấy lượt này."
         except Conflict:
-            return self.fail(409, "Lượt đã thay đổi. Hãy mở lại trong lịch sử.")
+            status, payload = 409, "Lượt đã thay đổi. Hãy mở lại trong lịch sử."
         except Exception:
-            return self.fail(
-                500, "Chưa thể kiểm chứng lượt này. Kiểm tra sổ và phiên bản mã trên máy."
-            )
-        return self.respond(200, payload)
+            status, payload = 500, "Chưa thể kiểm chứng lượt này. Kiểm tra sổ và phiên bản mã trên máy."
+        finally:
+            if mutating:
+                SOLVING.release()
+        if status != 200:
+            return self.fail(status, payload)
+        return self.respond(status, payload)
 
 
 def serve(port=0, open_page=True, *, start="desk"):

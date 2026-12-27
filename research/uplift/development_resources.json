@@ -1,0 +1,17 @@
+{
+  "cpu_s": 14.84375,
+  "n": 32,
+  "notice": "Mô phỏng độc lập • dữ liệu giả lập • chưa được VietinBank xác nhận",
+  "numpy": "2.2.6",
+  "os": "Windows",
+  "peak_wset_mib": 94.8359375,
+  "phase": "development",
+  "python": "3.10.7",
+  "scipy": "1.15.3",
+  "source_sha256": "c758fb244ba42ef99b2319b8606609807dc16c94dd7b2118950869e374e179e0",
+  "threads": [
+    1,
+    1
+  ],
+  "wall_s": 16.375757000001613
+}

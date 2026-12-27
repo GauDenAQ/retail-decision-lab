@@ -15,9 +15,9 @@ if not exist "%LAB_PYTHON%" (
 )
 echo Retail Decision Lab - Press Ctrl+C to stop.
 if /i "%~1"=="--no-browser" (
-  "%LAB_PYTHON%" -B -X utf8 studio.py serve --port 0 --no-browser
+  "%LAB_PYTHON%" -B -X utf8 studio.py serve --port 0 --start home --no-browser
 ) else (
-  "%LAB_PYTHON%" -B -X utf8 studio.py serve --port 0
+  "%LAB_PYTHON%" -B -X utf8 studio.py serve --port 0 --start home
 )
 if errorlevel 1 (
   echo Unable to open the lab. Check dependencies with lab.py doctor.

@@ -1,0 +1,2999 @@
+{
+  "notice": "Mô phỏng độc lập • dữ liệu giả lập • chưa được VietinBank xác nhận",
+  "phase": "evaluation",
+  "unit": "nghìn đồng / 180 máy / 14 ngày",
+  "seeds": 150,
+  "selected": "premium",
+  "target_pct": 98,
+  "required_probability": 0.9,
+  "adjusted_tail": 0.001851851851851852,
+  "maximum_misses": 4,
+  "outcome": "only_selected_meets",
+  "scenes": {
+    "shift": {
+      "methods": {
+        "periodic": {
+          "n": 150,
+          "means": {
+            "trips": 514.82,
+            "empty_trips": 2.2666666666666666,
+            "served_bundles": 4825.22,
+            "operating_k": 62284.526666666665,
+            "full_k": 62292.206666666665,
+            "direct_k": 62186.68666666667,
+            "transport_k": 12870.5,
+            "holding_k": 49316.18666666667,
+            "shortage_cost_k": 97.84,
+            "terminal_cost_k": 7.68,
+            "revision_k": 0,
+            "score": -62292.206666666665,
+            "shortage_bundles": 8.153333333333334,
+            "gap_bundles": 0,
+            "terminal_shortfall_bundles": 0.64,
+            "miss_pp": 0.0,
+            "machine_days_short": 5.033333333333333,
+            "depleted_days": 9.933333333333334,
+            "zero_supply_days": 3.493333333333333,
+            "below90": 1.2733333333333334,
+            "machines_with_demand": 180,
+            "machines_short3": 0.2,
+            "worst_decile": 0.9789706298470755,
+            "worst_machine": 0.8249360943125701,
+            "demand_bundles": 4833.373333333333,
+            "delivered_bundles": 6059.38,
+            "final_bundles": 3661.733333333333,
+            "idle_bundle_days": 49316.18666666667
+          },
+          "failures": 0,
+          "pass_frequency": 1.0,
+          "failure_frequency": 0.0,
+          "acceptance": true,
+          "confidence_lower": 0.9589236760691001,
+          "threshold": 0.9958433603150295,
+          "threshold_fraction": "4552/4571",
+          "average_fill": 0.9983277664471791,
+          "pooled_fill": 0.9983131174086836,
+          "p10_fill": 0.9968698031147527,
+          "minimum_fill": 0.992749244712991,
+          "conditional_miss_pp": null,
+          "hidden_local_count": 0,
+          "hidden_local_frequency": 0.0,
+          "hidden_local_conditional": 0.0,
+          "worst_seed": 2526145537467
+        },
+        "baseline": {
+          "n": 150,
+          "means": {
+            "trips": 604,
+            "empty_trips": 53.413333333333334,
+            "served_bundles": 4829.406666666667,
+            "operating_k": 50586.46666666667,
+            "full_k": 50603.82666666667,
+            "direct_k": 50538.86666666667,
+            "transport_k": 15100,
+            "holding_k": 35438.86666666667,
+            "shortage_cost_k": 47.6,
+            "terminal_cost_k": 17.36,
+            "revision_k": 0,
+            "score": -50603.82666666667,
+            "shortage_bundles": 3.966666666666667,
+            "gap_bundles": 0,
+            "terminal_shortfall_bundles": 1.4466666666666668,
+            "miss_pp": 0.0,
+            "machine_days_short": 2.5533333333333332,
+            "depleted_days": 6.026666666666666,
+            "zero_supply_days": 0.5066666666666667,
+            "below90": 0.26,
+            "machines_with_demand": 180,
+            "machines_short3": 0.006666666666666667,
+            "worst_decile": 0.992542529224434,
+            "worst_machine": 0.9303021617324402,
+            "demand_bundles": 4833.373333333333,
+            "delivered_bundles": 4776.48,
+            "final_bundles": 2374.6466666666665,
+            "idle_bundle_days": 35438.86666666667
+          },
+          "failures": 0,
+          "pass_frequency": 1.0,
+          "failure_frequency": 0.0,
+          "acceptance": true,
+          "confidence_lower": 0.9589236760691001,
+          "threshold": 0.9975088229188291,
+          "threshold_fraction": "4805/4817",
+          "average_fill": 0.9991950429956034,
+          "pooled_fill": 0.9991793171366857,
+          "p10_fill": 0.9981870918571563,
+          "minimum_fill": 0.9969191736136281,
+          "conditional_miss_pp": null,
+          "hidden_local_count": 0,
+          "hidden_local_frequency": 0.0,
+          "hidden_local_conditional": 0.0,
+          "worst_seed": 3647108497282
+        },
+        "reference": {
+          "n": 150,
+          "means": {
+            "trips": 604,
+            "empty_trips": 28.386666666666667,
+            "served_bundles": 4831.246666666667,
+            "operating_k": 54953.94666666666,
+            "full_k": 54955.94666666666,
+            "direct_k": 54928.426666666666,
+            "transport_k": 15100,
+            "holding_k": 39828.426666666666,
+            "shortage_cost_k": 25.52,
+            "terminal_cost_k": 2,
+            "revision_k": 0,
+            "score": -54955.94666666666,
+            "shortage_bundles": 2.1266666666666665,
+            "gap_bundles": 0,
+            "terminal_shortfall_bundles": 0.16666666666666666,
+            "miss_pp": 0.0,
+            "machine_days_short": 1.3733333333333333,
+            "depleted_days": 3.4133333333333336,
+            "zero_supply_days": 0.29333333333333333,
+            "below90": 0.16666666666666666,
+            "machines_with_demand": 180,
+            "machines_short3": 0,
+            "worst_decile": 0.9956720720802473,
+            "worst_machine": 0.9514772388331549,
+            "demand_bundles": 4833.373333333333,
+            "delivered_bundles": 5203.6,
+            "final_bundles": 2799.9266666666667,
+            "idle_bundle_days": 39828.426666666666
+          },
+          "failures": 0,
+          "pass_frequency": 1.0,
+          "failure_frequency": 0.0,
+          "acceptance": true,
+          "confidence_lower": 0.9589236760691001,
+          "threshold": 0.9982483456597898,
+          "threshold_fraction": "5129/5138",
+          "average_fill": 0.9995691044801716,
+          "pooled_fill": 0.9995600036413492,
+          "p10_fill": 0.9988039699766691,
+          "minimum_fill": 0.997462848858282,
+          "conditional_miss_pp": null,
+          "hidden_local_count": 0,
+          "hidden_local_frequency": 0.0,
+          "hidden_local_conditional": 0.0,
+          "worst_seed": 3647108497282
+        },
+        "simple": {
+          "n": 150,
+          "means": {
+            "trips": 321.6933333333333,
+            "empty_trips": 1.5533333333333332,
+            "served_bundles": 4750.2266666666665,
+            "operating_k": 37812.34,
+            "full_k": 38290.74,
+            "direct_k": 36814.58,
+            "transport_k": 8042.333333333333,
+            "holding_k": 28472.246666666666,
+            "shortage_cost_k": 997.76,
+            "terminal_cost_k": 478.4,
+            "revision_k": 300,
+            "score": -37990.74,
+            "shortage_bundles": 83.14666666666666,
+            "gap_bundles": 5.5,
+            "terminal_shortfall_bundles": 39.86666666666667,
+            "miss_pp": 0.10702714654257443,
+            "machine_days_short": 42.446666666666665,
+            "depleted_days": 75.66,
+            "zero_supply_days": 12.053333333333333,
+            "below90": 6.653333333333333,
+            "machines_with_demand": 180,
+            "machines_short3": 0.72,
+            "worst_decile": 0.9024897231154773,
+            "worst_machine": 0.8034748773089044,
+            "demand_bundles": 4833.373333333333,
+            "delivered_bundles": 3756.7933333333335,
+            "final_bundles": 1434.14,
+            "idle_bundle_days": 28472.246666666666
+          },
+          "failures": 39,
+          "pass_frequency": 0.74,
+          "failure_frequency": 0.26,
+          "acceptance": false,
+          "confidence_lower": 0.6244868056398505,
+          "threshold": 0.9719382641811987,
+          "threshold_fraction": "4849/4989",
+          "average_fill": 0.9829266516079384,
+          "pooled_fill": 0.9827973837457897,
+          "p10_fill": 0.9758399838233288,
+          "minimum_fill": 0.9661960628355538,
+          "conditional_miss_pp": 0.411642871317594,
+          "hidden_local_count": 0,
+          "hidden_local_frequency": 0.0,
+          "hidden_local_conditional": 0.0,
+          "worst_seed": 2234558070989
+        },
+        "candidate": {
+          "n": 150,
+          "means": {
+            "trips": 331.02666666666664,
+            "empty_trips": 2.9133333333333336,
+            "served_bundles": 4767.74,
+            "operating_k": 38133.55333333334,
+            "full_k": 38495.31333333333,
+            "direct_k": 37345.95333333333,
+            "transport_k": 8275.666666666666,
+            "holding_k": 28770.286666666667,
+            "shortage_cost_k": 787.6,
+            "terminal_cost_k": 361.76,
+            "revision_k": 300,
+            "score": -38195.31333333333,
+            "shortage_bundles": 65.63333333333334,
+            "gap_bundles": 0.7466666666666667,
+            "terminal_shortfall_bundles": 30.14666666666667,
+            "miss_pp": 0.014497693553153,
+            "machine_days_short": 34.8,
+            "depleted_days": 64.71333333333334,
+            "zero_supply_days": 9.6,
+            "below90": 4.806666666666667,
+            "machines_with_demand": 180,
+            "machines_short3": 0.4866666666666667,
+            "worst_decile": 0.91584505609222,
+            "worst_machine": 0.8174658870785754,
+            "demand_bundles": 4833.373333333333,
+            "delivered_bundles": 3846.1266666666666,
+            "final_bundles": 1505.96,
+            "idle_bundle_days": 28770.286666666667
+          },
+          "failures": 10,
+          "pass_frequency": 0.9333333333333333,
+          "failure_frequency": 0.06666666666666667,
+          "acceptance": false,
+          "confidence_lower": 0.8525742985411764,
+          "threshold": 0.9782958199356914,
+          "threshold_fraction": "1217/1244",
+          "average_fill": 0.9865031803831243,
+          "pooled_fill": 0.9864208020347418,
+          "p10_fill": 0.9806539342223635,
+          "minimum_fill": 0.9723768736616702,
+          "conditional_miss_pp": 0.217465403297295,
+          "hidden_local_count": 0,
+          "hidden_local_frequency": 0.0,
+          "hidden_local_conditional": 0.0,
+          "worst_seed": 2758185422088
+        },
+        "state": {
+          "n": 150,
+          "means": {
+            "trips": 483.7,
+            "empty_trips": 16.26,
+            "served_bundles": 4830.233333333334,
+            "operating_k": 47119.12666666666,
+            "full_k": 47121.76666666667,
+            "direct_k": 47081.44666666666,
+            "transport_k": 12092.5,
+            "holding_k": 34688.94666666666,
+            "shortage_cost_k": 37.68,
+            "terminal_cost_k": 2.64,
+            "revision_k": 300,
+            "score": -46821.76666666667,
+            "shortage_bundles": 3.14,
+            "gap_bundles": 0,
+            "terminal_shortfall_bundles": 0.22,
+            "miss_pp": 0.0,
+            "machine_days_short": 2.08,
+            "depleted_days": 5.526666666666666,
+            "zero_supply_days": 0.30666666666666664,
+            "below90": 0.21333333333333335,
+            "machines_with_demand": 180,
+            "machines_short3": 0,
+            "worst_decile": 0.9937326980560327,
+            "worst_machine": 0.9368133398485602,
+            "demand_bundles": 4833.373333333333,
+            "delivered_bundles": 4842.526666666667,
+            "final_bundles": 2439.866666666667,
+            "idle_bundle_days": 34688.94666666666
+          },
+          "failures": 0,
+          "pass_frequency": 1.0,
+          "failure_frequency": 0.0,
+          "acceptance": true,
+          "confidence_lower": 0.9589236760691001,
+          "threshold": 0.9982483456597898,
+          "threshold_fraction": "5129/5138",
+          "average_fill": 0.9993615100188137,
+          "pooled_fill": 0.9993503502039983,
+          "p10_fill": 0.9986115509225552,
+          "minimum_fill": 0.997462848858282,
+          "conditional_miss_pp": null,
+          "hidden_local_count": 0,
+          "hidden_local_frequency": 0.0,
+          "hidden_local_conditional": 0.0,
+          "worst_seed": 3647108497282
+        },
+        "premium": {
+          "n": 150,
+          "means": {
+            "trips": 349.0466666666667,
+            "empty_trips": 3.7266666666666666,
+            "served_bundles": 4808.433333333333,
+            "operating_k": 39133.013333333336,
+            "full_k": 39461.653333333335,
+            "direct_k": 38833.73333333333,
+            "transport_k": 8726.166666666666,
+            "holding_k": 29807.566666666666,
+            "shortage_cost_k": 299.28,
+            "terminal_cost_k": 328.64,
+            "revision_k": 300,
+            "score": -39161.653333333335,
+            "shortage_bundles": 24.94,
+            "gap_bundles": 0,
+            "terminal_shortfall_bundles": 27.386666666666667,
+            "miss_pp": 0.0,
+            "machine_days_short": 14.22,
+            "depleted_days": 30.06,
+            "zero_supply_days": 3.1266666666666665,
+            "below90": 1.3666666666666667,
+            "machines_with_demand": 180,
+            "machines_short3": 0.10666666666666667,
+            "worst_decile": 0.9606097038332468,
+            "worst_machine": 0.8703327349094815,
+            "demand_bundles": 4833.373333333333,
+            "delivered_bundles": 3936.3533333333335,
+            "final_bundles": 1555.4933333333333,
+            "idle_bundle_days": 29807.566666666666
+          },
+          "failures": 0,
+          "pass_frequency": 1.0,
+          "failure_frequency": 0.0,
+          "acceptance": true,
+          "confidence_lower": 0.9589236760691001,
+          "threshold": 0.9904601571268238,
+          "threshold_fraction": "1765/1782",
+          "average_fill": 0.9948690411518071,
+          "pooled_fill": 0.9948400427030949,
+          "p10_fill": 0.99201222795511,
+          "minimum_fill": 0.9882226980728052,
+          "conditional_miss_pp": null,
+          "hidden_local_count": 0,
+          "hidden_local_frequency": 0.0,
+          "hidden_local_conditional": 0.0,
+          "worst_seed": 2758185422088
+        },
+        "shield": {
+          "n": 150,
+          "means": {
+            "trips": 369.88666666666666,
+            "empty_trips": 4.76,
+            "served_bundles": 4821.6866666666665,
+            "operating_k": 40314.41333333333,
+            "full_k": 40596.49333333333,
+            "direct_k": 40174.17333333333,
+            "transport_k": 9247.166666666666,
+            "holding_k": 30627.006666666668,
+            "shortage_cost_k": 140.24,
+            "terminal_cost_k": 282.08,
+            "revision_k": 300,
+            "score": -40296.49333333333,
+            "shortage_bundles": 11.686666666666667,
+            "gap_bundles": 0,
+            "terminal_shortfall_bundles": 23.506666666666668,
+            "miss_pp": 0.0,
+            "machine_days_short": 7.073333333333333,
+            "depleted_days": 16.26,
+            "zero_supply_days": 1.3533333333333333,
+            "below90": 0.5333333333333333,
+            "machines_with_demand": 180,
+            "machines_short3": 0.02666666666666667,
+            "worst_decile": 0.9807570296367338,
+            "worst_machine": 0.8972215534607381,
+            "demand_bundles": 4833.373333333333,
+            "delivered_bundles": 3998.04,
+            "final_bundles": 1603.9266666666667,
+            "idle_bundle_days": 30627.006666666668
+          },
+          "failures": 0,
+          "pass_frequency": 1.0,
+          "failure_frequency": 0.0,
+          "acceptance": true,
+          "confidence_lower": 0.9589236760691001,
+          "threshold": 0.9948805460750854,
+          "threshold_fraction": "583/586",
+          "average_fill": 0.9975953136521214,
+          "pooled_fill": 0.9975820889758154,
+          "p10_fill": 0.9962847282831342,
+          "minimum_fill": 0.9933618843683083,
+          "conditional_miss_pp": null,
+          "hidden_local_count": 0,
+          "hidden_local_frequency": 0.0,
+          "hidden_local_conditional": 0.0,
+          "worst_seed": 2758185422088
+        },
+        "reserve": {
+          "n": 150,
+          "means": {
+            "trips": 446.3666666666667,
+            "empty_trips": 7.973333333333334,
+            "served_bundles": 4829.593333333333,
+            "operating_k": 44803.16,
+            "full_k": 44822.44,
+            "direct_k": 44757.8,
+            "transport_k": 11159.166666666666,
+            "holding_k": 33298.63333333333,
+            "shortage_cost_k": 45.36,
+            "terminal_cost_k": 19.28,
+            "revision_k": 300,
+            "score": -44522.44,
+            "shortage_bundles": 3.78,
+            "gap_bundles": 0,
+            "terminal_shortfall_bundles": 1.6066666666666667,
+            "miss_pp": 0.0,
+            "machine_days_short": 2.486666666666667,
+            "depleted_days": 6.253333333333333,
+            "zero_supply_days": 0.3333333333333333,
+            "below90": 0.21333333333333335,
+            "machines_with_demand": 180,
+            "machines_short3": 0,
+            "worst_decile": 0.992847967806877,
+            "worst_machine": 0.9335747353286066,
+            "demand_bundles": 4833.373333333333,
+            "delivered_bundles": 4534.173333333333,
+            "final_bundles": 2132.153333333333,
+            "idle_bundle_days": 33298.63333333333
+          },
+          "failures": 0,
+          "pass_frequency": 1.0,
+          "failure_frequency": 0.0,
+          "acceptance": true,
+          "confidence_lower": 0.9589236760691001,
+          "threshold": 0.9977107974055703,
+          "threshold_fraction": "2615/2621",
+          "average_fill": 0.9992311279092286,
+          "pooled_fill": 0.999217937506724,
+          "p10_fill": 0.9984351142673012,
+          "minimum_fill": 0.9964207595943527,
+          "conditional_miss_pp": null,
+          "hidden_local_count": 0,
+          "hidden_local_frequency": 0.0,
+          "hidden_local_conditional": 0.0,
+          "worst_seed": 2234558070989
+        }
+      },
+      "paired_other_cost_minus_selected": {
+        "periodic": {
+          "operating_k": {
+            "mean": 23151.513333333332,
+            "sd": 1196.8393764869284,
+            "ci95": [
+              22958.41431044734,
+              23344.612356219324
+            ],
+            "median": 23213.5,
+            "p10": 21665.0,
+            "wins": 150,
+            "losses": 0,
+            "ties": 0,
+            "minimum": 18119,
+            "maximum": 25908,
+            "worst_seed": 2603749386989,
+            "best_seed": 3168744039334
+          },
+          "full_k": {
+            "mean": 22830.553333333333,
+            "sd": 1148.3935060716217,
+            "ci95": [
+              22645.270605953523,
+              23015.836060713144
+            ],
+            "median": 22917.0,
+            "p10": 21475.7,
+            "wins": 150,
+            "losses": 0,
+            "ties": 0,
+            "minimum": 18119,
+            "maximum": 25716,
+            "worst_seed": 2603749386989,
+            "best_seed": 3168744039334
+          },
+          "direct_k": {
+            "mean": 23352.953333333335,
+            "sd": 1185.0720609962564,
+            "ci95": [
+              23161.75285854651,
+              23544.153808120158
+            ],
+            "median": 23428.0,
+            "p10": 21918.4,
+            "wins": 150,
+            "losses": 0,
+            "ties": 0,
+            "minimum": 18383,
+            "maximum": 25992,
+            "worst_seed": 2603749386989,
+            "best_seed": 3168744039334
+          }
+        },
+        "baseline": {
+          "operating_k": {
+            "mean": 11453.453333333333,
+            "sd": 1053.5441023801307,
+            "ci95": [
+              11283.473684657289,
+              11623.432982009377
+            ],
+            "median": 11523.5,
+            "p10": 10212.4,
+            "wins": 150,
+            "losses": 0,
+            "ties": 0,
+            "minimum": 7602,
+            "maximum": 13723,
+            "worst_seed": 2603749386989,
+            "best_seed": 2640928905880
+          },
+          "full_k": {
+            "mean": 11142.173333333334,
+            "sd": 993.6677144804972,
+            "ci95": [
+              10981.854189002743,
+              11302.492477663925
+            ],
+            "median": 11195.5,
+            "p10": 9921.8,
+            "wins": 150,
+            "losses": 0,
+            "ties": 0,
+            "minimum": 7602,
+            "maximum": 13423,
+            "worst_seed": 2603749386989,
+            "best_seed": 2640928905880
+          },
+          "direct_k": {
+            "mean": 11705.133333333333,
+            "sd": 1046.271530880534,
+            "ci95": [
+              11536.327047163595,
+              11873.939619503071
+            ],
+            "median": 11785.5,
+            "p10": 10462.0,
+            "wins": 150,
+            "losses": 0,
+            "ties": 0,
+            "minimum": 7866,
+            "maximum": 14215,
+            "worst_seed": 2603749386989,
+            "best_seed": 2640928905880
+          }
+        },
+        "reference": {
+          "operating_k": {
+            "mean": 15820.933333333332,
+            "sd": 980.8027438641088,
+            "ci95": [
+              15662.689833658396,
+              15979.176833008269
+            ],
+            "median": 15884.5,
+            "p10": 14686.0,
+            "wins": 150,
+            "losses": 0,
+            "ties": 0,
+            "minimum": 11998,
+            "maximum": 18162,
+            "worst_seed": 2603749386989,
+            "best_seed": 2671336773609
+          },
+          "full_k": {
+            "mean": 15494.293333333333,
+            "sd": 923.7594587007756,
+            "ci95": [
+              15345.253242940918,
+              15643.333423725748
+            ],
+            "median": 15525.0,
+            "p10": 14450.7,
+            "wins": 150,
+            "losses": 0,
+            "ties": 0,
+            "minimum": 11998,
+            "maximum": 17466,
+            "worst_seed": 2603749386989,
+            "best_seed": 2671336773609
+          },
+          "direct_k": {
+            "mean": 16094.693333333333,
+            "sd": 957.8545793894137,
+            "ci95": [
+              15940.152308881177,
+              16249.234357785488
+            ],
+            "median": 16190.0,
+            "p10": 15003.1,
+            "wins": 150,
+            "losses": 0,
+            "ties": 0,
+            "minimum": 12406,
+            "maximum": 18354,
+            "worst_seed": 2603749386989,
+            "best_seed": 2671336773609
+          }
+        },
+        "simple": {
+          "operating_k": {
+            "mean": -1320.6733333333334,
+            "sd": 336.0715107799854,
+            "ci95": [
+              -1374.8953798554996,
+              -1266.4512868111672
+            ],
+            "median": -1335.0,
+            "p10": -1747.3,
+            "wins": 0,
+            "losses": 150,
+            "ties": 0,
+            "minimum": -2195,
+            "maximum": -326,
+            "worst_seed": 2455237117442,
+            "best_seed": 2234558070989
+          },
+          "full_k": {
+            "mean": -1170.9133333333334,
+            "sd": 353.90102011126527,
+            "ci95": [
+              -1228.0120071607548,
+              -1113.814659505912
+            ],
+            "median": -1192.0,
+            "p10": -1644.1,
+            "wins": 0,
+            "losses": 150,
+            "ties": 0,
+            "minimum": -1991,
+            "maximum": -103,
+            "worst_seed": 2455237117442,
+            "best_seed": 2229289905959
+          },
+          "direct_k": {
+            "mean": -2019.1533333333334,
+            "sd": 303.15762698783425,
+            "ci95": [
+              -2068.0650275020344,
+              -1970.2416391646325
+            ],
+            "median": -2010.0,
+            "p10": -2399.4,
+            "wins": 0,
+            "losses": 150,
+            "ties": 0,
+            "minimum": -2947,
+            "maximum": -1367,
+            "worst_seed": 4129612900306,
+            "best_seed": 3970965310913
+          }
+        },
+        "candidate": {
+          "operating_k": {
+            "mean": -999.46,
+            "sd": 271.36410642351643,
+            "ci95": [
+              -1043.2421021150903,
+              -955.6778978849097
+            ],
+            "median": -1021.0,
+            "p10": -1353.6,
+            "wins": 0,
+            "losses": 150,
+            "ties": 0,
+            "minimum": -1805,
+            "maximum": -426,
+            "worst_seed": 2455237117442,
+            "best_seed": 2234558070989
+          },
+          "full_k": {
+            "mean": -966.34,
+            "sd": 263.27289106131917,
+            "ci95": [
+              -1008.8166589527953,
+              -923.8633410472048
+            ],
+            "median": -977.0,
+            "p10": -1305.1,
+            "wins": 0,
+            "losses": 150,
+            "ties": 0,
+            "minimum": -1668,
+            "maximum": -413,
+            "worst_seed": 4129612900306,
+            "best_seed": 2292567840135
+          },
+          "direct_k": {
+            "mean": -1487.78,
+            "sd": 254.37194323147295,
+            "ci95": [
+              -1528.8205729061049,
+              -1446.739427093895
+            ],
+            "median": -1487.0,
+            "p10": -1820.4,
+            "wins": 0,
+            "losses": 150,
+            "ties": 0,
+            "minimum": -2280,
+            "maximum": -912,
+            "worst_seed": 4129612900306,
+            "best_seed": 2805004593806
+          }
+        },
+        "state": {
+          "operating_k": {
+            "mean": 7986.113333333334,
+            "sd": 765.1240679905087,
+            "ci95": [
+              7862.667603841046,
+              8109.559062825621
+            ],
+            "median": 8072.0,
+            "p10": 6929.0,
+            "wins": 150,
+            "losses": 0,
+            "ties": 0,
+            "minimum": 5233,
+            "maximum": 9583,
+            "worst_seed": 3895089156129,
+            "best_seed": 2671336773609
+          },
+          "full_k": {
+            "mean": 7660.113333333334,
+            "sd": 707.9812640817748,
+            "ci95": [
+              7545.8870695576,
+              7774.339597109068
+            ],
+            "median": 7683.5,
+            "p10": 6777.0,
+            "wins": 150,
+            "losses": 0,
+            "ties": 0,
+            "minimum": 5041,
+            "maximum": 9226,
+            "worst_seed": 3895089156129,
+            "best_seed": 2925919887001
+          },
+          "direct_k": {
+            "mean": 8247.713333333333,
+            "sd": 742.8266197904807,
+            "ci95": [
+              8127.8650919792735,
+              8367.561574687392
+            ],
+            "median": 8290.0,
+            "p10": 7302.3,
+            "wins": 150,
+            "losses": 0,
+            "ties": 0,
+            "minimum": 5602,
+            "maximum": 9930,
+            "worst_seed": 2603749386989,
+            "best_seed": 2758185422088
+          }
+        },
+        "shield": {
+          "operating_k": {
+            "mean": 1181.4,
+            "sd": 221.42009633364964,
+            "ci95": [
+              1145.6759044452135,
+              1217.1240955547867
+            ],
+            "median": 1183.5,
+            "p10": 913.9,
+            "wins": 150,
+            "losses": 0,
+            "ties": 0,
+            "minimum": 634,
+            "maximum": 1731,
+            "worst_seed": 2601990838956,
+            "best_seed": 3146119574865
+          },
+          "full_k": {
+            "mean": 1134.84,
+            "sd": 215.21031012452124,
+            "ci95": [
+              1100.1177963221612,
+              1169.5622036778386
+            ],
+            "median": 1130.5,
+            "p10": 848.8,
+            "wins": 150,
+            "losses": 0,
+            "ties": 0,
+            "minimum": 646,
+            "maximum": 1707,
+            "worst_seed": 2601990838956,
+            "best_seed": 3146119574865
+          },
+          "direct_k": {
+            "mean": 1340.44,
+            "sd": 213.89583741098136,
+            "ci95": [
+              1305.9298744017947,
+              1374.9501255982054
+            ],
+            "median": 1340.0,
+            "p10": 1076.9,
+            "wins": 150,
+            "losses": 0,
+            "ties": 0,
+            "minimum": 886,
+            "maximum": 1945,
+            "worst_seed": 2805004593806,
+            "best_seed": 3501668585511
+          }
+        },
+        "reserve": {
+          "operating_k": {
+            "mean": 5670.1466666666665,
+            "sd": 746.5442028446105,
+            "ci95": [
+              5549.698627487308,
+              5790.594705846025
+            ],
+            "median": 5730.5,
+            "p10": 4664.2,
+            "wins": 150,
+            "losses": 0,
+            "ties": 0,
+            "minimum": 2846,
+            "maximum": 7205,
+            "worst_seed": 2603749386989,
+            "best_seed": 2671336773609
+          },
+          "full_k": {
+            "mean": 5360.786666666667,
+            "sd": 685.4634212227899,
+            "ci95": [
+              5250.1934496798285,
+              5471.379883653505
+            ],
+            "median": 5398.5,
+            "p10": 4505.2,
+            "wins": 150,
+            "losses": 0,
+            "ties": 0,
+            "minimum": 2846,
+            "maximum": 6884,
+            "worst_seed": 2603749386989,
+            "best_seed": 2925919887001
+          },
+          "direct_k": {
+            "mean": 5924.066666666667,
+            "sd": 725.8835640416866,
+            "ci95": [
+              5806.952031487396,
+              6041.181301845937
+            ],
+            "median": 5955.5,
+            "p10": 4978.8,
+            "wins": 150,
+            "losses": 0,
+            "ties": 0,
+            "minimum": 3122,
+            "maximum": 7397,
+            "worst_seed": 2603749386989,
+            "best_seed": 2671336773609
+          }
+        }
+      },
+      "limits": {
+        "min_lost_free": {
+          "average_fill": 1.0,
+          "mean_lost": 0,
+          "impossible": 0,
+          "probability": 0.0
+        },
+        "min_lost_fixed4": {
+          "average_fill": 0.9996395774007725,
+          "mean_lost": 1.7733333333333334,
+          "impossible": 0,
+          "probability": 0.0
+        },
+        "locked4_lost": {
+          "average_fill": 0.9996395774007725,
+          "mean_lost": 1.7733333333333334,
+          "impossible": 0,
+          "probability": 0.0
+        }
+      },
+      "frontiers": {
+        "operating_k": [
+          {
+            "method": "simple",
+            "through": 0.9719382641811987,
+            "exact": "4849/4989",
+            "cost_k": 37812.34
+          },
+          {
+            "method": "candidate",
+            "through": 0.9782958199356914,
+            "exact": "1217/1244",
+            "cost_k": 38133.55333333334
+          },
+          {
+            "method": "premium",
+            "through": 0.9904601571268238,
+            "exact": "1765/1782",
+            "cost_k": 39133.013333333336
+          },
+          {
+            "method": "shield",
+            "through": 0.9948805460750854,
+            "exact": "583/586",
+            "cost_k": 40314.41333333333
+          },
+          {
+            "method": "reserve",
+            "through": 0.9977107974055703,
+            "exact": "2615/2621",
+            "cost_k": 44803.16
+          },
+          {
+            "method": "state",
+            "through": 0.9982483456597898,
+            "exact": "5129/5138",
+            "cost_k": 47119.12666666666
+          }
+        ],
+        "full_k": [
+          {
+            "method": "simple",
+            "through": 0.9719382641811987,
+            "exact": "4849/4989",
+            "cost_k": 38290.74
+          },
+          {
+            "method": "candidate",
+            "through": 0.9782958199356914,
+            "exact": "1217/1244",
+            "cost_k": 38495.31333333333
+          },
+          {
+            "method": "premium",
+            "through": 0.9904601571268238,
+            "exact": "1765/1782",
+            "cost_k": 39461.653333333335
+          },
+          {
+            "method": "shield",
+            "through": 0.9948805460750854,
+            "exact": "583/586",
+            "cost_k": 40596.49333333333
+          },
+          {
+            "method": "reserve",
+            "through": 0.9977107974055703,
+            "exact": "2615/2621",
+            "cost_k": 44822.44
+          },
+          {
+            "method": "state",
+            "through": 0.9982483456597898,
+            "exact": "5129/5138",
+            "cost_k": 47121.76666666667
+          }
+        ],
+        "direct_k": [
+          {
+            "method": "simple",
+            "through": 0.9719382641811987,
+            "exact": "4849/4989",
+            "cost_k": 36814.58
+          },
+          {
+            "method": "candidate",
+            "through": 0.9782958199356914,
+            "exact": "1217/1244",
+            "cost_k": 37345.95333333333
+          },
+          {
+            "method": "premium",
+            "through": 0.9904601571268238,
+            "exact": "1765/1782",
+            "cost_k": 38833.73333333333
+          },
+          {
+            "method": "shield",
+            "through": 0.9948805460750854,
+            "exact": "583/586",
+            "cost_k": 40174.17333333333
+          },
+          {
+            "method": "reserve",
+            "through": 0.9977107974055703,
+            "exact": "2615/2621",
+            "cost_k": 44757.8
+          },
+          {
+            "method": "state",
+            "through": 0.9982483456597898,
+            "exact": "5129/5138",
+            "cost_k": 47081.44666666666
+          }
+        ]
+      },
+      "fees": {
+        "operating_k": {
+          "fixed": "baseline",
+          "adaptive": "premium",
+          "tie_per_revision_k": 3917.817777777777,
+          "changes_in_0_to_2000": false
+        },
+        "full_k": {
+          "fixed": "baseline",
+          "adaptive": "premium",
+          "tie_per_revision_k": 3814.0577777777776,
+          "changes_in_0_to_2000": false
+        }
+      }
+    },
+    "base": {
+      "methods": {
+        "periodic": {
+          "n": 150,
+          "means": {
+            "trips": 514.82,
+            "empty_trips": 1.12,
+            "served_bundles": 11136.426666666666,
+            "operating_k": 54646.46666666667,
+            "full_k": 56237.26666666667,
+            "direct_k": 43201.82666666667,
+            "transport_k": 12870.5,
+            "holding_k": 30331.326666666668,
+            "shortage_cost_k": 11444.64,
+            "terminal_cost_k": 1590.8,
+            "revision_k": 0,
+            "score": -56237.26666666667,
+            "shortage_bundles": 953.72,
+            "gap_bundles": 712.42,
+            "terminal_shortfall_bundles": 132.56666666666666,
+            "miss_pp": 5.777787281490714,
+            "machine_days_short": 254.76666666666668,
+            "depleted_days": 311.93333333333334,
+            "zero_supply_days": 99.17333333333333,
+            "below90": 51.53333333333333,
+            "machines_with_demand": 180,
+            "machines_short3": 38.46666666666667,
+            "worst_decile": 0.7492838554541678,
+            "worst_machine": 0.5638901335037354,
+            "demand_bundles": 12090.146666666667,
+            "delivered_bundles": 10717.006666666666,
+            "final_bundles": 2008.1533333333334,
+            "idle_bundle_days": 30331.326666666668
+          },
+          "failures": 150,
+          "pass_frequency": 0.0,
+          "failure_frequency": 1.0,
+          "acceptance": false,
+          "confidence_lower": 0.0,
+          "threshold": 0.879510795711913,
+          "threshold_fraction": "5825/6623",
+          "average_fill": 0.9222221271850929,
+          "pooled_fill": 0.9211159280119017,
+          "p10_fill": 0.892440616219254,
+          "minimum_fill": 0.8649137998897898,
+          "conditional_miss_pp": 5.777787281490714,
+          "hidden_local_count": 0,
+          "hidden_local_frequency": 0.0,
+          "hidden_local_conditional": null,
+          "worst_seed": 2670611597392
+        },
+        "baseline": {
+          "n": 150,
+          "means": {
+            "trips": 604,
+            "empty_trips": 1.3466666666666667,
+            "served_bundles": 10832.76,
+            "operating_k": 49732.72,
+            "full_k": 52634.48,
+            "direct_k": 34644.08,
+            "transport_k": 15100,
+            "holding_k": 19544.08,
+            "shortage_cost_k": 15088.64,
+            "terminal_cost_k": 2901.76,
+            "revision_k": 0,
+            "score": -52634.48,
+            "shortage_bundles": 1257.3866666666668,
+            "gap_bundles": 1016.0866666666667,
+            "terminal_shortfall_bundles": 241.81333333333333,
+            "miss_pp": 8.272118815247376,
+            "machine_days_short": 345.58666666666664,
+            "depleted_days": 432.49333333333334,
+            "zero_supply_days": 113.58,
+            "below90": 70.18,
+            "machines_with_demand": 180,
+            "machines_short3": 58.14666666666667,
+            "worst_decile": 0.7455459912612207,
+            "worst_machine": 0.6449093002711979,
+            "demand_bundles": 12090.146666666667,
+            "delivered_bundles": 9350.253333333334,
+            "final_bundles": 945.0666666666667,
+            "idle_bundle_days": 19544.08
+          },
+          "failures": 150,
+          "pass_frequency": 0.0,
+          "failure_frequency": 1.0,
+          "acceptance": false,
+          "confidence_lower": 0.0,
+          "threshold": 0.848331571795259,
+          "threshold_fraction": "11237/13246",
+          "average_fill": 0.8972788118475262,
+          "pooled_fill": 0.8959990559805726,
+          "p10_fill": 0.8652710070995173,
+          "minimum_fill": 0.8292529323781784,
+          "conditional_miss_pp": 8.272118815247376,
+          "hidden_local_count": 0,
+          "hidden_local_frequency": 0.0,
+          "hidden_local_conditional": null,
+          "worst_seed": 2670611597392
+        },
+        "reference": {
+          "n": 150,
+          "means": {
+            "trips": 604,
+            "empty_trips": 0.36666666666666664,
+            "served_bundles": 11309.22,
+            "operating_k": 48023.246666666666,
+            "full_k": 49476.12666666666,
+            "direct_k": 38652.12666666666,
+            "transport_k": 15100,
+            "holding_k": 23552.126666666667,
+            "shortage_cost_k": 9371.12,
+            "terminal_cost_k": 1452.88,
+            "revision_k": 0,
+            "score": -49476.12666666666,
+            "shortage_bundles": 780.9266666666666,
+            "gap_bundles": 539.6266666666667,
+            "terminal_shortfall_bundles": 121.07333333333334,
+            "miss_pp": 4.360837720475627,
+            "machine_days_short": 228.98,
+            "depleted_days": 293.73333333333335,
+            "zero_supply_days": 67.66666666666667,
+            "below90": 40.16,
+            "machines_with_demand": 180,
+            "machines_short3": 31.613333333333333,
+            "worst_decile": 0.8015511186840321,
+            "worst_machine": 0.6994421171728014,
+            "demand_bundles": 12090.146666666667,
+            "delivered_bundles": 10237.06,
+            "final_bundles": 1355.4133333333334,
+            "idle_bundle_days": 23552.126666666667
+          },
+          "failures": 150,
+          "pass_frequency": 0.0,
+          "failure_frequency": 1.0,
+          "acceptance": false,
+          "confidence_lower": 0.0,
+          "threshold": 0.8959719004558703,
+          "threshold_fraction": "11989/13381",
+          "average_fill": 0.9363916227952437,
+          "pooled_fill": 0.9354080071816058,
+          "p10_fill": 0.9114629697650067,
+          "minimum_fill": 0.8850756915273045,
+          "conditional_miss_pp": 4.360837720475627,
+          "hidden_local_count": 0,
+          "hidden_local_frequency": 0.0,
+          "hidden_local_conditional": null,
+          "worst_seed": 2603749386989
+        },
+        "simple": {
+          "n": 150,
+          "means": {
+            "trips": 601.68,
+            "empty_trips": 0.13333333333333333,
+            "served_bundles": 11247.093333333334,
+            "operating_k": 46133.23333333333,
+            "full_k": 48347.39333333333,
+            "direct_k": 36016.59333333333,
+            "transport_k": 15042,
+            "holding_k": 20674.593333333334,
+            "shortage_cost_k": 10116.64,
+            "terminal_cost_k": 2214.16,
+            "revision_k": 300,
+            "score": -48047.39333333333,
+            "shortage_bundles": 843.0533333333333,
+            "gap_bundles": 601.7533333333333,
+            "terminal_shortfall_bundles": 184.51333333333332,
+            "miss_pp": 4.92682777908848,
+            "machine_days_short": 259.78,
+            "depleted_days": 344.8666666666667,
+            "zero_supply_days": 47.82666666666667,
+            "below90": 41.733333333333334,
+            "machines_with_demand": 180,
+            "machines_short3": 33.76,
+            "worst_decile": 0.8142486712563933,
+            "worst_machine": 0.7289817152932487,
+            "demand_bundles": 12090.146666666667,
+            "delivered_bundles": 9897.253333333334,
+            "final_bundles": 1077.7333333333333,
+            "idle_bundle_days": 20674.593333333334
+          },
+          "failures": 150,
+          "pass_frequency": 0.0,
+          "failure_frequency": 1.0,
+          "acceptance": false,
+          "confidence_lower": 0.0,
+          "threshold": 0.9045656565656566,
+          "threshold_fraction": "11194/12375",
+          "average_fill": 0.9307317222091152,
+          "pooled_fill": 0.9302693874130008,
+          "p10_fill": 0.9144560245627487,
+          "minimum_fill": 0.8925038469993405,
+          "conditional_miss_pp": 4.92682777908848,
+          "hidden_local_count": 0,
+          "hidden_local_frequency": 0.0,
+          "hidden_local_conditional": null,
+          "worst_seed": 2382984650214
+        },
+        "candidate": {
+          "n": 150,
+          "means": {
+            "trips": 602.36,
+            "empty_trips": 0.16,
+            "served_bundles": 11431.106666666667,
+            "operating_k": 46021.67333333333,
+            "full_k": 47375.833333333336,
+            "direct_k": 38113.193333333336,
+            "transport_k": 15059,
+            "holding_k": 22754.193333333333,
+            "shortage_cost_k": 7908.48,
+            "terminal_cost_k": 1354.16,
+            "revision_k": 300,
+            "score": -47075.833333333336,
+            "shortage_bundles": 659.04,
+            "gap_bundles": 417.74,
+            "terminal_shortfall_bundles": 112.84666666666666,
+            "miss_pp": 3.4042646898416438,
+            "machine_days_short": 208.74,
+            "depleted_days": 282.1933333333333,
+            "zero_supply_days": 34.52,
+            "below90": 29.28,
+            "machines_with_demand": 180,
+            "machines_short3": 22.993333333333332,
+            "worst_decile": 0.8370624450537246,
+            "worst_machine": 0.7535465353414813,
+            "demand_bundles": 12090.146666666667,
+            "delivered_bundles": 10375.96,
+            "final_bundles": 1372.4266666666667,
+            "idle_bundle_days": 22754.193333333333
+          },
+          "failures": 150,
+          "pass_frequency": 0.0,
+          "failure_frequency": 1.0,
+          "acceptance": false,
+          "confidence_lower": 0.0,
+          "threshold": 0.9230403423951811,
+          "threshold_fraction": "11646/12617",
+          "average_fill": 0.9459573531015836,
+          "pooled_fill": 0.9454894950268042,
+          "p10_fill": 0.9315360697387655,
+          "minimum_fill": 0.9133875577049901,
+          "conditional_miss_pp": 3.4042646898416438,
+          "hidden_local_count": 0,
+          "hidden_local_frequency": 0.0,
+          "hidden_local_conditional": null,
+          "worst_seed": 2382984650214
+        },
+        "state": {
+          "n": 150,
+          "means": {
+            "trips": 603.9333333333333,
+            "empty_trips": 0.13333333333333333,
+            "served_bundles": 11459.92,
+            "operating_k": 45630.78666666667,
+            "full_k": 46979.026666666665,
+            "direct_k": 38068.066666666666,
+            "transport_k": 15098.333333333334,
+            "holding_k": 22669.733333333334,
+            "shortage_cost_k": 7562.72,
+            "terminal_cost_k": 1348.24,
+            "revision_k": 300,
+            "score": -46679.026666666665,
+            "shortage_bundles": 630.2266666666667,
+            "gap_bundles": 389.1533333333333,
+            "terminal_shortfall_bundles": 112.35333333333334,
+            "miss_pp": 3.1426888858004567,
+            "machine_days_short": 202.15333333333334,
+            "depleted_days": 275.44666666666666,
+            "zero_supply_days": 32.92,
+            "below90": 27.366666666666667,
+            "machines_with_demand": 180,
+            "machines_short3": 22.12,
+            "worst_decile": 0.8407844251233245,
+            "worst_machine": 0.7572169478959834,
+            "demand_bundles": 12090.146666666667,
+            "delivered_bundles": 10395.486666666666,
+            "final_bundles": 1363.14,
+            "idle_bundle_days": 22669.733333333334
+          },
+          "failures": 149,
+          "pass_frequency": 0.006666666666666667,
+          "failure_frequency": 0.9933333333333333,
+          "acceptance": false,
+          "confidence_lower": 1.235704797987307e-05,
+          "threshold": 0.9174739863652673,
+          "threshold_fraction": "2557/2787",
+          "average_fill": 0.9485959289568323,
+          "pooled_fill": 0.9478727029503916,
+          "p10_fill": 0.9321182507785285,
+          "minimum_fill": 0.9069392540485088,
+          "conditional_miss_pp": 3.1637807575172383,
+          "hidden_local_count": 0,
+          "hidden_local_frequency": 0.0,
+          "hidden_local_conditional": 0.0,
+          "worst_seed": 2382984650214
+        },
+        "premium": {
+          "n": 150,
+          "means": {
+            "trips": 603.5666666666667,
+            "empty_trips": 0.20666666666666667,
+            "served_bundles": 11632.773333333333,
+            "operating_k": 46695.82,
+            "full_k": 48186.06,
+            "direct_k": 41207.34,
+            "transport_k": 15089.166666666666,
+            "holding_k": 25818.173333333332,
+            "shortage_cost_k": 5488.48,
+            "terminal_cost_k": 1490.24,
+            "revision_k": 300,
+            "score": -47886.06,
+            "shortage_bundles": 457.37333333333333,
+            "gap_bundles": 216.38666666666666,
+            "terminal_shortfall_bundles": 124.18666666666667,
+            "miss_pp": 1.7416983035164906,
+            "machine_days_short": 146.75333333333333,
+            "depleted_days": 201.93333333333334,
+            "zero_supply_days": 21.113333333333333,
+            "below90": 16.706666666666667,
+            "machines_with_demand": 180,
+            "machines_short3": 12.733333333333333,
+            "worst_decile": 0.866577039114493,
+            "worst_machine": 0.78387642347326,
+            "demand_bundles": 12090.146666666667,
+            "delivered_bundles": 10617.786666666667,
+            "final_bundles": 1412.5866666666666,
+            "idle_bundle_days": 25818.173333333332
+          },
+          "failures": 147,
+          "pass_frequency": 0.02,
+          "failure_frequency": 0.98,
+          "acceptance": false,
+          "confidence_lower": 0.0015870943205807733,
+          "threshold": 0.9405095084320058,
+          "threshold_fraction": "13106/13935",
+          "average_fill": 0.9626143383527977,
+          "pooled_fill": 0.962169744839048,
+          "p10_fill": 0.9486083052046392,
+          "minimum_fill": 0.9328790210302631,
+          "conditional_miss_pp": 1.7772431668535618,
+          "hidden_local_count": 0,
+          "hidden_local_frequency": 0.0,
+          "hidden_local_conditional": 0.0,
+          "worst_seed": 2382984650214
+        },
+        "shield": {
+          "n": 150,
+          "means": {
+            "trips": 603.9466666666667,
+            "empty_trips": 0.20666666666666667,
+            "served_bundles": 11708.006666666666,
+            "operating_k": 48018.54,
+            "full_k": 49698.7,
+            "direct_k": 43432.86,
+            "transport_k": 15098.666666666666,
+            "holding_k": 28034.193333333333,
+            "shortage_cost_k": 4585.68,
+            "terminal_cost_k": 1680.16,
+            "revision_k": 300,
+            "score": -49398.7,
+            "shortage_bundles": 382.14,
+            "gap_bundles": 145.00666666666666,
+            "terminal_shortfall_bundles": 140.01333333333332,
+            "miss_pp": 1.1520260924085797,
+            "machine_days_short": 122.22666666666667,
+            "depleted_days": 168.12666666666667,
+            "zero_supply_days": 18.26,
+            "below90": 13,
+            "machines_with_demand": 180,
+            "machines_short3": 9.473333333333333,
+            "worst_decile": 0.8787529549349062,
+            "worst_machine": 0.7986597560608099,
+            "demand_bundles": 12090.146666666667,
+            "delivered_bundles": 10722.113333333333,
+            "final_bundles": 1441.68,
+            "idle_bundle_days": 28034.193333333333
+          },
+          "failures": 132,
+          "pass_frequency": 0.12,
+          "failure_frequency": 0.88,
+          "acceptance": false,
+          "confidence_lower": 0.055780077387917855,
+          "threshold": 0.9424734271760988,
+          "threshold_fraction": "13123/13924",
+          "average_fill": 0.9688658795125271,
+          "pooled_fill": 0.9683924429921446,
+          "p10_fill": 0.9546592311567941,
+          "minimum_fill": 0.9351638872915469,
+          "conditional_miss_pp": 1.3091205595552042,
+          "hidden_local_count": 0,
+          "hidden_local_frequency": 0.0,
+          "hidden_local_conditional": 0.0,
+          "worst_seed": 3647108497282
+        },
+        "reserve": {
+          "n": 150,
+          "means": {
+            "trips": 603.5666666666667,
+            "empty_trips": 0.20666666666666667,
+            "served_bundles": 11632.786666666667,
+            "operating_k": 46696.206666666665,
+            "full_k": 48186.44666666666,
+            "direct_k": 41207.886666666665,
+            "transport_k": 15089.166666666666,
+            "holding_k": 25818.72,
+            "shortage_cost_k": 5488.32,
+            "terminal_cost_k": 1490.24,
+            "revision_k": 300,
+            "score": -47886.44666666666,
+            "shortage_bundles": 457.36,
+            "gap_bundles": 216.37333333333333,
+            "terminal_shortfall_bundles": 124.18666666666667,
+            "miss_pp": 1.7415809636121224,
+            "machine_days_short": 146.75333333333333,
+            "depleted_days": 201.92,
+            "zero_supply_days": 21.106666666666666,
+            "below90": 16.7,
+            "machines_with_demand": 180,
+            "machines_short3": 12.733333333333333,
+            "worst_decile": 0.8666092831232076,
+            "worst_machine": 0.78387642347326,
+            "demand_bundles": 12090.146666666667,
+            "delivered_bundles": 10617.906666666666,
+            "final_bundles": 1412.6933333333334,
+            "idle_bundle_days": 25818.72
+          },
+          "failures": 147,
+          "pass_frequency": 0.02,
+          "failure_frequency": 0.98,
+          "acceptance": false,
+          "confidence_lower": 0.0015870943205807733,
+          "threshold": 0.9405095084320058,
+          "threshold_fraction": "13106/13935",
+          "average_fill": 0.9626155117518413,
+          "pooled_fill": 0.9621708476654819,
+          "p10_fill": 0.9486083052046392,
+          "minimum_fill": 0.9328790210302631,
+          "conditional_miss_pp": 1.7771234322572678,
+          "hidden_local_count": 0,
+          "hidden_local_frequency": 0.0,
+          "hidden_local_conditional": 0.0,
+          "worst_seed": 2382984650214
+        }
+      },
+      "paired_other_cost_minus_selected": {
+        "periodic": {
+          "operating_k": {
+            "mean": 7950.6466666666665,
+            "sd": 1146.448488185422,
+            "ci95": [
+              7765.677750029299,
+              8135.615583304034
+            ],
+            "median": 7810.0,
+            "p10": 6601.8,
+            "wins": 150,
+            "losses": 0,
+            "ties": 0,
+            "minimum": 4958,
+            "maximum": 12026,
+            "worst_seed": 4298800596142,
+            "best_seed": 2670611597392
+          },
+          "full_k": {
+            "mean": 8051.206666666667,
+            "sd": 1188.4413586889787,
+            "ci95": [
+              7859.4625866935,
+              8242.950746639834
+            ],
+            "median": 7860.0,
+            "p10": 6775.5,
+            "wins": 150,
+            "losses": 0,
+            "ties": 0,
+            "minimum": 5378,
+            "maximum": 12938,
+            "worst_seed": 4298800596142,
+            "best_seed": 2670611597392
+          },
+          "direct_k": {
+            "mean": 1994.4866666666667,
+            "sd": 1962.3935519770653,
+            "ci95": [
+              1677.8725204001616,
+              2311.1008129331717
+            ],
+            "median": 1992.5,
+            "p10": -617.5,
+            "wins": 124,
+            "losses": 26,
+            "ties": 0,
+            "minimum": -2806,
+            "maximum": 7010,
+            "worst_seed": 2670611597392,
+            "best_seed": 4150865696270
+          }
+        },
+        "baseline": {
+          "operating_k": {
+            "mean": 3036.9,
+            "sd": 1865.4260565573811,
+            "ci95": [
+              2735.930667051891,
+              3337.8693329481093
+            ],
+            "median": 2748.5,
+            "p10": 1035.1,
+            "wins": 145,
+            "losses": 5,
+            "ties": 0,
+            "minimum": -317,
+            "maximum": 9740,
+            "worst_seed": 3168744039334,
+            "best_seed": 2670611597392
+          },
+          "full_k": {
+            "mean": 4448.42,
+            "sd": 2051.663205710048,
+            "ci95": [
+              4117.403016353755,
+              4779.436983646245
+            ],
+            "median": 4052.0,
+            "p10": 2047.7,
+            "wins": 150,
+            "losses": 0,
+            "ties": 0,
+            "minimum": 1034,
+            "maximum": 11864,
+            "worst_seed": 3318390066136,
+            "best_seed": 2670611597392
+          },
+          "direct_k": {
+            "mean": -6563.26,
+            "sd": 1601.3137158314942,
+            "ci95": [
+              -6821.617236514584,
+              -6304.9027634854165
+            ],
+            "median": -6473.0,
+            "p10": -8663.5,
+            "wins": 0,
+            "losses": 150,
+            "ties": 0,
+            "minimum": -10528,
+            "maximum": -2283,
+            "worst_seed": 2670611597392,
+            "best_seed": 4150865696270
+          }
+        },
+        "reference": {
+          "operating_k": {
+            "mean": 1327.4266666666667,
+            "sd": 907.4978976192976,
+            "ci95": [
+              1181.010229553985,
+              1473.8431037793484
+            ],
+            "median": 1258.0,
+            "p10": 305.6,
+            "wins": 143,
+            "losses": 7,
+            "ties": 0,
+            "minimum": -1028,
+            "maximum": 4501,
+            "worst_seed": 3168744039334,
+            "best_seed": 2670611597392
+          },
+          "full_k": {
+            "mean": 1290.0666666666666,
+            "sd": 891.1777643131948,
+            "ci95": [
+              1146.2833329233174,
+              1433.8500004100158
+            ],
+            "median": 1225.5,
+            "p10": 207.8,
+            "wins": 141,
+            "losses": 9,
+            "ties": 0,
+            "minimum": -608,
+            "maximum": 4873,
+            "worst_seed": 3168744039334,
+            "best_seed": 2670611597392
+          },
+          "direct_k": {
+            "mean": -2555.213333333333,
+            "sd": 1658.9026153060797,
+            "ci95": [
+              -2822.862008980095,
+              -2287.564657686571
+            ],
+            "median": -2512.0,
+            "p10": -4741.1,
+            "wins": 8,
+            "losses": 142,
+            "ties": 0,
+            "minimum": -6287,
+            "maximum": 1916,
+            "worst_seed": 2670611597392,
+            "best_seed": 2727083090019
+          }
+        },
+        "simple": {
+          "operating_k": {
+            "mean": -562.5866666666667,
+            "sd": 1122.5566886728334,
+            "ci95": [
+              -743.700861249007,
+              -381.47247208432645
+            ],
+            "median": -565.5,
+            "p10": -2006.4,
+            "wins": 45,
+            "losses": 105,
+            "ties": 0,
+            "minimum": -3035,
+            "maximum": 2152,
+            "worst_seed": 2569049327523,
+            "best_seed": 2603749386989
+          },
+          "full_k": {
+            "mean": 161.33333333333334,
+            "sd": 1172.0828226608962,
+            "ci95": [
+              -27.7714473446008,
+              350.4381140112675
+            ],
+            "median": 144.5,
+            "p10": -1259.4,
+            "wins": 80,
+            "losses": 70,
+            "ties": 0,
+            "minimum": -2663,
+            "maximum": 2928,
+            "worst_seed": 2569049327523,
+            "best_seed": 2542802417595
+          },
+          "direct_k": {
+            "mean": -5190.746666666667,
+            "sd": 544.203761516968,
+            "ci95": [
+              -5278.548937100202,
+              -5102.944396233132
+            ],
+            "median": -5210.5,
+            "p10": -5826.6,
+            "wins": 0,
+            "losses": 150,
+            "ties": 0,
+            "minimum": -7203,
+            "maximum": -3985,
+            "worst_seed": 2851664332101,
+            "best_seed": 3501668585511
+          }
+        },
+        "candidate": {
+          "operating_k": {
+            "mean": -674.1466666666666,
+            "sd": 761.0156440962853,
+            "ci95": [
+              -796.9295397597066,
+              -551.3637935736267
+            ],
+            "median": -715.5,
+            "p10": -1627.1,
+            "wins": 29,
+            "losses": 121,
+            "ties": 0,
+            "minimum": -2615,
+            "maximum": 1587,
+            "worst_seed": 3379307935911,
+            "best_seed": 2292567840135
+          },
+          "full_k": {
+            "mean": -810.2266666666667,
+            "sd": 690.6599717658122,
+            "ci95": [
+              -921.6582992771456,
+              -698.7950340561878
+            ],
+            "median": -834.0,
+            "p10": -1637.2,
+            "wins": 19,
+            "losses": 131,
+            "ties": 0,
+            "minimum": -2553,
+            "maximum": 1047,
+            "worst_seed": 2569049327523,
+            "best_seed": 2292567840135
+          },
+          "direct_k": {
+            "mean": -3094.1466666666665,
+            "sd": 392.1661815034397,
+            "ci95": [
+              -3157.419072258406,
+              -3030.8742610749273
+            ],
+            "median": -3115.5,
+            "p10": -3577.1,
+            "wins": 0,
+            "losses": 150,
+            "ties": 0,
+            "minimum": -4079,
+            "maximum": -2094,
+            "worst_seed": 3379307935911,
+            "best_seed": 3586929227859
+          }
+        },
+        "state": {
+          "operating_k": {
+            "mean": -1065.0333333333333,
+            "sd": 723.1921817659105,
+            "ci95": [
+              -1181.7137387421974,
+              -948.3529279244692
+            ],
+            "median": -987.0,
+            "p10": -2073.3,
+            "wins": 13,
+            "losses": 137,
+            "ties": 0,
+            "minimum": -2866,
+            "maximum": 326,
+            "worst_seed": 3826022656199,
+            "best_seed": 3560005503092
+          },
+          "full_k": {
+            "mean": -1207.0333333333333,
+            "sd": 747.5487137426861,
+            "ci95": [
+              -1327.6434411049424,
+              -1086.4232255617242
+            ],
+            "median": -1205.5,
+            "p10": -2091.1,
+            "wins": 9,
+            "losses": 141,
+            "ties": 0,
+            "minimum": -3214,
+            "maximum": 628,
+            "worst_seed": 3146119574865,
+            "best_seed": 2670611597392
+          },
+          "direct_k": {
+            "mean": -3139.2733333333335,
+            "sd": 1089.7345585090657,
+            "ci95": [
+              -3315.0919791660463,
+              -2963.454687500621
+            ],
+            "median": -3122.0,
+            "p10": -4536.8,
+            "wins": 0,
+            "losses": 150,
+            "ties": 0,
+            "minimum": -6438,
+            "maximum": -162,
+            "worst_seed": 2851664332101,
+            "best_seed": 2727083090019
+          }
+        },
+        "shield": {
+          "operating_k": {
+            "mean": 1322.72,
+            "sd": 569.2269115023669,
+            "ci95": [
+              1230.8804745206849,
+              1414.5595254793152
+            ],
+            "median": 1365.0,
+            "p10": 577.3000000000001,
+            "wins": 146,
+            "losses": 4,
+            "ties": 0,
+            "minimum": -340,
+            "maximum": 2779,
+            "worst_seed": 2811899509087,
+            "best_seed": 2817335657212
+          },
+          "full_k": {
+            "mean": 1512.64,
+            "sd": 523.6170058917686,
+            "ci95": [
+              1428.1592131955276,
+              1597.1207868044726
+            ],
+            "median": 1560.0,
+            "p10": 834.7,
+            "wins": 150,
+            "losses": 0,
+            "ties": 0,
+            "minimum": 84,
+            "maximum": 2917,
+            "worst_seed": 4298800596142,
+            "best_seed": 3775712391280
+          },
+          "direct_k": {
+            "mean": 2225.52,
+            "sd": 466.1051775190522,
+            "ci95": [
+              2150.3182176144464,
+              2300.7217823855535
+            ],
+            "median": 2247.0,
+            "p10": 1649.4,
+            "wins": 150,
+            "losses": 0,
+            "ties": 0,
+            "minimum": 1157,
+            "maximum": 3439,
+            "worst_seed": 2382984650214,
+            "best_seed": 2817335657212
+          }
+        },
+        "reserve": {
+          "operating_k": {
+            "mean": 0.38666666666666666,
+            "sd": 4.735680169380811,
+            "ci95": [
+              -0.37739176203594,
+              1.1507250953692734
+            ],
+            "median": 0.0,
+            "p10": 0.0,
+            "wins": 1,
+            "losses": 0,
+            "ties": 149,
+            "minimum": 0,
+            "maximum": 58,
+            "worst_seed": 2229289905959,
+            "best_seed": 3840238958700
+          },
+          "full_k": {
+            "mean": 0.38666666666666666,
+            "sd": 4.735680169380811,
+            "ci95": [
+              -0.37739176203594,
+              1.1507250953692734
+            ],
+            "median": 0.0,
+            "p10": 0.0,
+            "wins": 1,
+            "losses": 0,
+            "ties": 149,
+            "minimum": 0,
+            "maximum": 58,
+            "worst_seed": 2229289905959,
+            "best_seed": 3840238958700
+          },
+          "direct_k": {
+            "mean": 0.5466666666666666,
+            "sd": 6.695271963607354,
+            "ci95": [
+              -0.5335538704646048,
+              1.626887203797938
+            ],
+            "median": 0.0,
+            "p10": 0.0,
+            "wins": 1,
+            "losses": 0,
+            "ties": 149,
+            "minimum": 0,
+            "maximum": 82,
+            "worst_seed": 2229289905959,
+            "best_seed": 3840238958700
+          }
+        }
+      },
+      "limits": {
+        "min_lost_free": {
+          "average_fill": 0.9995482327208549,
+          "mean_lost": 5.886666666666667,
+          "impossible": 0,
+          "probability": 0.0
+        },
+        "min_lost_fixed4": {
+          "average_fill": 0.9832482973592118,
+          "mean_lost": 205.33333333333334,
+          "impossible": 39,
+          "probability": 0.26
+        },
+        "locked4_lost": {
+          "average_fill": 0.9835409691192905,
+          "mean_lost": 201.53333333333333,
+          "impossible": 36,
+          "probability": 0.24
+        }
+      },
+      "frontiers": {
+        "operating_k": [
+          {
+            "method": "state",
+            "through": 0.9174739863652673,
+            "exact": "2557/2787",
+            "cost_k": 45630.78666666667
+          },
+          {
+            "method": "candidate",
+            "through": 0.9230403423951811,
+            "exact": "11646/12617",
+            "cost_k": 46021.67333333333
+          },
+          {
+            "method": "premium",
+            "through": 0.9405095084320058,
+            "exact": "13106/13935",
+            "cost_k": 46695.82
+          },
+          {
+            "method": "shield",
+            "through": 0.9424734271760988,
+            "exact": "13123/13924",
+            "cost_k": 48018.54
+          }
+        ],
+        "full_k": [
+          {
+            "method": "state",
+            "through": 0.9174739863652673,
+            "exact": "2557/2787",
+            "cost_k": 46979.026666666665
+          },
+          {
+            "method": "candidate",
+            "through": 0.9230403423951811,
+            "exact": "11646/12617",
+            "cost_k": 47375.833333333336
+          },
+          {
+            "method": "premium",
+            "through": 0.9405095084320058,
+            "exact": "13106/13935",
+            "cost_k": 48186.06
+          },
+          {
+            "method": "shield",
+            "through": 0.9424734271760988,
+            "exact": "13123/13924",
+            "cost_k": 49698.7
+          }
+        ],
+        "direct_k": [
+          {
+            "method": "baseline",
+            "through": 0.848331571795259,
+            "exact": "11237/13246",
+            "cost_k": 34644.08
+          },
+          {
+            "method": "simple",
+            "through": 0.9045656565656566,
+            "exact": "11194/12375",
+            "cost_k": 36016.59333333333
+          },
+          {
+            "method": "state",
+            "through": 0.9174739863652673,
+            "exact": "2557/2787",
+            "cost_k": 38068.066666666666
+          },
+          {
+            "method": "candidate",
+            "through": 0.9230403423951811,
+            "exact": "11646/12617",
+            "cost_k": 38113.193333333336
+          },
+          {
+            "method": "premium",
+            "through": 0.9405095084320058,
+            "exact": "13106/13935",
+            "cost_k": 41207.34
+          },
+          {
+            "method": "shield",
+            "through": 0.9424734271760988,
+            "exact": "13123/13924",
+            "cost_k": 43432.86
+          }
+        ]
+      },
+      "fees": {
+        "operating_k": {
+          "fixed": null,
+          "adaptive": null,
+          "tie_per_revision_k": null,
+          "changes_in_0_to_2000": false
+        },
+        "full_k": {
+          "fixed": null,
+          "adaptive": null,
+          "tie_per_revision_k": null,
+          "changes_in_0_to_2000": false
+        }
+      }
+    },
+    "reversal": {
+      "methods": {
+        "periodic": {
+          "n": 150,
+          "means": {
+            "trips": 514.82,
+            "empty_trips": 1.7666666666666666,
+            "served_bundles": 9990.426666666666,
+            "operating_k": 70650.41333333333,
+            "full_k": 75713.13333333333,
+            "direct_k": 47931.613333333335,
+            "transport_k": 12870.5,
+            "holding_k": 35061.113333333335,
+            "shortage_cost_k": 22718.8,
+            "terminal_cost_k": 5062.72,
+            "revision_k": 0,
+            "score": -75713.13333333333,
+            "shortage_bundles": 1893.2333333333333,
+            "gap_bundles": 1656.0466666666666,
+            "terminal_shortfall_bundles": 421.8933333333333,
+            "miss_pp": 13.727083305534823,
+            "machine_days_short": 306.2733333333333,
+            "depleted_days": 343.2266666666667,
+            "zero_supply_days": 129.93333333333334,
+            "below90": 102.04,
+            "machines_with_demand": 180,
+            "machines_short3": 48.666666666666664,
+            "worst_decile": 0.6573126557139689,
+            "worst_machine": 0.5088081904533204,
+            "demand_bundles": 11883.66,
+            "delivered_bundles": 8647.586666666666,
+            "final_bundles": 1084.7333333333333,
+            "idle_bundle_days": 35061.113333333335
+          },
+          "failures": 150,
+          "pass_frequency": 0.0,
+          "failure_frequency": 1.0,
+          "acceptance": false,
+          "confidence_lower": 0.0,
+          "threshold": 0.7674719914640652,
+          "threshold_fraction": "10070/13121",
+          "average_fill": 0.8427291669446518,
+          "pooled_fill": 0.8406860063874821,
+          "p10_fill": 0.8056655860906892,
+          "minimum_fill": 0.7531065824043173,
+          "conditional_miss_pp": 13.727083305534823,
+          "hidden_local_count": 0,
+          "hidden_local_frequency": 0.0,
+          "hidden_local_conditional": null,
+          "worst_seed": 2542802417595
+        },
+        "baseline": {
+          "n": 150,
+          "means": {
+            "trips": 604,
+            "empty_trips": 31.753333333333334,
+            "served_bundles": 9302.38,
+            "operating_k": 70032.28666666667,
+            "full_k": 78141.80666666667,
+            "direct_k": 39056.926666666666,
+            "transport_k": 15100,
+            "holding_k": 23956.926666666666,
+            "shortage_cost_k": 30975.36,
+            "terminal_cost_k": 8109.52,
+            "revision_k": 0,
+            "score": -78141.80666666667,
+            "shortage_bundles": 2581.28,
+            "gap_bundles": 2344.0933333333332,
+            "terminal_shortfall_bundles": 675.7933333333333,
+            "miss_pp": 19.494314283676815,
+            "machine_days_short": 447.0933333333333,
+            "depleted_days": 502.1333333333333,
+            "zero_supply_days": 186.53333333333333,
+            "below90": 137.96666666666667,
+            "machines_with_demand": 180,
+            "machines_short3": 89.06,
+            "worst_decile": 0.6269963796281516,
+            "worst_machine": 0.5479611899645018,
+            "demand_bundles": 11883.66,
+            "delivered_bundles": 7098.626666666667,
+            "final_bundles": 223.82,
+            "idle_bundle_days": 23956.926666666666
+          },
+          "failures": 150,
+          "pass_frequency": 0.0,
+          "failure_frequency": 1.0,
+          "acceptance": false,
+          "confidence_lower": 0.0,
+          "threshold": 0.7036899270941824,
+          "threshold_fraction": "9459/13442",
+          "average_fill": 0.7850568571632318,
+          "pooled_fill": 0.7827874577360847,
+          "p10_fill": 0.7428958107309009,
+          "minimum_fill": 0.6832782737049272,
+          "conditional_miss_pp": 19.494314283676815,
+          "hidden_local_count": 0,
+          "hidden_local_frequency": 0.0,
+          "hidden_local_conditional": null,
+          "worst_seed": 4112486264834
+        },
+        "reference": {
+          "n": 150,
+          "means": {
+            "trips": 604,
+            "empty_trips": 17.026666666666667,
+            "served_bundles": 9980.906666666666,
+            "operating_k": 65500.86666666667,
+            "full_k": 72020.38666666667,
+            "direct_k": 42667.82666666667,
+            "transport_k": 15100,
+            "holding_k": 27567.826666666668,
+            "shortage_cost_k": 22833.04,
+            "terminal_cost_k": 6519.52,
+            "revision_k": 0,
+            "score": -72020.38666666667,
+            "shortage_bundles": 1902.7533333333333,
+            "gap_bundles": 1665.5666666666666,
+            "terminal_shortfall_bundles": 543.2933333333333,
+            "miss_pp": 13.80114237869671,
+            "machine_days_short": 341.52,
+            "depleted_days": 388.9266666666667,
+            "zero_supply_days": 120.46,
+            "below90": 109.11333333333333,
+            "machines_with_demand": 180,
+            "machines_short3": 56.16,
+            "worst_decile": 0.6856108460310949,
+            "worst_machine": 0.599020878104264,
+            "demand_bundles": 11883.66,
+            "delivered_bundles": 7974.346666666666,
+            "final_bundles": 421.0133333333333,
+            "idle_bundle_days": 27567.826666666668
+          },
+          "failures": 150,
+          "pass_frequency": 0.0,
+          "failure_frequency": 1.0,
+          "acceptance": false,
+          "confidence_lower": 0.0,
+          "threshold": 0.7591132271983336,
+          "threshold_fraction": "5102/6721",
+          "average_fill": 0.8419885762130329,
+          "pooled_fill": 0.8398849063896701,
+          "p10_fill": 0.8039269556015403,
+          "minimum_fill": 0.7438672945807268,
+          "conditional_miss_pp": 13.80114237869671,
+          "hidden_local_count": 0,
+          "hidden_local_frequency": 0.0,
+          "hidden_local_conditional": null,
+          "worst_seed": 4112486264834
+        },
+        "simple": {
+          "n": 150,
+          "means": {
+            "trips": 476.76666666666665,
+            "empty_trips": 0.2866666666666667,
+            "served_bundles": 9056.66,
+            "operating_k": 68807.26,
+            "full_k": 75700.86,
+            "direct_k": 34883.26,
+            "transport_k": 11919.166666666666,
+            "holding_k": 22664.093333333334,
+            "shortage_cost_k": 33924,
+            "terminal_cost_k": 6893.6,
+            "revision_k": 300,
+            "score": -75400.86,
+            "shortage_bundles": 2827,
+            "gap_bundles": 2589.8133333333335,
+            "terminal_shortfall_bundles": 574.4666666666667,
+            "miss_pp": 21.594624909119254,
+            "machine_days_short": 504.62666666666667,
+            "depleted_days": 570.8933333333333,
+            "zero_supply_days": 190.24,
+            "below90": 143.6,
+            "machines_with_demand": 180,
+            "machines_short3": 105.66666666666667,
+            "worst_decile": 0.603904255407231,
+            "worst_machine": 0.5259836612008906,
+            "demand_bundles": 11883.66,
+            "delivered_bundles": 6987.193333333334,
+            "final_bundles": 358.1066666666667,
+            "idle_bundle_days": 22664.093333333334
+          },
+          "failures": 150,
+          "pass_frequency": 0.0,
+          "failure_frequency": 1.0,
+          "acceptance": false,
+          "confidence_lower": 0.0,
+          "threshold": 0.6851658979318553,
+          "threshold_fraction": "4605/6721",
+          "average_fill": 0.7640537509088074,
+          "pooled_fill": 0.7621103262799508,
+          "p10_fill": 0.725843560284612,
+          "minimum_fill": 0.6579742742672383,
+          "conditional_miss_pp": 21.594624909119254,
+          "hidden_local_count": 0,
+          "hidden_local_frequency": 0.0,
+          "hidden_local_conditional": null,
+          "worst_seed": 4112486264834
+        },
+        "candidate": {
+          "n": 150,
+          "means": {
+            "trips": 554.6733333333333,
+            "empty_trips": 0.35333333333333333,
+            "served_bundles": 10032.34,
+            "operating_k": 61892.693333333336,
+            "full_k": 63939.653333333335,
+            "direct_k": 39676.85333333333,
+            "transport_k": 13866.833333333334,
+            "holding_k": 25510.02,
+            "shortage_cost_k": 22215.84,
+            "terminal_cost_k": 2046.96,
+            "revision_k": 300,
+            "score": -63639.653333333335,
+            "shortage_bundles": 1851.32,
+            "gap_bundles": 1614.1333333333334,
+            "terminal_shortfall_bundles": 170.58,
+            "miss_pp": 13.481760884243764,
+            "machine_days_short": 343.47333333333336,
+            "depleted_days": 395.74,
+            "zero_supply_days": 134.46666666666667,
+            "below90": 110.92666666666666,
+            "machines_with_demand": 180,
+            "machines_short3": 56.833333333333336,
+            "worst_decile": 0.6986679756130777,
+            "worst_machine": 0.6210164260765182,
+            "demand_bundles": 11883.66,
+            "delivered_bundles": 8841.746666666666,
+            "final_bundles": 1236.98,
+            "idle_bundle_days": 25510.02
+          },
+          "failures": 150,
+          "pass_frequency": 0.0,
+          "failure_frequency": 1.0,
+          "acceptance": false,
+          "confidence_lower": 0.0,
+          "threshold": 0.8044563154565263,
+          "threshold_fraction": "11445/14227",
+          "average_fill": 0.8451823911575623,
+          "pooled_fill": 0.8442129781565612,
+          "p10_fill": 0.8165739607926034,
+          "minimum_fill": 0.7891061452513967,
+          "conditional_miss_pp": 13.481760884243764,
+          "hidden_local_count": 0,
+          "hidden_local_frequency": 0.0,
+          "hidden_local_conditional": null,
+          "worst_seed": 2603749386989
+        },
+        "state": {
+          "n": 150,
+          "means": {
+            "trips": 555.96,
+            "empty_trips": 0.4533333333333333,
+            "served_bundles": 10106.26,
+            "operating_k": 60591.37333333334,
+            "full_k": 65825.93333333333,
+            "direct_k": 39262.573333333334,
+            "transport_k": 13899,
+            "holding_k": 25063.573333333334,
+            "shortage_cost_k": 21328.8,
+            "terminal_cost_k": 5234.56,
+            "revision_k": 300,
+            "score": -65525.933333333334,
+            "shortage_bundles": 1777.4,
+            "gap_bundles": 1540.2133333333334,
+            "terminal_shortfall_bundles": 436.2133333333333,
+            "miss_pp": 12.76160224378482,
+            "machine_days_short": 351.23333333333335,
+            "depleted_days": 410.7866666666667,
+            "zero_supply_days": 85.01333333333334,
+            "below90": 106.30666666666667,
+            "machines_with_demand": 180,
+            "machines_short3": 58.27333333333333,
+            "worst_decile": 0.7027038054341691,
+            "worst_machine": 0.6078723338558515,
+            "demand_bundles": 11883.66,
+            "delivered_bundles": 8250.586666666666,
+            "final_bundles": 571.9,
+            "idle_bundle_days": 25063.573333333334
+          },
+          "failures": 150,
+          "pass_frequency": 0.0,
+          "failure_frequency": 1.0,
+          "acceptance": false,
+          "confidence_lower": 0.0,
+          "threshold": 0.7677035550458715,
+          "threshold_fraction": "10711/13952",
+          "average_fill": 0.8523839775621518,
+          "pooled_fill": 0.8504332840219259,
+          "p10_fill": 0.8117102403674333,
+          "minimum_fill": 0.7538483165811485,
+          "conditional_miss_pp": 12.76160224378482,
+          "hidden_local_count": 0,
+          "hidden_local_frequency": 0.0,
+          "hidden_local_conditional": null,
+          "worst_seed": 4112486264834
+        },
+        "premium": {
+          "n": 150,
+          "means": {
+            "trips": 587.94,
+            "empty_trips": 0.44666666666666666,
+            "served_bundles": 10367.04,
+            "operating_k": 59846.55333333334,
+            "full_k": 61600.95333333333,
+            "direct_k": 41647.113333333335,
+            "transport_k": 14698.5,
+            "holding_k": 26648.613333333335,
+            "shortage_cost_k": 18199.44,
+            "terminal_cost_k": 1754.4,
+            "revision_k": 300,
+            "score": -61300.95333333333,
+            "shortage_bundles": 1516.62,
+            "gap_bundles": 1279.4333333333334,
+            "terminal_shortfall_bundles": 146.2,
+            "miss_pp": 10.667510486763863,
+            "machine_days_short": 288.52,
+            "depleted_days": 335.05333333333334,
+            "zero_supply_days": 106.23333333333333,
+            "below90": 94.18666666666667,
+            "machines_with_demand": 180,
+            "machines_short3": 36.93333333333333,
+            "worst_decile": 0.7380394613605743,
+            "worst_machine": 0.6562856353296923,
+            "demand_bundles": 11883.66,
+            "delivered_bundles": 9286.693333333333,
+            "final_bundles": 1347.2266666666667,
+            "idle_bundle_days": 26648.613333333335
+          },
+          "failures": 150,
+          "pass_frequency": 0.0,
+          "failure_frequency": 1.0,
+          "acceptance": false,
+          "confidence_lower": 0.0,
+          "threshold": 0.8299608355091384,
+          "threshold_fraction": "2543/3064",
+          "average_fill": 0.8733248951323613,
+          "pooled_fill": 0.8723777018191365,
+          "p10_fill": 0.8443494354574672,
+          "minimum_fill": 0.8133526408048167,
+          "conditional_miss_pp": 10.667510486763863,
+          "hidden_local_count": 0,
+          "hidden_local_frequency": 0.0,
+          "hidden_local_conditional": null,
+          "worst_seed": 3895089156129
+        },
+        "shield": {
+          "n": 150,
+          "means": {
+            "trips": 600.9733333333334,
+            "empty_trips": 0.72,
+            "served_bundles": 10572.393333333333,
+            "operating_k": 58793.72,
+            "full_k": 60556.76,
+            "direct_k": 43058.52,
+            "transport_k": 15024.333333333334,
+            "holding_k": 27734.18666666667,
+            "shortage_cost_k": 15735.2,
+            "terminal_cost_k": 1763.04,
+            "revision_k": 300,
+            "score": -60256.76,
+            "shortage_bundles": 1311.2666666666667,
+            "gap_bundles": 1074.08,
+            "terminal_shortfall_bundles": 146.92,
+            "miss_pp": 8.933232751502848,
+            "machine_days_short": 254.17333333333335,
+            "depleted_days": 296.93333333333334,
+            "zero_supply_days": 86.18666666666667,
+            "below90": 80.7,
+            "machines_with_demand": 180,
+            "machines_short3": 25.953333333333333,
+            "worst_decile": 0.7623454527676445,
+            "worst_machine": 0.6800965658164737,
+            "demand_bundles": 11883.66,
+            "delivered_bundles": 9553.2,
+            "final_bundles": 1408.38,
+            "idle_bundle_days": 27734.18666666667
+          },
+          "failures": 150,
+          "pass_frequency": 0.0,
+          "failure_frequency": 1.0,
+          "acceptance": false,
+          "confidence_lower": 0.0,
+          "threshold": 0.8410574412532638,
+          "threshold_fraction": "2577/3064",
+          "average_fill": 0.8906676724849715,
+          "pooled_fill": 0.8896580122061161,
+          "p10_fill": 0.8576478586235882,
+          "minimum_fill": 0.8263851840560933,
+          "conditional_miss_pp": 8.933232751502848,
+          "hidden_local_count": 0,
+          "hidden_local_frequency": 0.0,
+          "hidden_local_conditional": null,
+          "worst_seed": 3895089156129
+        },
+        "reserve": {
+          "n": 150,
+          "means": {
+            "trips": 603.32,
+            "empty_trips": 0.76,
+            "served_bundles": 10751.06,
+            "operating_k": 56995.62,
+            "full_k": 59365.7,
+            "direct_k": 43404.42,
+            "transport_k": 15083,
+            "holding_k": 28021.42,
+            "shortage_cost_k": 13591.2,
+            "terminal_cost_k": 2370.08,
+            "revision_k": 300,
+            "score": -59065.7,
+            "shortage_bundles": 1132.6,
+            "gap_bundles": 895.4133333333333,
+            "terminal_shortfall_bundles": 197.50666666666666,
+            "miss_pp": 7.410777632474357,
+            "machine_days_short": 235.34,
+            "depleted_days": 280.06,
+            "zero_supply_days": 63.06666666666667,
+            "below90": 66.93333333333334,
+            "machines_with_demand": 180,
+            "machines_short3": 23.653333333333332,
+            "worst_decile": 0.7742981760054123,
+            "worst_machine": 0.6797072288820052,
+            "demand_bundles": 11883.66,
+            "delivered_bundles": 9565.126666666667,
+            "final_bundles": 1241.64,
+            "idle_bundle_days": 28021.42
+          },
+          "failures": 150,
+          "pass_frequency": 0.0,
+          "failure_frequency": 1.0,
+          "acceptance": false,
+          "confidence_lower": 0.0,
+          "threshold": 0.8570153251004314,
+          "threshold_fraction": "5760/6721",
+          "average_fill": 0.9058922236752565,
+          "pooled_fill": 0.904692662024999,
+          "p10_fill": 0.8769677025648163,
+          "minimum_fill": 0.8373315806769636,
+          "conditional_miss_pp": 7.410777632474357,
+          "hidden_local_count": 0,
+          "hidden_local_frequency": 0.0,
+          "hidden_local_conditional": null,
+          "worst_seed": 2603749386989
+        }
+      },
+      "paired_other_cost_minus_selected": {
+        "periodic": {
+          "operating_k": {
+            "mean": 10803.86,
+            "sd": 3854.5732430852477,
+            "ci95": [
+              10181.96006797484,
+              11425.759932025161
+            ],
+            "median": 10786.5,
+            "p10": 6080.0,
+            "wins": 150,
+            "losses": 0,
+            "ties": 0,
+            "minimum": 1482,
+            "maximum": 20669,
+            "worst_seed": 2603749386989,
+            "best_seed": 3501668585511
+          },
+          "full_k": {
+            "mean": 14112.18,
+            "sd": 3755.59027446611,
+            "ci95": [
+              13506.250059352307,
+              14718.109940647693
+            ],
+            "median": 14162.0,
+            "p10": 9504.4,
+            "wins": 150,
+            "losses": 0,
+            "ties": 0,
+            "minimum": 4458,
+            "maximum": 23917,
+            "worst_seed": 2603749386989,
+            "best_seed": 2542802417595
+          },
+          "direct_k": {
+            "mean": 6284.5,
+            "sd": 1912.8585859385053,
+            "ci95": [
+              5975.877864799185,
+              6593.122135200815
+            ],
+            "median": 6205.5,
+            "p10": 3897.5,
+            "wins": 150,
+            "losses": 0,
+            "ties": 0,
+            "minimum": 618,
+            "maximum": 11789,
+            "worst_seed": 2603749386989,
+            "best_seed": 2758185422088
+          }
+        },
+        "baseline": {
+          "operating_k": {
+            "mean": 10185.733333333334,
+            "sd": 4536.246094117713,
+            "ci95": [
+              9453.851757949604,
+              10917.614908717063
+            ],
+            "median": 10034.5,
+            "p10": 5105.2,
+            "wins": 149,
+            "losses": 1,
+            "ties": 0,
+            "minimum": -527,
+            "maximum": 23343,
+            "worst_seed": 2526145537467,
+            "best_seed": 4112486264834
+          },
+          "full_k": {
+            "mean": 16540.853333333333,
+            "sd": 4645.55933070745,
+            "ci95": [
+              15791.335072869988,
+              17290.371593796677
+            ],
+            "median": 16433.5,
+            "p10": 11130.9,
+            "wins": 150,
+            "losses": 0,
+            "ties": 0,
+            "minimum": 5749,
+            "maximum": 30291,
+            "worst_seed": 2526145537467,
+            "best_seed": 4112486264834
+          },
+          "direct_k": {
+            "mean": -2590.1866666666665,
+            "sd": 1591.7559481524631,
+            "ci95": [
+              -2847.0018452944105,
+              -2333.3714880389225
+            ],
+            "median": -2602.0,
+            "p10": -4720.2,
+            "wins": 7,
+            "losses": 143,
+            "ties": 0,
+            "minimum": -6592,
+            "maximum": 2397,
+            "worst_seed": 2603749386989,
+            "best_seed": 2758185422088
+          }
+        },
+        "reference": {
+          "operating_k": {
+            "mean": 5654.3133333333335,
+            "sd": 3764.716888446806,
+            "ci95": [
+              5046.910897481563,
+              6261.715769185104
+            ],
+            "median": 5524.0,
+            "p10": 1038.4,
+            "wins": 142,
+            "losses": 8,
+            "ties": 0,
+            "minimum": -3405,
+            "maximum": 16129,
+            "worst_seed": 2526145537467,
+            "best_seed": 4112486264834
+          },
+          "full_k": {
+            "mean": 10419.433333333332,
+            "sd": 4046.9439234670403,
+            "ci95": [
+              9766.496161772593,
+              11072.370504894072
+            ],
+            "median": 10419.0,
+            "p10": 5543.6,
+            "wins": 150,
+            "losses": 0,
+            "ties": 0,
+            "minimum": 1180,
+            "maximum": 22633,
+            "worst_seed": 2603749386989,
+            "best_seed": 4112486264834
+          },
+          "direct_k": {
+            "mean": 1020.7133333333334,
+            "sd": 1609.9923812261547,
+            "ci95": [
+              760.9558739980542,
+              1280.4707926686124
+            ],
+            "median": 1065.0,
+            "p10": -993.9,
+            "wins": 106,
+            "losses": 44,
+            "ties": 0,
+            "minimum": -2852,
+            "maximum": 5891,
+            "worst_seed": 2603749386989,
+            "best_seed": 2758185422088
+          }
+        },
+        "simple": {
+          "operating_k": {
+            "mean": 8960.706666666667,
+            "sd": 4085.173088340349,
+            "ci95": [
+              8301.601571048774,
+              9619.81176228456
+            ],
+            "median": 8960.0,
+            "p10": 4166.8,
+            "wins": 150,
+            "losses": 0,
+            "ties": 0,
+            "minimum": 371,
+            "maximum": 22757,
+            "worst_seed": 3009935453078,
+            "best_seed": 4112486264834
+          },
+          "full_k": {
+            "mean": 14099.906666666666,
+            "sd": 4332.312720477245,
+            "ci95": [
+              13400.927865003006,
+              14798.885468330325
+            ],
+            "median": 14258.5,
+            "p10": 8475.9,
+            "wins": 150,
+            "losses": 0,
+            "ties": 0,
+            "minimum": 4377,
+            "maximum": 29105,
+            "worst_seed": 2603749386989,
+            "best_seed": 4112486264834
+          },
+          "direct_k": {
+            "mean": -6763.8533333333335,
+            "sd": 987.8362048468683,
+            "ci95": [
+              -6923.231617232419,
+              -6604.475049434248
+            ],
+            "median": -6770.5,
+            "p10": -8016.1,
+            "wins": 0,
+            "losses": 150,
+            "ties": 0,
+            "minimum": -8865,
+            "maximum": -4363,
+            "worst_seed": 3826022656199,
+            "best_seed": 3699853383467
+          }
+        },
+        "candidate": {
+          "operating_k": {
+            "mean": 2046.14,
+            "sd": 1016.7089823371783,
+            "ci95": [
+              1882.1033590724646,
+              2210.1766409275356
+            ],
+            "median": 1992.5,
+            "p10": 767.4,
+            "wins": 149,
+            "losses": 1,
+            "ties": 0,
+            "minimum": -18,
+            "maximum": 5150,
+            "worst_seed": 3840238958700,
+            "best_seed": 3501668585511
+          },
+          "full_k": {
+            "mean": 2338.7,
+            "sd": 1104.0139744154953,
+            "ci95": [
+              2160.5775017764945,
+              2516.822498223505
+            ],
+            "median": 2219.5,
+            "p10": 906.4,
+            "wins": 150,
+            "losses": 0,
+            "ties": 0,
+            "minimum": 352,
+            "maximum": 5869,
+            "worst_seed": 3009935453078,
+            "best_seed": 2758185422088
+          },
+          "direct_k": {
+            "mean": -1970.26,
+            "sd": 308.6811614969194,
+            "ci95": [
+              -2020.062865647126,
+              -1920.457134352874
+            ],
+            "median": -1968.0,
+            "p10": -2311.1,
+            "wins": 0,
+            "losses": 150,
+            "ties": 0,
+            "minimum": -2660,
+            "maximum": -1080,
+            "worst_seed": 2881833237367,
+            "best_seed": 2382984650214
+          }
+        },
+        "state": {
+          "operating_k": {
+            "mean": 744.82,
+            "sd": 3337.4683128375364,
+            "ci95": [
+              206.35019128299746,
+              1283.2898087170026
+            ],
+            "median": 784.5,
+            "p10": -3383.5,
+            "wins": 82,
+            "losses": 68,
+            "ties": 0,
+            "minimum": -6240,
+            "maximum": 11086,
+            "worst_seed": 2603749386989,
+            "best_seed": 4112486264834
+          },
+          "full_k": {
+            "mean": 4224.98,
+            "sd": 3554.5590962487645,
+            "ci95": [
+              3651.484590540055,
+              4798.475409459944
+            ],
+            "median": 4123.0,
+            "p10": 76.80000000000004,
+            "wins": 135,
+            "losses": 15,
+            "ties": 0,
+            "minimum": -3780,
+            "maximum": 16066,
+            "worst_seed": 2603749386989,
+            "best_seed": 4112486264834
+          },
+          "direct_k": {
+            "mean": -2384.54,
+            "sd": 1274.6216000136967,
+            "ci95": [
+              -2590.1884690823626,
+              -2178.8915309176373
+            ],
+            "median": -2444.0,
+            "p10": -4112.7,
+            "wins": 3,
+            "losses": 147,
+            "ties": 0,
+            "minimum": -5270,
+            "maximum": 1341,
+            "worst_seed": 3895089156129,
+            "best_seed": 2758185422088
+          }
+        },
+        "shield": {
+          "operating_k": {
+            "mean": -1052.8333333333333,
+            "sd": 642.0809438682534,
+            "ci95": [
+              -1156.4271867028713,
+              -949.2394799637954
+            ],
+            "median": -1075.5,
+            "p10": -1891.0,
+            "wins": 6,
+            "losses": 144,
+            "ties": 0,
+            "minimum": -3429,
+            "maximum": 264,
+            "worst_seed": 2229289905959,
+            "best_seed": 2569049327523
+          },
+          "full_k": {
+            "mean": -1044.1933333333334,
+            "sd": 659.3841207878785,
+            "ci95": [
+              -1150.578895115583,
+              -937.8077715510839
+            ],
+            "median": -971.0,
+            "p10": -1864.7,
+            "wins": 3,
+            "losses": 147,
+            "ties": 0,
+            "minimum": -3477,
+            "maximum": 288,
+            "worst_seed": 2229289905959,
+            "best_seed": 2569049327523
+          },
+          "direct_k": {
+            "mean": 1411.4066666666668,
+            "sd": 402.7421960328026,
+            "ci95": [
+              1346.4279184263069,
+              1476.3854149070266
+            ],
+            "median": 1389.5,
+            "p10": 841.9,
+            "wins": 150,
+            "losses": 0,
+            "ties": 0,
+            "minimum": 501,
+            "maximum": 2295,
+            "worst_seed": 2603749386989,
+            "best_seed": 3146119574865
+          }
+        },
+        "reserve": {
+          "operating_k": {
+            "mean": -2850.9333333333334,
+            "sd": 1135.2722150379338,
+            "ci95": [
+              -3034.0990611162183,
+              -2667.7676055504485
+            ],
+            "median": -2779.5,
+            "p10": -4357.3,
+            "wins": 0,
+            "losses": 150,
+            "ties": 0,
+            "minimum": -5758,
+            "maximum": -375,
+            "worst_seed": 3043637293835,
+            "best_seed": 3501668585511
+          },
+          "full_k": {
+            "mean": -2235.2533333333336,
+            "sd": 1152.5920085078078,
+            "ci95": [
+              -2421.213450456446,
+              -2049.293216210221
+            ],
+            "median": -2201.0,
+            "p10": -3804.3,
+            "wins": 5,
+            "losses": 145,
+            "ties": 0,
+            "minimum": -4834,
+            "maximum": 1413,
+            "worst_seed": 3043637293835,
+            "best_seed": 4112486264834
+          },
+          "direct_k": {
+            "mean": 1757.3066666666666,
+            "sd": 631.3733719872783,
+            "ci95": [
+              1655.4403815141495,
+              1859.1729518191837
+            ],
+            "median": 1674.0,
+            "p10": 992.8,
+            "wins": 150,
+            "losses": 0,
+            "ties": 0,
+            "minimum": 319,
+            "maximum": 3224,
+            "worst_seed": 2603749386989,
+            "best_seed": 4036402556503
+          }
+        }
+      },
+      "limits": {
+        "min_lost_free": {
+          "average_fill": 0.9971481359199839,
+          "mean_lost": 35.46,
+          "impossible": 0,
+          "probability": 0.0
+        },
+        "min_lost_fixed4": {
+          "average_fill": 0.9940373805680978,
+          "mean_lost": 75.51333333333334,
+          "impossible": 10,
+          "probability": 0.06666666666666667
+        },
+        "locked4_lost": {
+          "average_fill": 0.9998522101128795,
+          "mean_lost": 1.7733333333333334,
+          "impossible": 0,
+          "probability": 0.0
+        }
+      },
+      "frontiers": {
+        "operating_k": [
+          {
+            "method": "reserve",
+            "through": 0.8570153251004314,
+            "exact": "5760/6721",
+            "cost_k": 56995.62
+          }
+        ],
+        "full_k": [
+          {
+            "method": "reserve",
+            "through": 0.8570153251004314,
+            "exact": "5760/6721",
+            "cost_k": 59365.7
+          }
+        ],
+        "direct_k": [
+          {
+            "method": "simple",
+            "through": 0.6851658979318553,
+            "exact": "4605/6721",
+            "cost_k": 34883.26
+          },
+          {
+            "method": "baseline",
+            "through": 0.7036899270941824,
+            "exact": "9459/13442",
+            "cost_k": 39056.926666666666
+          },
+          {
+            "method": "state",
+            "through": 0.7677035550458715,
+            "exact": "10711/13952",
+            "cost_k": 39262.573333333334
+          },
+          {
+            "method": "candidate",
+            "through": 0.8044563154565263,
+            "exact": "11445/14227",
+            "cost_k": 39676.85333333333
+          },
+          {
+            "method": "premium",
+            "through": 0.8299608355091384,
+            "exact": "2543/3064",
+            "cost_k": 41647.113333333335
+          },
+          {
+            "method": "shield",
+            "through": 0.8410574412532638,
+            "exact": "2577/3064",
+            "cost_k": 43058.52
+          },
+          {
+            "method": "reserve",
+            "through": 0.8570153251004314,
+            "exact": "5760/6721",
+            "cost_k": 43404.42
+          }
+        ]
+      },
+      "fees": {
+        "operating_k": {
+          "fixed": null,
+          "adaptive": null,
+          "tie_per_revision_k": null,
+          "changes_in_0_to_2000": false
+        },
+        "full_k": {
+          "fixed": null,
+          "adaptive": null,
+          "tie_per_revision_k": null,
+          "changes_in_0_to_2000": false
+        }
+      }
+    }
+  }
+}

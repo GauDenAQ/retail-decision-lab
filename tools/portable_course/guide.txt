@@ -1,0 +1,44 @@
+RETAIL DECISION LAB · HỌC NGOẠI TUYẾN v2.7.0
+Mô phỏng độc lập • dữ liệu giả lập • chưa được VietinBank xác nhận
+
+Giải nén toàn bộ gói. Mở index.html trong trình duyệt hiện đại có bật
+JavaScript. Không cần cài phần mềm lập trình hay khởi động máy chủ.
+Nhấn biểu trưng Retail Decision Lab ở đầu mỗi phần để về trang học.
+Trong một trang con của Danh mục, trở về Danh mục trước. Nếu trình
+duyệt chỉ tải tệp văn bản, hãy mở tệp đó bằng trình đọc UTF-8.
+
+01   Đọc bằng chứng                              catalog/index.html
+     Gõ “hang doi”, mở P09, thay đối chứng. Điều gì khiến dấu đổi
+     chiều? Đối chứng mạnh nhất được chọn sau quan sát. Danh mục giữ
+     phiên bản 2.4.1, có thêm đường về trang học. Xem catalog/HUONG-DAN.txt
+     để hiểu 100 cặp đề tài và hạt, 335 hàng điểm và các đợt riêng.
+
+02   Lập lại lịch liên hệ                     scheduling/index.html
+     Chọn “Khi cận còn mở”. Tính cận trên trừ điểm của lịch đã chọn.
+     Thử giảm quỹ và lượt qua kênh về 0. Trang chỉ kiểm sức chứa của
+     lịch đang xem. Điểm và cận giữ nguyên. Hai lệnh Python là gợi ý
+     cho người có bản mã nguồn và môi trường riêng. Tệp tải từ trang
+     chỉ chứa kết quả tóm tắt. Không dùng làm chứng thư thay bản gốc.
+
+03   Khi giả định thay đổi                        stress/index.html
+     P02 giữ tỷ lệ trả phí và thay thành phần nhóm. P03 kiểm phụ phí
+     trên cơ sở. P13 thay tỷ lệ phục vụ. So với stress/summary.json.
+     P02 và P03 dùng lại mẫu phát triển. P13 có mẫu đánh giá riêng.
+     Đổi ngưỡng sau khi xem kết quả chỉ để thăm dò. Các đường dẫn gốc
+     trong bài hoặc JSON dùng để tra cứu khi có kho mã riêng.
+
+04   Bảo vệ quyết định                          practice/index.html
+     Nhập quyết định và các số theo đúng đơn vị. Có thể dùng 1/3 hoặc
+     0,5. Bốn bài P08, P09, P10, P13 khóa trước khi mở phiếu mới.
+     Sau khi chốt, các ô tiếp theo được chấm theo phương án chuẩn ghi
+     trong phiếu. Lập luận do bạn tự đánh giá. Đáp án có trong mã trang.
+     Chuyển bài trong cùng trang giữ bản nháp. Lưu bài làm thành tệp
+     .txt trước khi rời trang, tải lại hay đóng thẻ. Không nhập dữ liệu thật.
+
+Phạm vi
+     Các đợt có đơn vị, kỳ đo và mẫu khác nhau. Không cộng thành tổng
+     lợi ích hoặc coi số dự báo là kết quả kinh doanh. Gói học không kèm
+     toàn bộ kho mã, dữ liệu quyết định thô, báo cáo Word hay trình chiếu.
+     SHA256SUMS.txt liệt kê SHA-256 của từng tệp còn lại, tính từ thư mục
+     đã giải nén. Bảng dấu trong catalog/ chỉ áp dụng cho thư mục đó.
+     Đối chiếu dấu gói ZIP với nguồn phát hành tin cậy trước khi mở.

@@ -5,7 +5,7 @@ Mô phỏng độc lập • dữ liệu giả lập • chưa được VietinBa
 Giải nén **mã nguồn** vào thư mục mới có quyền ghi. Đọc mã cài đặt và dùng bản phát hành có nguồn gốc rõ ràng. Gói Studio-offline.zip dùng để xem ngay, không cần chạy các bước bên dưới.
 
 1. Chạy [Setup_Lab.cmd](../../Setup_Lab.cmd) khi có mạng. Cần Windows PowerShell và kết nối HTTPS tới python.org cùng files.pythonhosted.org. Lần đầu tải khoảng 67,4 MB. Không cần cài Python toàn máy hoặc bật script trong cấu hình hệ thống.
-2. Chờ thông báo Ready. Lần tiếp theo chạy [Open_Lab.cmd](../../Open_Lab.cmd). Trình duyệt mở tại 127.0.0.1 với cổng tự chọn. Ở thẻ Studio, đổi tình huống và nhấn **Chạy và kiểm tra**. Dừng máy chủ bằng Ctrl+C.
+2. Chờ thông báo Ready. Lần tiếp theo chạy [Open_Lab.cmd](../../Open_Lab.cmd). Trình duyệt mở tại 127.0.0.1 với cổng tự chọn. Trong mục **Tự đưa ra quyết định**, chọn **Lập lại lịch P01** để dùng bộ giải ngay trên máy. Hoặc mở thẻ Studio, đổi tình huống và nhấn **Chạy và kiểm tra**. Dừng máy chủ bằng Ctrl+C.
 3. Dùng dòng lệnh khi muốn xem từng tệp. Luôn chạy tại gốc kho của cùng phiên bản.
 
 ```powershell

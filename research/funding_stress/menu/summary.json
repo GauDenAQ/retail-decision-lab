@@ -1,0 +1,129 @@
+{
+  "development_sha256_lf": "b827f881321966ad0d88778dd871e56c64aa3377ed059da88b048d54761156a3",
+  "main_sha256_lf": "743d766a013ae12f230ec360eff2fb5e60fcd868af361bb70c80308f4faaef22",
+  "means": {
+    "bucket": {
+      "breach_rate": 0.93606771,
+      "bridge_k": 7142508.11857701,
+      "bucket_score_k": 54941.43075562,
+      "contacts": 1217.43333333,
+      "days_short": 60.09231771,
+      "gap_k": 2802162.06418146,
+      "reserved_k": 109031.06789152,
+      "score_k": 48448.2023689,
+      "tail90_k": 4723224.67128652,
+      "timing_k": 6493.22838673
+    },
+    "bucket20": {
+      "breach_rate": 0.98255208,
+      "bridge_k": 7392861.62663353,
+      "bucket_score_k": 51195.25125461,
+      "contacts": 684.96666667,
+      "days_short": 75.41080729,
+      "gap_k": 3032872.11883416,
+      "reserved_k": 108989.11469873,
+      "score_k": 44975.86064824,
+      "tail90_k": 5052110.6837772,
+      "timing_k": 6219.39060636
+    },
+    "dated": {
+      "breach_rate": 0.92994792,
+      "bridge_k": 7356094.35070529,
+      "bucket_score_k": 54469.34768671,
+      "contacts": 994.26666667,
+      "days_short": 71.03776042,
+      "gap_k": 3025191.05272155,
+      "reserved_k": 109085.63028976,
+      "score_k": 51167.85010946,
+      "tail90_k": 5103658.94583477,
+      "timing_k": 3301.49757725
+    },
+    "dated20": {
+      "breach_rate": 0.96041667,
+      "bridge_k": 7285857.59989493,
+      "bucket_score_k": 50428.65351795,
+      "contacts": 661.4,
+      "days_short": 72.05690104,
+      "gap_k": 2936137.77397145,
+      "reserved_k": 108517.80453611,
+      "score_k": 47392.00955185,
+      "tail90_k": 5004537.63841618,
+      "timing_k": 3036.6439661
+    }
+  },
+  "notice": "Mô phỏng độc lập • dữ liệu giả lập • chưa được VietinBank xác nhận",
+  "phase": "exploratory development, base only",
+  "scope_sha256_lf": "8e51ed9c1d2f7e8ebae8c42fd25bc4c72eac42cc05523b40ab13ef11fda525ac",
+  "score_k": {
+    "bucket_minus_bucket20": {
+      "ci95": [
+        1561.55821643,
+        5383.12522488
+      ],
+      "losses": 7,
+      "maximum": 11432.51578604,
+      "mean": 3472.34172065,
+      "median": 3360.6287203,
+      "minimum": -8557.65573814,
+      "n": 30,
+      "p10": -1872.0760023,
+      "sd": 5117.17220508,
+      "ties": 0,
+      "wins": 23
+    },
+    "dated20_minus_bucket": {
+      "ci95": [
+        -2643.20846631,
+        530.82283222
+      ],
+      "losses": 20,
+      "maximum": 8690.63886018,
+      "mean": -1056.19281705,
+      "median": -1289.891775,
+      "minimum": -9951.02937544,
+      "n": 30,
+      "p10": -5332.31738649,
+      "sd": 4250.10596517,
+      "ties": 0,
+      "wins": 10
+    },
+    "dated_minus_bucket": {
+      "ci95": [
+        1783.10214588,
+        3656.19333525
+      ],
+      "losses": 4,
+      "maximum": 7556.02576956,
+      "mean": 2719.64774057,
+      "median": 3124.03805737,
+      "minimum": -5199.96004428,
+      "n": 30,
+      "p10": -466.49469772,
+      "sd": 2508.11516601,
+      "ties": 0,
+      "wins": 26
+    },
+    "dated_minus_dated20": {
+      "ci95": [
+        2524.77711313,
+        5026.90400209
+      ],
+      "losses": 6,
+      "maximum": 10947.74630416,
+      "mean": 3775.84055761,
+      "median": 3791.46818183,
+      "minimum": -3636.44391395,
+      "n": 30,
+      "p10": -829.46293871,
+      "sd": 3350.40943714,
+      "ties": 0,
+      "wins": 24
+    }
+  },
+  "source_sha256_lf": "12297bfcb6eaf544d6e2538d3fdd7548f9efcf1c12f8a2b564dffc301d14987c",
+  "split_examined": {
+    "bucket": 1092232,
+    "dated": 40518
+  },
+  "unit": "nghìn đồng trên toàn kỳ"
+}

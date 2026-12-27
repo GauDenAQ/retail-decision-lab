@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#102f39">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
+<title>Thử nghiệm giữ chân · Retail Decision Lab</title>
+<link rel="stylesheet" href="impact.css">
+<link rel="icon" href="../mark.svg">
+<script defer src="solver.js"></script>
+<script defer src="app.js"></script>
+</head>
+<body>
+<a class="skip" href="#panel">Đến phần chọn phương án</a>
+<header><div class="frame head">
+<a class="brand" href="../index.html"><img src="../mark.svg" alt="" width="34" height="34">Retail Decision Lab</a>
+<nav aria-label="Dự án"><a href="../studio/index.html">Studio</a>
+<a href="../desk/index.html">Điều phối</a>
+<a href="https://github.com/GauDenAQ/retail-decision-lab/tree/main/research/uplift">Nghiên cứu ↗</a></nav>
+</div></header>
+<main class="frame">
+<div class="intro">
+<div>
+<p class="label">P10 &nbsp; / &nbsp; Mô phỏng giữ chân khách hàng</p>
+<h1>Ai nên được hỗ trợ?</h1>
+<p>Thử một ngân sách cho 90 ngày. Chọn chính sách trước khi biết khách hàng sẽ phản ứng thế nào.</p>
+</div>
+<div class="sample"><label for="sample">Danh mục giả lập</label><select id="sample"></select><span id="population"></span></div>
+</div>
+<p class="notice">Mô phỏng độc lập • dữ liệu giả lập • chưa được VietinBank xác nhận</p>
+<p id="error" role="alert" hidden></p>
+<div id="loading" role="status">Đang tải dự báo…</div>
+<div id="panel" hidden>
+<div class="work" id="work">
+<section class="plans card" aria-labelledby="select-title">
+<div class="slab">
+<div class="line"><label for="budget">Ngân sách</label><b id="amount"></b></div>
+<input type="range" min="0" max="6144000" step="4000" value="3072000" id="budget">
+<div class="line limits"><span>0 đ</span><button class="plain" type="button" id="initial">Về quỹ gốc</button><span>6.144.000 đ</span></div>
+</div>
+<div class="pin-tools">
+<button id="pin" type="button">Ghim mốc so sánh</button>
+<button id="less" aria-label="Giảm quỹ 4.000 đồng" type="button">−4.000</button>
+<button id="extra" aria-label="Tăng quỹ 4.000 đồng" type="button">+4.000</button>
+</div>
+<div id="compare" class="compare" hidden>
+<div class="line"><b id="pinned"></b><button id="clearPin" type="button" class="plain">Bỏ ghim</button></div>
+<p id="move"></p><p id="estimate"></p>
+<button id="inspect" type="button" class="plain">Xem hồ sơ thay đổi ↓</button>
+</div>
+<div class="line"><h2 id="select-title">Chọn chính sách</h2><span class="hint">Dự báo sau phí</span></div>
+<div id="choices" role="radiogroup" aria-labelledby="select-title"></div>
+<p class="hint" id="model"></p>
+<div class="line" id="breakdown"></div>
+<button class="primary" id="lock" type="button">Chốt và xem kết quả <span aria-hidden="true">→</span></button>
+</section>
+<section class="map card" aria-labelledby="mapTitle">
+<div class="line"><h2 id="mapTitle">Nguy cơ và lợi ích</h2><span id="scale" class="tag"></span></div>
+<p id="axes">Mỗi chấm là một hồ sơ. Bên phải dễ rời đi hơn. Phía trên có lợi ích dự báo cao hơn.</p>
+<div class="legend"><span class="gray">Không hỗ trợ</span><span class="teal">Hướng dẫn số</span><span class="orange">Hẹn hỗ trợ</span></div>
+<canvas id="plot" role="img" aria-label="Phân bố rủi ro và lợi ích sau phí dự báo" aria-describedby="axes"></canvas>
+<div id="spot">
+<div class="line"><b id="person"></b><button id="next" class="plain" type="button">Hồ sơ tiếp →</button></div>
+<p id="explain"></p>
+<div id="detail"></div>
+</div>
+</section>
+</div>
+<section id="reveal" class="card" hidden>
+<div class="line"><h2 id="resultTitle" tabindex="-1">Kết quả 90 ngày</h2><button class="plain" id="reset" type="button">← Thử chính sách khác</button></div>
+<p id="chosen"></p>
+<div id="world" class="switch" role="group" aria-label="Giả định khi chấm">
+<button type="button" data-mode="future">Cơ sở</button><button type="button" data-mode="shock">Hiệu quả giảm</button><button type="button" data-mode="null">Không tác động</button>
+</div>
+<p id="worldText"></p>
+<p id="observed" class="notice" role="status" hidden></p>
+<div class="work scored">
+<div><p class="label">Giá trị kỳ vọng sau phí</p>
+<div id="ranking"></div>
+<p class="hint">Cùng một danh sách cho ba kịch bản. Mỗi dòng so với khi không hỗ trợ ai, dùng xác suất ẩn trong mô phỏng.</p></div>
+<div class="tile" aria-live="polite">
+<h3 id="why"></h3>
+<dl id="summary"></dl>
+<p id="cost"></p>
+</div>
+</div>
+<details><summary>Đọc kết quả thế nào?</summary>
+<p>Chênh lệch kỳ vọng dùng xác suất ẩn từng người, chỉ có trong mô phỏng. Kết quả một lượt thay hai xác suất bằng hai chỉ báo 0 hoặc 1, dùng chung một số ngẫu nhiên như khi xây dựng thí nghiệm. Không thể quan sát đồng thời cả hai kết quả trên cùng một người thật.</p>
+<p>Giảm xác suất là số hồ sơ có dự báo từ bộ sinh thấp hơn nếu nhận hỗ trợ. Giá trị sau phí còn phụ thuộc mức đóng góp khi duy trì hoạt động.</p></details>
+</section>
+<section class="card book" aria-labelledby="tableTitle">
+<div class="line batch"><h2 id="tableTitle">Đối chiếu từng hồ sơ</h2>
+<div><label for="filter">Xem</label>
+<select id="filter">
+<option value="change">Khác nhau giữa T và R</option>
+<option value="risk">Nguy cơ cao, T bỏ qua</option>
+<option value="diff" id="diff" disabled>Khác mốc đã ghim</option>
+<option value="yes">Được hỗ trợ</option>
+<option value="no">Không được hỗ trợ</option>
+<option value="all">Tất cả</option>
+</select>
+<button class="plain" type="button" id="csv">Tải CSV ↓</button>
+</div></div>
+<p id="listinfo"></p>
+<div class="scroll" role="region" aria-label="Bảng quyết định có thể cuộn ngang" tabindex="0">
+<table><thead id="columns"></thead><tbody id="clients"></tbody></table>
+</div>
+<div class="paging"><button id="back" type="button">← Trước</button><span id="count"></span><button id="more" type="button">Tiếp →</button></div>
+</section>
+<details class="guide card">
+<summary>Cách tính điểm và giới hạn của bài học</summary>
+<h3>Một lần tiếp cận có đáng chi?</h3>
+<p>Mỗi hồ sơ có ba xác suất duy trì hoạt động ở cả ngày 60 và 90. Lấy xác suất nếu hỗ trợ trừ xác suất khi không hỗ trợ, nhân với giá trị đóng góp rồi trừ phí. Hướng dẫn số vào ngày 1 tốn 4.000 đồng. Cuộc hẹn vào ngày 7 tốn 12.000 đồng. Chỉ chọn tối đa một cách cho mỗi hồ sơ. Không bắt buộc dùng hết quỹ.</p>
+<p>T và R dùng quy hoạch động trên giá trị dự báo làm tròn từng hành động tới đồng. T dùng ba hồi quy riêng. R học đồng thời hai chênh lệch sau khi trừ phần giải thích được từ đặc trưng đầu kỳ. Các chính sách khác dùng dự báo của T. Hai mô hình có thể cho điểm khác nhau trên cùng một danh sách.</p>
+<h3>Phạm vi</h3>
+<p id="scope"></p>
+<p>Để thử tác động của một khoản nhỏ, chọn 8801, T và quỹ gốc. Ghim mốc, tăng quỹ 4.000 đồng, xem danh sách thay đổi rồi chốt. Dự báo có thể tăng dù giá trị khi chấm giảm. Khi bạn đổi mô hình, phép so áp dụng mô hình đang chọn cho cả hai lịch. Đổi danh mục sẽ bỏ ghim.</p>
+<p>Ưu tiên theo nguy cơ luôn chọn hướng dẫn số. Quy tắc theo tỷ suất xét từng đề xuất từ lợi ích trên phí cao nhất, bỏ qua đề xuất không dương, vượt quỹ còn lại hoặc trùng khách. Biểu đồ cho thấy lợi ích tốt hơn giữa hai cách hỗ trợ, kể cả khi cả hai cùng âm. Trục ngang là xác suất không duy trì hoạt động nếu không hỗ trợ.</p>
+<p>Trong 100 danh mục xác nhận khác với bài tập, R kém T trung bình 66.854 đồng mỗi danh mục 90 ngày theo xác suất ẩn. Nhật ký thử nghiệm riêng lẻ chưa đủ phân biệt chắc chắn hai phương pháp. <a href="https://github.com/GauDenAQ/retail-decision-lab/tree/main/quality/uplift_confirmation">Đọc phương pháp và giới hạn ↗</a></p>
+</details>
+</div>
+<noscript>Cần bật JavaScript để thực hiện phép tính trong trình duyệt.</noscript>
+</main>
+<footer class="frame">Retail Decision Lab &nbsp; / &nbsp; Bài học P10 · Không nhập dữ liệu cá nhân, không gửi liên hệ.</footer>
+</body>
+</html>

@@ -6,7 +6,7 @@ Mở [Decision_Studio.pptx](../Decision_Studio.pptx) trong PowerPoint. Tệp g�
 
 ## Trình bày và chất vấn
 
-- Trang 2–5 phân biệt số lần thắng với mức tăng điểm trung bình. So sánh chính dùng 100 cặp cho mỗi nghiên cứu, có hiệu chỉnh Holm trên sáu giá trị p hai phía. Khoảng t 95% báo riêng từng bài. Hai điều kiện của một hạt không tạo ra hai quan sát độc lập.
+- Trang 2–5 phân biệt số lần thắng với mức tăng điểm trung bình. So sánh chính dùng 100 cặp cho mỗi nghiên cứu, có hiệu chỉnh Holm trên sáu giá trị p hai phía. Khoảng t 95% báo riêng từng bài. Mỗi hạt ghép tình huống cơ sở với tình huống thay đổi. Hai tình huống cùng hạt không được tính như hai mẫu độc lập. Trong 600 cặp, cột `input_hash` trùng nhau ở 400 cặp. 200 cặp còn lại khác dấu đầu vào vì [P09 đổi thời điểm đến](../../../studies/queueing/inputs.py) và [P01 + P07 đổi số chuyên viên](../../../studies/coordination/api.py). Trong từng lượt, các chính sách vẫn nhận cùng thông tin và giới hạn.
 - Trang 6–11 phân tích sáu bài. Nên hỏi vì sao P08 tăng điểm dù lợi nhuận giảm, vì sao P09 cần so với cả lịch có cùng quyền đổi ca và tại sao P10 vẫn nên dừng hỗ trợ khi giá trị kỳ vọng âm. P13 hiển thị chi phí dương ở trang 10. Khi so điểm, dùng số đối của chi phí.
 - Trang 12 lấy đúng dòng có `delta` nhỏ nhất khi `scenario=shift` trong từng nhóm P04, P10 và P13. Nếu đồng hạng lấy dòng xuất hiện trước. Đây là ví dụ để kiểm tra quyết định. Trang 13–15 nêu cách tái lập, phân công và một đề xuất thử tiếp trên mô phỏng.
 - Dùng **Edit Data** để sửa biểu đồ trên một bản sao. Sau khi tính lại bảng tính, làm mới biểu đồ và kiểm tra cả lời dẫn. Các cột dùng số làm tròn tới đơn vị, chênh lệch trong phần diễn giải tính từ dữ liệu chưa làm tròn. Đoạn văn và tiêu đề không tự thay đổi theo bảng tính.
@@ -21,7 +21,7 @@ Chạy từ gốc kho, với Python 3.10 trở lên. Lệnh sau chỉ cần thư
 python reports/studio/slides/verify.py
 ```
 
-Bộ kiểm tra đối chiếu dấu vân tay dữ liệu, 600 hạt rời nhau giữa sáu bài, điểm ba chính sách, thống kê theo cặp và khoảng tin cậy. Giá trị p được tính lại bằng tích phân Simpson của phân phối t với 99 bậc tự do, sau đó áp dụng Holm. Chương trình kiểm tra các bảng số, ghi chú, dòng cảnh báo, địa chỉ liên kết, nhãn, công thức và số liệu trong từng biểu đồ và bảng tính. Chỉ tiêu phụ được đối chiếu với bảng tổng hợp. Để tính lại từ quyết định cần đúng môi trường của dự án và gói bản ghi tương ứng.
+Bộ kiểm tra đối chiếu dấu vân tay dữ liệu, 600 hạt rời nhau giữa sáu bài, hai dấu đầu vào theo từng cặp bài và hạt, điểm ba chính sách, thống kê theo cặp và khoảng tin cậy. Giá trị p được tính lại bằng tích phân Simpson của phân phối t với 99 bậc tự do, sau đó áp dụng Holm. Chương trình kiểm tra các bảng số, ghi chú, dòng cảnh báo, địa chỉ liên kết, nhãn, công thức và số liệu trong từng biểu đồ và bảng tính. Chỉ tiêu phụ được đối chiếu với bảng tổng hợp. Để tính lại từ quyết định cần đúng môi trường của dự án và gói bản ghi tương ứng.
 
 ```powershell
 python -m workbench.publication verify --archive decisions-1200.zip
@@ -47,4 +47,6 @@ Bản dựng mới và biên bản `validation.json` nằm trong thư mục lư�
 
 ## Phạm vi kiểm tra bản bàn giao
 
-Đã xuất và xem từng trang bằng PowerPoint trên Windows. Hai lần dựng cho cùng ảnh ở 15 trang tại 1.280 × 720. Trên bản sao đã thử thay đổi vị trí tiêu đề chung, sửa một ô bảng trang 8, kích thước và một ô dữ liệu biểu đồ trang 7 rồi lưu và mở lại. Kiểm tra tệp xác nhận ba đích liên kết, không kiểm tra trạng thái xuất bản trang web. Chưa thử hiển thị bằng phần mềm khác.
+SHA-256 của bản giao là `09a74f6511461c1028c4b59080a4581923ab8cc0d86e735ba0ff89be9d2f4df1`. Đã mở bằng Microsoft PowerPoint 16.0 trên Windows và xem đủ 15 ảnh 1.280 × 720. Chỉ trang 3 thay đổi nội dung và ghi chú. 14 ảnh còn lại khớp từng byte với bản cũ. Không phát hiện chữ bị cắt hay khung chữ có nội dung cao hơn khung quá 3 điểm. Đã soát 8 bảng, 5 biểu đồ và các bảng tính nhúng. Trên bản sao, đã sửa ô đầu và ô cuối phần dữ liệu của cả 8 bảng, lưu rồi mở lại. Cả 16 ô giữ thay đổi.
+
+Mã kiểm trả 0 cho bản mới và loại bản cũ do nhầm đơn vị ghép cặp. Đã kiểm các đích liên kết trong tệp, chưa kiểm trạng thái trang web. Trình xem khác và máy thiếu phông có thể hiển thị khác.
