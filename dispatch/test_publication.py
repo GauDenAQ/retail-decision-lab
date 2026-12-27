@@ -23,10 +23,7 @@ def original(tmp_path_factory):
     return root
 
 
-@pytest.fixture(scope="module")
-def release(original, tmp_path_factory):
-    folder = tmp_path_factory.mktemp("dispatch-pub") / "doc"
-
+def dev_mode(m):
     def dev_plan(path):
         assert json.loads(path.read_bytes()) == SEEDS
         return SEEDS
@@ -35,13 +32,25 @@ def release(original, tmp_path_factory):
         assert profile == "small" and cross
         examine(data, seed, "smoke", scenarios, fresh=fresh, cross=cross)
 
+    m.setattr(p, "plan", dev_plan)
+    m.setattr(p, "examine", dev_check)
+
+
+@pytest.fixture(scope="module")
+def dev_package(original, tmp_path_factory):
+    folder = tmp_path_factory.mktemp("dispatch-pub") / "doc"
     with pytest.MonkeyPatch.context() as m:
-        m.setattr(p, "plan", dev_plan)
-        m.setattr(p, "examine", dev_check)
+        dev_mode(m)
         source, archive = original / "seeds.json", folder.parent / "pack.zip"
         p.export(source, original, folder, archive)
         archive.rename(folder / archive.name)
-        yield folder
+    return folder
+
+
+@pytest.fixture
+def release(dev_package, monkeypatch):
+    dev_mode(monkeypatch)
+    return dev_package
 
 
 @pytest.fixture
@@ -140,6 +149,6 @@ def test_numbers():
         p.read_record(bytes(p.MAX_INPUT + 1), 1, "anything", False)
 
 
-def test_frozen_table_when_packaged():
-    if p.PUBLIC.is_dir():
-        assert p.verify()["rows"] == 2400
+def test_frozen_table():
+    assert p.plan is plan and p.examine is examine
+    assert p.verify()["rows"] == 2400
