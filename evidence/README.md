@@ -38,3 +38,7 @@ Khi có gián đoạn, lặp nguyên lệnh trên đúng phiên bản và thư m
 - [Ca 87](round1/README.md) bị dừng vì độ lệch cận. Dùng `python -m quality.review87.verify` để so với bản ghi cũ và phép giải số nguyên tách biệt. Bản ghi này chỉ dùng để kiểm lỗi.
 - [Mốc thay thế 0da0da3](https://github.com/GauDenAQ/retail-decision-lab/commit/0da0da3b7c1673fb084eed612e56576fbbc3b42b) ghi [cam kết mới](../studies/plan-v2.sha256). [Kế hoạch cuối](confirmation-plan.json) giữ nguyên năm nhóm và thay toàn bộ nhóm liên thông. Không dùng 173 lượt của nhóm dở dang cho tổng hợp.
 - Dấu băm phát hiện khác biệt khi đối chiếu với bản đáng tin cậy. Các dấu này không xác nhận danh tính tác giả, tính phù hợp nghiệp vụ hay tính tối ưu của mọi quyết định.
+
+## Tái lập sau khi khóa số
+
+Có 1.199/1.200 bản ghi trùng khi giải lại từ đầu. Một ca chạm giới hạn thời gian làm đổi dấu chênh lệch trung bình của bài liên thông nhưng chưa làm thay đổi kết luận thống kê. Xem [phép so sánh và lệnh tự kiểm](../quality/reproduction/README.md).
