@@ -1,0 +1,33 @@
+{
+  "audit_max_s": 0.049191600002814084,
+  "audit_mean_s": 0.028385095249541338,
+  "command": "python -B -m research.journey.cli confirm",
+  "cpu_s": 22.03125,
+  "disclaimer": "Mô phỏng độc lập • dữ liệu giả lập • chưa được VietinBank xác nhận",
+  "ended_utc": "2026-12-27T05:22:55.151742+00:00",
+  "errors": 0,
+  "exit": 0,
+  "max_record_bytes": 25054,
+  "peak_wset_bytes": 103165952,
+  "policies": 3200,
+  "pool_threads": [
+    1,
+    1
+  ],
+  "python": "3.10.7",
+  "records": 400,
+  "run_max_s": 0.046596299987868406,
+  "run_mean_s": 0.023755498748978424,
+  "sample": "confirm",
+  "scale": [],
+  "seal": "4e51169cc9811c2662371b7f258a837129bd477680863c8bcbe359ac5a3cac42",
+  "sha256_lf": {
+    "days.csv": "83ef2aaa0867a45db6820a5857dee7b85cab099b6aef8997b750dc48a6da5077",
+    "metrics.csv": "eb31641007f7c288ae2424964682ac1d519450baebb2d29aa051faed5e02c87d",
+    "summary.json": "e53d6b68b5861e7c65f93d89db126e29e8f39fcf3649f58fd192ee163b656f0e"
+  },
+  "source": "b1baf5dd7e7b0da171b4ac4bc0da38112061f51ce5303b618c583c72bc26b24f",
+  "started_utc": "2026-12-27T05:22:33.001392+00:00",
+  "system": "Windows",
+  "wall_s": 22.14873240000452
+}

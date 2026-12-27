@@ -1,0 +1,35 @@
+{
+  "disclaimer": "Mô phỏng độc lập • dữ liệu giả lập • chưa được VietinBank xác nhận",
+  "input_hash": "b08b6cbd50f139cf3088568d1e09bea2d98747540f771c9711656e45bb813fc3",
+  "unit": "nghìn đồng / 30 ngày",
+  "objective": "forecast",
+  "value": 1701.0858168479217,
+  "exact_numerator": "514121641341923696983408640",
+  "exact_denominator": "302231454903657293676544",
+  "visited": 1460312,
+  "budget_channel_feasible": 408079,
+  "leaves": [
+    {
+      "forced": null,
+      "bound": 1701.117319219553,
+      "checked": 1460312,
+      "moves": 47,
+      "best": 1701.0858168479217
+    },
+    {
+      "forced": 2074,
+      "bound": 1694.9028553541036,
+      "checked": 0
+    },
+    {
+      "forced": 2075,
+      "bound": 1700.8606805922893,
+      "checked": 0
+    },
+    {
+      "forced": 2076,
+      "bound": 1699.3221972129793,
+      "checked": 0
+    }
+  ]
+}

@@ -1,0 +1,78 @@
+{
+  "disclaimer": "Mô phỏng độc lập • dữ liệu giả lập • chưa được VietinBank xác nhận",
+  "data": {
+    "counts": [
+      321,
+      443,
+      236
+    ],
+    "traffic": [
+      77,
+      106,
+      57
+    ],
+    "capacity": [
+      11,
+      15,
+      8
+    ],
+    "effect": [
+      0.65,
+      1.7,
+      1.9
+    ],
+    "sd": [
+      4.0,
+      7.0,
+      10.0
+    ],
+    "unit_cost": [
+      1,
+      2,
+      3
+    ],
+    "day_cost": [
+      4,
+      6,
+      8
+    ]
+  },
+  "decision": {
+    "rows": [
+      {
+        "segment": 0,
+        "pairs": 80,
+        "days": 8,
+        "looks": 1
+      },
+      {
+        "segment": 1,
+        "pairs": 240,
+        "days": 16,
+        "looks": 1
+      },
+      {
+        "segment": 2,
+        "pairs": 60,
+        "days": 8,
+        "looks": 1
+      }
+    ],
+    "committed": 932,
+    "objective": 10798.918680351078,
+    "status": "OPTIMAL",
+    "bound": 10798.918680351078,
+    "gap": 0.0,
+    "expanded": 615
+  },
+  "cfg": {
+    "budget_k": 950,
+    "alpha": 0.05,
+    "max_days": 28,
+    "effect_scale": 1.0,
+    "uncertainty": 0.12,
+    "replications": 5000,
+    "profile": "small",
+    "n": 1000
+  }
+}

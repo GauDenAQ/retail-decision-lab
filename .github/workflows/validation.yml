@@ -7,6 +7,29 @@ on:
 permissions:
   contents: read
 jobs:
+  experiments:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        suite: [research, quality]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 25
+    env:
+      PYTHONUTF8: '1'
+      OMP_NUM_THREADS: '1'
+      OPENBLAS_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.10'
+          cache: pip
+          cache-dependency-path: requirements.lock
+      - run: python -m pip install -r requirements.lock
+      - run: python -m pytest -q ${{ matrix.suite }}
   verify:
     strategy:
       fail-fast: false
@@ -29,7 +52,23 @@ jobs:
           cache-dependency-path: requirements.lock
       - run: python -m pip install -r requirements.lock
       - run: python lab.py doctor
-      - run: python -m pytest -q tests projects research studies quality pilots repair training tools/offline
+      - run: python -m pytest -q dispatch
+      - run: python -m dispatch.publication verify
+      - run: python -m tools.trial --profile small --seed 42
+      - run: python -m research.trial_revision report --verify
+      - run: python -m research.trial_revision drift --verify --portable
+      - if: runner.os == 'Windows'
+        run: python -m research.trial_revision drift --verify
+      - run: python -m dispatch.report
+      - run: python -m pytest -q desk
+      - run: node --check docs/desk/app.js
+      - run: node --test desk/test_audit.cjs quality/desk_review/test_client.cjs
+      - run: python -m desk.examples
+      - run: python -m tools.portable_desk --out .cache/Lab-offline-v2.2.zip
+      - run: python -m tools.portable_desk --out .cache/Lab-offline-v2.2.zip --check
+      - run: python -m pytest -q commercial/operations
+      - run: python -m dispatch.trial run --profile small --seed 3701 --scenario combined --out runs/dispatch-smoke
+      - run: python -m pytest -q tests projects studies pilots repair training tools/offline
       - run: python -m workbench.revision run deposits --seed 135912259 --scenario base --out runs/regression-deposits
       - run: python -m workbench.revision verify
       - run: python -m quality.adaptive.verify --folder adaptive
@@ -56,4 +95,5 @@ jobs:
       - run: python reports/source/slides/verify.py
       - run: python reports/studio/slides/verify.py
       - run: python reports/adaptive/slides/verify.py
+      - run: python reports/dispatch/slides/verify.py
       - run: python lab.py integrated --profile small --seed 42

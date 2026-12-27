@@ -1,0 +1,1713 @@
+{
+  "caps": [
+    75,
+    75
+  ],
+  "disclaimer": "Mô phỏng độc lập • dữ liệu giả lập • chưa được VietinBank xác nhận",
+  "n": 180,
+  "sample": "develop",
+  "scenarios": {
+    "base": {
+      "differences": {
+        "candidate-booked": {
+          "ci95": [
+            0.176779,
+            1.656555
+          ],
+          "high": 3,
+          "losses": 0,
+          "low": 0,
+          "mean": 0.916667,
+          "median": 0.5,
+          "n": 12,
+          "p10": 0.0,
+          "sd": 1.1645,
+          "ties": 6,
+          "wins": 6
+        },
+        "candidate-fifo": {
+          "ci95": [
+            1.529442,
+            5.137225
+          ],
+          "high": 8,
+          "losses": 1,
+          "low": -1,
+          "mean": 3.333333,
+          "median": 2.5,
+          "n": 12,
+          "p10": 0.1,
+          "sd": 2.839121,
+          "ties": 1,
+          "wins": 10
+        },
+        "candidate-none": {
+          "ci95": [
+            4.102112,
+            7.564555
+          ],
+          "high": 10,
+          "losses": 0,
+          "low": 2,
+          "mean": 5.833333,
+          "median": 6.0,
+          "n": 12,
+          "p10": 2.2,
+          "sd": 2.724746,
+          "ties": 0,
+          "wins": 12
+        },
+        "candidate-rate": {
+          "ci95": [
+            -1.00041,
+            0.833744
+          ],
+          "high": 2,
+          "losses": 3,
+          "low": -3,
+          "mean": -0.083333,
+          "median": 0.0,
+          "n": 12,
+          "p10": -1.9,
+          "sd": 1.443376,
+          "ties": 6,
+          "wins": 3
+        },
+        "candidate-rolling": {
+          "ci95": [
+            -0.916539,
+            0.749873
+          ],
+          "high": 2,
+          "losses": 2,
+          "low": -3,
+          "mean": -0.083333,
+          "median": 0.0,
+          "n": 12,
+          "p10": -1.8,
+          "sd": 1.311372,
+          "ties": 7,
+          "wins": 3
+        },
+        "timing_wait-timing_now": {
+          "ci95": [
+            -1.087157,
+            -0.07951
+          ],
+          "high": 1,
+          "losses": 7,
+          "low": -2,
+          "mean": -0.583333,
+          "median": -1.0,
+          "n": 12,
+          "p10": -1.0,
+          "sd": 0.792961,
+          "ties": 4,
+          "wins": 1
+        }
+      },
+      "means": {
+        "booked": {
+          "already_done": 2.916667,
+          "both": 49,
+          "by_channel": [
+            29.25,
+            4
+          ],
+          "by_step": [
+            1.083333,
+            4.833333,
+            9.916667,
+            17.416667
+          ],
+          "changed_step": 2.25,
+          "completed": 53.916667,
+          "completed_24h": 16.833333,
+          "conditional_gain": 5.422643,
+          "contacts": 33.25,
+          "cost_kvnd": 176.475,
+          "drop_pct": 70.046296,
+          "forecast_gain": 5.287058,
+          "harmed": 0,
+          "hours_capped": 154.533333,
+          "kvnd_per_net": 35.89322,
+          "minutes": [
+            75,
+            56.416667
+          ],
+          "natural": 49,
+          "natural_drop_pct": 72.777778,
+          "negative_effect": 0,
+          "reallocated": 0,
+          "rescued": 4.916667,
+          "reservations": 17,
+          "reserved_minutes": 75,
+          "score": 4.916667,
+          "switched": 0,
+          "unused_reservations": 3.916667,
+          "violations": 0,
+          "withdrawn": 1
+        },
+        "candidate": {
+          "already_done": 2.916667,
+          "both": 49,
+          "by_channel": [
+            32.75,
+            4.583333
+          ],
+          "by_step": [
+            3.5,
+            5.916667,
+            11.916667,
+            16
+          ],
+          "changed_step": 0,
+          "completed": 54.833333,
+          "completed_24h": 16.833333,
+          "conditional_gain": 6.140605,
+          "contacts": 37.333333,
+          "cost_kvnd": 201.283333,
+          "drop_pct": 69.537037,
+          "forecast_gain": 6.010519,
+          "harmed": 0,
+          "hours_capped": 154.533333,
+          "kvnd_per_net": 34.505714,
+          "minutes": [
+            75,
+            75
+          ],
+          "natural": 49,
+          "natural_drop_pct": 72.777778,
+          "negative_effect": 0,
+          "reallocated": 6.416667,
+          "rescued": 5.833333,
+          "reservations": 17,
+          "reserved_minutes": 75,
+          "score": 5.833333,
+          "switched": 0.166667,
+          "unused_reservations": 6.416667,
+          "violations": 0,
+          "withdrawn": 1
+        },
+        "fifo": {
+          "already_done": 0,
+          "both": 49,
+          "by_channel": [
+            3.916667,
+            15.333333
+          ],
+          "by_step": [
+            3.916667,
+            7.25,
+            5.666667,
+            2.416667
+          ],
+          "changed_step": 1.75,
+          "completed": 51.5,
+          "completed_24h": 15.583333,
+          "conditional_gain": 2.742645,
+          "contacts": 19.25,
+          "cost_kvnd": 217.508333,
+          "drop_pct": 71.388889,
+          "forecast_gain": 2.711892,
+          "harmed": 0,
+          "hours_capped": 155.533333,
+          "kvnd_per_net": 87.003333,
+          "minutes": [
+            74,
+            74.333333
+          ],
+          "natural": 49,
+          "natural_drop_pct": 72.777778,
+          "negative_effect": 0,
+          "reallocated": 0,
+          "rescued": 2.5,
+          "reservations": 0,
+          "reserved_minutes": 0,
+          "score": 2.5,
+          "switched": 0,
+          "unused_reservations": 0,
+          "violations": 0,
+          "withdrawn": 0
+        },
+        "none": {
+          "already_done": 0,
+          "both": 49,
+          "by_channel": [
+            0,
+            0
+          ],
+          "by_step": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "changed_step": 0,
+          "completed": 49,
+          "completed_24h": 15.25,
+          "conditional_gain": 0.0,
+          "contacts": 0,
+          "cost_kvnd": 0.0,
+          "drop_pct": 72.777778,
+          "forecast_gain": 0.0,
+          "harmed": 0,
+          "hours_capped": 155.8,
+          "kvnd_per_net": null,
+          "minutes": [
+            0,
+            0
+          ],
+          "natural": 49,
+          "natural_drop_pct": 72.777778,
+          "negative_effect": 0,
+          "reallocated": 0,
+          "rescued": 0,
+          "reservations": 0,
+          "reserved_minutes": 0,
+          "score": 0,
+          "switched": 0,
+          "unused_reservations": 0,
+          "violations": 0,
+          "withdrawn": 0
+        },
+        "rate": {
+          "already_done": 0,
+          "both": 49,
+          "by_channel": [
+            33.083333,
+            3.833333
+          ],
+          "by_step": [
+            3.25,
+            6.75,
+            11.75,
+            15.166667
+          ],
+          "changed_step": 0,
+          "completed": 54.916667,
+          "completed_24h": 16.75,
+          "conditional_gain": 5.959997,
+          "contacts": 36.916667,
+          "cost_kvnd": 197.008333,
+          "drop_pct": 69.490741,
+          "forecast_gain": 5.865055,
+          "harmed": 0,
+          "hours_capped": 154.6,
+          "kvnd_per_net": 33.297183,
+          "minutes": [
+            74,
+            73.916667
+          ],
+          "natural": 49,
+          "natural_drop_pct": 72.777778,
+          "negative_effect": 0,
+          "reallocated": 0,
+          "rescued": 5.916667,
+          "reservations": 0,
+          "reserved_minutes": 0,
+          "score": 5.916667,
+          "switched": 0,
+          "unused_reservations": 0,
+          "violations": 0,
+          "withdrawn": 0
+        },
+        "rolling": {
+          "already_done": 0,
+          "both": 49,
+          "by_channel": [
+            32.333333,
+            4.5
+          ],
+          "by_step": [
+            3.25,
+            6.75,
+            11.833333,
+            15
+          ],
+          "changed_step": 0,
+          "completed": 54.916667,
+          "completed_24h": 16.833333,
+          "conditional_gain": 6.01848,
+          "contacts": 36.833333,
+          "cost_kvnd": 200.95,
+          "drop_pct": 69.490741,
+          "forecast_gain": 5.924422,
+          "harmed": 0,
+          "hours_capped": 154.533333,
+          "kvnd_per_net": 33.96338,
+          "minutes": [
+            75,
+            75
+          ],
+          "natural": 49,
+          "natural_drop_pct": 72.777778,
+          "negative_effect": 0,
+          "reallocated": 0,
+          "rescued": 5.916667,
+          "reservations": 0,
+          "reserved_minutes": 0,
+          "score": 5.916667,
+          "switched": 0,
+          "unused_reservations": 0,
+          "violations": 0,
+          "withdrawn": 0
+        },
+        "timing_now": {
+          "already_done": 0,
+          "both": 49,
+          "by_channel": [
+            16.416667,
+            2.166667
+          ],
+          "by_step": [
+            0,
+            3.083333,
+            6.083333,
+            9.416667
+          ],
+          "changed_step": 0,
+          "completed": 51.416667,
+          "completed_24h": 16.75,
+          "conditional_gain": 3.02465,
+          "contacts": 18.583333,
+          "cost_kvnd": 99.741667,
+          "drop_pct": 71.435185,
+          "forecast_gain": 3.014652,
+          "harmed": 0,
+          "hours_capped": 154.6,
+          "kvnd_per_net": 41.272414,
+          "minutes": [
+            74.5,
+            0
+          ],
+          "natural": 49,
+          "natural_drop_pct": 72.777778,
+          "negative_effect": 0,
+          "reallocated": 0,
+          "rescued": 2.416667,
+          "reservations": 0,
+          "reserved_minutes": 0,
+          "score": 2.416667,
+          "switched": 0,
+          "unused_reservations": 0,
+          "violations": 0,
+          "withdrawn": 0
+        },
+        "timing_wait": {
+          "already_done": 3.666667,
+          "both": 49,
+          "by_channel": [
+            12.416667,
+            1.333333
+          ],
+          "by_step": [
+            0,
+            2,
+            4.75,
+            7
+          ],
+          "changed_step": 1.416667,
+          "completed": 50.833333,
+          "completed_24h": 15.25,
+          "conditional_gain": 2.160422,
+          "contacts": 13.75,
+          "cost_kvnd": 71.858333,
+          "drop_pct": 71.759259,
+          "forecast_gain": 2.250394,
+          "harmed": 0,
+          "hours_capped": 155.8,
+          "kvnd_per_net": 39.195455,
+          "minutes": [
+            0,
+            54
+          ],
+          "natural": 49,
+          "natural_drop_pct": 72.777778,
+          "negative_effect": 0,
+          "reallocated": 0,
+          "rescued": 1.833333,
+          "reservations": 18.583333,
+          "reserved_minutes": 74.5,
+          "score": 1.833333,
+          "switched": 0,
+          "unused_reservations": 4.833333,
+          "violations": 0,
+          "withdrawn": 1.166667
+        }
+      }
+    },
+    "fast": {
+      "differences": {
+        "candidate-booked": {
+          "ci95": [
+            0.344064,
+            2.322603
+          ],
+          "high": 5,
+          "losses": 1,
+          "low": -1,
+          "mean": 1.333333,
+          "median": 1.0,
+          "n": 12,
+          "p10": 0.0,
+          "sd": 1.556998,
+          "ties": 2,
+          "wins": 9
+        },
+        "candidate-fifo": {
+          "ci95": [
+            1.63186,
+            5.86814
+          ],
+          "high": 9,
+          "losses": 1,
+          "low": -1,
+          "mean": 3.75,
+          "median": 3.0,
+          "n": 12,
+          "p10": 0.1,
+          "sd": 3.333712,
+          "ties": 1,
+          "wins": 10
+        },
+        "candidate-none": {
+          "ci95": [
+            4.610234,
+            8.223099
+          ],
+          "high": 11,
+          "losses": 0,
+          "low": 2,
+          "mean": 6.416667,
+          "median": 6.5,
+          "n": 12,
+          "p10": 3.0,
+          "sd": 2.84312,
+          "ties": 0,
+          "wins": 12
+        },
+        "candidate-rate": {
+          "ci95": [
+            -0.920499,
+            0.420499
+          ],
+          "high": 2,
+          "losses": 5,
+          "low": -2,
+          "mean": -0.25,
+          "median": 0.0,
+          "n": 12,
+          "p10": -1.0,
+          "sd": 1.05529,
+          "ties": 5,
+          "wins": 2
+        },
+        "candidate-rolling": {
+          "ci95": [
+            -0.863327,
+            0.363327
+          ],
+          "high": 1,
+          "losses": 3,
+          "low": -2,
+          "mean": -0.25,
+          "median": 0.0,
+          "n": 12,
+          "p10": -1.9,
+          "sd": 0.965307,
+          "ties": 7,
+          "wins": 2
+        },
+        "timing_wait-timing_now": {
+          "ci95": [
+            -1.074714,
+            0.074714
+          ],
+          "high": 1,
+          "losses": 7,
+          "low": -2,
+          "mean": -0.5,
+          "median": -1.0,
+          "n": 12,
+          "p10": -1.0,
+          "sd": 0.904534,
+          "ties": 3,
+          "wins": 2
+        }
+      },
+      "means": {
+        "booked": {
+          "already_done": 6.166667,
+          "both": 49,
+          "by_channel": [
+            26.333333,
+            3.833333
+          ],
+          "by_step": [
+            1.083333,
+            3.833333,
+            8.583333,
+            16.666667
+          ],
+          "changed_step": 1.25,
+          "completed": 54.083333,
+          "completed_24h": 39.666667,
+          "conditional_gain": 5.548272,
+          "contacts": 30.166667,
+          "cost_kvnd": 159.483333,
+          "drop_pct": 69.953704,
+          "forecast_gain": 4.830929,
+          "harmed": 0,
+          "hours_capped": 136.266667,
+          "kvnd_per_net": 31.37377,
+          "minutes": [
+            75,
+            43.333333
+          ],
+          "natural": 49,
+          "natural_drop_pct": 72.777778,
+          "negative_effect": 0,
+          "reallocated": 0,
+          "rescued": 5.083333,
+          "reservations": 17,
+          "reserved_minutes": 75,
+          "score": 5.083333,
+          "switched": 0,
+          "unused_reservations": 7,
+          "violations": 0,
+          "withdrawn": 0.833333
+        },
+        "candidate": {
+          "already_done": 6.166667,
+          "both": 49,
+          "by_channel": [
+            32.666667,
+            4.416667
+          ],
+          "by_step": [
+            3.166667,
+            6.583333,
+            11.833333,
+            15.5
+          ],
+          "changed_step": 0,
+          "completed": 55.416667,
+          "completed_24h": 39.666667,
+          "conditional_gain": 6.641785,
+          "contacts": 37.083333,
+          "cost_kvnd": 200.841667,
+          "drop_pct": 69.212963,
+          "forecast_gain": 5.865817,
+          "harmed": 0,
+          "hours_capped": 136.266667,
+          "kvnd_per_net": 31.3,
+          "minutes": [
+            75,
+            75
+          ],
+          "natural": 49,
+          "natural_drop_pct": 72.777778,
+          "negative_effect": 0,
+          "reallocated": 8.25,
+          "rescued": 6.416667,
+          "reservations": 17,
+          "reserved_minutes": 75,
+          "score": 6.416667,
+          "switched": 0.166667,
+          "unused_reservations": 8.5,
+          "violations": 0,
+          "withdrawn": 0.833333
+        },
+        "fifo": {
+          "already_done": 0,
+          "both": 49,
+          "by_channel": [
+            4.5,
+            15.083333
+          ],
+          "by_step": [
+            4.166667,
+            7.5,
+            5.25,
+            2.666667
+          ],
+          "changed_step": 1.583333,
+          "completed": 51.666667,
+          "completed_24h": 38,
+          "conditional_gain": 3.043702,
+          "contacts": 19.583333,
+          "cost_kvnd": 217.258333,
+          "drop_pct": 71.296296,
+          "forecast_gain": 2.7447,
+          "harmed": 0,
+          "hours_capped": 137.6,
+          "kvnd_per_net": 81.471875,
+          "minutes": [
+            74,
+            74.5
+          ],
+          "natural": 49,
+          "natural_drop_pct": 72.777778,
+          "negative_effect": 0,
+          "reallocated": 0,
+          "rescued": 2.666667,
+          "reservations": 0,
+          "reserved_minutes": 0,
+          "score": 2.666667,
+          "switched": 0,
+          "unused_reservations": 0,
+          "violations": 0,
+          "withdrawn": 0
+        },
+        "none": {
+          "already_done": 0,
+          "both": 49,
+          "by_channel": [
+            0,
+            0
+          ],
+          "by_step": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "changed_step": 0,
+          "completed": 49,
+          "completed_24h": 37.25,
+          "conditional_gain": 0.0,
+          "contacts": 0,
+          "cost_kvnd": 0.0,
+          "drop_pct": 72.777778,
+          "forecast_gain": 0.0,
+          "harmed": 0,
+          "hours_capped": 138.2,
+          "kvnd_per_net": null,
+          "minutes": [
+            0,
+            0
+          ],
+          "natural": 49,
+          "natural_drop_pct": 72.777778,
+          "negative_effect": 0,
+          "reallocated": 0,
+          "rescued": 0,
+          "reservations": 0,
+          "reserved_minutes": 0,
+          "score": 0,
+          "switched": 0,
+          "unused_reservations": 0,
+          "violations": 0,
+          "withdrawn": 0
+        },
+        "rate": {
+          "already_done": 0,
+          "both": 49,
+          "by_channel": [
+            32.666667,
+            3.833333
+          ],
+          "by_step": [
+            2.75,
+            7.25,
+            11.833333,
+            14.666667
+          ],
+          "changed_step": 0,
+          "completed": 55.666667,
+          "completed_24h": 40,
+          "conditional_gain": 6.395322,
+          "contacts": 36.5,
+          "cost_kvnd": 196.883333,
+          "drop_pct": 69.074074,
+          "forecast_gain": 5.71451,
+          "harmed": 0,
+          "hours_capped": 136.0,
+          "kvnd_per_net": 29.5325,
+          "minutes": [
+            74,
+            73.916667
+          ],
+          "natural": 49,
+          "natural_drop_pct": 72.777778,
+          "negative_effect": 0,
+          "reallocated": 0,
+          "rescued": 6.666667,
+          "reservations": 0,
+          "reserved_minutes": 0,
+          "score": 6.666667,
+          "switched": 0,
+          "unused_reservations": 0,
+          "violations": 0,
+          "withdrawn": 0
+        },
+        "rolling": {
+          "already_done": 0,
+          "both": 49,
+          "by_channel": [
+            31.666667,
+            4.583333
+          ],
+          "by_step": [
+            2.583333,
+            7.416667,
+            11.75,
+            14.5
+          ],
+          "changed_step": 0,
+          "completed": 55.666667,
+          "completed_24h": 40,
+          "conditional_gain": 6.49416,
+          "contacts": 36.25,
+          "cost_kvnd": 200.958333,
+          "drop_pct": 69.074074,
+          "forecast_gain": 5.773203,
+          "harmed": 0,
+          "hours_capped": 136.0,
+          "kvnd_per_net": 30.14375,
+          "minutes": [
+            75,
+            75
+          ],
+          "natural": 49,
+          "natural_drop_pct": 72.777778,
+          "negative_effect": 0,
+          "reallocated": 0,
+          "rescued": 6.666667,
+          "reservations": 0,
+          "reserved_minutes": 0,
+          "score": 6.666667,
+          "switched": 0,
+          "unused_reservations": 0,
+          "violations": 0,
+          "withdrawn": 0
+        },
+        "timing_now": {
+          "already_done": 0,
+          "both": 49,
+          "by_channel": [
+            16.416667,
+            2.166667
+          ],
+          "by_step": [
+            0,
+            3.083333,
+            6.083333,
+            9.416667
+          ],
+          "changed_step": 0,
+          "completed": 51.416667,
+          "completed_24h": 39,
+          "conditional_gain": 3.02465,
+          "contacts": 18.583333,
+          "cost_kvnd": 99.741667,
+          "drop_pct": 71.435185,
+          "forecast_gain": 3.014652,
+          "harmed": 0,
+          "hours_capped": 136.8,
+          "kvnd_per_net": 41.272414,
+          "minutes": [
+            74.5,
+            0
+          ],
+          "natural": 49,
+          "natural_drop_pct": 72.777778,
+          "negative_effect": 0,
+          "reallocated": 0,
+          "rescued": 2.416667,
+          "reservations": 0,
+          "reserved_minutes": 0,
+          "score": 2.416667,
+          "switched": 0,
+          "unused_reservations": 0,
+          "violations": 0,
+          "withdrawn": 0
+        },
+        "timing_wait": {
+          "already_done": 7.416667,
+          "both": 49,
+          "by_channel": [
+            9.416667,
+            1
+          ],
+          "by_step": [
+            0,
+            1.75,
+            3.833333,
+            4.833333
+          ],
+          "changed_step": 0.916667,
+          "completed": 50.916667,
+          "completed_24h": 37.25,
+          "conditional_gain": 2.206852,
+          "contacts": 10.416667,
+          "cost_kvnd": 55.225,
+          "drop_pct": 71.712963,
+          "forecast_gain": 1.730398,
+          "harmed": 0,
+          "hours_capped": 138.2,
+          "kvnd_per_net": 28.813043,
+          "minutes": [
+            0,
+            41.583333
+          ],
+          "natural": 49,
+          "natural_drop_pct": 72.777778,
+          "negative_effect": 0,
+          "reallocated": 0,
+          "rescued": 1.916667,
+          "reservations": 18.583333,
+          "reserved_minutes": 74.5,
+          "score": 1.916667,
+          "switched": 0,
+          "unused_reservations": 8.166667,
+          "violations": 0,
+          "withdrawn": 0.75
+        }
+      }
+    },
+    "late_harm": {
+      "differences": {
+        "candidate-booked": {
+          "ci95": [
+            -1.15538,
+            -0.011287
+          ],
+          "high": 1,
+          "losses": 6,
+          "low": -2,
+          "mean": -0.583333,
+          "median": -0.5,
+          "n": 12,
+          "p10": -1.9,
+          "sd": 0.900337,
+          "ties": 5,
+          "wins": 1
+        },
+        "candidate-fifo": {
+          "ci95": [
+            -0.966377,
+            2.29971
+          ],
+          "high": 4,
+          "losses": 3,
+          "low": -5,
+          "mean": 0.666667,
+          "median": 1.0,
+          "n": 12,
+          "p10": -1.9,
+          "sd": 2.570226,
+          "ties": 2,
+          "wins": 7
+        },
+        "candidate-none": {
+          "ci95": [
+            -0.28556,
+            2.78556
+          ],
+          "high": 5,
+          "losses": 2,
+          "low": -4,
+          "mean": 1.25,
+          "median": 1.5,
+          "n": 12,
+          "p10": -0.9,
+          "sd": 2.416797,
+          "ties": 3,
+          "wins": 7
+        },
+        "candidate-rate": {
+          "ci95": [
+            -0.771836,
+            0.605169
+          ],
+          "high": 2,
+          "losses": 4,
+          "low": -2,
+          "mean": -0.083333,
+          "median": 0.0,
+          "n": 12,
+          "p10": -1.0,
+          "sd": 1.083625,
+          "ties": 5,
+          "wins": 3
+        },
+        "candidate-rolling": {
+          "ci95": [
+            -0.976825,
+            0.976825
+          ],
+          "high": 3,
+          "losses": 5,
+          "low": -2,
+          "mean": 0,
+          "median": 0.0,
+          "n": 12,
+          "p10": -1.9,
+          "sd": 1.537412,
+          "ties": 3,
+          "wins": 4
+        },
+        "timing_wait-timing_now": {
+          "ci95": [
+            -4.568392,
+            -2.931608
+          ],
+          "high": -2,
+          "losses": 12,
+          "low": -6,
+          "mean": -3.75,
+          "median": -3.5,
+          "n": 12,
+          "p10": -5.0,
+          "sd": 1.288057,
+          "ties": 0,
+          "wins": 0
+        }
+      },
+      "means": {
+        "booked": {
+          "already_done": 2.916667,
+          "both": 47.916667,
+          "by_channel": [
+            29.25,
+            4
+          ],
+          "by_step": [
+            1.083333,
+            4.833333,
+            9.916667,
+            17.416667
+          ],
+          "changed_step": 2.25,
+          "completed": 50.833333,
+          "completed_24h": 16.833333,
+          "conditional_gain": 2.56365,
+          "contacts": 33.25,
+          "cost_kvnd": 176.475,
+          "drop_pct": 71.759259,
+          "forecast_gain": 5.287058,
+          "harmed": 1.083333,
+          "hours_capped": 154.533333,
+          "kvnd_per_net": 96.259091,
+          "minutes": [
+            75,
+            56.416667
+          ],
+          "natural": 49,
+          "natural_drop_pct": 72.777778,
+          "negative_effect": 11,
+          "reallocated": 0,
+          "rescued": 2.916667,
+          "reservations": 17,
+          "reserved_minutes": 75,
+          "score": 1.833333,
+          "switched": 0,
+          "unused_reservations": 3.916667,
+          "violations": 0,
+          "withdrawn": 1
+        },
+        "candidate": {
+          "already_done": 2.916667,
+          "both": 47.25,
+          "by_channel": [
+            32.75,
+            4.583333
+          ],
+          "by_step": [
+            3.5,
+            5.916667,
+            11.916667,
+            16
+          ],
+          "changed_step": 0,
+          "completed": 50.25,
+          "completed_24h": 16.833333,
+          "conditional_gain": 2.231393,
+          "contacts": 37.333333,
+          "cost_kvnd": 201.283333,
+          "drop_pct": 72.083333,
+          "forecast_gain": 6.010519,
+          "harmed": 1.75,
+          "hours_capped": 154.533333,
+          "kvnd_per_net": 161.026667,
+          "minutes": [
+            75,
+            75
+          ],
+          "natural": 49,
+          "natural_drop_pct": 72.777778,
+          "negative_effect": 14.416667,
+          "reallocated": 6.416667,
+          "rescued": 3,
+          "reservations": 17,
+          "reserved_minutes": 75,
+          "score": 1.25,
+          "switched": 0.166667,
+          "unused_reservations": 6.416667,
+          "violations": 0,
+          "withdrawn": 1
+        },
+        "fifo": {
+          "already_done": 0,
+          "both": 48.583333,
+          "by_channel": [
+            3.916667,
+            15.333333
+          ],
+          "by_step": [
+            3.916667,
+            7.25,
+            5.666667,
+            2.416667
+          ],
+          "changed_step": 1.75,
+          "completed": 49.583333,
+          "completed_24h": 15.583333,
+          "conditional_gain": 0.929082,
+          "contacts": 19.25,
+          "cost_kvnd": 217.508333,
+          "drop_pct": 72.453704,
+          "forecast_gain": 2.711892,
+          "harmed": 0.416667,
+          "hours_capped": 155.533333,
+          "kvnd_per_net": 372.871429,
+          "minutes": [
+            74,
+            74.333333
+          ],
+          "natural": 49,
+          "natural_drop_pct": 72.777778,
+          "negative_effect": 9.083333,
+          "reallocated": 0,
+          "rescued": 1,
+          "reservations": 0,
+          "reserved_minutes": 0,
+          "score": 0.583333,
+          "switched": 0,
+          "unused_reservations": 0,
+          "violations": 0,
+          "withdrawn": 0
+        },
+        "none": {
+          "already_done": 0,
+          "both": 49,
+          "by_channel": [
+            0,
+            0
+          ],
+          "by_step": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "changed_step": 0,
+          "completed": 49,
+          "completed_24h": 15.25,
+          "conditional_gain": 0.0,
+          "contacts": 0,
+          "cost_kvnd": 0.0,
+          "drop_pct": 72.777778,
+          "forecast_gain": 0.0,
+          "harmed": 0,
+          "hours_capped": 155.8,
+          "kvnd_per_net": null,
+          "minutes": [
+            0,
+            0
+          ],
+          "natural": 49,
+          "natural_drop_pct": 72.777778,
+          "negative_effect": 0,
+          "reallocated": 0,
+          "rescued": 0,
+          "reservations": 0,
+          "reserved_minutes": 0,
+          "score": 0,
+          "switched": 0,
+          "unused_reservations": 0,
+          "violations": 0,
+          "withdrawn": 0
+        },
+        "rate": {
+          "already_done": 0,
+          "both": 47.25,
+          "by_channel": [
+            33.083333,
+            3.833333
+          ],
+          "by_step": [
+            3.25,
+            6.75,
+            11.75,
+            15.166667
+          ],
+          "changed_step": 0,
+          "completed": 50.333333,
+          "completed_24h": 16.75,
+          "conditional_gain": 2.161585,
+          "contacts": 36.916667,
+          "cost_kvnd": 197.008333,
+          "drop_pct": 72.037037,
+          "forecast_gain": 5.865055,
+          "harmed": 1.75,
+          "hours_capped": 154.6,
+          "kvnd_per_net": 147.75625,
+          "minutes": [
+            74,
+            73.916667
+          ],
+          "natural": 49,
+          "natural_drop_pct": 72.777778,
+          "negative_effect": 14.833333,
+          "reallocated": 0,
+          "rescued": 3.083333,
+          "reservations": 0,
+          "reserved_minutes": 0,
+          "score": 1.333333,
+          "switched": 0,
+          "unused_reservations": 0,
+          "violations": 0,
+          "withdrawn": 0
+        },
+        "rolling": {
+          "already_done": 0,
+          "both": 47.25,
+          "by_channel": [
+            32.333333,
+            4.5
+          ],
+          "by_step": [
+            3.25,
+            6.75,
+            11.833333,
+            15
+          ],
+          "changed_step": 0,
+          "completed": 50.25,
+          "completed_24h": 16.833333,
+          "conditional_gain": 2.276959,
+          "contacts": 36.833333,
+          "cost_kvnd": 200.95,
+          "drop_pct": 72.083333,
+          "forecast_gain": 5.924422,
+          "harmed": 1.75,
+          "hours_capped": 154.533333,
+          "kvnd_per_net": 160.76,
+          "minutes": [
+            75,
+            75
+          ],
+          "natural": 49,
+          "natural_drop_pct": 72.777778,
+          "negative_effect": 14.25,
+          "reallocated": 0,
+          "rescued": 3,
+          "reservations": 0,
+          "reserved_minutes": 0,
+          "score": 1.25,
+          "switched": 0,
+          "unused_reservations": 0,
+          "violations": 0,
+          "withdrawn": 0
+        },
+        "timing_now": {
+          "already_done": 0,
+          "both": 49,
+          "by_channel": [
+            16.416667,
+            2.166667
+          ],
+          "by_step": [
+            0,
+            3.083333,
+            6.083333,
+            9.416667
+          ],
+          "changed_step": 0,
+          "completed": 51.416667,
+          "completed_24h": 16.75,
+          "conditional_gain": 3.02465,
+          "contacts": 18.583333,
+          "cost_kvnd": 99.741667,
+          "drop_pct": 71.435185,
+          "forecast_gain": 3.014652,
+          "harmed": 0,
+          "hours_capped": 154.6,
+          "kvnd_per_net": 41.272414,
+          "minutes": [
+            74.5,
+            0
+          ],
+          "natural": 49,
+          "natural_drop_pct": 72.777778,
+          "negative_effect": 0,
+          "reallocated": 0,
+          "rescued": 2.416667,
+          "reservations": 0,
+          "reserved_minutes": 0,
+          "score": 2.416667,
+          "switched": 0,
+          "unused_reservations": 0,
+          "violations": 0,
+          "withdrawn": 0
+        },
+        "timing_wait": {
+          "already_done": 3.666667,
+          "both": 47.583333,
+          "by_channel": [
+            12.416667,
+            1.333333
+          ],
+          "by_step": [
+            0,
+            2,
+            4.75,
+            7
+          ],
+          "changed_step": 1.416667,
+          "completed": 47.666667,
+          "completed_24h": 15.25,
+          "conditional_gain": -1.145468,
+          "contacts": 13.75,
+          "cost_kvnd": 71.858333,
+          "drop_pct": 73.518518,
+          "forecast_gain": 2.250394,
+          "harmed": 1.416667,
+          "hours_capped": 155.8,
+          "kvnd_per_net": null,
+          "minutes": [
+            0,
+            54
+          ],
+          "natural": 49,
+          "natural_drop_pct": 72.777778,
+          "negative_effect": 12.666667,
+          "reallocated": 0,
+          "rescued": 0.083333,
+          "reservations": 18.583333,
+          "reserved_minutes": 74.5,
+          "score": -1.333333,
+          "switched": 0,
+          "unused_reservations": 4.833333,
+          "violations": 0,
+          "withdrawn": 1.166667
+        }
+      }
+    },
+    "null": {
+      "differences": {
+        "candidate-booked": {
+          "ci95": null,
+          "high": 0,
+          "losses": 0,
+          "low": 0,
+          "mean": 0,
+          "median": 0.0,
+          "n": 12,
+          "p10": 0.0,
+          "sd": 0.0,
+          "ties": 12,
+          "wins": 0
+        },
+        "candidate-fifo": {
+          "ci95": null,
+          "high": 0,
+          "losses": 0,
+          "low": 0,
+          "mean": 0,
+          "median": 0.0,
+          "n": 12,
+          "p10": 0.0,
+          "sd": 0.0,
+          "ties": 12,
+          "wins": 0
+        },
+        "candidate-none": {
+          "ci95": null,
+          "high": 0,
+          "losses": 0,
+          "low": 0,
+          "mean": 0,
+          "median": 0.0,
+          "n": 12,
+          "p10": 0.0,
+          "sd": 0.0,
+          "ties": 12,
+          "wins": 0
+        },
+        "candidate-rate": {
+          "ci95": null,
+          "high": 0,
+          "losses": 0,
+          "low": 0,
+          "mean": 0,
+          "median": 0.0,
+          "n": 12,
+          "p10": 0.0,
+          "sd": 0.0,
+          "ties": 12,
+          "wins": 0
+        },
+        "candidate-rolling": {
+          "ci95": null,
+          "high": 0,
+          "losses": 0,
+          "low": 0,
+          "mean": 0,
+          "median": 0.0,
+          "n": 12,
+          "p10": 0.0,
+          "sd": 0.0,
+          "ties": 12,
+          "wins": 0
+        },
+        "timing_wait-timing_now": {
+          "ci95": null,
+          "high": 0,
+          "losses": 0,
+          "low": 0,
+          "mean": 0,
+          "median": 0.0,
+          "n": 12,
+          "p10": 0.0,
+          "sd": 0.0,
+          "ties": 12,
+          "wins": 0
+        }
+      },
+      "means": {
+        "booked": {
+          "already_done": 2.916667,
+          "both": 49,
+          "by_channel": [
+            29.25,
+            4
+          ],
+          "by_step": [
+            1.083333,
+            4.833333,
+            9.916667,
+            17.416667
+          ],
+          "changed_step": 2.25,
+          "completed": 49,
+          "completed_24h": 15.25,
+          "conditional_gain": 0.0,
+          "contacts": 33.25,
+          "cost_kvnd": 176.475,
+          "drop_pct": 72.777778,
+          "forecast_gain": 5.287058,
+          "harmed": 0,
+          "hours_capped": 155.8,
+          "kvnd_per_net": null,
+          "minutes": [
+            75,
+            56.416667
+          ],
+          "natural": 49,
+          "natural_drop_pct": 72.777778,
+          "negative_effect": 0,
+          "reallocated": 0,
+          "rescued": 0,
+          "reservations": 17,
+          "reserved_minutes": 75,
+          "score": 0,
+          "switched": 0,
+          "unused_reservations": 3.916667,
+          "violations": 0,
+          "withdrawn": 1
+        },
+        "candidate": {
+          "already_done": 2.916667,
+          "both": 49,
+          "by_channel": [
+            32.75,
+            4.583333
+          ],
+          "by_step": [
+            3.5,
+            5.916667,
+            11.916667,
+            16
+          ],
+          "changed_step": 0,
+          "completed": 49,
+          "completed_24h": 15.25,
+          "conditional_gain": 0.0,
+          "contacts": 37.333333,
+          "cost_kvnd": 201.283333,
+          "drop_pct": 72.777778,
+          "forecast_gain": 6.010519,
+          "harmed": 0,
+          "hours_capped": 155.8,
+          "kvnd_per_net": null,
+          "minutes": [
+            75,
+            75
+          ],
+          "natural": 49,
+          "natural_drop_pct": 72.777778,
+          "negative_effect": 0,
+          "reallocated": 6.416667,
+          "rescued": 0,
+          "reservations": 17,
+          "reserved_minutes": 75,
+          "score": 0,
+          "switched": 0.166667,
+          "unused_reservations": 6.416667,
+          "violations": 0,
+          "withdrawn": 1
+        },
+        "fifo": {
+          "already_done": 0,
+          "both": 49,
+          "by_channel": [
+            3.916667,
+            15.333333
+          ],
+          "by_step": [
+            3.916667,
+            7.25,
+            5.666667,
+            2.416667
+          ],
+          "changed_step": 1.75,
+          "completed": 49,
+          "completed_24h": 15.25,
+          "conditional_gain": 0.0,
+          "contacts": 19.25,
+          "cost_kvnd": 217.508333,
+          "drop_pct": 72.777778,
+          "forecast_gain": 2.711892,
+          "harmed": 0,
+          "hours_capped": 155.8,
+          "kvnd_per_net": null,
+          "minutes": [
+            74,
+            74.333333
+          ],
+          "natural": 49,
+          "natural_drop_pct": 72.777778,
+          "negative_effect": 0,
+          "reallocated": 0,
+          "rescued": 0,
+          "reservations": 0,
+          "reserved_minutes": 0,
+          "score": 0,
+          "switched": 0,
+          "unused_reservations": 0,
+          "violations": 0,
+          "withdrawn": 0
+        },
+        "none": {
+          "already_done": 0,
+          "both": 49,
+          "by_channel": [
+            0,
+            0
+          ],
+          "by_step": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "changed_step": 0,
+          "completed": 49,
+          "completed_24h": 15.25,
+          "conditional_gain": 0.0,
+          "contacts": 0,
+          "cost_kvnd": 0.0,
+          "drop_pct": 72.777778,
+          "forecast_gain": 0.0,
+          "harmed": 0,
+          "hours_capped": 155.8,
+          "kvnd_per_net": null,
+          "minutes": [
+            0,
+            0
+          ],
+          "natural": 49,
+          "natural_drop_pct": 72.777778,
+          "negative_effect": 0,
+          "reallocated": 0,
+          "rescued": 0,
+          "reservations": 0,
+          "reserved_minutes": 0,
+          "score": 0,
+          "switched": 0,
+          "unused_reservations": 0,
+          "violations": 0,
+          "withdrawn": 0
+        },
+        "rate": {
+          "already_done": 0,
+          "both": 49,
+          "by_channel": [
+            33.083333,
+            3.833333
+          ],
+          "by_step": [
+            3.25,
+            6.75,
+            11.75,
+            15.166667
+          ],
+          "changed_step": 0,
+          "completed": 49,
+          "completed_24h": 15.25,
+          "conditional_gain": 0.0,
+          "contacts": 36.916667,
+          "cost_kvnd": 197.008333,
+          "drop_pct": 72.777778,
+          "forecast_gain": 5.865055,
+          "harmed": 0,
+          "hours_capped": 155.8,
+          "kvnd_per_net": null,
+          "minutes": [
+            74,
+            73.916667
+          ],
+          "natural": 49,
+          "natural_drop_pct": 72.777778,
+          "negative_effect": 0,
+          "reallocated": 0,
+          "rescued": 0,
+          "reservations": 0,
+          "reserved_minutes": 0,
+          "score": 0,
+          "switched": 0,
+          "unused_reservations": 0,
+          "violations": 0,
+          "withdrawn": 0
+        },
+        "rolling": {
+          "already_done": 0,
+          "both": 49,
+          "by_channel": [
+            32.333333,
+            4.5
+          ],
+          "by_step": [
+            3.25,
+            6.75,
+            11.833333,
+            15
+          ],
+          "changed_step": 0,
+          "completed": 49,
+          "completed_24h": 15.25,
+          "conditional_gain": 0.0,
+          "contacts": 36.833333,
+          "cost_kvnd": 200.95,
+          "drop_pct": 72.777778,
+          "forecast_gain": 5.924422,
+          "harmed": 0,
+          "hours_capped": 155.8,
+          "kvnd_per_net": null,
+          "minutes": [
+            75,
+            75
+          ],
+          "natural": 49,
+          "natural_drop_pct": 72.777778,
+          "negative_effect": 0,
+          "reallocated": 0,
+          "rescued": 0,
+          "reservations": 0,
+          "reserved_minutes": 0,
+          "score": 0,
+          "switched": 0,
+          "unused_reservations": 0,
+          "violations": 0,
+          "withdrawn": 0
+        },
+        "timing_now": {
+          "already_done": 0,
+          "both": 49,
+          "by_channel": [
+            16.416667,
+            2.166667
+          ],
+          "by_step": [
+            0,
+            3.083333,
+            6.083333,
+            9.416667
+          ],
+          "changed_step": 0,
+          "completed": 49,
+          "completed_24h": 15.25,
+          "conditional_gain": 0.0,
+          "contacts": 18.583333,
+          "cost_kvnd": 99.741667,
+          "drop_pct": 72.777778,
+          "forecast_gain": 3.014652,
+          "harmed": 0,
+          "hours_capped": 155.8,
+          "kvnd_per_net": null,
+          "minutes": [
+            74.5,
+            0
+          ],
+          "natural": 49,
+          "natural_drop_pct": 72.777778,
+          "negative_effect": 0,
+          "reallocated": 0,
+          "rescued": 0,
+          "reservations": 0,
+          "reserved_minutes": 0,
+          "score": 0,
+          "switched": 0,
+          "unused_reservations": 0,
+          "violations": 0,
+          "withdrawn": 0
+        },
+        "timing_wait": {
+          "already_done": 3.666667,
+          "both": 49,
+          "by_channel": [
+            12.416667,
+            1.333333
+          ],
+          "by_step": [
+            0,
+            2,
+            4.75,
+            7
+          ],
+          "changed_step": 1.416667,
+          "completed": 49,
+          "completed_24h": 15.25,
+          "conditional_gain": 0.0,
+          "contacts": 13.75,
+          "cost_kvnd": 71.858333,
+          "drop_pct": 72.777778,
+          "forecast_gain": 2.250394,
+          "harmed": 0,
+          "hours_capped": 155.8,
+          "kvnd_per_net": null,
+          "minutes": [
+            0,
+            54
+          ],
+          "natural": 49,
+          "natural_drop_pct": 72.777778,
+          "negative_effect": 0,
+          "reallocated": 0,
+          "rescued": 0,
+          "reservations": 18.583333,
+          "reserved_minutes": 74.5,
+          "score": 0,
+          "switched": 0,
+          "unused_reservations": 4.833333,
+          "violations": 0,
+          "withdrawn": 1.166667
+        }
+      }
+    }
+  }
+}

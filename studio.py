@@ -45,9 +45,9 @@ def main(argv=None):
         print(json.dumps(verify_folder(args.folder), ensure_ascii=False))
         return 0
     if args.cmd == "serve":
-        from workbench.web import serve
+        from desk.web import serve
 
-        return serve(args.port, not args.no_browser)
+        return serve(args.port, not args.no_browser, start="studio")
     from workbench.runner import one, replay, read, batch
 
     if args.cmd == "confirm":

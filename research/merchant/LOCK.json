@@ -1,0 +1,17 @@
+{
+  "notice": "Mô phỏng độc lập • dữ liệu giả lập • chưa được VietinBank xác nhận",
+  "sha256_lf": {
+    "research/merchant/PROTOCOL.md": "afd3251d0ca2b45fc5f0cec5a6cf66768b2ea223c90ffa63777cce517cc5b577",
+    "research/merchant/cohort.json": "a209c3fd6792c661b4f087f42817cf7f57e1ab1e077e8339f6d30d6a09ba92bd",
+    "research/merchant/__init__.py": "5b84c3b2e6d30f86cc25d2308620fdbf3a441635be1e4e312bc6f80ea43b3350",
+    "research/merchant/__main__.py": "4f2ef67f3fe55e51036d0390006831edbcfc6cca451b7c091b17c3055a342b4d",
+    "research/merchant/trial.py": "eb1beb80b9c3150bf05661763a95643fb85d40bd30641e360a25baeacd09dbcd",
+    "research/merchant/allocator.py": "ddf38e611105d70e04458f161f97fd24cdb68ab76157747484595577ecebba8c",
+    "research/merchant/books.py": "fcf4380c54fcf375d583966fb94146d5e452e318b939edf69b8e61d8c89e7d76",
+    "research/merchant/world.py": "19b0926487a337cfb1a9d6f8c2114fd4dce597c26a67958f2c0dec48061693e4",
+    "research/merchant/audit.py": "7dd8d72c9675b7a4b2dba08e1264c235df279170897ca66142869e6502b64b9c",
+    "research/merchant/experiment.py": "bd071cf739e14c5e7702b71d0b9a457d0aa1df08e58ae721ddf3e730cae8d53d",
+    "research/merchant/test_merchant.py": "f44fdeb12daa731de450b1299754d15bde7285c8c919fb5a43269fdc7f90e25e",
+    "src/retail_lab/world.py": "0a0edb12fb67788eeabc11394a95f2939a239c1fe9623cdaf662732b1679ff4e"
+  }
+}
