@@ -28,7 +28,7 @@ python studio.py serve --port 0
 
 Bản kiểm thử dùng Python 3.10. Nhấn Ctrl+C để dừng. [Sổ tay](GUIDE.md) có lệnh chạy không cần kích hoạt môi trường, cách dùng từng ứng dụng và các gói ngoại tuyến.
 
-## Bốn quyết định có thể thử ngay
+## Các quyết định có thể thử ngay
 
 | Tình huống | Thao tác | Kết quả để kiểm |
 |---|---|---|

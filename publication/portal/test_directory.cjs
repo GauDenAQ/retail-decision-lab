@@ -705,6 +705,20 @@ test("Legacy lab links and all 44 small snapshots are separate from the 100 stan
       assert.equal(text(one("#results h2")),r.kpi);
       assert.equal(text(one("#results .line p")),r.unit);
       assert.equal(text(all("#results .big")[0]),(r.delta>0?"+":"")+fmt(r.delta,2));
+      const best=Math.max(...Object.keys(r.methods).filter(k=>k!=="solve").map(k=>raw.methods[k].kpi));
+      const gap=raw.methods.solve.kpi-best;
+      assert.equal(text(all("#results .big")[1]),(gap>0?"+":"")+fmt(gap,2));
+      assert.match(text(one("#results")),/So với gốc · .+/);
+      assert.match(text(one("#results")),/Vi phạm khi chốt · /);
+      if(p.pid==="P04"){
+        const extra=raw.methods.solve;
+        assert.ok(text(one("#results")).includes("vượt trần tổn thất "+fmt(extra.excess_loss,2)+
+          " và vượt trần vốn "+fmt(extra.excess_capital,2)));
+        if(link==="evidence/P048.json"){
+          assert.equal(r.violations,0);
+          assert.equal(fmt(extra.excess_loss,2),"12.272,41");
+        }
+      }
       const cmd=text(one("#results code"));
       assert.ok(cmd.startsWith("python lab.py run "+p.pid+" --profile small --seed 42"));
       for (const [key,v] of Object.entries(s.params)) assert.ok(cmd.includes("--set "+key+"="+v));
