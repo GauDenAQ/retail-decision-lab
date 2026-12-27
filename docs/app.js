@@ -49,14 +49,15 @@ function home(){
  ${disclaimer()}
  <div class="line section"><div><h2>${catalog.projects.length} bài toán chính</h2><p>Mỗi dòng có đơn vị và kỳ đo riêng. <a href="#results">Đối chiếu cả ${Object.keys(catalog.comparison||catalog.projects).length} bài trên nhiều lượt chạy →</a></p></div>
  <a href="${gh}/blob/main/RESEARCH.md" target="_blank" rel="noopener">Căn cứ nghiên cứu ↗</a></div>
- <div class="panel scroll"><table><thead><tr><th>Quyết định</th><th>Quy mô</th><th class="right">Đối chứng</th><th class="right">Đề xuất</th><th class="right">Chênh lệch</th><th class="right">Tổng thời gian</th><th class="right">Vi phạm</th></tr></thead><tbody>
+ <div class="panel scroll"><table><thead><tr><th>Quyết định</th><th>Quy mô</th><th class="right">Quy tắc gốc</th><th class="right">Đề xuất</th><th class="right">So với gốc</th><th class="right">So với cách khác tốt nhất</th><th class="right">Tổng thời gian</th><th class="right">Vi phạm khi chốt</th></tr></thead><tbody>
  ${catalog.projects.map(p=>{
-  const v=initial(p)
+  const v=initial(p), top=alternative(v)
   return `<tr><td><a href="#${p.pid}"><span class="id">${p.pid}</span><div>${p.title}<small>${v.unit} · ${status(v.methods.solve.status)}</small></div></a></td>
-    <td>${fmt(v.n)}</td><td class="right">${fmt(v.methods.baseline.kpi)}</td><td class="right">${fmt(v.methods.solve.kpi)}</td>
-    <td class="right ${cls(v.delta)}"><b>${sign(v.delta)}</b></td><td class="right">${fmt(v.wall,3)} s</td><td class="right">${v.violations}</td></tr>`
+    <td>${fmt(v.n)}</td><td class="right">${fmt(v.methods.baseline.kpi)}<small>${esc(comparisons[p.pid][0])}</small></td><td class="right">${fmt(v.methods.solve.kpi)}</td>
+    <td class="right ${cls(v.delta)}"><b>${sign(v.delta)}</b></td>
+    <td class="right ${cls(top.gap)}"><b>${sign(top.gap)}</b><small>${esc(top.name)}</small></td><td class="right">${fmt(v.wall,3)} s</td><td class="right">${v.violations}</td></tr>`
  }).join('')}</tbody></table></div>
- <p class="notice">Cỡ small, seed 42. Kết quả một lượt chỉ để trình diễn. Chọn tên bài để kiểm tra chi tiết và mở bằng chứng.</p>
+ <p class="notice">Cỡ small, seed 42. Chênh lệch là điểm đề xuất trừ điểm so sánh. Cách khác tốt nhất được chọn sau khi chấm từng lượt, gồm cả quy tắc gốc. Vi phạm được tính lúc lập phương án. Mở P04 để xem mức vượt trần sau biến động.</p>
  <div class="actions"><a class="btn" href="#results">Đối chiếu nhiều lượt →</a><a href="#practice">Giải thử bằng tay</a><a href="${gh}#readme">Chạy trên máy cá nhân ↗</a></div>`
 }
 function bars(values){
@@ -70,17 +71,28 @@ function bars(values){
 function metric(title,text,c=''){
  return `<div><small>${title}</small><b class="big ${c}">${text}</b></div>`
 }
+function alternative(v){
+ const ranked=Object.entries(v.methods).filter(([k])=>k!=='solve')
+ const [key,best]=ranked.reduce((a,b)=>a[1].kpi>=b[1].kpi?a:b)
+ return {name:key==='baseline'?comparisons[v.project][0]:(methods[key]||key),gap:v.methods.solve.kpi-best.kpi}
+}
+function realizedP04(m){
+ if(![m.excess_loss,m.excess_capital].every(Number.isFinite))return '<p class="note">Thiếu dữ liệu sau biến động.</p>'
+ return `<div class="note"><p><b>Sau biến động mô phỏng</b> · Đề xuất vượt trần tổn thất ${fmt(m.excess_loss)} và vượt trần vốn ${fmt(m.excess_capital)} nghìn đồng. Hai mức vượt xét sau khi chốt. Việc đáp ứng giới hạn dự báo không bảo đảm đáp ứng dưới cú sốc.</p></div>`
+}
 function showResult(v){
  const pid=v.project
  const labels={...methods,baseline:comparisons[pid][0],solve:comparisons[pid][1]}
- const suggested=v.methods.solve
+ const suggested=v.methods.solve,top=alternative(v)
  const ref=v.evidence||`runs/${v.run}/${pid}/metrics.json`
  const switches=Object.entries(v.params).filter(([k])=>k in catalog.projects.find(p=>p.pid===pid).controls)
  const command=`python lab.py run ${pid} --profile ${v.profile} --seed ${v.seed} ${switches.map(([k,v])=>'--set '+k+'='+v).join(' ')}`
  document.querySelector('#results').innerHTML=`
  <div class="line"><div><span class="kicker">${v.evidence?'Kết quả đã lưu':'Vừa chạy bộ giải'} · seed ${v.seed} · n = ${fmt(v.n)}</span>
  <h2>${v.kpi}</h2><p class="lead">${v.unit}</p></div></div>
- <div class="kpis">${metric('Chênh lệch với đối chứng',sign(v.delta),cls(v.delta))}${metric('Vi phạm ràng buộc',v.violations)}${metric('Thời gian toàn lượt',fmt(v.wall,3)+' s')}</div>
+ <div class="kpis">${metric('So với gốc · '+esc(labels.baseline),sign(v.delta),cls(v.delta))}${metric('So với cách khác tốt nhất · '+esc(top.name),sign(top.gap),cls(top.gap))}${metric('Thời gian toàn lượt',fmt(v.wall,3)+' s')}</div>
+ <p class="fine">Vi phạm khi chốt · ${fmt(v.violations)}. Hai hiệu lấy điểm đề xuất trừ điểm từng cách được nêu. Cách so sánh tốt nhất được chọn sau khi chấm lượt này.</p>
+ ${pid==='P04'?realizedP04(suggested):''}
  ${bars(Object.entries(v.methods).map(([k,m])=>[labels[k]||k,m.kpi,k==='solve']))}
  <p class="lead fine">${status(suggested.status)} · Thời gian giải ${fmt(suggested.runtime_s*1000,2)} ms${suggested.gap!=null?' · Khoảng cách tới cận '+fmt(suggested.gap*100,5)+'%':''}. Thanh so sánh thể hiện điểm chấm. Trạng thái bộ giải áp dụng cho hàm mục tiêu dự báo.</p>
  <div class="note"><p>${esc(v.example.selected)}</p><p>${esc(v.example.rejected)}</p></div>
