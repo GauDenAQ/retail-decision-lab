@@ -1,0 +1,57 @@
+{
+  "cases": 102,
+  "cases_and_ledgers_sha256": "ac650ab312613a701cc38a90c81a7dd8c27888668a2fcee389e7ec3a27d173eb",
+  "disclaimer": "Mô phỏng độc lập • dữ liệu giả lập • chưa được VietinBank xác nhận",
+  "exhaustive_grades": {
+    "0": {
+      "at_100": 1,
+      "at_79": 3,
+      "at_80": 2,
+      "budget_rejections": 324,
+      "pairs": 900,
+      "passed": 23
+    },
+    "42": {
+      "at_100": 1,
+      "at_79": 2,
+      "at_80": 4,
+      "budget_rejections": 116,
+      "pairs": 900,
+      "passed": 32
+    }
+  },
+  "feasible": 2544,
+  "ledgers": 6120,
+  "menus": 3060,
+  "samples": {
+    "0": {
+      "base": "A3+B3+C3",
+      "best_base_d": 197053920,
+      "best_floor_d": 92973920,
+      "current_book_d": 72648000,
+      "customers": 508,
+      "feasible": 24,
+      "robust": "A3+B2+C2"
+    },
+    "2147483647": {
+      "base": "A3+B3+C3",
+      "best_base_d": 196480200,
+      "best_floor_d": 59195000,
+      "current_book_d": 73152000,
+      "customers": 494,
+      "feasible": 23,
+      "robust": "A3+B3+C2"
+    },
+    "42": {
+      "base": "A3+B3+C3",
+      "best_base_d": 193351800,
+      "best_floor_d": 58783000,
+      "current_book_d": 73584000,
+      "customers": 500,
+      "feasible": 28,
+      "robust": "A3+B3+C2"
+    }
+  },
+  "scope": "Hạt tự học 0–100 và 2147483647",
+  "unit": "đồng mô phỏng trên cả danh mục trong 12 tháng"
+}

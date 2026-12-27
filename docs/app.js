@@ -243,9 +243,11 @@ const directory = (() => {
   // EXTENDED STUDIES
   chapters.push(
     ['scheduling/','05','Lập lại lịch','Quỹ giảm 1% thì sao?', 'Đổi một tin lấy hai, xem ai rời lịch và kiểm lại cận trên của điểm.'],
-    ['stress/','06','Ba quyết định','Khi nào nên dừng?', 'Thử đổi người tham gia gói, ngày cần vốn và mức phục vụ của mạng ATM.']
+    ['stress/','06','Ba quyết định','Khi nào nên dừng?', 'Thử đổi người tham gia gói, ngày cần vốn và mức phục vụ của mạng ATM.'],
+    ['practice/','07','Bảo vệ quyết định','Lập luận của bạn đủ chặt chưa?', 'Chốt phương án, mở dữ liệu mới và đối chiếu 62 phép tính trong 12 tình huống.']
   )
   files.unshift(
+    ['Bảo vệ quyết định','practice/word/Defense_Workbook','practice/slides/Defense_Brief','Tập phiếu 12 đề và bốn tình huống phản biện có hướng dẫn'],
     ['Ba quyết định bán lẻ','stress/word/Stress_Review','stress/slides/Stress_Brief','Gói dịch vụ, tái tục và tiếp quỹ khi giả định thay đổi'],
     ['Lập lại lịch P01','scheduling/word/Scheduling_Review','scheduling/slides/Scheduling_Brief','63 đề, ba ví dụ và cách nhận biết lịch đã tối ưu']
   )

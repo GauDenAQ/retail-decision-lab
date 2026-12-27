@@ -2,9 +2,21 @@
 
 [![Validation](https://github.com/GauDenAQ/retail-decision-lab/actions/workflows/validation.yml/badge.svg)](https://github.com/GauDenAQ/retail-decision-lab/actions/workflows/validation.yml)
 
-**[Khi giả định thay đổi](https://gaudenaq.github.io/retail-decision-lab/stress/) · [Lập lại lịch P01](https://gaudenaq.github.io/retail-decision-lab/scheduling/) · [Giữ chân khách hàng](https://gaudenaq.github.io/retail-decision-lab/impact/) · [Điều phối lại](https://gaudenaq.github.io/retail-decision-lab/desk/) · [Mở Decision Studio](https://gaudenaq.github.io/retail-decision-lab/studio/) · [Thử độ bền](https://gaudenaq.github.io/retail-decision-lab/adaptive/) · [Tự xếp lịch](https://gaudenaq.github.io/retail-decision-lab/studio/sandbox/) · [16 bài toán](https://gaudenaq.github.io/retail-decision-lab/#results) · [Tải bản phát hành](https://github.com/GauDenAQ/retail-decision-lab/releases)**
+**[Bảo vệ quyết định](https://gaudenaq.github.io/retail-decision-lab/practice/) · [Khi giả định thay đổi](https://gaudenaq.github.io/retail-decision-lab/stress/) · [Lập lại lịch P01](https://gaudenaq.github.io/retail-decision-lab/scheduling/) · [Giữ chân khách hàng](https://gaudenaq.github.io/retail-decision-lab/impact/) · [Điều phối lại](https://gaudenaq.github.io/retail-decision-lab/desk/) · [Mở Decision Studio](https://gaudenaq.github.io/retail-decision-lab/studio/) · [Thử độ bền](https://gaudenaq.github.io/retail-decision-lab/adaptive/) · [Tự xếp lịch](https://gaudenaq.github.io/retail-decision-lab/studio/sandbox/) · [16 bài toán](https://gaudenaq.github.io/retail-decision-lab/#results) · [Tải bản phát hành](https://github.com/GauDenAQ/retail-decision-lab/releases)**
 
 **Mô phỏng độc lập • dữ liệu giả lập • chưa được VietinBank xác nhận**
+
+## Bảo vệ một quyết định trong 10 phút
+
+Mở [P10 trong phòng tự học](https://gaudenaq.github.io/retail-decision-lab/practice/#P10). Hãy chọn một danh sách cho từng mô hình khi tiền hỗ trợ chỉ đủ cho một người. Ghi tên phương án, ngày và phép tính lãi tăng thêm. Chốt rồi mới xem xác suất sinh nhãn.
+
+- Nếu A và B có xác suất ở lại khác nhau, vì sao người có xác suất cao hơn chưa chắc nên được liên hệ?
+- Tách sai số dự báo khỏi giá trị của lựa chọn. Sau khi mở phiếu, ô số chấm theo **danh sách chuẩn**. Nếu bạn chọn khác, tính thêm hiệu quả của danh sách của bạn vào ghi chú cuối bài.
+- Đối chiếu lý do từ bốn góc nhìn, ghi điều kiện khiến bạn đổi ý và tải tệp văn bản trước khi đóng trang. Có thể dùng phân số như `1/1875` khi một số thập phân vô hạn không thể ghi đúng. Không dùng dấu tách hàng nghìn.
+
+[Tập phiếu 30 trang](reports/practice/word/Defense_Workbook.docx) tách đề, dữ kiện mở sau và lời giải để hai người đổi vai. [Bộ trình chiếu](reports/practice/slides/Defense_Brief.pptx) có bốn tình huống minh họa. Toàn bộ [12 bài P05–P16](training/defense/README.md) có 62 ô tự đối chiếu. Mã trang chứa sẵn đáp án. Đánh giá lập luận và khả năng phản biện vẫn cần người đọc.
+
+Muốn thử tình huống khác, dùng [bài P02](training/labs/p02/README.md). Chọn gói trong hai kịch bản, giữ quyết định hợp lệ dưới các mức quỹ, lần theo phí và quyền lợi trên từng nhóm. [Bộ tính độc lập](quality/p02_education/README.md) đối chiếu 6.120 sổ trên 102 đề. Kết quả kiểm chương trình không phải kết quả học tập của người dùng.
 
 ## Khi giả định thay đổi
 
@@ -46,7 +58,7 @@ Chạy `python -m impact.web` để huấn luyện lại và thử đủ 32 danh
 
 - **Xem ngay** trên web hoặc tải [Lab-offline-v2.4.1.zip](https://github.com/GauDenAQ/retail-decision-lab/releases/download/v2.4.1/Lab-offline-v2.4.1.zip). Giải nén rồi mở `index.html`. Bạn có thể chọn và đối chiếu sáu lịch trên 12 tình huống. Các thí nghiệm lớn dùng số liệu đã lưu.
 - **Tự giải lại trên Windows x64** bằng bản mã nguồn. Giải nén vào thư mục có quyền ghi. Khi chưa có môi trường Python, chạy [Setup_Lab.cmd](Setup_Lab.cmd) một lần với kết nối mạng. Sau đó mở [Open_Lab.cmd](Open_Lab.cmd). Xem [thành phần được tải và giới hạn](tools/windows/README.md).
-- **Học và bảo vệ kết quả** với [Word 10 trang](reports/studio/Decision_Studio.docx), [15 slide có ghi chú](reports/studio/Decision_Studio.pptx), [ba bài tự chấm](training/labs/README.md) và [hướng dẫn thuyết trình](reports/studio/slides/README.md).
+- **Học và bảo vệ kết quả** với [Word 10 trang](reports/studio/Decision_Studio.docx), [15 slide có ghi chú](reports/studio/Decision_Studio.pptx), [bốn bài tự chấm](training/labs/README.md) và [hướng dẫn thuyết trình](reports/studio/slides/README.md).
 
 Dùng Python có sẵn cũng được. Từ gốc kho, tạo môi trường ảo theo phiên bản dùng để xác nhận.
 

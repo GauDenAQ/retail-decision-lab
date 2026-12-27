@@ -9,6 +9,7 @@ from itertools import product
 from math import ceil
 from pathlib import Path
 import re
+import sys
 from statistics import mean, stdev
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -226,4 +227,6 @@ def main():
 
 
 if __name__ == "__main__":
+    if hasattr(sys.stdout, "reconfigure"):
+        sys.stdout.reconfigure(encoding="utf-8")
     raise SystemExit(main())
