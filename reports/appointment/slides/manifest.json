@@ -1,0 +1,510 @@
+{
+  "notice": "Mô phỏng độc lập • dữ liệu giả lập • chưa được VietinBank xác nhận",
+  "scope": "P07, lô đăng ký số 32, bản 2. Đọc trích xuất và kiểm số học, không giải lại.",
+  "normalized_sha256_lf": {
+    "reports/appointment/trial/independent.json": "64d8ccef9500cc6c62811b1ac5a47cff37e7168273148b348758268dbaf0d3b8",
+    "reports/appointment/trial/summary.json": "f61910cad794f412449ea787e587aab4870dab0136700d3522ea535bb0dac910",
+    "reports/appointment/trial/plan.json": "18e2cb823da39c10a0e1e51bdd45d179829b18c2375054a8a240504a7c4f7fa5",
+    "reports/appointment/trial/manifest.json": "501074b6ba5c69fd78609b26eef060beee39092f9ebc3b09a9b79ad7d3983d6f",
+    "reports/appointment/trial/observations.csv": "a99cac1b2aaf6f62a94bd1b38f6c8fad1c6d280d0bb70241eb838d15438f8758",
+    "reports/appointment/incident/README.md": "7104a6cedb5e143a47a68ad46917b11b3dbbb852988bace5cba495fa8753b179",
+    "reports/appointment/incident/PLAN.json": "a6db2d7df2b83af560deab0921b21e8c2178ab330326171d2da3f2cc15555a4e",
+    "research/appointment_trial/PROTOCOL.md": "e5db91fcf38d474724badb3b2275503a5e293c7615738085527c02a2c0bd6d11",
+    "research/appointment_trial/README.md": "b673b1a439782d4f6075d962641048bb86cfde76f50114f0bb1647c6192c1cd6",
+    "quality/appointment_review/README.md": "343d5601c67afbf3fb9c4d5cdd79f4ef4df7e3da3338ef50c6dd6a8b2635cce5"
+  },
+  "deck_sha256": "8be0e56683299db64a6b09b36237b4d184cb739b4269bfc2debc1950d317fc60",
+  "registration": {
+    "code_sha256": "8e73020609f17df2e1fd671a0244bb068d5558746b4cd3778a665db8a79fb8e0",
+    "plan_sha256": "18e2cb823da39c10a0e1e51bdd45d179829b18c2375054a8a240504a7c4f7fa5",
+    "seal": "538abeed558b1c631730bebe281fa6a324fd425475c07dfcfb4aa07835bcfcc2"
+  },
+  "schema": "p07-appointments/2",
+  "independent": true,
+  "metrics": {
+    "N": "cancelled + delayed, thời điểm bắt đầu trễ hơn ngưỡng h",
+    "U": "score − fee × bad",
+    "effect": "So với reference cùng ca và cùng h, c. Đơn vị là ca.",
+    "primary": "R30, cận t một phía riêng với 1.023 bậc tự do. Cận dưới ΔU > 0 và cận trên ΔN ≤ 0.",
+    "critical_decimal": "1.6463444953385555",
+    "zero_based": true
+  },
+  "pages": [
+    {
+      "page": 1,
+      "title": "Giữ hẹn khi có người\nxin nghỉ giữa ca",
+      "subtitle": "Kiểm định cách chọn lịch trên 1.024 ca giả lập",
+      "sources": [
+        "research/appointment_trial/PROTOCOL.md · Câu hỏi và tiền sử, thứ tự khóa và phạm vi",
+        "reports/appointment/trial/summary.json · schema, count, primary"
+      ],
+      "tables": [],
+      "charts": []
+    },
+    {
+      "page": 2,
+      "title": "R30 đạt cả hai tiêu chí đã đăng ký",
+      "subtitle": "So với lịch theo hạn hoàn tất, R30 tăng điểm và giảm số hẹn bị hủy hoặc trễ hơn 30 phút",
+      "sources": [
+        "research/appointment_trial/PROTOCOL.md · Hai điều kiện chính bắt buộc",
+        "reports/appointment/trial/summary.json · primary.lower_utility, primary.upper_bad và policies.R30.d_utility, d_bad, gain_but_more_bad",
+        "reports/appointment/trial/independent.json · verified, primary, audited.shifts"
+      ],
+      "tables": [
+        [
+          [
+            "Chỉ tiêu so với đối chứng",
+            "Hiệu bình quân",
+            "Cận một phía 95%",
+            "Điều kiện"
+          ],
+          [
+            "Điểm sau quy đổi (đồng/ca)",
+            "+12.710,41",
+            "Cận dưới +10.252,69",
+            "> 0"
+          ],
+          [
+            "Hẹn bất lợi (hẹn/ca)",
+            "−0,2158",
+            "Cận trên −0,1449",
+            "≤ 0"
+          ]
+        ]
+      ],
+      "charts": []
+    },
+    {
+      "page": 3,
+      "title": "Phút 125, mỗi vùng có một người xin nghỉ",
+      "subtitle": "Một ca dài 360 phút có 144 hồ sơ và 12 chuyên viên thuộc 4 vùng",
+      "sources": [
+        "research/appointment_trial/PROTOCOL.md · Thứ tự khóa và phạm vi, mục 3–5",
+        "research/appointment_trial/PROTOCOL.md · Đối chứng, điểm và hậu quả của lỡ hẹn",
+        "reports/appointment/trial/summary.json · policies.R30.chosen.cohort, reference.cohort"
+      ],
+      "tables": [],
+      "charts": []
+    },
+    {
+      "page": 4,
+      "title": "Một hẹn trễ hơn 30 phút làm giảm thêm 14.000 đồng",
+      "subtitle": "R30 tính mỗi hẹn bất lợi một lần. Hạn hoàn tất công việc và giờ bắt đầu theo hẹn là hai mốc riêng",
+      "sources": [
+        "research/appointment_trial/PROTOCOL.md · Đối chứng, điểm và hậu quả của lỡ hẹn",
+        "research/appointment_trial/README.md · observations.csv, định nghĩa score, bad và utility",
+        "research/appointment_trial/PROTOCOL.md · Ví dụ tính tay theo bất đẳng thức nghiêm ở ngưỡng h, giờ hẹn giả định là phút 180"
+      ],
+      "tables": [
+        [
+          [
+            "Ví dụ hẹn ở phút 180",
+            "Số hẹn bất lợi",
+            "Khoản trừ thêm (đồng)"
+          ],
+          [
+            "Bắt đầu ở phút 210",
+            "0",
+            "0"
+          ],
+          [
+            "Bắt đầu ở phút 211",
+            "1",
+            "14.000"
+          ],
+          [
+            "Không phục vụ trong ca",
+            "1",
+            "14.000"
+          ]
+        ]
+      ],
+      "charts": []
+    },
+    {
+      "page": 5,
+      "title": "R30 giữ lịch theo hạn ở 521 trong 1.024 ca",
+      "subtitle": "Mỗi lịch có hai dự báo tăng điểm. R30 lấy số thấp hơn của mỗi lịch rồi chọn số lớn nhất",
+      "sources": [
+        "research/appointment_trial/PROTOCOL.md · Đối chứng, điểm và hậu quả của lỡ hẹn",
+        "reports/appointment/trial/summary.json · policies.R30.selected và multiple_best",
+        "reports/appointment/trial/observations.csv · policy = R30, đếm theo selected"
+      ],
+      "tables": [],
+      "charts": [
+        {
+          "labels": [
+            "Theo hạn",
+            "Theo thời lượng",
+            "P07 gốc",
+            "Cơ sở"
+          ],
+          "values": [
+            521,
+            443,
+            60,
+            0
+          ],
+          "name": "Số ca chọn từng lịch",
+          "source": "observations.csv, policy = R30. Đếm selected theo reference, candidate, p07, baseline."
+        }
+      ]
+    },
+    {
+      "page": 6,
+      "title": "Chỉ đợt đăng ký thứ hai có kết quả kiểm định",
+      "subtitle": "Các ca phát triển giúp chọn giả thuyết. Đợt đầu dừng trước khi chấm và không góp ca nào vào kết quả",
+      "sources": [
+        "research/appointment_trial/PROTOCOL.md · Vì sao đăng ký lại và thứ tự khóa",
+        "quality/appointment_review/README.md · Thử trên ca cũ và giới hạn, 30 ca phát triển",
+        "reports/appointment/incident/README.md · Biên bản dừng đợt thứ nhất, 330 bản ghi và 0 kết quả chấm",
+        "reports/appointment/incident/PLAN.json · Danh sách loại trừ toàn bộ đợt 31",
+        "reports/appointment/trial/plan.json · Danh sách đợt 32, 1.024 vị trí mới",
+        "reports/appointment/trial/manifest.json · code_sha256, plan_sha256, seal"
+      ],
+      "tables": [
+        [
+          [
+            "Giai đoạn",
+            "Quy mô",
+            "Cách sử dụng"
+          ],
+          [
+            "Phát triển",
+            "30 ca",
+            "Chọn ngưỡng và trọng số cho R30"
+          ],
+          [
+            "Đợt 31 dừng sớm",
+            "330 bản ghi lịch",
+            "Không chấm, loại toàn bộ lô khỏi đợt sau"
+          ],
+          [
+            "Đợt 32, bản 2",
+            "1.024 ca mới",
+            "Kiểm định đúng quy tắc đã đăng ký"
+          ]
+        ]
+      ],
+      "charts": []
+    },
+    {
+      "page": 7,
+      "title": "Số hẹn bất lợi giảm 221 trên cùng 66.070 hẹn",
+      "subtitle": "Hủy hẹn và bắt đầu muộn hơn 30 phút là hai nhóm riêng trong tập hẹn cũ còn chờ",
+      "sources": [
+        "reports/appointment/trial/summary.json · policies.R30.chosen và reference, totals, cohort, mean_bad_rate và pooled_bad_rate",
+        "reports/appointment/trial/observations.csv · R30, cancelled, delayed, bad, ref_cancelled, ref_delayed, ref_bad, d_score, d_utility"
+      ],
+      "tables": [
+        [
+          [
+            "Kết quả trong 1.024 ca",
+            "Theo hạn",
+            "R30",
+            "Chênh lệch"
+          ],
+          [
+            "Hẹn hủy",
+            "18.847",
+            "18.779",
+            "−68"
+          ],
+          [
+            "Hẹn bắt đầu trễ trên 30 phút",
+            "7.595",
+            "7.442",
+            "−153"
+          ],
+          [
+            "Tổng hẹn bất lợi",
+            "26.442",
+            "26.221",
+            "−221"
+          ],
+          [
+            "Tỷ lệ gộp trên mọi hẹn",
+            "40,02%",
+            "39,69%",
+            "−0,33 điểm %"
+          ]
+        ]
+      ],
+      "charts": []
+    },
+    {
+      "page": 8,
+      "title": "54 ca tăng điểm nhưng có thêm hẹn bất lợi",
+      "subtitle": "Mỗi ô đếm số ca so với lịch theo hạn. Các cột cho biết số hẹn bất lợi thay đổi thế nào",
+      "sources": [
+        "reports/appointment/trial/observations.csv · R30, bảng chéo dấu d_utility và d_bad, đối chiếu riêng d_score > 0 và d_bad > 0",
+        "reports/appointment/trial/summary.json · policies.R30.d_utility, d_bad, gain_but_more_bad và score_up_but_more_bad"
+      ],
+      "tables": [
+        [
+          [
+            "Điểm sau quy đổi",
+            "Ít bất lợi hơn",
+            "Không đổi",
+            "Nhiều hơn",
+            "Tổng ca"
+          ],
+          [
+            "Tăng",
+            "218",
+            "41",
+            "54",
+            "313"
+          ],
+          [
+            "Bằng nhau",
+            "0",
+            "546",
+            "0",
+            "546"
+          ],
+          [
+            "Giảm",
+            "22",
+            "42",
+            "101",
+            "165"
+          ],
+          [
+            "Tổng ca",
+            "240",
+            "629",
+            "155",
+            "1.024"
+          ]
+        ]
+      ],
+      "charts": []
+    },
+    {
+      "page": 9,
+      "title": "Thêm 4 hẹn trễ nhưng điểm vẫn tăng 46.153 đồng",
+      "subtitle": "Ca 824 có 67 hẹn còn chờ. R30 chọn lịch theo thời lượng. Nhóm lấy ví dụ này sau khi chấm",
+      "sources": [
+        "reports/appointment/trial/observations.csv · policy = R30, index = 824 và 600, score, cancelled, delayed, bad, utility, ref_* và d_*",
+        "reports/appointment/trial/summary.json · policies.R30.d_utility.min"
+      ],
+      "tables": [
+        [
+          [
+            "Ca có chỉ số 824",
+            "Theo hạn",
+            "R30",
+            "Chênh lệch"
+          ],
+          [
+            "Hẹn hủy",
+            "14",
+            "14",
+            "0"
+          ],
+          [
+            "Hẹn trễ trên 30 phút",
+            "4",
+            "8",
+            "+4"
+          ],
+          [
+            "Điểm gốc (đồng)",
+            "7.194.664",
+            "7.296.817",
+            "+102.153"
+          ],
+          [
+            "Điểm sau quy đổi (đồng)",
+            "6.942.664",
+            "6.988.817",
+            "+46.153"
+          ]
+        ]
+      ],
+      "charts": []
+    },
+    {
+      "page": 10,
+      "title": "Bốn phép so sánh dùng cùng lịch theo hạn",
+      "subtitle": "Chỉ R30 dùng cho kết luận chính. Ba dòng còn lại mô tả độ nhạy theo cách chọn lịch và cách tính điểm",
+      "sources": [
+        "research/appointment_trial/PROTOCOL.md · Đối chứng, điểm và hậu quả của lỡ hẹn",
+        "reports/appointment/trial/summary.json · policies.R30, candidate, R0 và R60, d_score.mean, d_utility.mean, d_bad.mean, delay và fee",
+        "quality/appointment_review/README.md · Kết luận theo cặp, quy ước chính và mô tả"
+      ],
+      "tables": [
+        [
+          [
+            "Phương án",
+            "Ngưỡng (phút)",
+            "Đồng/hẹn",
+            "Điểm gốc (đ)",
+            "Quy đổi (đ)",
+            "Hẹn bất lợi"
+          ],
+          [
+            "R30",
+            "30",
+            "14.000",
+            "+9.688,92",
+            "+12.710,41",
+            "−0,2158"
+          ],
+          [
+            "Theo thời lượng",
+            "30",
+            "14.000",
+            "+19.711,62",
+            "+4.071,00",
+            "+1,1172"
+          ],
+          [
+            "R0",
+            "30",
+            "0",
+            "+18.465,12",
+            "+18.465,12",
+            "+1,0693"
+          ],
+          [
+            "R60",
+            "60",
+            "14.000",
+            "+7.973,93",
+            "+8.425,11",
+            "−0,0322"
+          ]
+        ]
+      ],
+      "charts": []
+    },
+    {
+      "page": 11,
+      "title": "Cùng cách tính điểm, hai cách chọn lịch khác nhau",
+      "subtitle": "Hai cách cùng so với lịch theo hạn, cùng ngưỡng 30 phút và mức trừ 14.000 đồng mỗi hẹn bất lợi",
+      "sources": [
+        "reports/appointment/trial/summary.json · policies.candidate và R30, d_bad.losses, gain_but_more_bad, d_utility.wins, ties và losses",
+        "reports/appointment/trial/observations.csv · policy = candidate hoặc R30, số ca có d_bad > 0 trên 1.024 ca mỗi phương án"
+      ],
+      "tables": [],
+      "charts": [
+        {
+          "labels": [
+            "Luôn theo thời lượng",
+            "R30"
+          ],
+          "values": [
+            635,
+            155
+          ],
+          "name": "Số ca tăng hẹn bất lợi",
+          "source": "observations.csv, đếm d_bad > 0 cho candidate và R30. Mỗi phương án gồm 1.024 ca."
+        }
+      ]
+    },
+    {
+      "page": 12,
+      "title": "Cả bốn phương án đều có ca thua lịch theo hạn",
+      "subtitle": "Mỗi hàng ghi mức chênh thấp nhất và cao nhất đã gặp. Các cực trị có thể thuộc những ca khác nhau",
+      "sources": [
+        "reports/appointment/trial/summary.json · policies, d_utility.min, max, wins, ties, losses và d_bad.min, max, wins, ties, losses",
+        "reports/appointment/trial/observations.csv · Tách từng policy rồi lấy cực trị của d_utility và d_bad trên 1.024 ca"
+      ],
+      "tables": [
+        [
+          [
+            "Phương án",
+            "Hiệu thấp nhất (đ)",
+            "Cao nhất (đ)",
+            "Hẹn bất lợi",
+            "Thắng / Hòa / Thua"
+          ],
+          [
+            "R30",
+            "−177.870",
+            "+288.193",
+            "−7 đến +5",
+            "313 / 546 / 165"
+          ],
+          [
+            "Theo thời lượng",
+            "−226.085",
+            "+288.193",
+            "−7 đến +9",
+            "454 / 37 / 533"
+          ],
+          [
+            "R0",
+            "−145.845",
+            "+248.987",
+            "−7 đến +9",
+            "425 / 296 / 303"
+          ],
+          [
+            "R60",
+            "−177.870",
+            "+272.140",
+            "−8 đến +4",
+            "269 / 581 / 174"
+          ]
+        ]
+      ],
+      "charts": []
+    },
+    {
+      "page": 13,
+      "title": "Bộ kiểm độc lập xác nhận sổ của đủ 1.024 ca",
+      "subtitle": "Cả 9 mục trong báo cáo tổng hợp đều khớp. Mẫu vẫn gồm một ca có bộ giải chạm giới hạn",
+      "sources": [
+        "reports/appointment/trial/independent.json · verified, audited, status4, review.elapsed_s, resources.elapsed_ns và process_peak_bytes",
+        "research/appointment_trial/PROTOCOL.md · Cách xử lý trạng thái của bộ giải danh nghĩa",
+        "quality/appointment_review/README.md · Từ hồ sơ đến quyết định, nhật ký vùng và trường hợp chạm trần nút",
+        "reports/appointment/trial/observations.csv · index = 528, timeout và selected của R30"
+      ],
+      "tables": [
+        [
+          [
+            "Phạm vi kiểm",
+            "Số lượng",
+            "Cách đếm"
+          ],
+          [
+            "Hồ sơ đầu vào",
+            "147.456",
+            "144 hồ sơ mỗi ca"
+          ],
+          [
+            "Dòng hồ sơ theo lịch",
+            "589.824",
+            "Mỗi hồ sơ xuất hiện ở 4 lịch"
+          ],
+          [
+            "Lựa chọn của quy tắc R",
+            "3.072",
+            "R30, R0 và R60 cho mỗi ca"
+          ],
+          [
+            "Dòng so sánh",
+            "4.096",
+            "4 phép so trên mỗi ca"
+          ]
+        ]
+      ],
+      "charts": []
+    },
+    {
+      "page": 14,
+      "title": "R30 có triển vọng trong phạm vi mô phỏng",
+      "subtitle": "Kết quả trung bình chưa bảo đảm từng ca giữ hẹn tốt hơn. Nghiên cứu chưa đo lợi nhuận thực tế",
+      "sources": [
+        "research/appointment_trial/PROTOCOL.md · Hai điều kiện chính bắt buộc",
+        "research/appointment_trial/PROTOCOL.md · Đối chứng, điểm và hậu quả của lỡ hẹn, giới hạn của luật thực hiện I",
+        "reports/appointment/trial/summary.json · policies.R30.d_utility, d_bad và primary"
+      ],
+      "tables": [],
+      "charts": []
+    }
+  ]
+}

@@ -157,6 +157,44 @@ def test_changed_signatures_rejected_after_proof(monkeypatch):
     assert not out["ok"] and out["error"]=="unregistered rebuilt result"
 
 
+def test_two_avx2_profiles_are_complete_replays(assets):
+    from .profiles import LINUX_AVX2, avx2
+    from .market_profile import measured, checked_score
+    typed,products,w,t,archive,prior = assets
+    linux = numerical_reference()
+    fixture = avx2()
+    assert compare_truth(t,linux,LINUX_AVX2) == dict(demand=[],sensitivity=[],default=[[75,-1]],u=[])
+    rates = fixture["market"]
+    assert tag(rates["calls"]) == fixture["price"]
+    spec = archive[0]["upstream"]["P02"]
+    assert measured(products["P02"],spec,rates["calls"])[1] == rates
+    assert checked_score(products["P02"],spec,rates["calls"]) == spec["policy"]["objective"]
+    assert [x["job"] for x in fixture["measurements"]] == [161159372795,161159372497]
+    for row in fixture["measurements"]:
+        probe = row["probe"]
+        vals = restore(typed["expm1"],probe["steps"])
+        proof = admit(probe,vals,typed,"P03.input_sha256")
+        data,_ = repriced(products["P03"],vals)
+        assert tag(data) == probe["digests"]["P03"]
+        local,signature,details = native_proof(dict(products,P03=data),w,linux,archive,vals,prior)
+        assert proof == signature == diagnostic.AVX2_PROOF
+        assert {k:v["count"] for k,v in details["changes"].items()} == dict(
+            choices=15, offers=37, certificate=2, ledger=0)
+        assert details["affected_selected"] == {"joint":[14,137],"repaired":[138,14]}
+        stamp,changes = diagnostic.contact_changes(archive[0],local,t,linux,archive[1])
+        assert changes["count"] == 20 and diagnostic.CONTACTS[proof] == stamp
+        for field in ("truth","default","P02","P03"):
+            altered = deepcopy(probe)
+            altered["digests"][field] = "0"*64
+            with pytest.raises(Invalid):
+                admit(altered,vals,typed,"P03.input_sha256")
+        with pytest.raises(Invalid):
+            admit(probe,vals,typed,"P02.input_sha256")
+    linux["default"][75] = math.nextafter(linux["default"][75],0.)
+    with pytest.raises(Invalid):
+        compare_truth(t,linux,LINUX_AVX2)
+
+
 def test_two_measured_linux_profiles_exactly_reconstructed(assets):
     typed,products,w,t,archive,prior = assets
     linux = with_offsets(numerical_reference(),LINUX_DATA,LINUX_HIDDEN)

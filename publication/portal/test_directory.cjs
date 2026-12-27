@@ -381,7 +381,7 @@ test("Landing page, 16 cards, four spotlights, reports and local source links", 
     assert.ok(existsSync(path.join(root,"docs",a.href.slice(pages.length),"index.html")));
   }
   const papers=all(".pd-papers a");
-  assert.equal(new Set(papers.map(href)).size,24);
+  assert.equal(new Set(papers.map(href)).size,26);
   for (const a of papers) {
     assert.match(a.getAttribute("aria-label"),/\S+ · .+/);
     assert.ok(href(a).endsWith(text(a).startsWith("Word")?".docx":".pptx"));

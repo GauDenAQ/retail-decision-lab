@@ -157,6 +157,10 @@ jobs:
       - run: python -B -X utf8 -m quality.shift_claims --check
       - run: python -B -S -X utf8 -m quality.appointment_cost.readback
       - run: python -B -S -X utf8 -m appointment_view --check
+      - run: python -B -S -X utf8 -m quality.appointment_delivery --check
+      - run: python -B -S -X utf8 -m reports.appointment.word.checks
+      - run: python -B -S -X utf8 reports/appointment/slides/verify.py
+      - run: node reports/appointment/slides/evidence.mjs
       - run: python -B -m pytest -q appointment_view
       - run: node --test --test-concurrency=1 schedule_web/test_shift_model.cjs appointment_view/test_model.cjs appointment_view/test_dom.cjs
       - run: python -B -S -X utf8 -m quality.p02_education --check

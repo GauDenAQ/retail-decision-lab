@@ -1,0 +1,1023 @@
+{
+  "notice": "Mô phỏng độc lập • dữ liệu giả lập • chưa được VietinBank xác nhận",
+  "file": "Appointment_Review.docx",
+  "sha256": "98a3e0c66835cfc9a4f58d558724263879e3622fe426b9468ff8cf76992a0b59",
+  "commit": "f1175fee",
+  "links": {
+    "study": "https://github.com/GauDenAQ/retail-decision-lab/issues/32",
+    "result": "https://github.com/GauDenAQ/retail-decision-lab/issues/32#issuecomment-8120577519",
+    "incident": "https://github.com/GauDenAQ/retail-decision-lab/issues/31"
+  },
+  "external_archive_sha256": "c9bff1c00cb85abfb3292a761e38689c641dfef3d0396d11595f17351c34de9b",
+  "commitments": {
+    "C": "8e73020609f17df2e1fd671a0244bb068d5558746b4cd3778a665db8a79fb8e0",
+    "H": "18e2cb823da39c10a0e1e51bdd45d179829b18c2375054a8a240504a7c4f7fa5",
+    "B": "538abeed558b1c631730bebe281fa6a324fd425475c07dfcfb4aa07835bcfcc2"
+  },
+  "sources_sha256_lf": {
+    "reports/appointment/trial/summary.json": "f61910cad794f412449ea787e587aab4870dab0136700d3522ea535bb0dac910",
+    "reports/appointment/trial/plan.json": "18e2cb823da39c10a0e1e51bdd45d179829b18c2375054a8a240504a7c4f7fa5",
+    "reports/appointment/trial/manifest.json": "501074b6ba5c69fd78609b26eef060beee39092f9ebc3b09a9b79ad7d3983d6f",
+    "reports/appointment/trial/observations.csv": "a99cac1b2aaf6f62a94bd1b38f6c8fad1c6d280d0bb70241eb838d15438f8758",
+    "reports/appointment/trial/independent.json": "64d8ccef9500cc6c62811b1ac5a47cff37e7168273148b348758268dbaf0d3b8",
+    "reports/appointment/incident/README.md": "7104a6cedb5e143a47a68ad46917b11b3dbbb852988bace5cba495fa8753b179",
+    "reports/appointment/incident/PLAN.json": "a6db2d7df2b83af560deab0921b21e8c2178ab330326171d2da3f2cc15555a4e",
+    "research/appointment_trial/PROTOCOL.md": "e5db91fcf38d474724badb3b2275503a5e293c7615738085527c02a2c0bd6d11",
+    "research/appointment_trial/README.md": "b673b1a439782d4f6075d962641048bb86cfde76f50114f0bb1647c6192c1cd6",
+    "research/appointment_trial/diagnostic.json": "a702cde35b4eca6c67f39d09c6744902ca34ae644a0d8013b4ea744719d42638",
+    "research/appointment_trial/statistics.py": "6290a87169852dcfd93f470eea3de398ed3d7e4a72d22bb5bce79ba782ab952e",
+    "research/appointment_trial/solver.py": "16cab29319e3bb9bdf5698c1caa149e8fbd71e13b51b97e65c311e3fed91b4cb",
+    "quality/appointment_review/README.md": "343d5601c67afbf3fb9c4d5cdd79f4ef4df7e3da3338ef50c6dd6a8b2635cce5",
+    "quality/appointment_review/replay.py": "30b800b892644b06458881da7dc0d042d4d795a3ed00c94583c5151f3145d07b",
+    "quality/appointment_review/solver_log.py": "d4654f49521bd0857d1ed77be0c330314394300789061278bdd0ece999ffdf47",
+    "reports/dispatch/word/layout.py": "b7b3e0ca1c9dc363ea3a3c6b4cdaa5c51647056b5ae37cb4021297e2bc90c316",
+    "reports/appointment/word/evidence.py": "9836359e37b21db1ffa6cf76c556624b1df03a1901bdf843a9b71557e835e757",
+    "reports/appointment/word/checks.py": "9b2711830131c953ed4745d518b4ec7f10a9bbbcfd2818225f66fc1c9cfbbe35",
+    "reports/appointment/word/content.py": "2e7345a4ebc020a233f37f1e6adc80f67ca993bffcb7de28b31f5f16cba5cf9c",
+    "reports/appointment/word/build.py": "c046164cb576dfc9be7b70d6ed7a4a03cd68e8bfd7d4ad716ab88539fae5d440"
+  },
+  "pages": [
+    {
+      "page": 1,
+      "title": "Giữ hẹn khi bốn chuyên viên nghỉ giữa ca",
+      "sources": [
+        "reports/appointment/trial/summary.json",
+        "reports/appointment/trial/observations.csv",
+        "research/appointment_trial/PROTOCOL.md"
+      ],
+      "scope": "R30",
+      "calculation": "Hiệu cùng ca, hai cận và tần suất trái chiều."
+    },
+    {
+      "page": 2,
+      "title": "Lô nào được dùng để kết luận?",
+      "sources": [
+        "reports/appointment/trial/manifest.json",
+        "reports/appointment/incident/README.md",
+        "reports/appointment/incident/PLAN.json",
+        "reports/appointment/trial/plan.json",
+        "research/appointment_trial/PROTOCOL.md",
+        "research/appointment_trial/diagnostic.json"
+      ],
+      "scope": "Hai lần đăng ký",
+      "calculation": "Đối chiếu H và hai tập hạt."
+    },
+    {
+      "page": 3,
+      "title": "Hai đồng hồ cho cùng một lời hẹn",
+      "sources": [
+        "research/appointment_trial/PROTOCOL.md",
+        "reports/appointment/word/evidence.py"
+      ],
+      "scope": "Hai đồng hồ",
+      "calculation": "Ví dụ tự tạo, hẹn phút 150, hạn 205, ngưỡng 30."
+    },
+    {
+      "page": 4,
+      "title": "Chọn lịch trước khi biết thời lượng",
+      "sources": [
+        "research/appointment_trial/PROTOCOL.md",
+        "research/appointment_trial/solver.py",
+        "research/appointment_trial/README.md"
+      ],
+      "scope": "Bốn lịch",
+      "calculation": "Chênh lệch với đối chứng tính riêng trong từng luật."
+    },
+    {
+      "page": 5,
+      "title": "Hai điều kiện cùng quyết định kết luận",
+      "sources": [
+        "reports/appointment/trial/summary.json",
+        "reports/appointment/trial/observations.csv",
+        "research/appointment_trial/PROTOCOL.md",
+        "research/appointment_trial/statistics.py"
+      ],
+      "scope": "Hai điều kiện",
+      "calculation": "Cận t theo ca, so phân số trước làm tròn."
+    },
+    {
+      "page": 6,
+      "title": "Điểm tăng đến từ hai khoản",
+      "sources": [
+        "reports/appointment/trial/summary.json",
+        "reports/appointment/trial/observations.csv"
+      ],
+      "scope": "R30",
+      "calculation": "U = S − 14.000 × N, số ca theo dấu d_utility."
+    },
+    {
+      "page": 7,
+      "title": "Ít hẹn bị ảnh hưởng hơn ở đâu?",
+      "sources": [
+        "reports/appointment/trial/summary.json",
+        "reports/appointment/trial/observations.csv"
+      ],
+      "scope": "R30",
+      "calculation": "Hủy và trễ, đếm ca theo dấu và độ lớn d_bad."
+    },
+    {
+      "page": 8,
+      "title": "54 ca tăng điểm nhưng lỡ thêm hẹn",
+      "sources": [
+        "reports/appointment/trial/observations.csv",
+        "reports/appointment/trial/summary.json"
+      ],
+      "scope": "R30, chỉ số 824 và 21",
+      "calculation": "Đếm bảng chéo theo dấu d_utility và d_bad."
+    },
+    {
+      "page": 9,
+      "title": "Mức giảm điểm và nguy cơ lỡ hẹn",
+      "sources": [
+        "reports/appointment/trial/observations.csv",
+        "reports/appointment/trial/plan.json"
+      ],
+      "scope": "R30, chỉ số 600, 923, 106 và 45",
+      "calculation": "Cực trị, hủy và trễ bù trừ."
+    },
+    {
+      "page": 10,
+      "title": "Bốn phép so trên cùng 1.024 ca",
+      "sources": [
+        "reports/appointment/trial/summary.json",
+        "reports/appointment/trial/observations.csv",
+        "research/appointment_trial/PROTOCOL.md"
+      ],
+      "scope": "Bốn cấu hình",
+      "calculation": "Trung bình hiệu, lịch chọn và số lần hòa dự báo."
+    },
+    {
+      "page": 11,
+      "title": "Đọc số hẹn theo đúng mẫu số",
+      "sources": [
+        "reports/appointment/trial/summary.json",
+        "reports/appointment/trial/observations.csv"
+      ],
+      "scope": "Số hẹn",
+      "calculation": "Tỷ lệ gộp, trung bình tỷ lệ, tăng điểm kèm tăng N."
+    },
+    {
+      "page": 12,
+      "title": "Độ phân tán và cực trị của bốn cặp",
+      "sources": [
+        "reports/appointment/trial/summary.json",
+        "reports/appointment/trial/observations.csv",
+        "reports/appointment/trial/plan.json"
+      ],
+      "scope": "Cực trị",
+      "calculation": "Độ lệch chuẩn mẫu, thắng, hòa, thua, hạt đầu tiên."
+    },
+    {
+      "page": 13,
+      "title": "Một ca chạm giới hạn của bộ giải",
+      "sources": [
+        "reports/appointment/trial/independent.json",
+        "reports/appointment/trial/summary.json",
+        "reports/appointment/trial/manifest.json",
+        "research/appointment_trial/PROTOCOL.md",
+        "quality/appointment_review/solver_log.py",
+        "research/appointment_trial/diagnostic.json"
+      ],
+      "scope": "Chỉ số 528",
+      "calculation": "Kiểm trạng thái và thời gian sáu bước."
+    },
+    {
+      "page": 14,
+      "title": "Đối chiếu trước khi sử dụng",
+      "sources": [
+        "reports/appointment/trial/independent.json",
+        "quality/appointment_review/README.md",
+        "reports/appointment/trial/manifest.json",
+        "quality/appointment_review/replay.py",
+        "reports/appointment/word/evidence.py",
+        "reports/appointment/word/checks.py"
+      ],
+      "scope": "Kiểm sổ",
+      "calculation": "Phạm vi kiểm, ba dấu và giới hạn."
+    }
+  ],
+  "tables": [
+    {
+      "page": 1,
+      "caption": "Hai điều kiện đã đăng ký",
+      "rows": [
+        [
+          "Chỉ tiêu theo ca",
+          "Hiệu trung bình",
+          "Cận một phía",
+          "Cần đạt"
+        ],
+        [
+          "Điểm quy đổi, đồng",
+          "+12.710,41",
+          "Cận dưới +10.252,69",
+          "> 0"
+        ],
+        [
+          "Số hẹn bất lợi",
+          "−0,215820",
+          "Cận trên −0,144875",
+          "≤ 0"
+        ]
+      ]
+    },
+    {
+      "page": 2,
+      "caption": "Phân biệt các nguồn bằng chứng",
+      "rows": [
+        [
+          "Nguồn",
+          "Quan sát",
+          "Vai trò trong báo cáo"
+        ],
+        [
+          "Phát triển",
+          "30 ca cũ, hạt 19701–19730",
+          "Đặt giả thuyết, kiểm phép tính."
+        ],
+        [
+          "Đợt 1, #31",
+          "330 ca đã chốt riêng, chưa chấm ca nào",
+          "Dừng ở bước lập lịch. Loại cả 1.024 hạt của lô."
+        ],
+        [
+          "Chẩn đoán",
+          "Hạt 220950 trên dữ liệu phát triển khác",
+          "Thử một cơ chế có thể gây lỗi."
+        ],
+        [
+          "Đợt 2, #32",
+          "1.024 ca mới, mỗi ca 144 hồ sơ",
+          "Chỉ lô này dùng cho hai điều kiện chính."
+        ]
+      ]
+    },
+    {
+      "page": 3,
+      "caption": "Ba kết quả cho một hẹn minh họa",
+      "rows": [
+        [
+          "Bắt đầu",
+          "Kết thúc",
+          "Điểm S",
+          "Bất lợi N",
+          "Điểm U"
+        ],
+        [
+          "180",
+          "210",
+          "60.000",
+          "0",
+          "60.000"
+        ],
+        [
+          "181",
+          "201",
+          "100.000",
+          "1",
+          "86.000"
+        ],
+        [
+          "Hủy",
+          "—",
+          "−14.000",
+          "1",
+          "−28.000"
+        ]
+      ]
+    },
+    {
+      "page": 4,
+      "caption": "Bốn lịch để chọn trước khi chấm",
+      "rows": [
+        [
+          "Tên dùng trong báo cáo",
+          "Khóa dữ liệu",
+          "Cách lập"
+        ],
+        [
+          "Danh nghĩa",
+          "reference",
+          "Phân vùng theo hạn hoàn tất và thời lượng danh nghĩa. Có phương án dự phòng."
+        ],
+        [
+          "Ứng viên",
+          "candidate",
+          "Cải thiện cục bộ lịch dựa trên thời lượng có thể xảy ra."
+        ],
+        [
+          "P07 gốc",
+          "p07",
+          "Phân công theo thuật toán P07 ban đầu."
+        ],
+        [
+          "Giữ lịch",
+          "baseline",
+          "Giữ việc phù hợp và lấp các khoảng trống."
+        ]
+      ]
+    },
+    {
+      "page": 5,
+      "caption": "Thống kê ghép cặp R30 trừ lịch danh nghĩa",
+      "rows": [
+        [
+          "Đại lượng",
+          "Tổng hiệu",
+          "Bình quân",
+          "Độ lệch chuẩn",
+          "Sai số chuẩn"
+        ],
+        [
+          "X, đồng",
+          "+13.015.458",
+          "+12.710,41",
+          "47.770,58",
+          "1.492,83"
+        ],
+        [
+          "Y, hẹn",
+          "−221",
+          "−0,215820",
+          "1,378973",
+          "0,043093"
+        ]
+      ]
+    },
+    {
+      "page": 6,
+      "caption": "Tách tổng điểm của hai lịch, đơn vị đồng mô phỏng",
+      "rows": [
+        [
+          "Cộng trên 1.024 ca",
+          "Danh nghĩa",
+          "R30",
+          "R30 trừ danh nghĩa"
+        ],
+        [
+          "Điểm S",
+          "6.742.614.525",
+          "6.752.535.983",
+          "+9.921.458"
+        ],
+        [
+          "Trừ cho hẹn lỡ",
+          "−370.188.000",
+          "−367.094.000",
+          "+3.094.000"
+        ],
+        [
+          "Điểm U",
+          "6.372.426.525",
+          "6.385.441.983",
+          "+13.015.458"
+        ]
+      ]
+    },
+    {
+      "page": 7,
+      "caption": "Các thành phần của số hẹn bất lợi",
+      "rows": [
+        [
+          "Hẹn thuộc tập đã chốt",
+          "Danh nghĩa",
+          "R30",
+          "Hiệu số hẹn"
+        ],
+        [
+          "Hủy hoặc chưa phục vụ",
+          "18.847",
+          "18.779",
+          "−68"
+        ],
+        [
+          "Bắt đầu trễ trên 30 phút",
+          "7.595",
+          "7.442",
+          "−153"
+        ],
+        [
+          "Cộng",
+          "26.442",
+          "26.221",
+          "−221"
+        ]
+      ]
+    },
+    {
+      "page": 8,
+      "caption": "Bảng chéo dấu hai hiệu của R30, đơn vị ca",
+      "rows": [
+        [
+          "Hiệu điểm U",
+          "Ít hẹn lỡ hơn",
+          "Bằng nhau",
+          "Lỡ nhiều hơn",
+          "Tổng ca"
+        ],
+        [
+          "U tăng",
+          "218",
+          "41",
+          "54",
+          "313"
+        ],
+        [
+          "U bằng nhau",
+          "0",
+          "546",
+          "0",
+          "546"
+        ],
+        [
+          "U giảm",
+          "22",
+          "42",
+          "101",
+          "165"
+        ],
+        [
+          "Tổng ca",
+          "240",
+          "629",
+          "155",
+          "1.024"
+        ]
+      ]
+    },
+    {
+      "page": 8,
+      "caption": "Hai trường hợp cùng tăng bốn hẹn trễ",
+      "rows": [
+        [
+          "Chỉ số ca",
+          "Trễ cũ",
+          "Trễ mới",
+          "Hiệu S (đồng)",
+          "Hiệu U (đồng)"
+        ],
+        [
+          "824",
+          "4",
+          "8",
+          "+102.153",
+          "+46.153"
+        ],
+        [
+          "21",
+          "6",
+          "10",
+          "+41.623",
+          "−14.377"
+        ]
+      ]
+    },
+    {
+      "page": 9,
+      "caption": "Ba cực trị theo ca của R30",
+      "rows": [
+        [
+          "Chỉ số ca",
+          "Hẹn cũ",
+          "Hiệu S (đồng)",
+          "Hiệu N",
+          "Hiệu U (đồng)"
+        ],
+        [
+          "600",
+          "60",
+          "−135.870",
+          "+3",
+          "−177.870"
+        ],
+        [
+          "923",
+          "70",
+          "+246.193",
+          "−3",
+          "+288.193"
+        ],
+        [
+          "106",
+          "72",
+          "+19.823",
+          "+5",
+          "−50.177"
+        ]
+      ]
+    },
+    {
+      "page": 10,
+      "caption": "Hiệu trung bình mỗi ca ở bốn cấu hình",
+      "rows": [
+        [
+          "Cặp",
+          "Phút",
+          "Đồng/hẹn",
+          "Hiệu S (đồng)",
+          "Hiệu N",
+          "Hiệu U (đồng)"
+        ],
+        [
+          "R30",
+          "30",
+          "14.000",
+          "+9.688,92",
+          "−0,2158",
+          "+12.710,41"
+        ],
+        [
+          "Ứng viên",
+          "30",
+          "14.000",
+          "+19.711,62",
+          "+1,1172",
+          "+4.071,00"
+        ],
+        [
+          "R0",
+          "30",
+          "0",
+          "+18.465,12",
+          "+1,0693",
+          "+18.465,12"
+        ],
+        [
+          "R60",
+          "60",
+          "14.000",
+          "+7.973,93",
+          "−0,0322",
+          "+8.425,11"
+        ]
+      ]
+    },
+    {
+      "page": 10,
+      "caption": "Số lần chọn từng lịch và số lần nhiều lịch hòa dự báo",
+      "rows": [
+        [
+          "Cặp",
+          "Danh nghĩa",
+          "Ứng viên",
+          "P07 gốc",
+          "Giữ lịch",
+          "Hòa dự báo"
+        ],
+        [
+          "R30",
+          "521",
+          "443",
+          "60",
+          "0",
+          "44"
+        ],
+        [
+          "Ứng viên",
+          "0",
+          "1.024",
+          "0",
+          "0",
+          "—"
+        ],
+        [
+          "R0",
+          "75",
+          "945",
+          "4",
+          "0",
+          "14"
+        ],
+        [
+          "R60",
+          "545",
+          "409",
+          "70",
+          "0",
+          "56"
+        ]
+      ]
+    },
+    {
+      "page": 11,
+      "caption": "Số hẹn và tỷ lệ bất lợi theo hai cách tính",
+      "rows": [
+        [
+          "Lịch, phút",
+          "Hủy",
+          "Trễ",
+          "Cộng",
+          "Tỷ lệ gộp",
+          "TB theo ca"
+        ],
+        [
+          "Danh nghĩa, 30",
+          "18.847",
+          "7.595",
+          "26.442",
+          "40,021%",
+          "40,159%"
+        ],
+        [
+          "R30, 30",
+          "18.779",
+          "7.442",
+          "26.221",
+          "39,687%",
+          "39,815%"
+        ],
+        [
+          "Ứng viên, 30",
+          "18.744",
+          "8.842",
+          "27.586",
+          "41,753%",
+          "41,876%"
+        ],
+        [
+          "R0, 30",
+          "18.765",
+          "8.772",
+          "27.537",
+          "41,679%",
+          "41,804%"
+        ],
+        [
+          "Danh nghĩa, 60",
+          "18.847",
+          "2.861",
+          "21.708",
+          "32,856%",
+          "33,073%"
+        ],
+        [
+          "R60, 60",
+          "18.799",
+          "2.876",
+          "21.675",
+          "32,806%",
+          "33,013%"
+        ]
+      ]
+    },
+    {
+      "page": 11,
+      "caption": "Số ca tăng điểm đồng thời tăng số hẹn bất lợi",
+      "rows": [
+        [
+          "Cặp",
+          "Tăng S và tăng N",
+          "Tăng U và tăng N"
+        ],
+        [
+          "R30",
+          "71",
+          "54"
+        ],
+        [
+          "Ứng viên",
+          "247",
+          "168"
+        ],
+        [
+          "R0",
+          "235",
+          "235"
+        ],
+        [
+          "R60",
+          "63",
+          "48"
+        ]
+      ]
+    },
+    {
+      "page": 12,
+      "caption": "Độ lệch chuẩn mẫu, thắng hòa thua và biên quan sát",
+      "rows": [
+        [
+          "Cặp / hiệu",
+          "Độ lệch chuẩn",
+          "Thắng",
+          "Hòa",
+          "Thua",
+          "Nhỏ nhất",
+          "Lớn nhất"
+        ],
+        [
+          "R30 / S",
+          "40.642,57",
+          "236",
+          "607",
+          "181",
+          "−170.457",
+          "+248.987"
+        ],
+        [
+          "R30 / U",
+          "47.770,58",
+          "313",
+          "546",
+          "165",
+          "−177.870",
+          "+288.193"
+        ],
+        [
+          "R30 / N",
+          "1,3790",
+          "240",
+          "629",
+          "155",
+          "−7",
+          "+5"
+        ],
+        [
+          "Ứng viên / S",
+          "54.676,41",
+          "450",
+          "234",
+          "340",
+          "−145.845",
+          "+248.987"
+        ],
+        [
+          "Ứng viên / U",
+          "67.831,63",
+          "454",
+          "37",
+          "533",
+          "−226.085",
+          "+288.193"
+        ],
+        [
+          "Ứng viên / N",
+          "2,2262",
+          "233",
+          "156",
+          "635",
+          "−7",
+          "+9"
+        ],
+        [
+          "R0 / S",
+          "52.921,17",
+          "425",
+          "296",
+          "303",
+          "−145.845",
+          "+248.987"
+        ],
+        [
+          "R0 / U",
+          "52.921,17",
+          "425",
+          "296",
+          "303",
+          "−145.845",
+          "+248.987"
+        ],
+        [
+          "R0 / N",
+          "2,1553",
+          "210",
+          "217",
+          "597",
+          "−7",
+          "+9"
+        ],
+        [
+          "R60 / S",
+          "39.856,78",
+          "217",
+          "625",
+          "182",
+          "−170.457",
+          "+246.193"
+        ],
+        [
+          "R60 / U",
+          "45.226,70",
+          "269",
+          "581",
+          "174",
+          "−177.870",
+          "+272.140"
+        ],
+        [
+          "R60 / N",
+          "1,0217",
+          "176",
+          "687",
+          "161",
+          "−8",
+          "+4"
+        ]
+      ]
+    },
+    {
+      "page": 12,
+      "caption": "Hạt thí nghiệm ứng với cực trị đầu tiên theo thứ tự kế hoạch",
+      "rows": [
+        [
+          "Cặp",
+          "Cực trị",
+          "Hiệu S",
+          "Hiệu U",
+          "Hiệu N"
+        ],
+        [
+          "R30",
+          "Nhỏ nhất",
+          "586394435",
+          "551167361",
+          "1565137237"
+        ],
+        [
+          "R30",
+          "Lớn nhất",
+          "1509185080",
+          "1569275360",
+          "1400841648"
+        ],
+        [
+          "Ứng viên",
+          "Nhỏ nhất",
+          "1671047623",
+          "315646822",
+          "1565137237"
+        ],
+        [
+          "Ứng viên",
+          "Lớn nhất",
+          "1509185080",
+          "1569275360",
+          "1420351932"
+        ],
+        [
+          "R0",
+          "Nhỏ nhất",
+          "1671047623",
+          "1671047623",
+          "1565137237"
+        ],
+        [
+          "R0",
+          "Lớn nhất",
+          "1509185080",
+          "1509185080",
+          "1420351932"
+        ],
+        [
+          "R60",
+          "Nhỏ nhất",
+          "586394435",
+          "551167361",
+          "1597407192"
+        ],
+        [
+          "R60",
+          "Lớn nhất",
+          "1569275360",
+          "1822543052",
+          "460440187"
+        ]
+      ]
+    },
+    {
+      "page": 13,
+      "caption": "Thời gian sáu công đoạn của toàn lô",
+      "rows": [
+        [
+          "Pha lập lịch",
+          "Giây",
+          "Pha chấm",
+          "Giây"
+        ],
+        [
+          "Chuẩn bị đề",
+          "5,231",
+          "Tái tạo đề",
+          "5,431"
+        ],
+        [
+          "Xếp bốn lịch",
+          "92,795",
+          "Chấm thực hiện",
+          "3,717"
+        ],
+        [
+          "Chọn lịch",
+          "27,911",
+          "Kiểm sổ",
+          "91,428"
+        ]
+      ]
+    },
+    {
+      "page": 14,
+      "caption": "Các dấu để nhận diện lô",
+      "rows": [
+        [
+          "Phần cần đối chiếu",
+          "Đầu dấu SHA-256",
+          "Căn cứ"
+        ],
+        [
+          "C · mã và giao thức",
+          "8e73020609f17df2",
+          "Danh mục nguồn đã đăng ký"
+        ],
+        [
+          "H · kế hoạch",
+          "18e2cb823da39c10",
+          "Dãy hạt theo đúng thứ tự"
+        ],
+        [
+          "B · lựa chọn",
+          "538abeed558b1c63",
+          "Toàn bộ quyết định trước chấm"
+        ]
+      ]
+    }
+  ],
+  "charts": [
+    {
+      "chart": "word/charts/chart1.xml",
+      "workbook": "word/embeddings/chart1.xlsx",
+      "source": "trial/observations.csv, policy R30, dấu d_utility, 1.024 ca",
+      "title": "Chênh điểm sau quy đổi của R30 so với lịch danh nghĩa, số ca",
+      "categories": [
+        "Tăng điểm",
+        "Bằng điểm",
+        "Giảm điểm"
+      ],
+      "values": {
+        "Số ca": [
+          313,
+          546,
+          165
+        ]
+      },
+      "page": 6
+    },
+    {
+      "chart": "word/charts/chart2.xml",
+      "workbook": "word/embeddings/chart2.xlsx",
+      "source": "trial/observations.csv, policy R30, phân phối d_bad, loại 629 ca d_bad bằng 0",
+      "title": "Số ca theo mức thay đổi từ một đến bảy hẹn, bỏ riêng nhóm bằng nhau",
+      "categories": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7"
+      ],
+      "values": {
+        "Ít hẹn lỡ hơn (ca)": [
+          104,
+          65,
+          43,
+          17,
+          7,
+          2,
+          2
+        ],
+        "Nhiều hẹn lỡ hơn (ca)": [
+          83,
+          42,
+          19,
+          8,
+          3,
+          0,
+          0
+        ]
+      },
+      "page": 7
+    }
+  ],
+  "manual_example": [
+    [
+      180,
+      210,
+      60000,
+      0,
+      60000
+    ],
+    [
+      181,
+      201,
+      100000,
+      1,
+      86000
+    ],
+    [
+      null,
+      null,
+      -14000,
+      1,
+      -28000
+    ]
+  ]
+}

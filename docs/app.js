@@ -264,6 +264,7 @@ const directory = (() => {
     ['scale/','12','Liên hệ theo khối','Quỹ được cấp dần thì lịch thay đổi ra sao?', 'So lịch tại 100 nghìn, một triệu và 10 triệu hồ sơ. Đọc mức tăng giá trị riêng với mức thu hẹp khoảng cận.']
   )
   files.unshift(
+    ['Giữ hẹn P07','appointment/word/Appointment_Review','appointment/slides/Appointment_Brief','Vì sao 54 ca tăng điểm vẫn có thêm hẹn bất lợi?'],
     ['Lịch liên hệ P01','scale_study/word/Scale_Review','scale_study/slides/Scale_Brief','Khi nào một lịch đủ quỹ cuối kỳ vẫn vượt trần chi giữa kỳ?'],
     ['Đổi lịch giữa ca P07','shift/word/Shift_Review','shift/slides/Shift_Brief','Điểm tiền tăng có thể đi cùng nhiều hẹn bị hủy hoặc lùi giờ hơn'],
     ['Tiếp quỹ ATM P13','refill/word/Refill_Review','refill/slides/Refill_Brief','Lịch giữ được mục tiêu toàn mạng vẫn có máy thiếu tiền'],
