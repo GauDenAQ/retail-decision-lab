@@ -1,0 +1,312 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#102f39" />
+    <meta name="referrer" content="no-referrer" />
+    <meta
+      name="description"
+      content="Giải bài toán điều phối 1.000 khách giả lập. Kiểm lịch, quỹ và nhân sự trước khi mở kết quả cuối kỳ."
+    />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'"
+    />
+    <title>Bàn điều phối · Retail Decision Lab</title>
+    <link rel="icon" href="../mark.svg" />
+    <link rel="stylesheet" href="desk.css" />
+    <script defer src="audit.js"></script>
+    <script defer src="app.js"></script>
+  </head>
+  <body>
+    <a href="#content" class="skip">Đến bàn làm việc</a>
+    <header>
+      <div class="frame top">
+        <a class="logo" href="../index.html"
+          ><img src="../mark.svg" alt="" width="34" height="34" />Retail
+          Decision Lab</a
+        >
+        <nav aria-label="Trang dự án">
+          <a href="../studio/index.html">Studio</a>
+          <a href="../adaptive/index.html">Thử độ bền</a>
+          <a
+            href="https://github.com/GauDenAQ/retail-decision-lab/tree/main/dispatch"
+            >Phương pháp ↗</a
+          >
+        </nav>
+      </div>
+      <div class="notice">
+        <div class="frame">
+          Mô phỏng độc lập • dữ liệu giả lập • chưa được VietinBank xác nhận
+        </div>
+      </div>
+    </header>
+    <main class="frame" id="content" tabindex="-1">
+      <div class="page">
+        <div>
+          <div class="eyebrow" id="mode">MÔ PHỎNG · 30 NGÀY</div>
+          <h1>Bàn điều phối</h1>
+        </div>
+        <div class="row tools">
+          <button id="guide">Hướng dẫn</button
+          ><button id="history" hidden>Lịch sử</button>
+          <button class="solid" id="setup" disabled>Đổi tình huống</button>
+        </div>
+      </div>
+      <noscript
+        >Bật JavaScript để xem lịch và kiểm tra số liệu trên trình
+        duyệt.</noscript
+      >
+      <div id="msg" tabindex="-1" role="status" aria-live="polite">
+        Đang kiểm tra dữ liệu…
+      </div>
+      <div id="stage" hidden>
+        <section class="brief" aria-labelledby="scene">
+          <div class="context">
+            <div class="small" id="project"></div>
+            <h2 id="scene"></h2>
+            <p id="narrative"></p>
+            <div
+              class="row scenario"
+              id="quick"
+              aria-label="Đổi kịch bản"
+            ></div>
+          </div>
+          <dl class="limits">
+            <div>
+              <dt>Quỹ còn lại</dt>
+              <dd id="envelope"></dd>
+            </div>
+            <div>
+              <dt>Có mặt</dt>
+              <dd id="available"></dd>
+            </div>
+            <div>
+              <dt id="blockedReason">Rút đồng ý</dt>
+              <dd id="removed"></dd>
+            </div>
+          </dl>
+        </section>
+        <div id="settlement" tabindex="-1" hidden></div>
+        <div class="board">
+          <section class="methods panel" aria-labelledby="pick">
+            <h2 id="pick">Chọn phương án</h2>
+            <p id="pickHint" class="hint"></p>
+            <div
+              id="methods"
+              class="list"
+              role="group"
+              aria-labelledby="pick"
+            ></div>
+            <p id="explain" class="hint"></p>
+          </section>
+          <section class="review panel" aria-labelledby="method">
+            <div class="row spread">
+              <h2 id="method" tabindex="-1"></h2>
+              <span class="verified" id="status"></span>
+            </div>
+            <p id="rule"></p>
+            <div id="score" aria-live="polite" aria-atomic="true"></div>
+            <div id="flow"></div>
+            <details id="math">
+              <summary>Phép tính và cận</summary>
+              <div id="proof"></div>
+            </details>
+            <div class="actions row spread">
+              <a href="#changes">Xem từng thay đổi ↓</a>
+              <button id="hold">Tạm dừng</button>
+              <button class="solid" id="decide">Chốt để xem kết quả</button>
+              <button class="solid" id="repeat" hidden>Thử lượt khác</button>
+            </div>
+          </section>
+        </div>
+        <section class="panel resources" aria-labelledby="capacity">
+          <div class="row spread">
+            <h2 id="capacity">Kiểm tra nguồn lực</h2>
+            <span class="hint" id="scope"></span>
+          </div>
+          <div class="balance">
+            <div>
+              <h3>Quỹ và số lượt theo kênh</h3>
+              <div id="budget"></div>
+            </div>
+            <div>
+              <h3>Phút đã xếp cho từng người</h3>
+              <div id="people"></div>
+            </div>
+          </div>
+        </section>
+        <section
+          id="changes"
+          class="panel changes"
+          tabindex="-1"
+          aria-labelledby="ledger"
+        >
+          <div class="row spread">
+            <h2 id="ledger">Đối chiếu lịch</h2>
+            <div class="row">
+              <button id="csv">Tải bảng CSV</button
+              ><button id="export">Tải hồ sơ JSON</button>
+            </div>
+          </div>
+          <p id="tableNote" class="hint"></p>
+          <div class="row filters">
+            <label>Thay đổi<select id="event"></select></label>
+            <label>Nhân viên<select id="staff"></select></label>
+            <label
+              >Mã khách<input
+                id="client"
+                type="text"
+                inputmode="numeric"
+                pattern="[0-9]*"
+                maxlength="4"
+                autocomplete="off"
+                placeholder="0001 – 1000"
+            /></label>
+            <button id="clear">Xóa bộ lọc</button>
+          </div>
+          <div id="changeList"></div>
+          <div class="row spread pager">
+            <span id="count" role="status"></span>
+            <div class="row">
+              <button id="prev">← Trước</button><button id="next">Sau →</button>
+            </div>
+          </div>
+        </section>
+        <details class="panel evidence">
+          <summary>Giới hạn và nguồn gốc dữ liệu</summary>
+          <p id="origin"></p>
+          <p id="hash"></p>
+          <p>
+            Mức phí và lợi ích do bộ sinh giả định. Phương án P04 chỉ đề nghị rà
+            soát. Bài tập không liên hệ khách, không phê duyệt và không kết nối
+            hệ thống nghiệp vụ.
+          </p>
+          <p id="scopeNote"></p>
+        </details>
+      </div>
+    </main>
+    <footer>
+      <div class="frame row spread">
+        <span>Retail Decision Lab</span
+        ><a href="../studio/index.html">Về Studio ↑</a>
+      </div>
+    </footer>
+    <dialog id="settings" aria-labelledby="setupTitle">
+      <div class="modalHead">
+        <h2 id="setupTitle">Đổi tình huống</h2>
+        <button data-dismiss aria-label="Đóng">×</button>
+      </div>
+      <form id="cfg">
+        <p class="hint" id="setupNote"></p>
+        <div class="row field">
+          <label for="seed">Danh mục giả lập</label
+          ><select id="seed"></select>
+        </div>
+        <div class="field">
+          <label for="case">Tình huống</label>
+          <select id="case">
+            <option value="combined">Ba thay đổi cùng lúc</option>
+            <option value="absence">Vắng một nhân viên</option>
+            <option value="withdrawals">Khách rút đồng ý</option>
+            <option value="contraction">Thu hẹp quỹ</option>
+          </select>
+        </div>
+        <fieldset id="custom" hidden>
+          <legend>Điều kiện mới</legend>
+          <label for="customSeed">Hạt dữ liệu</label>
+          <input
+            type="number"
+            id="customSeed"
+            min="0"
+            max="2147483647"
+            required
+            step="1"
+            value="3701"
+          />
+          <label for="pct"
+            >Quỹ còn lại <output id="pctText" for="pct"></output
+          ></label>
+          <input type="range" id="pct" min="0" max="100" value="80" />
+          <label for="withdraw"
+            >Khách rút đồng ý <output id="withdrawText" for="withdraw"></output
+          ></label>
+          <input type="range" id="withdraw" min="0" max="100" value="6" />
+          <fieldset class="team">
+            <legend>Nhân viên vắng mặt</legend>
+            <div class="row" id="team"></div>
+          </fieldset>
+          <label for="exclude">Loại thêm theo mã giả lập</label>
+          <input
+            id="exclude"
+            type="text"
+            inputmode="text"
+            maxlength="800"
+            autocomplete="off"
+            placeholder="Ví dụ 0007, 0240"
+          />
+          <small
+            >Dùng tối đa 100 mã từ 0001 đến 1000, phân cách bằng dấu phẩy. Trùng
+            với nhóm đã rút chỉ tính một lần.</small
+          >
+        </fieldset>
+        <p class="warning" role="status" id="cfgError"></p>
+        <button class="solid" id="create" type="submit">Mở lượt mới</button>
+      </form>
+    </dialog>
+    <dialog id="confirm" aria-labelledby="confirmTitle">
+      <div class="modalHead">
+        <h2 id="confirmTitle">Chốt phương án?</h2>
+        <button data-dismiss aria-label="Đóng">×</button>
+      </div>
+      <p id="confirmNote"></p>
+      <div id="why" hidden>
+        <label for="reason">Lý do cần xem lại</label>
+        <select id="reason"></select>
+      </div>
+      <p class="hint">
+        Quyết định này chỉ áp dụng cho một lượt mô phỏng. Bạn có thể làm lại
+        bằng một lượt mới.
+      </p>
+      <p role="status" id="decisionError" class="warning"></p>
+      <div class="row">
+        <button data-dismiss>Xem lại</button
+        ><button class="solid" id="go">Chốt lựa chọn</button>
+      </div>
+    </dialog>
+    <dialog id="archive" aria-labelledby="archiveTitle">
+      <div class="modalHead">
+        <h2 id="archiveTitle">Lịch sử trên máy</h2>
+        <button data-dismiss aria-label="Đóng">×</button>
+      </div>
+      <p>
+        30 lượt gần nhất theo thời điểm tạo. Lượt đã chốt có thể xem lại, không
+        thể chọn lại.
+      </p>
+      <div id="records"></div>
+    </dialog>
+    <dialog id="help" aria-labelledby="helpTitle">
+      <div class="modalHead">
+        <h2 id="helpTitle">Cách đọc một lượt</h2>
+        <button data-dismiss aria-label="Đóng">×</button>
+      </div>
+      <ol>
+        <li>
+          <b>Xem thay đổi.</b> Lịch cũ chưa thực hiện. Một số khách có thể rút
+          đồng ý, nhân viên vắng hoặc ngân sách giảm.
+        </li>
+        <li>
+          <b>So sánh.</b> Chọn một trong sáu cách xếp. Xem số việc được giữ,
+          tiền giữ chỗ và phí đổi lịch. Cận chỉ áp dụng cho điểm kế hoạch.
+        </li>
+        <li>
+          <b>Chốt.</b> Khi bạn chọn xong, hệ thống mới hiển thị lợi ích và chi
+          phí mô phỏng cuối kỳ của cả sáu cách.
+        </li>
+      </ol>
+      <p id="how"></p>
+      <button class="solid" data-dismiss>Bắt đầu</button>
+    </dialog>
+  </body>
+</html>
