@@ -21,6 +21,25 @@ Mở [P13](https://gaudenaq.github.io/retail-decision-lab/#evidence/P13/9001/bas
 | Giải bài mới | [Cài trên Windows](tools/windows/README.md) hoặc dùng Python như dưới đây | Vào phòng lập lại lịch. Thay ngân sách và kiểm số vi phạm. |
 | Kiểm số đã báo cáo | [Sổ 100 cặp](publication/evidence/README.md) · [Căn cứ P13](reports/refill/README.md) | Đọc đúng hạt, đơn vị, đối chứng và giới hạn của từng nghiên cứu. [Đính chính](research/ERRATA.md) |
 
+## Câu hỏi đầu tiên khi đọc kết quả
+
+Trong 16 bài, có bao nhiêu bài có điểm trung bình cao hơn đối chứng? Câu trả lời thay đổi ngay cả khi giữ nguyên 100 cặp trong [sổ nghiệm thu](runs/summary.csv).
+
+| Cách so | Cao hơn | Hòa | Thấp hơn |
+|---|---:|---:|---:|
+| So với quy tắc ban đầu | 15 | 0 | 1 |
+| So với một đối chứng có điểm trung bình tốt nhất trong cả bài | 11 | 2 | 3 |
+| So với đối chứng tốt nhất chọn lại từng lượt | 10 | 3 | 3 |
+
+Hai hàng dưới sử dụng kết quả sau chấm. Chúng cho thấy kết luận nhạy với lựa chọn đối chứng. Ví dụ ở P09, từ hơn 164,2 hồ sơ đúng hạn mỗi ngày so với quy tắc gốc thành kém 15,4 so với lịch dự báo. [Tự kiểm cách tính](quality/acceptance/README.md) rồi [thử ba lịch mới và cũ](https://gaudenaq.github.io/retail-decision-lab/roster/) trên [20 ngày phát triển](research/roster_balance/README.md). Mẫu thăm dò này được lưu riêng với sổ nghiệm thu.
+
+```sh
+python -B -S -X utf8 -m quality.acceptance
+python -B -X utf8 -m commercial.demo_run --seed 57 --budget 1.75
+```
+
+Lệnh đầu kiểm biên bản, số liệu và dấu trong bản phát hành. Lệnh sau thực hiện [năm phép thử tại máy](commercial/DEMO.md) trên đầu vào giả lập và lưu phiếu để soát lại. Có thể tự nộp [bài thực hành](training/README.md) để kiểm tra khả năng giải thích kết quả.
+
 ## Chạy trên máy
 
 Trên Windows x64, tải [mã nguồn từ GitHub Releases](https://github.com/GauDenAQ/retail-decision-lab/releases), giải nén vào thư mục có quyền ghi, chạy [Setup_Lab.cmd](Setup_Lab.cmd) một lần với kết nối mạng rồi mở [Open_Lab.cmd](Open_Lab.cmd). [Hướng dẫn Windows](tools/windows/README.md) ghi rõ thành phần tải về.

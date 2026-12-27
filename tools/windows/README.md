@@ -17,6 +17,30 @@ Giải nén **mã nguồn** vào thư mục mới có quyền ghi. Đọc mã c�
 
 Bộ cài dùng [CPython 3.13.17 nhúng cho Windows 64-bit](https://www.python.org/downloads/release/python-31317/) và [14 gói đã ghim](runtime.json). Mỗi tệp được đối chiếu SHA-256 trước khi mở. Các gói được đặt cạnh trình thông dịch theo [hướng dẫn phân phối nhúng](https://docs.python.org/3.13/using/windows.html#the-embeddable-package). Không chạy pip trong bản nhúng. Mã nguồn phát hành không chứa Python hoặc các wheel. Xem [phạm vi sử dụng](../../NOTICE.md).
 
+## Lưu kết quả tiếng Việt
+
+Khi lấy kết quả bằng mã lệnh, thêm `-X utf8` vào lệnh Python. Với Windows PowerShell 5.1, thao tác chuyển hướng `>` có thể ghi JSON thành UTF-16LE. Bộ kiểm chờ tệp UTF-8. Người dùng giao diện chỉ cần bấm nút tải JSON. Ví dụ sau lưu một ca giả lập vào thư mục mới và kiểm lại ngay trong PowerShell 5.1.
+
+```powershell
+$py = '.\.local\win313\python.exe'
+$case = '{"profile":"smoke","scenario":"absence","seed":19701}'
+$dir = New-Item -ItemType Directory -Path (Join-Path 'runs' ('test-' + [guid]::NewGuid().ToString('N')))
+$path = Join-Path $dir.FullName 'lich.json'
+$prior = [Console]::OutputEncoding
+try {
+    [Console]::OutputEncoding = [Text.UTF8Encoding]::new($false)
+    $raw = $case | & $py -B -X utf8 -m schedule_web.shift --solve
+    if ($LASTEXITCODE) { throw 'Không nhận được lịch hợp lệ' }
+    [IO.File]::WriteAllText($path, $raw, [Text.UTF8Encoding]::new($false))
+    & $py -B -X utf8 -m schedule_web.shift --audit $path
+    if ($LASTEXITCODE) { throw 'Tệp đã ghi không qua kiểm tra' }
+} finally {
+    [Console]::OutputEncoding = $prior
+}
+```
+
+Bản nhúng dùng để chạy sản phẩm. Bản này không đi kèm `pip` hoặc `venv`. Dùng Python đầy đủ khi phát triển, dựng báo cáo hoặc chạy lại các thí nghiệm đã khóa môi trường.
+
 ## Phạm vi cài đặt
 
 - `.cache/windows-kit` chứa tệp tải và phần có thể còn dở sau khi ngắt. `.local/win313` chứa bản đã chuẩn bị riêng cho dự án. Dữ liệu thử nghiệm mới ở `runs`. Không đưa các thư mục này vào kho công khai.

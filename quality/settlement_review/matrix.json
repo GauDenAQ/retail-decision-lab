@@ -1,0 +1,141 @@
+{
+  "commit": "1c75e25ed7f6b766f66ab6c8933d0bd4d4b3bb22",
+  "disclaimer": "Mô phỏng độc lập • dữ liệu giả lập • chưa được VietinBank xác nhận",
+  "measurements": [
+    {
+      "job": 161127170537,
+      "probe": {
+        "digests": {
+          "P02": "97b7c3ab90d654c08d130c792482832d0968c3a34d8cb0327debbfc8c571ebd6",
+          "P03": "616c9cf976f13668e98277c79dd43a74c7f87ae16eaab1a6d280a5072b07a1e1",
+          "P04": "fbe030925e2bd16110202ac8e473faaa5e59ea4f920fddba0fdc1916d506f0a5",
+          "activity": "b2f928dab31ace8ad1001d5b4dfdca2cbf3be4626fa7a4845d8bf3d8028974f9",
+          "balance": "acd8c534b552e6137a1b645092cdb1f47085ddd68265e26cf8abc7bb84a296c5",
+          "consent": "a61940662cf26151bd917c0d6cad7ad22add64b2f694f660da09f7aee3fd89fc",
+          "default": "64e2605680f4173258488ba048594db0017940c941a61b4a4acd30a0dcb29aba",
+          "demand": "ed2879bca3eca29212d3cbad70ec826265b65dabfb6332141487ec34574d65e3",
+          "deposit": "3605ee41c08b88b1a0a121701ea95a4fcaf1dd60e4b6350def68b9fb0c1c47a0",
+          "digital": "b71d44fdc9f735c0de3610b7c2aee7cafff1a2f1e320eee2db015f9a10b8f303",
+          "expm1": "3eecb563a721cf76590e1d70b4cc01d81b1aa4281e73416ef2700ab9382fb7f6",
+          "id": "79fa3b3356020254021629e96d31e3f0d5a3a18f7c09b007ca16a9d342694d86",
+          "income": "11f984b97aa72d82e312dc1d3120c49e6ec83fcea184f2dc81ec87a93248d4b6",
+          "limit": "f19c3a861b4bb9eaac7d2e586b56447d47712c81ffd291b2aab18c01579a5fe8",
+          "p03_primitives": "fdcd39ca976b266202c660806a33f2904cd0abb93506e450ec7a0349017bfe96",
+          "recent": "cdeb4b0d3edbadc78a71d2fddbf70bf9dd274df66c656259abab607c84cee245",
+          "region": "043e4c7f24546ed6afc57020e3751758489caec5305e6bc93a1b63ecc9f23fb1",
+          "risk": "0827682cf66303032c35765a8217ebaddfd1f82929ca7acacfd7eaef4adec24f",
+          "segment": "cc184b2f1825c5615e6af5af2bdb19ba6554900e512b67ae30c049c0cac457bf",
+          "sensitivity": "b1515240867ae264b347af80b271cf13c0abaca6654a9389ee045c41a0071945",
+          "spend": "5443a93f8e88070f842e10916a2a3f2cb22b8b9a1182d38b99385a35e261e3c1",
+          "truth": "e81145b102d342abdc89258dc6d3f4522bcb24965eab617f33046986ffb401bc",
+          "u": "86f2272b833b0409f2155cd1602939e4fdebde7df49f0ea2bdd042fd56c4003b",
+          "world": "8c214f8f8b1916a7cf7317d85436af745206864b2f268eaa27a73ab44301a9c7"
+        },
+        "host": {
+          "implementation": "cpython",
+          "machine": "x86_64",
+          "numpy": "2.2.6",
+          "orjson": "3.11.5",
+          "python": "3.10.22",
+          "scipy": "1.15.3",
+          "system": "Linux"
+        },
+        "steps": "322222222232222222312222232222233322122212322222222222222321233322122222232212313232222222222222322213222221232122233"
+      },
+      "strict_error": "P03.input_sha256"
+    },
+    {
+      "job": 161127170914,
+      "probe": {
+        "digests": {
+          "P02": "97b7c3ab90d654c08d130c792482832d0968c3a34d8cb0327debbfc8c571ebd6",
+          "P03": "935470db9ba37c6b1b5bfb04ee91a1fb43f9c685f6e9d67051255603eab5734a",
+          "P04": "fbe030925e2bd16110202ac8e473faaa5e59ea4f920fddba0fdc1916d506f0a5",
+          "expm1": "7090bfd2ef0171ca616ba5ba61e1aded864e5c667b529360a0a35a452aed0fb5",
+          "p03_primitives": "fdcd39ca976b266202c660806a33f2904cd0abb93506e450ec7a0349017bfe96",
+          "truth": "84920295d2b46d6d56dc808983d50afe984e20b959df4545a7336dfe276e1d0e",
+          "world": "8c214f8f8b1916a7cf7317d85436af745206864b2f268eaa27a73ab44301a9c7"
+        },
+        "host": {
+          "implementation": "cpython",
+          "machine": "AMD64",
+          "numpy": "2.2.6",
+          "orjson": "3.11.5",
+          "python": "3.13.17",
+          "scipy": "1.15.3",
+          "system": "Windows"
+        },
+        "steps": "222212322232222111102331223232243322122202333322212223222322133122232221232221323232222113221222223222311222232132222"
+      },
+      "strict_error": "P03.input_sha256"
+    },
+    {
+      "job": 161127170951,
+      "probe": {
+        "digests": {
+          "P02": "97b7c3ab90d654c08d130c792482832d0968c3a34d8cb0327debbfc8c571ebd6",
+          "P03": "616c9cf976f13668e98277c79dd43a74c7f87ae16eaab1a6d280a5072b07a1e1",
+          "P04": "fbe030925e2bd16110202ac8e473faaa5e59ea4f920fddba0fdc1916d506f0a5",
+          "activity": "b2f928dab31ace8ad1001d5b4dfdca2cbf3be4626fa7a4845d8bf3d8028974f9",
+          "balance": "acd8c534b552e6137a1b645092cdb1f47085ddd68265e26cf8abc7bb84a296c5",
+          "consent": "a61940662cf26151bd917c0d6cad7ad22add64b2f694f660da09f7aee3fd89fc",
+          "default": "64e2605680f4173258488ba048594db0017940c941a61b4a4acd30a0dcb29aba",
+          "demand": "ed2879bca3eca29212d3cbad70ec826265b65dabfb6332141487ec34574d65e3",
+          "deposit": "3605ee41c08b88b1a0a121701ea95a4fcaf1dd60e4b6350def68b9fb0c1c47a0",
+          "digital": "b71d44fdc9f735c0de3610b7c2aee7cafff1a2f1e320eee2db015f9a10b8f303",
+          "expm1": "3eecb563a721cf76590e1d70b4cc01d81b1aa4281e73416ef2700ab9382fb7f6",
+          "id": "79fa3b3356020254021629e96d31e3f0d5a3a18f7c09b007ca16a9d342694d86",
+          "income": "11f984b97aa72d82e312dc1d3120c49e6ec83fcea184f2dc81ec87a93248d4b6",
+          "limit": "f19c3a861b4bb9eaac7d2e586b56447d47712c81ffd291b2aab18c01579a5fe8",
+          "p03_primitives": "fdcd39ca976b266202c660806a33f2904cd0abb93506e450ec7a0349017bfe96",
+          "recent": "cdeb4b0d3edbadc78a71d2fddbf70bf9dd274df66c656259abab607c84cee245",
+          "region": "043e4c7f24546ed6afc57020e3751758489caec5305e6bc93a1b63ecc9f23fb1",
+          "risk": "0827682cf66303032c35765a8217ebaddfd1f82929ca7acacfd7eaef4adec24f",
+          "segment": "cc184b2f1825c5615e6af5af2bdb19ba6554900e512b67ae30c049c0cac457bf",
+          "sensitivity": "b1515240867ae264b347af80b271cf13c0abaca6654a9389ee045c41a0071945",
+          "spend": "5443a93f8e88070f842e10916a2a3f2cb22b8b9a1182d38b99385a35e261e3c1",
+          "truth": "e81145b102d342abdc89258dc6d3f4522bcb24965eab617f33046986ffb401bc",
+          "u": "86f2272b833b0409f2155cd1602939e4fdebde7df49f0ea2bdd042fd56c4003b",
+          "world": "8c214f8f8b1916a7cf7317d85436af745206864b2f268eaa27a73ab44301a9c7"
+        },
+        "host": {
+          "implementation": "cpython",
+          "machine": "x86_64",
+          "numpy": "2.2.6",
+          "orjson": "3.11.5",
+          "python": "3.13.18",
+          "scipy": "1.15.3",
+          "system": "Linux"
+        },
+        "steps": "322222222232222222312222232222233322122212322222222222222321233322122222232212313232222222222222322213222221232122233"
+      },
+      "strict_error": "P03.input_sha256"
+    },
+    {
+      "job": 161127170952,
+      "probe": {
+        "digests": {
+          "P02": "97b7c3ab90d654c08d130c792482832d0968c3a34d8cb0327debbfc8c571ebd6",
+          "P03": "c068fe0e971d7b8f00d95e343c6cdf5fe585c1190304118c4ea91276c83ae4fc",
+          "P04": "fbe030925e2bd16110202ac8e473faaa5e59ea4f920fddba0fdc1916d506f0a5",
+          "expm1": "ea1aac7974fd191cade5d72f6408cf26db6c8bd6b1ff6289032ccf120f560b5c",
+          "p03_primitives": "fdcd39ca976b266202c660806a33f2904cd0abb93506e450ec7a0349017bfe96",
+          "truth": "84920295d2b46d6d56dc808983d50afe984e20b959df4545a7336dfe276e1d0e",
+          "world": "8c214f8f8b1916a7cf7317d85436af745206864b2f268eaa27a73ab44301a9c7"
+        },
+        "host": {
+          "implementation": "cpython",
+          "machine": "AMD64",
+          "numpy": "2.2.6",
+          "orjson": "3.11.5",
+          "python": "3.10.11",
+          "scipy": "1.15.3",
+          "system": "Windows"
+        },
+        "steps": "222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222"
+      },
+      "strict_error": null
+    }
+  ],
+  "run": 52108942407
+}

@@ -7,14 +7,25 @@ Dùng [hướng dẫn cài đặt](../README.md) tại thư mục gốc. Khuyế
 ## Đọc và kiểm tệp đã công bố
 
 ```sh
-python -m pip check
-python -m pytest -q tests projects research
-python tools/review_evidence.py
-python tools/release.py
-python reports/source/slides/verify.py
+python -B -S -X utf8 -m quality.acceptance
+python -B -X utf8 -m quality.settlement_review --public
+python -B tools/review_evidence.py
+python -B reports/source/slides/verify.py
 ```
 
-Lệnh review_evidence so 13 biên bản với vân tay mã và các tệp kiểm thử độc lập. Giữ nguyên byte tệp bằng chứng khi tải về. release.py kiểm thêm bốn biên bản mở rộng, tái tính so sánh và xuất lại [FINAL.md](../FINAL.md), [summary.csv](../runs/summary.csv) từ bằng chứng khóa. Việc chạy mã kiểm thử cũ không tạo ra một đợt đánh giá bên ngoài mới. Xem [lệnh riêng cho bốn bài mở rộng](../reports/extended/README.md).
+[Bộ kiểm nghiệm thu](../quality/acceptance/README.md) đọc 16 bài cùng 100 cặp. Để so byte của 335 quyết định, cần cả cây thư mục chạy gốc, dùng thêm `--runs` như hướng dẫn. [Bộ kiểm liên thông](../quality/settlement_review/README.md) nêu riêng phần phải tái dựng vì bản công khai cũ chỉ còn hai lịch và đầu vào. Lệnh `review_evidence` so 13 biên bản với vân tay mã và các tệp kiểm thử độc lập. Giữ nguyên byte tệp bằng chứng khi tải về.
+
+## Dựng lại trên bản sao
+
+Chỉ làm trong **bản sao riêng**. Lệnh cuối sẽ ghi lại hai tệp nghiệm thu.
+
+```sh
+python -m pip check
+python -m pytest -q tests projects research quality
+python tools/release.py
+```
+
+Lệnh `release.py` kiểm thêm bốn biên bản mở rộng, tái tính so sánh và xuất lại [FINAL.md](../FINAL.md), [summary.csv](../runs/summary.csv) từ bằng chứng khóa. Việc chạy mã kiểm thử cũ không tạo ra một đợt đánh giá bên ngoài mới. Xem [lệnh riêng cho bốn bài mở rộng](../reports/extended/README.md).
 
 ## Chạy mới từ đầu
 

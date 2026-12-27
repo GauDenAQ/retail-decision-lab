@@ -2,7 +2,7 @@
 
 Mô phỏng độc lập • dữ liệu giả lập • chưa được VietinBank xác nhận
 
-Mỗi tuần có một sản phẩm nộp được vào Git. Làm trên nhánh cá nhân, ghi phiên bản Python, lệnh, seed, cấu hình và cách phát hiện một kết luận sai. Chạy các lệnh từ gốc sau [bước cài đặt](../README.md). Chỉ chạy bài nộp của chính mình. Bộ chấm chạy mã trực tiếp trên máy.
+Mỗi tuần có một sản phẩm nộp được vào Git. Làm trên nhánh cá nhân, ghi phiên bản Python, lệnh, hạt, cấu hình và cách phát hiện một kết luận sai. Chạy từ gốc kho tin cậy sau [bước cài đặt](../README.md). Lệnh `grade --own-code` chạy Python của chính bạn trên máy. Khi nhận bài từ người khác, chỉ dùng `check` trong kho của mình và đọc mã dưới dạng văn bản.
 
 **Tự chấm từng kỹ năng.** [Định giá, rủi ro và phân công](labs/README.md) cùng [đánh giá chính sách P10](impact/README.md) yêu cầu ít nhất 80/100 và qua các điều kiện bắt buộc của từng bài. Mốc 75/100 phía dưới dành riêng cho hồ sơ tổng kết bốn tuần.
 
@@ -12,25 +12,54 @@ Mỗi tuần có một sản phẩm nộp được vào Git. Làm trên nhánh c
 
 Đọc [đề hai kênh](starter/README.md). Với mỗi khách, ghi giá trị khi gọi, nhắn và không liên hệ. Thử hai chiến lược là gọi người có lợi ích lớn nhất và gọi người mất nhiều nhất nếu phải chuyển sang nhắn. Hãy tìm ví dụ chiến lược thứ hai cũng sai khi thiếu cả hai kênh.
 
-```sh
-python lab.py exercise P01 --new
-python lab.py run P01 --profile small --seed 42
+Tạo [bài làm riêng và biên nhận](submission/README.md) ở ngoài `runs/`. Dùng tên thư mục mới. Ví dụ dưới đây dùng PowerShell. Nếu dùng bộ cài Windows, thay dòng đầu bằng `$py = ".\.local\win313\python.exe"`.
+
+```powershell
+$py = ".\.venv\Scripts\python.exe"
+$work = "Bài tự làm/P01"
+$job = & $py -B -X utf8 -m training.submission new $work | ConvertFrom-Json
+if ($LASTEXITCODE -ne 0) { throw "Chưa tạo được bài mới" }
+$job | Format-List
 ```
 
-Lệnh đầu in đúng đường dẫn mới và lệnh chấm. Sửa hàm `assign` trong bản sao rồi chạy lệnh chấm. Đối chiếu một quyết định được chọn và một đề nghị bị loại trong `metrics.json` của lệnh thứ hai với dữ liệu đầu vào. Nộp hàm, ví dụ tự dựng và một trang giải thích khác biệt giữa dự báo và kết quả chấm.
+Giữ riêng mã `$job.id`. Kiểm đường dẫn `edit`, tự viết `assign` trong đúng `student.py`, thêm ít nhất một ca có đáp số tính tay vào `tests.json` theo [lược đồ](submission/README.md#tự-viết-ca-thử). Thử ngay khi đã đọc và tin cậy mã.
+
+```powershell
+$proof = "Hồ sơ nộp/P01 lần 1"
+$r = & $py -B -X utf8 -m training.submission grade $work --id $job.id --own-code --out $proof | ConvertFrom-Json
+if ($LASTEXITCODE -notin 0,1) { throw "Chưa tạo được biên nhận" }
+$r | Format-List
+& $py -B -X utf8 -m training.submission check $proof --id $job.id --seal $r.seal --source $work
+if ($LASTEXITCODE -notin 0,1) { throw "Cần kiểm lại đường dẫn và dấu của bài" }
+& $py -B -X utf8 lab.py run P01 --profile small --seed 42
+```
+
+Giữ `$r.seal` riêng với bản chụp, kể cả lần chưa đạt. Chép lại đúng thư mục `runs/…` lệnh cuối vừa in. Trong thư mục con `P01`, đối chiếu một quyết định được chọn và một đề nghị bị loại trong `metrics.json` với dữ liệu đầu vào. Nộp bản chụp sáu tệp cùng một trang giải thích khác biệt giữa dự báo và kết quả chấm. Giữ trang giải thích ở bên cạnh thư mục sáu tệp.
+
+Lệnh cũ `python lab.py exercise P01 --new` vẫn tạo bản nháp trong `runs/`, nơi Git bỏ qua. Nếu đã làm tại đó, chuyển phần hàm tự viết sang thư mục mới và thêm ca thử của mình. `tests/test_training.py` chỉ kiểm bản trắng với đáp án mẫu.
 
 ## Tuần 2 · Mô hình hóa và kiểm chứng
 
-Vẽ cây lựa chọn cho ba khách. Định nghĩa trạng thái, quy tắc chuyển, điều kiện cuối và số trạng thái tối đa trước khi tối ưu. Chứng minh tính đúng bằng quy nạp ngược. So với vét cạn ở các bộ tự sinh tối đa bảy khách. Thêm một ca công suất bằng 0, một ca lợi ích âm và một ca hòa. Tạo bản sao kết quả dưới thư mục riêng rồi cố tình lặp khách để thấy kiểm định thất bại.
+Vẽ cây lựa chọn cho ba khách. Định nghĩa trạng thái, quy tắc chuyển, điều kiện cuối và số trạng thái tối đa trước khi tối ưu. Chứng minh tính đúng bằng quy nạp ngược. So với vét cạn ở các bộ tự sinh tối đa bảy khách. Thêm một ca công suất bằng 0, một ca lợi ích âm và một ca hòa. Chấm lại đúng mã bài với đích `Hồ sơ nộp/P01 lần 2`. Sau đó [thử lặp khách trên bản sao P01](submission/README.md#tạo-lỗi-trên-bản-sao-p01) bằng `lab.py audit`. Lệnh `verify` tạo lượt mới, không kiểm bản đang sửa.
 
 ```sh
-python -m pytest -q tests/test_training.py tests/independent/test_p01.py
+python -m pytest -q tests/test_submission.py tests/test_training.py tests/independent/test_p01.py
 python lab.py verify P03 --profile small
 ```
 
-Nộp kiểm thử và bản giải thích vì sao chi ưu đãi trên toàn khoản tái tục có thể làm đảo chiều quyết định. Phân biệt điều kiện khả thi với chứng minh tối ưu.
+Ba tập pytest ở đây kiểm công cụ và mô hình của kho. Bằng chứng cho bài đã tự làm là biên nhận khớp mã bài, nguồn và ca thử của mình. Nộp thêm kiểm thử và bản giải thích vì sao chi ưu đãi trên toàn khoản tái tục có thể làm đảo chiều quyết định. Phân biệt điều kiện khả thi với chứng minh tối ưu.
 
 ## Tuần 3 · Dữ liệu, tác động và hiệu năng
+
+Trước khi ghi con số lên CV, chạy `python -B -S -X utf8 -m quality.acceptance --json` tại gốc và tìm P09. Trong 5 ngày giả lập, mỗi ngày 750 hồ sơ, ba mức bình quân là 524,0 của quy tắc gốc, 703,6 của `roster_edf` và 688,2 của đề xuất. Tự tính hai hiệu và ghi rõ lịch nào đứng sau dấu trừ.
+
+| Con số cần tìm | Lấy đề xuất trừ ai? | Bài cao hơn / hòa / thấp hơn |
+|---|---|---|
+| `delta` trong hồ sơ một lần chạy lõi và `runs/latest.csv`, hoặc `delta_baseline` trong `runs/summary.csv` | Quy tắc gốc | 15 / 0 / 1 |
+| `delta` trong `runs/summary.csv` | Một đối chứng cố định cho mỗi bài, chọn theo trung bình cả mẫu | 11 / 2 / 3 |
+| `delta_vs_best_each` của [bộ kiểm](../quality/acceptance/README.md) | Đối chứng tốt nhất riêng từng hạt, chọn sau khi biết điểm | 10 / 3 / 3 |
+
+Ba bộ đếm dùng cùng 16 bài, cùng 100 cặp ban đầu. So chênh của P14 khi đổi cột và giải thích vì sao việc chọn sau khi biết điểm không phải một chính sách có thể áp dụng trước lúc ra quyết định. Ghi phiên bản, quy mô, đơn vị, kỳ và đối chứng trong mọi kết luận.
 
 ```sh
 python lab.py data --profile small --seed 42
@@ -54,11 +83,13 @@ Tách tác động ngân sách bằng lần thứ tư với seed 43 và ngân s�
 
 ## Chấm trên 100 điểm
 
+**30/30 là số ca đạt của bài hai kênh**. Ca tự viết được đếm riêng. Dù đạt cả hai nhóm, biên nhận vẫn để trống điểm hồ sơ. Người phản biện phải đọc chứng minh, xem cách sửa lỗi và chấm đủ sáu mục dưới đây. Không cộng 30 vào thang 100 hay quy đổi phần trăm ca đạt sang điểm hồ sơ.
+
 | Nội dung | Điểm | Bằng chứng |
 |---|---:|---|
 | Xác định quyết định và đối chứng | 15 | Đơn vị, kỳ, tùy chọn bỏ qua, ví dụ phản chứng |
-| Thuật toán và lập luận | 20 | 30/30 ca chấm, chứng minh và độ phức tạp |
-| Kiểm định độc lập | 20 | Vét cạn, thử sửa nghiệm, kiểm biên và hồi quy |
+| Thuật toán và lập luận | 20 | 30/30 ca chấm đúng bản, chứng minh và độ phức tạp |
+| Kiểm định độc lập | 20 | Ca tự viết có đáp số đúng, vét cạn, thử sửa nghiệm, kiểm biên và hồi quy |
 | Thực nghiệm | 20 | Khóa seed, dữ liệu đúng thời điểm, chênh lệch ghép cặp, chi phí tài nguyên |
 | Liên thông | 15 | Đếm trùng, tải, chi thực, phương án dự phòng |
 | Bảo vệ | 10 | Nêu một kết quả xấu, điều kiện dừng, giới hạn và giá có thể tính lại |

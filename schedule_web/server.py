@@ -29,6 +29,7 @@ STATIC = {
     "practice": ("index.html", "practice.css", "exercises.js", "model.js", "app.js"),
     "reserve": ("index.html", "app.css", "data.js", "model.js", "app.js"),
     "shift": ASSETS,
+    "roster": ("index.html",),
     "appointments": ("index.html", "app.css", "signals.js", "model.js", "outcomes.js", "app.js"),
 }
 

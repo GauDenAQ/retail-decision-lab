@@ -162,6 +162,8 @@ Ba khách có giá trị ròng khi gọi hoặc nhắn lần lượt (100, 95), 
 
 ## Kiểm tra kết quả
 
+Chữ `delta` ở bảng của máy và bảng tổng hợp dùng hai mốc khác nhau. Bảng của máy so với quy tắc gốc. Bảng tổng hợp so với một đối chứng cố định cho cả bài, chọn theo trung bình trên chính tập đánh giá. Cột `delta_baseline` trong bảng tổng hợp mới so cùng mốc gốc. Trang thử có thể chuyển đối chứng và xem cách tốt nhất riêng từng hạt, có sử dụng kết quả đã biết. [Thực hành P09](training/README.md) minh họa vì sao dấu có thể đổi.
+
 ```sh
 python lab.py doctor
 python lab.py list
@@ -175,7 +177,7 @@ python lab.py exercise P01 --new
 python lab.py demo
 ```
 
-Lần chạy mới sinh thư mục riêng dưới `runs/`. Mở `metrics.json`, `validator.json`, `solve.json` rồi xem phiên bản trong `run_manifest.json`. Lệnh report ghi `runs/latest.csv` theo những lượt chạy cục bộ của 12 bài chính. [Bảng nghiệm thu](runs/summary.csv) gồm 16 bài với 100 lượt đánh giá. Xem [cách tái tạo](docs/REPRODUCE.md) để kiểm tra thí nghiệm, tệp quyết định và tải 10 triệu.
+Lần chạy mới sinh thư mục riêng dưới `runs/`. Mở `metrics.json`, `validator.json`, `solve.json` rồi xem phiên bản trong `run_manifest.json`. Lệnh `report` ghi `runs/latest.csv` theo những lượt chạy cục bộ của 12 bài chính. Mã thoát 0 chỉ xác nhận đã tạo bảng. Dòng thiếu tệp, lỗi hoặc lệch phiên bản vẫn có thể xuất hiện. Đọc cột trạng thái của từng dòng. Muốn kiểm hồ sơ gốc của cả 16 bài, chạy `python -B -S -X utf8 -m quality.acceptance` theo [hướng dẫn kiểm chỉ đọc](quality/acceptance/README.md). [Bảng nghiệm thu](runs/summary.csv) gồm 16 bài với 100 lượt đánh giá. Xem [cách tái tạo](docs/REPRODUCE.md) để kiểm tra thí nghiệm, tệp quyết định và tải 10 triệu.
 
 **11/12 phương án** vượt quy tắc ban đầu về điểm trung bình. Chọn đối chứng có trung bình cao nhất trong từng bài thì còn **8 cao hơn, 2 hòa, 2 thấp hơn**. P08 và P09 thấp hơn. P04 đáp ứng giới hạn lúc lập phương án nhưng vượt vốn trong 6/10 kịch bản ẩn. Không suy diễn kết quả thành doanh thu, mức tiết kiệm hay quyết định tín dụng.
 
