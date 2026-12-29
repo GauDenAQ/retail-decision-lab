@@ -2,7 +2,13 @@ const EVIDENCE = {
   "challenge": {
     "gained": 121,
     "instant": 79,
-    "lost": 953
+    "late": 55,
+    "lost": 953,
+    "max": 0.3172280412964765,
+    "min": 0.31340640886398274,
+    "minutes": 3670,
+    "retries": 442,
+    "shifts": 720
   },
   "notice": "Mô phỏng độc lập • dữ liệu giả lập • chưa được VietinBank xác nhận",
   "pilot": {

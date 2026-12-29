@@ -46,3 +46,4 @@ for(const [id,f] of Object.entries({path:draw,rule:draw,shock:risk,clock:cite,ro
 draw();risk();cite();
 const extra=EVIDENCE.challenge;
 el("challenge").textContent="Ở vòng đầu, "+fmt(extra.instant)+"/137.356 trích dẫn của phương án xếp lại chỉ vừa đủ quyền hoặc có nguồn ở phút kết thúc lượt. So với phương án này trên 1.800 ca mới, kết luận thiếu căn cứ ngay khi chưa có tài liệu phù hợp làm mất "+fmt(extra.lost)+" trích dẫn cuối và chỉ bổ sung "+fmt(extra.gained)+". Giảm phút công chưa đủ để thay quy trình.";
+el("windowResult").textContent="Khi buộc tài liệu phải đọc được từ đầu đến cuối lượt trên "+fmt(extra.shifts)+" ca khác, phương án xếp lại cần thêm "+fmt(extra.retries)+" lượt đọc, tốn "+fmt(extra.minutes)+" phút. Số trích dẫn đúng hạn của chính phương án này giảm ròng "+fmt(extra.late)+". So với chuyển hết cho người kiểm cũng áp dụng điều kiện này, mức giảm công còn "+pct(extra.min)+" đến "+pct(extra.max)+". Đây là số quan sát, không phải cận thống kê.";

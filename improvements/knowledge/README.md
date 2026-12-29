@@ -4,6 +4,8 @@ Mô phỏng độc lập • dữ liệu giả lập • chưa được VietinBa
 
 Một người hỏi lịch trực cuối tuần của điểm Mây Lam. Bản mới có hiệu lực từ phút 180 nhưng đến phút 190 mới công bố. Với sự kiện ở phút 185, trả lời ở phút 186 phải chuyển kiểm. Đến phút 191, nhóm A mới được trích **M2, cuối tuần trực lúc 11h**. Nhóm B vẫn không được đọc bản này. Nếu hỏi về phút 179 thì phải quay lại M1.
 
+**[Kiểm thêm thời gian đọc](READ_WINDOW.md).** 720 ca khác yêu cầu nguồn khả dụng suốt lượt. Xếp lại cần 442 lượt đọc lại, tốn 3.670 phút. Mức giảm công so với chuyển người kiểm theo cùng điều kiện là 31,34–31,72%. Chỉ so trên các ca đã sinh. Dùng kết quả này khi cần tính đủ công đọc lại.
+
 **Quyết định sau hai vòng.** Mức giảm công 31,94–32,33% chỉ đúng khi so với chuyển mọi câu cho người kiểm. Tra thẳng từ điển cho cùng gợi ý tự động ở cùng thời điểm. Chưa có căn cứ cho rằng BM25 tạo ra mức tiết kiệm này. Cũng chưa đủ điều kiện thay cả quy trình bằng tra thẳng vì một số yêu cầu riêng lẻ bị thiệt.
 
 Từ gốc kho mã với [môi trường đã khóa](../../requirements.lock), mở sáu tình huống hoặc tra một câu trong danh mục mẫu. Chương trình chạy cục bộ và chỉ in kết quả.

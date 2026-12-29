@@ -1,5 +1,7 @@
 """Build an offline reader from a fixed set of reviewed public files."""
 import argparse
+import csv
+import gzip
 import hashlib
 import io
 import json
@@ -34,6 +36,13 @@ def evidence():
     for c in pilot.values():
         if any(x["owners"] != 320000 or abs(x["value"]) > 45000 for x in c.values()):
             raise ValueError("denominator or chart scale")
+    if sum(v["cautious"]["gate"] for v in pilot.values()) != 2 or len(pilot) != 5:
+        raise ValueError("revisit pilot decision")
+    with gzip.open(ROOT/"allocation/confirmation/scores.csv.gz", "rt", encoding="utf8") as f:
+        losses = [int(r["breaches"]) for r in csv.DictReader(f)
+                  if r["method"] == "fill" and r["scene"] == "change"]
+    if (len(losses), sum(losses), sum(b > 0 for b in losses)) != (512, 57, 55):
+        raise ValueError("revisit historical sample and scenario counts")
     r = read_json("allocation/confirmation")
     risk = {k: {m: dict(kpi=g[m]["kpi"], wins=g[m]["minus_fixed"]["wins"],
                        breaches_total=g[m]["breaches_total"]) for m in ("fixed", "paired", "fill")}
@@ -51,9 +60,20 @@ def evidence():
         search[k] = dict(saving=item["saving"], lower=item["intervals"]["saving_lower"])
     direct = read_json("knowledge/dictionary")["modes"]
     rank = json.loads((ROOT/"knowledge"/"rank_evidence.json").read_bytes())
+    if rank["totals"]["base"]["rerank"]["correct_citations"] != 137356:
+        raise ValueError("revisit cited sources")
     challenge = {k: sum(row["arms"]["dict_stop"]["pairs"][k] for row in direct.values())
                  for k in ("lost", "gained")}
     challenge["instant"] = rank["totals"]["base"]["rerank"]["either_at_end"]
+    strict = list(read_json("knowledge/window")["modes"].values())
+    challenge.update(shifts=sum(s["shifts"] for s in strict),
+                     retries=sum(s["methods"]["rerank"]["window"]["retry"] for s in strict),
+                     minutes=sum(s["methods"]["rerank"]["window"]["retry_minutes"] for s in strict),
+                     min=min(s["window_saving"] for s in strict), max=max(s["window_saving"] for s in strict))
+    challenge["late"] = sum(s["methods"]["rerank"]["lost_timely"] -
+                            s["methods"]["rerank"]["gained_timely"] for s in strict)
+    if challenge["late"] < 0:
+        raise ValueError("revisit the direction of the delay comparison")
     data = dict(notice=NOTICE, pilot=pilot, risk=risk, search=search, challenge=challenge)
     return "const EVIDENCE = "+json.dumps(data, ensure_ascii=False, sort_keys=True, indent=2)+";\n"
 
