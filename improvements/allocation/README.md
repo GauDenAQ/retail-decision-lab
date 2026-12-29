@@ -21,7 +21,7 @@ Trong 24 ô chia đều, quy tắc **fill** rút 4,167% tổng vốn từ dòng 
 | Chia theo hai khoản rút (paired) | 3,03 | 447,64 | 537,20 | 205,90 | 57 |
 | Tăng ô nhận đầu tiên tới trần (fill) | 3,03 | 447,59 | 536,92 | 205,97 | 57 |
 
-Mỗi hàng có 614.400 kịch bản chấm. Khoảng t hai phía dùng 512 hiệu theo hạt, điều chỉnh Bonferroni cho 14 đối chứng ở 0,60. Trong [bảng đầy đủ](confirmation/summary.json), đọc trường `groups.change.<đối chứng>.fill_minus_method` cho các khoảng này. Các khoảng còn lại chỉ mô tả.
+Mỗi hàng có 614.400 kịch bản chấm. Cột vượt trần đếm từng kịch bản. Chẳng hạn ở 0,60, fill vượt 57 lần trong 55/512 lịch sử. Ở 0,90, có 438 lần vượt trong 295/512 lịch sử. Cùng một lịch sử có thể có nhiều lần vượt. Khoảng t hai phía dùng 512 hiệu theo hạt, điều chỉnh Bonferroni cho 14 đối chứng ở 0,60. Trong [bảng đầy đủ](confirmation/summary.json), đọc trường `groups.change.<đối chứng>.fill_minus_method` cho các khoảng này. Các khoảng còn lại chỉ mô tả.
 
 - So với chia đều, fill hơn **1,852** điểm [1,666 đến 2,038], thắng 459/512 lượt. Lợi nhuận tăng 18,028 nhưng CVaR tăng 35,947. Hạt kém nhất 289000283 thua 2,386 điểm. Cả CVaR và số lần vượt trần đều tăng, nên điều kiện giữ rủi ro thất bại.
 - So với paired, fill thắng 296/512 lượt, giảm lợi nhuận 0,052 và giảm CVaR 0,278. Lợi thế nhỏ đến từ giảm điểm phạt. Hạt kém nhất 289000109 thua 0,811 điểm.

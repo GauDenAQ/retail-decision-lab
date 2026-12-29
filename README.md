@@ -4,7 +4,9 @@
 
 **[Mở phòng thực hành](https://gaudenaq.github.io/retail-decision-lab/) · [Thử điểm hòa](https://gaudenaq.github.io/retail-decision-lab/replay/) · [Tập bảo vệ](https://gaudenaq.github.io/retail-decision-lab/practice/) · [Đổi giả định](https://gaudenaq.github.io/retail-decision-lab/stress/) · [Lập lại lịch P01](https://gaudenaq.github.io/retail-decision-lab/scheduling/) · [Tra cứu 16 dự án](https://gaudenaq.github.io/retail-decision-lab/#projects) · [Tải dữ liệu](https://github.com/GauDenAQ/retail-decision-lab/releases/download/v2.4.0/portfolio-100.zip) · [Đọc sổ tay](GUIDE.md) · [English](#english)**
 
-**[Bốn nghiên cứu vận hành](improvements/README.md)** · [Báo cáo Word](improvements/brief/word/Decision_Review.docx) · [9 slide](improvements/brief/slides/Decision_Review.pptx) · **[Thử ghép đơn và khoản thu](https://gaudenaq.github.io/retail-decision-lab/settlement/)** · [Đọc kết quả 1.800 tuần](improvements/receipts/README.md) · [Kiểm lại từng tuần](improvements/receipts/evidence/weeks.csv)
+**[Bảy nghiên cứu kiểm tra quyết định](improvements/README.md)** · [Thử đổi kịch bản](https://gaudenaq.github.io/retail-decision-lab/research/) · [Phân bổ vốn](improvements/allocation/README.md) · [Thử trước khi mở rộng](improvements/uplift/README.md) · [Kiểm quyền tra cứu](improvements/knowledge/README.md)
+
+**Bốn bài vận hành** · [Báo cáo Word](improvements/brief/word/Decision_Review.docx) · [9 slide](improvements/brief/slides/Decision_Review.pptx) · **[Thử ghép đơn và khoản thu](https://gaudenaq.github.io/retail-decision-lab/settlement/)** · [Đọc kết quả 1.800 tuần](improvements/receipts/README.md) · [Kiểm lại từng tuần](improvements/receipts/evidence/weeks.csv)
 
 **[94 câu hỏi nghiên cứu ngành ngân hàng](atlas/README.md)** · [Tra cứu ngoại tuyến](atlas-reader/README.md) · [Đối chiếu nguồn VietinBank](atlas/VIETINBANK.md) · [Ghép đơn với khoản thu](atlas/receipts/README.md) · [Tài trợ hóa đơn](atlas/invoices/README.md)
 
@@ -141,6 +143,8 @@ python -m publication.portal
 - **Đánh giá một thử nghiệm** bằng [căn cứ nghiên cứu](RESEARCH.md), [phạm vi và điều kiện dừng](commercial/README.md) và [giả định chi phí](commercial/COSTS.md).
 
 ## English
+
+[Seven follow-up studies](improvements/README.md) test how decisions change with delayed information, stronger comparators and distribution shifts. In the [interactive review](https://gaudenaq.github.io/retail-decision-lab/research/), change the effect after a pilot and compare it with rolling out immediately. A separate [payment matching exercise](https://gaudenaq.github.io/retail-decision-lab/settlement/) allows ambiguous payments to remain unmatched. The exercises and briefings are in Vietnamese. No outcomes represent an operating bank.
 
 Retail Decision Lab is an independent portfolio of 16 retail banking simulations. It combines constrained optimization, uplift models, discrete-event simulation and out-of-sample scoring. [Try a decision](https://gaudenaq.github.io/retail-decision-lab/impact/), [inspect the underlying cases](https://gaudenaq.github.io/retail-decision-lab/#projects) or [replay the original decisions](publication/evidence/README.md).
 

@@ -27,7 +27,7 @@ def build():
     page = page.replace("</body>", "<script>\n"+data+read("lab.js")+"</script>\n</body>")
     if re.search(r'<(?:script|link|img)\b[^>]*(?:src|href)=', page) or page.count("<script>") != 1:
         raise ValueError("unresolved resource")
-    return page.encode()
+    return page.replace("../research/index.html", "https://gaudenaq.github.io/retail-decision-lab/research/").encode()
 
 
 if __name__ == "__main__":
