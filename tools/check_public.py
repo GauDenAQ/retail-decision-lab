@@ -46,7 +46,7 @@ def links():
     sources = [
         ROOT / f for f in ["README.md", "GUIDE.md", "FINAL.md", "NOTICE.md", "RESEARCH.md", "CONTRACT.md"]
     ]
-    for directory in ["commercial", "projects", "training", "reports", "research", "docs", "runs",
+    for directory in ["improvements", "commercial", "projects", "training", "reports", "research", "docs", "runs",
                       "studies", "quality", "evidence", "pilots", "adaptive", "repair", "dispatch", "desk", "impact", "scheduling_app", "schedule_web", "publication", "tools/offline", "tools/portable_catalog", "tools/windows"]:
         sources += [
             p
@@ -89,6 +89,8 @@ def site():
 
 
 if __name__ == "__main__":
+    check_package(ROOT / "improvements/brief/word/Decision_Review.docx")
+    check_package(ROOT / "improvements/brief/slides/Decision_Review.pptx")
     for name in ("docx", "pptx"):
         check_package(ROOT / ("reports/Retail_Decision_Lab." + name))
         check_package(ROOT / ("reports/studio/Decision_Studio." + name))

@@ -127,6 +127,16 @@ jobs:
       - run: python -B -I -S -X utf8 atlas/invoices/check.py
       - run: python -B -I -S -X utf8 atlas/invoices/oracle.py --check
       - run: python lab.py doctor
+      - run: python -m pytest -q improvements/receipts/check.py improvements/atm/check.py improvements/atm/check_fairness.py improvements/roster/check.py improvements/arrival_check/check.py
+      - run: python -m improvements.service.checks -v
+      - run: python -m unittest improvements.service.causal_checks
+      - run: python -m improvements.service.causal_grade verify
+      - run: python -m improvements.arrival_check verify
+      - run: python -B -S -X utf8 improvements/brief/word/verify.py
+      - run: python -B -S -X utf8 improvements/brief/slides/check_evidence.py
+      - run: python -B -S -X utf8 improvements/brief/slides/verify.py
+      - run: python -m improvements.receipts.site
+      - run: node --check docs/settlement/lab.js
       - run: python -B -S -X utf8 -m quality.acceptance
       - run: python -B -S -X utf8 -m quality.comparator_selection --check
       - run: python -B -X utf8 -m tools.verify_reports
