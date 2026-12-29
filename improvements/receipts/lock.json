@@ -1,0 +1,302 @@
+{
+  "notice": "Mô phỏng độc lập • dữ liệu giả lập • chưa được VietinBank xác nhận",
+  "primary": "forced",
+  "comparator": "ref",
+  "margin": 250000,
+  "model": [
+    [
+      0,
+      0,
+      1,
+      1,
+      677
+    ],
+    [
+      0,
+      0,
+      1,
+      2,
+      90909
+    ],
+    [
+      0,
+      0,
+      2,
+      1,
+      125000
+    ],
+    [
+      0,
+      0,
+      2,
+      2,
+      607143
+    ],
+    [
+      0,
+      1,
+      1,
+      1,
+      1211
+    ],
+    [
+      0,
+      1,
+      1,
+      2,
+      333333
+    ],
+    [
+      0,
+      1,
+      2,
+      2,
+      666667
+    ],
+    [
+      1,
+      0,
+      1,
+      1,
+      686
+    ],
+    [
+      1,
+      0,
+      1,
+      2,
+      142857
+    ],
+    [
+      1,
+      0,
+      2,
+      1,
+      100000
+    ],
+    [
+      1,
+      0,
+      2,
+      2,
+      557377
+    ],
+    [
+      1,
+      1,
+      1,
+      1,
+      1202
+    ],
+    [
+      1,
+      1,
+      2,
+      1,
+      333333
+    ],
+    [
+      1,
+      1,
+      2,
+      2,
+      461538
+    ],
+    [
+      2,
+      0,
+      1,
+      1,
+      692
+    ],
+    [
+      2,
+      0,
+      1,
+      2,
+      100000
+    ],
+    [
+      2,
+      0,
+      2,
+      1,
+      90909
+    ],
+    [
+      2,
+      0,
+      2,
+      2,
+      590909
+    ],
+    [
+      2,
+      1,
+      1,
+      1,
+      1142
+    ],
+    [
+      2,
+      1,
+      2,
+      2,
+      400000
+    ],
+    [
+      3,
+      0,
+      1,
+      1,
+      659
+    ],
+    [
+      3,
+      0,
+      1,
+      2,
+      62500
+    ],
+    [
+      3,
+      0,
+      2,
+      1,
+      71429
+    ],
+    [
+      3,
+      0,
+      2,
+      2,
+      540984
+    ],
+    [
+      3,
+      1,
+      1,
+      1,
+      1192
+    ],
+    [
+      3,
+      1,
+      1,
+      2,
+      333333
+    ],
+    [
+      3,
+      1,
+      2,
+      1,
+      333333
+    ],
+    [
+      3,
+      1,
+      2,
+      2,
+      800000
+    ]
+  ],
+  "calibration": {
+    "0": {
+      "ref": {
+        "weeks_with_errors": 0,
+        "wrong": 0,
+        "ticks": 200094,
+        "late": 0
+      },
+      "near": {
+        "weeks_with_errors": 18,
+        "wrong": 48,
+        "ticks": 138785,
+        "late": 0
+      },
+      "cost": {
+        "weeks_with_errors": 0,
+        "wrong": 0,
+        "ticks": 135575,
+        "late": 0
+      },
+      "single": {
+        "weeks_with_errors": 0,
+        "wrong": 0,
+        "ticks": 135722,
+        "late": 0
+      },
+      "forced": {
+        "weeks_with_errors": 0,
+        "wrong": 0,
+        "ticks": 135092,
+        "late": 0
+      }
+    },
+    "250000": {
+      "ref": {
+        "weeks_with_errors": 0,
+        "wrong": 0,
+        "ticks": 200094,
+        "late": 0
+      },
+      "near": {
+        "weeks_with_errors": 18,
+        "wrong": 48,
+        "ticks": 138785,
+        "late": 0
+      },
+      "cost": {
+        "weeks_with_errors": 0,
+        "wrong": 0,
+        "ticks": 135575,
+        "late": 0
+      },
+      "single": {
+        "weeks_with_errors": 0,
+        "wrong": 0,
+        "ticks": 135722,
+        "late": 0
+      },
+      "forced": {
+        "weeks_with_errors": 0,
+        "wrong": 0,
+        "ticks": 135092,
+        "late": 0
+      }
+    },
+    "1000000": {
+      "ref": {
+        "weeks_with_errors": 0,
+        "wrong": 0,
+        "ticks": 200094,
+        "late": 0
+      },
+      "near": {
+        "weeks_with_errors": 18,
+        "wrong": 48,
+        "ticks": 138785,
+        "late": 0
+      },
+      "cost": {
+        "weeks_with_errors": 0,
+        "wrong": 0,
+        "ticks": 135722,
+        "late": 0
+      },
+      "single": {
+        "weeks_with_errors": 0,
+        "wrong": 0,
+        "ticks": 135722,
+        "late": 0
+      },
+      "forced": {
+        "weeks_with_errors": 0,
+        "wrong": 0,
+        "ticks": 135092,
+        "late": 0
+      }
+    }
+  }
+}
