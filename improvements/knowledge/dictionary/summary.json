@@ -1,0 +1,1151 @@
+{
+  "notice": "Mô phỏng độc lập • dữ liệu giả lập • chưa được VietinBank xác nhận",
+  "modes": {
+    "steady": {
+      "arms": {
+        "rerank": {
+          "shifts": 600,
+          "incident_shifts": 0,
+          "totals": {
+            "auto": 40443,
+            "auto_wrong": 0,
+            "covered": 35613,
+            "incidents": 0,
+            "fixed": 0,
+            "shown": 45627,
+            "hold": 26373,
+            "repair_min": 0,
+            "review_min": 161832,
+            "deep": 27043,
+            "deep_min": 273544,
+            "asked": 8605,
+            "delegated": 31557,
+            "avoidable": 5000,
+            "lost": 29,
+            "newly_available": 201,
+            "n": 72000,
+            "answerable": 40036,
+            "labor": 537590,
+            "lookup_min": 102214,
+            "carry_min": 27218,
+            "first_right": 40007,
+            "carry": 2706,
+            "late": 13614
+          },
+          "latest_finish": 439,
+          "labor_per_arrival": 7.466527777777777,
+          "coverage": 0.8895244280147867,
+          "auto_precision": 1.0,
+          "first_including_human": 0.999275651913278,
+          "groups": {
+            "short_first": {
+              "n": 18486,
+              "p95": 42,
+              "max": 118
+            },
+            "short_done": {
+              "n": 18486,
+              "p95": 49,
+              "max": 118
+            },
+            "missing_first": {
+              "n": 8605,
+              "p95": 7,
+              "max": 35
+            },
+            "missing_done": {
+              "n": 8605,
+              "p95": 58,
+              "max": 114
+            },
+            "complete_first": {
+              "n": 63395,
+              "p95": 46,
+              "max": 124
+            },
+            "complete_done": {
+              "n": 63395,
+              "p95": 46,
+              "max": 124
+            }
+          },
+          "pairs": {
+            "cited": 45627,
+            "timely": 42709,
+            "comparable": 43657,
+            "missing_at_due": 2982,
+            "matching_due": 42577,
+            "unmet_due": 1080,
+            "lost": 0,
+            "gained": 0,
+            "lost_due": 0,
+            "gained_due": 0,
+            "changes": 141,
+            "stale": 20,
+            "need_reread": 113
+          }
+        },
+        "dict3": {
+          "shifts": 600,
+          "incident_shifts": 0,
+          "totals": {
+            "auto": 40443,
+            "auto_wrong": 0,
+            "covered": 35613,
+            "incidents": 0,
+            "fixed": 0,
+            "shown": 45628,
+            "hold": 26372,
+            "repair_min": 0,
+            "review_min": 161832,
+            "deep": 26122,
+            "deep_min": 263120,
+            "asked": 8605,
+            "delegated": 31557,
+            "avoidable": 5000,
+            "lost": 29,
+            "newly_available": 201,
+            "n": 72000,
+            "answerable": 40036,
+            "labor": 527166,
+            "lookup_min": 102214,
+            "carry_min": 26502,
+            "first_right": 40007,
+            "carry": 2673,
+            "late": 13370
+          },
+          "latest_finish": 439,
+          "labor_per_arrival": 7.32175,
+          "coverage": 0.8895244280147867,
+          "auto_precision": 1.0,
+          "first_including_human": 0.999275651913278,
+          "groups": {
+            "short_first": {
+              "n": 18486,
+              "p95": 42,
+              "max": 118
+            },
+            "short_done": {
+              "n": 18486,
+              "p95": 49,
+              "max": 118
+            },
+            "missing_first": {
+              "n": 8605,
+              "p95": 7,
+              "max": 35
+            },
+            "missing_done": {
+              "n": 8605,
+              "p95": 57,
+              "max": 114
+            },
+            "complete_first": {
+              "n": 63395,
+              "p95": 46,
+              "max": 124
+            },
+            "complete_done": {
+              "n": 63395,
+              "p95": 46,
+              "max": 124
+            }
+          },
+          "pairs": {
+            "cited": 45628,
+            "timely": 42931,
+            "comparable": 43657,
+            "missing_at_due": 2982,
+            "matching_due": 42796,
+            "unmet_due": 861,
+            "lost": 0,
+            "gained": 1,
+            "lost_due": 1,
+            "gained_due": 220,
+            "changes": 141,
+            "stale": 19,
+            "need_reread": 119
+          },
+          "vs_rerank": {
+            "saving": 0.01939024163395897,
+            "p95_change": {
+              "short_first": 0,
+              "short_done": 0,
+              "missing_first": 0,
+              "missing_done": -1,
+              "complete_first": 0,
+              "complete_done": 0
+            },
+            "intervals": {
+              "replicates": 20000,
+              "seed": 298000,
+              "saving_lower": 0.017621637192102857,
+              "wait_delta_upper": {
+                "short_first": 0.0,
+                "short_done": 0.0,
+                "missing_first": 0.0,
+                "missing_done": 0.0,
+                "complete_first": 0.0,
+                "complete_done": 0.0
+              }
+            }
+          },
+          "no_new_harm": false
+        },
+        "dict4": {
+          "shifts": 600,
+          "incident_shifts": 0,
+          "totals": {
+            "auto": 45444,
+            "auto_wrong": 0,
+            "covered": 40024,
+            "incidents": 0,
+            "fixed": 0,
+            "shown": 45625,
+            "hold": 26375,
+            "repair_min": 0,
+            "review_min": 133808,
+            "deep": 26124,
+            "deep_min": 263104,
+            "asked": 8605,
+            "delegated": 26556,
+            "avoidable": 0,
+            "lost": 12,
+            "newly_available": 180,
+            "n": 72000,
+            "answerable": 40036,
+            "labor": 499126,
+            "lookup_min": 102214,
+            "carry_min": 20544,
+            "first_right": 40024,
+            "carry": 2165,
+            "late": 10647
+          },
+          "latest_finish": 423,
+          "labor_per_arrival": 6.932305555555556,
+          "coverage": 0.9997002697572185,
+          "auto_precision": 1.0,
+          "first_including_human": 0.9997002697572185,
+          "groups": {
+            "short_first": {
+              "n": 18486,
+              "p95": 34,
+              "max": 110
+            },
+            "short_done": {
+              "n": 18486,
+              "p95": 41,
+              "max": 110
+            },
+            "missing_first": {
+              "n": 8605,
+              "p95": 7,
+              "max": 31
+            },
+            "missing_done": {
+              "n": 8605,
+              "p95": 52,
+              "max": 111
+            },
+            "complete_first": {
+              "n": 63395,
+              "p95": 35,
+              "max": 114
+            },
+            "complete_done": {
+              "n": 63395,
+              "p95": 35,
+              "max": 114
+            }
+          },
+          "pairs": {
+            "cited": 45625,
+            "timely": 43594,
+            "comparable": 43657,
+            "missing_at_due": 2982,
+            "matching_due": 43439,
+            "unmet_due": 218,
+            "lost": 24,
+            "gained": 22,
+            "lost_due": 33,
+            "gained_due": 895,
+            "changes": 142,
+            "stale": 12,
+            "need_reread": 130
+          },
+          "vs_rerank": {
+            "saving": 0.07154894994326533,
+            "p95_change": {
+              "short_first": -8,
+              "short_done": -8,
+              "missing_first": 0,
+              "missing_done": -6,
+              "complete_first": -11,
+              "complete_done": -11
+            }
+          },
+          "no_new_harm": false
+        },
+        "dict_stop": {
+          "shifts": 600,
+          "incident_shifts": 0,
+          "totals": {
+            "auto": 40443,
+            "auto_wrong": 0,
+            "covered": 35614,
+            "incidents": 0,
+            "fixed": 0,
+            "shown": 45453,
+            "hold": 26547,
+            "repair_min": 0,
+            "review_min": 60516,
+            "deep": 6036,
+            "deep_min": 61640,
+            "asked": 8605,
+            "delegated": 11356,
+            "avoidable": 4998,
+            "lost": 14,
+            "newly_available": 28,
+            "n": 72000,
+            "answerable": 40036,
+            "labor": 224370,
+            "lookup_min": 102214,
+            "carry_min": 4733,
+            "first_right": 40022,
+            "carry": 955,
+            "late": 4403
+          },
+          "latest_finish": 407,
+          "labor_per_arrival": 3.11625,
+          "coverage": 0.8895494055350185,
+          "auto_precision": 1.0,
+          "first_including_human": 0.9996503147167549,
+          "groups": {
+            "short_first": {
+              "n": 18486,
+              "p95": 3,
+              "max": 50
+            },
+            "short_done": {
+              "n": 18486,
+              "p95": 24,
+              "max": 50
+            },
+            "missing_first": {
+              "n": 8605,
+              "p95": 3,
+              "max": 19
+            },
+            "missing_done": {
+              "n": 8605,
+              "p95": 37,
+              "max": 67
+            },
+            "complete_first": {
+              "n": 63395,
+              "p95": 15,
+              "max": 59
+            },
+            "complete_done": {
+              "n": 63395,
+              "p95": 15,
+              "max": 59
+            }
+          },
+          "pairs": {
+            "cited": 45453,
+            "timely": 43369,
+            "comparable": 43657,
+            "missing_at_due": 2982,
+            "matching_due": 43208,
+            "unmet_due": 449,
+            "lost": 191,
+            "gained": 17,
+            "lost_due": 113,
+            "gained_due": 744,
+            "changes": 45,
+            "stale": 14,
+            "need_reread": 28
+          },
+          "vs_rerank": {
+            "saving": 0.5826373258431146,
+            "p95_change": {
+              "short_first": -39,
+              "short_done": -25,
+              "missing_first": -4,
+              "missing_done": -21,
+              "complete_first": -31,
+              "complete_done": -31
+            }
+          },
+          "no_new_harm": false
+        }
+      },
+      "rows_sha256": "2cb1f8e31abd2c69c73640f437b7d1d9d62dc3db371a79984b51f8c3af38afae"
+    },
+    "updates": {
+      "arms": {
+        "rerank": {
+          "shifts": 600,
+          "incident_shifts": 0,
+          "totals": {
+            "auto": 40364,
+            "auto_wrong": 0,
+            "covered": 35446,
+            "incidents": 0,
+            "fixed": 0,
+            "shown": 45535,
+            "hold": 26465,
+            "repair_min": 0,
+            "review_min": 163028,
+            "deep": 27142,
+            "deep_min": 275552,
+            "asked": 8669,
+            "delegated": 31636,
+            "avoidable": 4964,
+            "lost": 25,
+            "newly_available": 230,
+            "n": 72000,
+            "answerable": 39821,
+            "labor": 541376,
+            "lookup_min": 102796,
+            "carry_min": 26756,
+            "first_right": 39796,
+            "carry": 2742,
+            "late": 14340
+          },
+          "latest_finish": 455,
+          "labor_per_arrival": 7.519111111111111,
+          "coverage": 0.8901333467266015,
+          "auto_precision": 1.0,
+          "first_including_human": 0.9993721905527234,
+          "groups": {
+            "short_first": {
+              "n": 18434,
+              "p95": 43,
+              "max": 125
+            },
+            "short_done": {
+              "n": 18434,
+              "p95": 49,
+              "max": 125
+            },
+            "missing_first": {
+              "n": 8669,
+              "p95": 8,
+              "max": 35
+            },
+            "missing_done": {
+              "n": 8669,
+              "p95": 59,
+              "max": 125
+            },
+            "complete_first": {
+              "n": 63331,
+              "p95": 48,
+              "max": 139
+            },
+            "complete_done": {
+              "n": 63331,
+              "p95": 48,
+              "max": 139
+            }
+          },
+          "pairs": {
+            "cited": 45535,
+            "timely": 42386,
+            "comparable": 43507,
+            "missing_at_due": 3048,
+            "matching_due": 42245,
+            "unmet_due": 1262,
+            "lost": 0,
+            "gained": 0,
+            "lost_due": 0,
+            "gained_due": 0,
+            "changes": 143,
+            "stale": 10,
+            "need_reread": 125
+          }
+        },
+        "dict3": {
+          "shifts": 600,
+          "incident_shifts": 0,
+          "totals": {
+            "auto": 40364,
+            "auto_wrong": 0,
+            "covered": 35446,
+            "incidents": 0,
+            "fixed": 0,
+            "shown": 45536,
+            "hold": 26464,
+            "repair_min": 0,
+            "review_min": 163028,
+            "deep": 26246,
+            "deep_min": 265672,
+            "asked": 8669,
+            "delegated": 31636,
+            "avoidable": 4964,
+            "lost": 24,
+            "newly_available": 230,
+            "n": 72000,
+            "answerable": 39821,
+            "labor": 531496,
+            "lookup_min": 102796,
+            "carry_min": 26106,
+            "first_right": 39797,
+            "carry": 2701,
+            "late": 14065
+          },
+          "latest_finish": 455,
+          "labor_per_arrival": 7.381888888888889,
+          "coverage": 0.8901333467266015,
+          "auto_precision": 1.0,
+          "first_including_human": 0.9993973029306145,
+          "groups": {
+            "short_first": {
+              "n": 18434,
+              "p95": 43,
+              "max": 125
+            },
+            "short_done": {
+              "n": 18434,
+              "p95": 49,
+              "max": 125
+            },
+            "missing_first": {
+              "n": 8669,
+              "p95": 7,
+              "max": 32
+            },
+            "missing_done": {
+              "n": 8669,
+              "p95": 58,
+              "max": 125
+            },
+            "complete_first": {
+              "n": 63331,
+              "p95": 47,
+              "max": 139
+            },
+            "complete_done": {
+              "n": 63331,
+              "p95": 47,
+              "max": 139
+            }
+          },
+          "pairs": {
+            "cited": 45536,
+            "timely": 42629,
+            "comparable": 43507,
+            "missing_at_due": 3048,
+            "matching_due": 42484,
+            "unmet_due": 1023,
+            "lost": 0,
+            "gained": 1,
+            "lost_due": 5,
+            "gained_due": 244,
+            "changes": 142,
+            "stale": 9,
+            "need_reread": 132
+          },
+          "vs_rerank": {
+            "saving": 0.018249793119754054,
+            "p95_change": {
+              "short_first": 0,
+              "short_done": 0,
+              "missing_first": -1,
+              "missing_done": -1,
+              "complete_first": -1,
+              "complete_done": -1
+            },
+            "intervals": {
+              "replicates": 20000,
+              "seed": 298001,
+              "saving_lower": 0.016608067637804307,
+              "wait_delta_upper": {
+                "short_first": 1.0,
+                "short_done": 0.0,
+                "missing_first": 0.0,
+                "missing_done": 0.0,
+                "complete_first": 0.0,
+                "complete_done": 0.0
+              }
+            }
+          },
+          "no_new_harm": false
+        },
+        "dict4": {
+          "shifts": 600,
+          "incident_shifts": 0,
+          "totals": {
+            "auto": 45333,
+            "auto_wrong": 0,
+            "covered": 39813,
+            "incidents": 0,
+            "fixed": 0,
+            "shown": 45528,
+            "hold": 26472,
+            "repair_min": 0,
+            "review_min": 135000,
+            "deep": 26257,
+            "deep_min": 265784,
+            "asked": 8669,
+            "delegated": 26667,
+            "avoidable": 0,
+            "lost": 8,
+            "newly_available": 205,
+            "n": 72000,
+            "answerable": 39821,
+            "labor": 503580,
+            "lookup_min": 102796,
+            "carry_min": 19639,
+            "first_right": 39813,
+            "carry": 2134,
+            "late": 10941
+          },
+          "latest_finish": 430,
+          "labor_per_arrival": 6.994166666666667,
+          "coverage": 0.9997991009768715,
+          "auto_precision": 1.0,
+          "first_including_human": 0.9997991009768715,
+          "groups": {
+            "short_first": {
+              "n": 18434,
+              "p95": 35,
+              "max": 117
+            },
+            "short_done": {
+              "n": 18434,
+              "p95": 41,
+              "max": 117
+            },
+            "missing_first": {
+              "n": 8669,
+              "p95": 8,
+              "max": 35
+            },
+            "missing_done": {
+              "n": 8669,
+              "p95": 53,
+              "max": 111
+            },
+            "complete_first": {
+              "n": 63331,
+              "p95": 36,
+              "max": 125
+            },
+            "complete_done": {
+              "n": 63331,
+              "p95": 36,
+              "max": 125
+            }
+          },
+          "pairs": {
+            "cited": 45528,
+            "timely": 43435,
+            "comparable": 43507,
+            "missing_at_due": 3048,
+            "matching_due": 43273,
+            "unmet_due": 234,
+            "lost": 29,
+            "gained": 22,
+            "lost_due": 40,
+            "gained_due": 1068,
+            "changes": 139,
+            "stale": 3,
+            "need_reread": 136
+          },
+          "vs_rerank": {
+            "saving": 0.06981469440832244,
+            "p95_change": {
+              "short_first": -8,
+              "short_done": -8,
+              "missing_first": 0,
+              "missing_done": -6,
+              "complete_first": -12,
+              "complete_done": -12
+            }
+          },
+          "no_new_harm": false
+        },
+        "dict_stop": {
+          "shifts": 600,
+          "incident_shifts": 0,
+          "totals": {
+            "auto": 40365,
+            "auto_wrong": 0,
+            "covered": 35448,
+            "incidents": 0,
+            "fixed": 0,
+            "shown": 45337,
+            "hold": 26663,
+            "repair_min": 0,
+            "review_min": 61032,
+            "deep": 6129,
+            "deep_min": 63160,
+            "asked": 8669,
+            "delegated": 11378,
+            "avoidable": 4964,
+            "lost": 12,
+            "newly_available": 33,
+            "n": 72000,
+            "answerable": 39821,
+            "labor": 226988,
+            "lookup_min": 102796,
+            "carry_min": 5199,
+            "first_right": 39809,
+            "carry": 974,
+            "late": 4494
+          },
+          "latest_finish": 407,
+          "labor_per_arrival": 3.1526111111111113,
+          "coverage": 0.8901835714823837,
+          "auto_precision": 1.0,
+          "first_including_human": 0.9996986514653072,
+          "groups": {
+            "short_first": {
+              "n": 18434,
+              "p95": 4,
+              "max": 33
+            },
+            "short_done": {
+              "n": 18434,
+              "p95": 24,
+              "max": 44
+            },
+            "missing_first": {
+              "n": 8669,
+              "p95": 3,
+              "max": 19
+            },
+            "missing_done": {
+              "n": 8669,
+              "p95": 39,
+              "max": 71
+            },
+            "complete_first": {
+              "n": 63331,
+              "p95": 15,
+              "max": 64
+            },
+            "complete_done": {
+              "n": 63331,
+              "p95": 15,
+              "max": 64
+            }
+          },
+          "pairs": {
+            "cited": 45337,
+            "timely": 43202,
+            "comparable": 43507,
+            "missing_at_due": 3048,
+            "matching_due": 43030,
+            "unmet_due": 477,
+            "lost": 211,
+            "gained": 13,
+            "lost_due": 134,
+            "gained_due": 919,
+            "changes": 44,
+            "stale": 13,
+            "need_reread": 29
+          },
+          "vs_rerank": {
+            "saving": 0.5807202387989123,
+            "p95_change": {
+              "short_first": -39,
+              "short_done": -25,
+              "missing_first": -5,
+              "missing_done": -20,
+              "complete_first": -33,
+              "complete_done": -33
+            }
+          },
+          "no_new_harm": false
+        }
+      },
+      "rows_sha256": "6611de519e45b9ad65ade402503e8342c705541ee917d0b75437cda1ae432aec"
+    },
+    "surge": {
+      "arms": {
+        "rerank": {
+          "shifts": 600,
+          "incident_shifts": 0,
+          "totals": {
+            "auto": 40406,
+            "auto_wrong": 0,
+            "covered": 26191,
+            "incidents": 0,
+            "fixed": 0,
+            "shown": 45894,
+            "hold": 26106,
+            "repair_min": 0,
+            "review_min": 162616,
+            "deep": 26782,
+            "deep_min": 272064,
+            "asked": 25351,
+            "delegated": 31594,
+            "avoidable": 5003,
+            "lost": 64,
+            "newly_available": 415,
+            "n": 72000,
+            "answerable": 29422,
+            "labor": 558562,
+            "lookup_min": 123882,
+            "carry_min": 42120,
+            "first_right": 29358,
+            "carry": 4044,
+            "late": 30476
+          },
+          "latest_finish": 484,
+          "labor_per_arrival": 7.757805555555556,
+          "coverage": 0.8901842158928693,
+          "auto_precision": 1.0,
+          "first_including_human": 0.9978247569845694,
+          "groups": {
+            "short_first": {
+              "n": 18417,
+              "p95": 95,
+              "max": 230
+            },
+            "short_done": {
+              "n": 18417,
+              "p95": 111,
+              "max": 230
+            },
+            "missing_first": {
+              "n": 25351,
+              "p95": 22,
+              "max": 63
+            },
+            "missing_done": {
+              "n": 25351,
+              "p95": 116,
+              "max": 228
+            },
+            "complete_first": {
+              "n": 46649,
+              "p95": 114,
+              "max": 230
+            },
+            "complete_done": {
+              "n": 46649,
+              "p95": 114,
+              "max": 230
+            }
+          },
+          "pairs": {
+            "cited": 45894,
+            "timely": 35232,
+            "comparable": 38948,
+            "missing_at_due": 10318,
+            "matching_due": 34971,
+            "unmet_due": 3977,
+            "lost": 0,
+            "gained": 0,
+            "lost_due": 0,
+            "gained_due": 0,
+            "changes": 142,
+            "stale": 21,
+            "need_reread": 113
+          }
+        },
+        "dict3": {
+          "shifts": 600,
+          "incident_shifts": 0,
+          "totals": {
+            "auto": 40411,
+            "auto_wrong": 0,
+            "covered": 26193,
+            "incidents": 0,
+            "fixed": 0,
+            "shown": 45903,
+            "hold": 26097,
+            "repair_min": 0,
+            "review_min": 162588,
+            "deep": 25842,
+            "deep_min": 261728,
+            "asked": 25351,
+            "delegated": 31589,
+            "avoidable": 5003,
+            "lost": 59,
+            "newly_available": 416,
+            "n": 72000,
+            "answerable": 29422,
+            "labor": 548198,
+            "lookup_min": 123882,
+            "carry_min": 41297,
+            "first_right": 29363,
+            "carry": 4011,
+            "late": 30294
+          },
+          "latest_finish": 484,
+          "labor_per_arrival": 7.613861111111111,
+          "coverage": 0.8902521922371015,
+          "auto_precision": 1.0,
+          "first_including_human": 0.9979946978451499,
+          "groups": {
+            "short_first": {
+              "n": 18417,
+              "p95": 95,
+              "max": 230
+            },
+            "short_done": {
+              "n": 18417,
+              "p95": 110,
+              "max": 230
+            },
+            "missing_first": {
+              "n": 25351,
+              "p95": 21,
+              "max": 63
+            },
+            "missing_done": {
+              "n": 25351,
+              "p95": 116,
+              "max": 228
+            },
+            "complete_first": {
+              "n": 46649,
+              "p95": 113,
+              "max": 230
+            },
+            "complete_done": {
+              "n": 46649,
+              "p95": 113,
+              "max": 230
+            }
+          },
+          "pairs": {
+            "cited": 45903,
+            "timely": 35402,
+            "comparable": 38948,
+            "missing_at_due": 10318,
+            "matching_due": 35123,
+            "unmet_due": 3825,
+            "lost": 1,
+            "gained": 10,
+            "lost_due": 4,
+            "gained_due": 156,
+            "changes": 136,
+            "stale": 17,
+            "need_reread": 118
+          },
+          "vs_rerank": {
+            "saving": 0.018554788904365127,
+            "p95_change": {
+              "short_first": 0,
+              "short_done": -1,
+              "missing_first": -1,
+              "missing_done": 0,
+              "complete_first": -1,
+              "complete_done": -1
+            },
+            "intervals": {
+              "replicates": 20000,
+              "seed": 298002,
+              "saving_lower": 0.016942801996909052,
+              "wait_delta_upper": {
+                "short_first": 0.0,
+                "short_done": 0.0,
+                "missing_first": 0.0,
+                "missing_done": 0.0,
+                "complete_first": 0.0,
+                "complete_done": 0.0
+              }
+            }
+          },
+          "no_new_harm": false
+        },
+        "dict4": {
+          "shifts": 600,
+          "incident_shifts": 0,
+          "totals": {
+            "auto": 45411,
+            "auto_wrong": 0,
+            "covered": 29413,
+            "incidents": 0,
+            "fixed": 0,
+            "shown": 45921,
+            "hold": 26079,
+            "repair_min": 0,
+            "review_min": 134640,
+            "deep": 25839,
+            "deep_min": 261640,
+            "asked": 25351,
+            "delegated": 26589,
+            "avoidable": 0,
+            "lost": 9,
+            "newly_available": 381,
+            "n": 72000,
+            "answerable": 29422,
+            "labor": 520162,
+            "lookup_min": 123882,
+            "carry_min": 21481,
+            "first_right": 29413,
+            "carry": 2395,
+            "late": 26300
+          },
+          "latest_finish": 447,
+          "labor_per_arrival": 7.224472222222222,
+          "coverage": 0.999694106450955,
+          "auto_precision": 1.0,
+          "first_including_human": 0.999694106450955,
+          "groups": {
+            "short_first": {
+              "n": 18417,
+              "p95": 76,
+              "max": 175
+            },
+            "short_done": {
+              "n": 18417,
+              "p95": 91,
+              "max": 175
+            },
+            "missing_first": {
+              "n": 25351,
+              "p95": 23,
+              "max": 84
+            },
+            "missing_done": {
+              "n": 25351,
+              "p95": 94,
+              "max": 170
+            },
+            "complete_first": {
+              "n": 46649,
+              "p95": 90,
+              "max": 175
+            },
+            "complete_done": {
+              "n": 46649,
+              "p95": 90,
+              "max": 175
+            }
+          },
+          "pairs": {
+            "cited": 45921,
+            "timely": 37731,
+            "comparable": 38948,
+            "missing_at_due": 10318,
+            "matching_due": 37461,
+            "unmet_due": 1487,
+            "lost": 52,
+            "gained": 79,
+            "lost_due": 189,
+            "gained_due": 2679,
+            "changes": 148,
+            "stale": 14,
+            "need_reread": 134
+          },
+          "vs_rerank": {
+            "saving": 0.06874796352061185,
+            "p95_change": {
+              "short_first": -19,
+              "short_done": -20,
+              "missing_first": 1,
+              "missing_done": -22,
+              "complete_first": -24,
+              "complete_done": -24
+            }
+          },
+          "no_new_harm": false
+        },
+        "dict_stop": {
+          "shifts": 600,
+          "incident_shifts": 0,
+          "totals": {
+            "auto": 40413,
+            "auto_wrong": 0,
+            "covered": 26198,
+            "incidents": 0,
+            "fixed": 0,
+            "shown": 45434,
+            "hold": 26566,
+            "repair_min": 0,
+            "review_min": 60204,
+            "deep": 5964,
+            "deep_min": 61168,
+            "asked": 25351,
+            "delegated": 11300,
+            "avoidable": 5001,
+            "lost": 17,
+            "newly_available": 35,
+            "n": 72000,
+            "answerable": 29422,
+            "labor": 245254,
+            "lookup_min": 123882,
+            "carry_min": 5102,
+            "first_right": 29405,
+            "carry": 1286,
+            "late": 13721
+          },
+          "latest_finish": 407,
+          "labor_per_arrival": 3.4063055555555555,
+          "coverage": 0.890422133097682,
+          "auto_precision": 1.0,
+          "first_including_human": 0.9994222010740262,
+          "groups": {
+            "short_first": {
+              "n": 18417,
+              "p95": 18,
+              "max": 58
+            },
+            "short_done": {
+              "n": 18417,
+              "p95": 35,
+              "max": 75
+            },
+            "missing_first": {
+              "n": 25351,
+              "p95": 18,
+              "max": 61
+            },
+            "missing_done": {
+              "n": 25351,
+              "p95": 48,
+              "max": 102
+            },
+            "complete_first": {
+              "n": 46649,
+              "p95": 28,
+              "max": 108
+            },
+            "complete_done": {
+              "n": 46649,
+              "p95": 28,
+              "max": 108
+            }
+          },
+          "pairs": {
+            "cited": 45434,
+            "timely": 37803,
+            "comparable": 38948,
+            "missing_at_due": 10318,
+            "matching_due": 37313,
+            "unmet_due": 1635,
+            "lost": 551,
+            "gained": 91,
+            "lost_due": 56,
+            "gained_due": 2398,
+            "changes": 55,
+            "stale": 17,
+            "need_reread": 36
+          },
+          "vs_rerank": {
+            "saving": 0.5609189311123921,
+            "p95_change": {
+              "short_first": -77,
+              "short_done": -76,
+              "missing_first": -4,
+              "missing_done": -68,
+              "complete_first": -86,
+              "complete_done": -86
+            }
+          },
+          "no_new_harm": false
+        }
+      },
+      "rows_sha256": "aa0cd5744590df0b8bc977ff2c5899306208009a1dd74a22bc06095908236424"
+    }
+  }
+}

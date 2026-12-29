@@ -1,0 +1,963 @@
+{
+  "notice": "Mô phỏng độc lập • dữ liệu giả lập • chưa được VietinBank xác nhận",
+  "source_summary": "d2db55ed2c823edfffa96191023f3b4e51e31f2c9d047dff635a658b582583b5",
+  "counterexample": {
+    "seed": 291000,
+    "ticket": 15,
+    "isolated": true,
+    "checked_at": 62,
+    "original": [
+      "S6b153494a7be35ee-15-V1",
+      "S6b153494a7be35ee-19-V1",
+      "S6b153494a7be35ee-12-V1"
+    ],
+    "altered": [
+      "S6b153494a7be35ee-15-V1",
+      "S6b153494a7be35ee-19-V1",
+      "S6b153494a7be35ee-25-V1"
+    ],
+    "minutes": 26,
+    "altered_minutes": 10,
+    "detected": true
+  },
+  "interval": "(start, end]",
+  "modes": {
+    "steady": {
+      "shifts": 600,
+      "breakdown": {
+        "base": {
+          "bm25": {
+            "traces": 600,
+            "reviews": 442,
+            "titles": 1326,
+            "citations": 89612,
+            "correct_citations": 45569,
+            "access_during": 67,
+            "published_during": 37,
+            "either_during": 104,
+            "access_at_end": 12,
+            "published_at_end": 16,
+            "either_at_end": 28
+          },
+          "manual3": {
+            "traces": 600,
+            "reviews": 72000,
+            "titles": 215984,
+            "citations": 45569,
+            "correct_citations": 45569,
+            "access_during": 51,
+            "published_during": 1,
+            "either_during": 52,
+            "access_at_end": 7,
+            "published_at_end": 0,
+            "either_at_end": 7
+          },
+          "rerank": {
+            "traces": 600,
+            "reviews": 31570,
+            "titles": 94701,
+            "citations": 45702,
+            "correct_citations": 45702,
+            "access_during": 84,
+            "published_during": 15,
+            "either_during": 99,
+            "access_at_end": 16,
+            "published_at_end": 9,
+            "either_at_end": 25
+          },
+          "first": {
+            "traces": 600,
+            "reviews": 46951,
+            "titles": 140838,
+            "citations": 45726,
+            "correct_citations": 45726,
+            "access_during": 63,
+            "published_during": 10,
+            "either_during": 73,
+            "access_at_end": 12,
+            "published_at_end": 7,
+            "either_at_end": 19
+          }
+        },
+        "review2": {
+          "bm25": {
+            "traces": 600,
+            "reviews": 442,
+            "titles": 1326,
+            "citations": 89613,
+            "correct_citations": 45570,
+            "access_during": 68,
+            "published_during": 37,
+            "either_during": 105,
+            "access_at_end": 12,
+            "published_at_end": 16,
+            "either_at_end": 28
+          },
+          "manual3": {
+            "traces": 600,
+            "reviews": 72000,
+            "titles": 215984,
+            "citations": 45516,
+            "correct_citations": 45516,
+            "access_during": 28,
+            "published_during": 0,
+            "either_during": 28,
+            "access_at_end": 5,
+            "published_at_end": 0,
+            "either_at_end": 5
+          },
+          "rerank": {
+            "traces": 600,
+            "reviews": 31568,
+            "titles": 94695,
+            "citations": 45978,
+            "correct_citations": 45978,
+            "access_during": 56,
+            "published_during": 10,
+            "either_during": 66,
+            "access_at_end": 13,
+            "published_at_end": 7,
+            "either_at_end": 20
+          },
+          "first": {
+            "traces": 600,
+            "reviews": 46950,
+            "titles": 140835,
+            "citations": 45892,
+            "correct_citations": 45892,
+            "access_during": 45,
+            "published_during": 5,
+            "either_during": 50,
+            "access_at_end": 9,
+            "published_at_end": 5,
+            "either_at_end": 14
+          }
+        },
+        "repair2": {
+          "bm25": {
+            "traces": 600,
+            "reviews": 437,
+            "titles": 1311,
+            "citations": 89651,
+            "correct_citations": 45587,
+            "access_during": 123,
+            "published_during": 25,
+            "either_during": 148,
+            "access_at_end": 11,
+            "published_at_end": 13,
+            "either_at_end": 24
+          },
+          "manual3": {
+            "traces": 600,
+            "reviews": 72000,
+            "titles": 215984,
+            "citations": 45569,
+            "correct_citations": 45569,
+            "access_during": 51,
+            "published_during": 1,
+            "either_during": 52,
+            "access_at_end": 7,
+            "published_at_end": 0,
+            "either_at_end": 7
+          },
+          "rerank": {
+            "traces": 600,
+            "reviews": 31570,
+            "titles": 94701,
+            "citations": 45702,
+            "correct_citations": 45702,
+            "access_during": 84,
+            "published_during": 15,
+            "either_during": 99,
+            "access_at_end": 16,
+            "published_at_end": 9,
+            "either_at_end": 25
+          },
+          "first": {
+            "traces": 600,
+            "reviews": 46951,
+            "titles": 140838,
+            "citations": 45726,
+            "correct_citations": 45726,
+            "access_during": 63,
+            "published_during": 10,
+            "either_during": 73,
+            "access_at_end": 12,
+            "published_at_end": 7,
+            "either_at_end": 19
+          }
+        }
+      },
+      "examples_base": {
+        "bm25": {
+          "published_at_end": {
+            "seed": 292003,
+            "ticket": 39,
+            "job": "lookup",
+            "start": 78,
+            "end": 79,
+            "publication": 79,
+            "source": "S50dc0ed1c275bd71-19-V2",
+            "at_arrival": "A",
+            "at_end": "A"
+          },
+          "access_at_end": {
+            "seed": 292084,
+            "ticket": 113,
+            "job": "lookup",
+            "start": 209,
+            "end": 210,
+            "publication": 124,
+            "source": "S615095607cf40383-02-V2",
+            "at_arrival": "B",
+            "at_end": "A"
+          }
+        },
+        "manual3": {
+          "access_at_end": {
+            "seed": 292114,
+            "ticket": 67,
+            "job": "review",
+            "start": 206,
+            "end": 210,
+            "publication": -720,
+            "source": "S097414b2c5438d0e-29-V1",
+            "at_arrival": "B",
+            "at_end": "A"
+          }
+        },
+        "rerank": {
+          "access_at_end": {
+            "seed": 292013,
+            "ticket": 72,
+            "job": "lookup",
+            "start": 209,
+            "end": 210,
+            "publication": 86,
+            "source": "S8a4ef027f105eb08-47-V2",
+            "at_arrival": "B",
+            "at_end": "A"
+          },
+          "published_at_end": {
+            "seed": 292228,
+            "ticket": 71,
+            "job": "lookup",
+            "start": 81,
+            "end": 83,
+            "publication": 83,
+            "source": "Sd83a7ca9ad4bb774-04-V2",
+            "at_arrival": "A",
+            "at_end": "A"
+          }
+        },
+        "first": {
+          "access_at_end": {
+            "seed": 292052,
+            "ticket": 21,
+            "job": "deep",
+            "start": 202,
+            "end": 210,
+            "publication": 33,
+            "source": "S9d30995c236f7126-07-V2",
+            "at_arrival": "B",
+            "at_end": "A"
+          },
+          "published_at_end": {
+            "seed": 292228,
+            "ticket": 71,
+            "job": "lookup",
+            "start": 81,
+            "end": 83,
+            "publication": 83,
+            "source": "Sd83a7ca9ad4bb774-04-V2",
+            "at_arrival": "A",
+            "at_end": "A"
+          }
+        }
+      }
+    },
+    "updates": {
+      "shifts": 600,
+      "breakdown": {
+        "base": {
+          "bm25": {
+            "traces": 600,
+            "reviews": 497,
+            "titles": 1491,
+            "citations": 89639,
+            "correct_citations": 45482,
+            "access_during": 72,
+            "published_during": 52,
+            "either_during": 124,
+            "access_at_end": 14,
+            "published_at_end": 15,
+            "either_at_end": 29
+          },
+          "manual3": {
+            "traces": 600,
+            "reviews": 72000,
+            "titles": 215983,
+            "citations": 45468,
+            "correct_citations": 45468,
+            "access_during": 28,
+            "published_during": 1,
+            "either_during": 29,
+            "access_at_end": 3,
+            "published_at_end": 0,
+            "either_at_end": 3
+          },
+          "rerank": {
+            "traces": 600,
+            "reviews": 31608,
+            "titles": 94810,
+            "citations": 45593,
+            "correct_citations": 45593,
+            "access_during": 89,
+            "published_during": 29,
+            "either_during": 118,
+            "access_at_end": 15,
+            "published_at_end": 11,
+            "either_at_end": 26
+          },
+          "first": {
+            "traces": 600,
+            "reviews": 47032,
+            "titles": 141081,
+            "citations": 45619,
+            "correct_citations": 45619,
+            "access_during": 75,
+            "published_during": 9,
+            "either_during": 84,
+            "access_at_end": 15,
+            "published_at_end": 2,
+            "either_at_end": 17
+          }
+        },
+        "review2": {
+          "bm25": {
+            "traces": 600,
+            "reviews": 497,
+            "titles": 1491,
+            "citations": 89639,
+            "correct_citations": 45482,
+            "access_during": 72,
+            "published_during": 52,
+            "either_during": 124,
+            "access_at_end": 14,
+            "published_at_end": 15,
+            "either_at_end": 29
+          },
+          "manual3": {
+            "traces": 600,
+            "reviews": 72000,
+            "titles": 215982,
+            "citations": 45464,
+            "correct_citations": 45464,
+            "access_during": 28,
+            "published_during": 1,
+            "either_during": 29,
+            "access_at_end": 2,
+            "published_at_end": 0,
+            "either_at_end": 2
+          },
+          "rerank": {
+            "traces": 600,
+            "reviews": 31606,
+            "titles": 94804,
+            "citations": 45878,
+            "correct_citations": 45878,
+            "access_during": 75,
+            "published_during": 11,
+            "either_during": 86,
+            "access_at_end": 16,
+            "published_at_end": 9,
+            "either_at_end": 25
+          },
+          "first": {
+            "traces": 600,
+            "reviews": 47033,
+            "titles": 141084,
+            "citations": 45800,
+            "correct_citations": 45800,
+            "access_during": 41,
+            "published_during": 4,
+            "either_during": 45,
+            "access_at_end": 12,
+            "published_at_end": 3,
+            "either_at_end": 15
+          }
+        },
+        "repair2": {
+          "bm25": {
+            "traces": 600,
+            "reviews": 496,
+            "titles": 1488,
+            "citations": 89668,
+            "correct_citations": 45504,
+            "access_during": 117,
+            "published_during": 33,
+            "either_during": 150,
+            "access_at_end": 10,
+            "published_at_end": 7,
+            "either_at_end": 17
+          },
+          "manual3": {
+            "traces": 600,
+            "reviews": 72000,
+            "titles": 215983,
+            "citations": 45468,
+            "correct_citations": 45468,
+            "access_during": 28,
+            "published_during": 1,
+            "either_during": 29,
+            "access_at_end": 3,
+            "published_at_end": 0,
+            "either_at_end": 3
+          },
+          "rerank": {
+            "traces": 600,
+            "reviews": 31608,
+            "titles": 94810,
+            "citations": 45593,
+            "correct_citations": 45593,
+            "access_during": 89,
+            "published_during": 29,
+            "either_during": 118,
+            "access_at_end": 15,
+            "published_at_end": 11,
+            "either_at_end": 26
+          },
+          "first": {
+            "traces": 600,
+            "reviews": 47032,
+            "titles": 141081,
+            "citations": 45619,
+            "correct_citations": 45619,
+            "access_during": 75,
+            "published_during": 9,
+            "either_during": 84,
+            "access_at_end": 15,
+            "published_at_end": 2,
+            "either_at_end": 17
+          }
+        }
+      },
+      "examples_base": {
+        "bm25": {
+          "published_at_end": {
+            "seed": 293019,
+            "ticket": 76,
+            "job": "lookup",
+            "start": 118,
+            "end": 119,
+            "publication": 119,
+            "source": "S51c598bb253ee17d-15-V2",
+            "at_arrival": "A",
+            "at_end": "A"
+          },
+          "access_at_end": {
+            "seed": 293113,
+            "ticket": 38,
+            "job": "lookup",
+            "start": 209,
+            "end": 210,
+            "publication": 120,
+            "source": "S8da2bd9e422c0209-34-V2",
+            "at_arrival": "B",
+            "at_end": "A"
+          }
+        },
+        "manual3": {
+          "access_at_end": {
+            "seed": 293008,
+            "ticket": 37,
+            "job": "deep",
+            "start": 194,
+            "end": 210,
+            "publication": 77,
+            "source": "S8389c77761cecb33-39-V2",
+            "at_arrival": "B",
+            "at_end": "A"
+          }
+        },
+        "rerank": {
+          "published_at_end": {
+            "seed": 293021,
+            "ticket": 55,
+            "job": "lookup",
+            "start": 129,
+            "end": 131,
+            "publication": 131,
+            "source": "S3272d609578687e5-22-V2",
+            "at_arrival": "B",
+            "at_end": "B"
+          },
+          "access_at_end": {
+            "seed": 293029,
+            "ticket": 20,
+            "job": "deep",
+            "start": 202,
+            "end": 210,
+            "publication": 40,
+            "source": "Sdbcf74db9fde8146-19-V2",
+            "at_arrival": "A",
+            "at_end": "B"
+          }
+        },
+        "first": {
+          "access_at_end": {
+            "seed": 293033,
+            "ticket": 99,
+            "job": "deep",
+            "start": 202,
+            "end": 210,
+            "publication": 180,
+            "source": "S98ddc33328586285-42-V3",
+            "at_arrival": "A",
+            "at_end": "B"
+          },
+          "published_at_end": {
+            "seed": 293102,
+            "ticket": 43,
+            "job": "lookup",
+            "start": 71,
+            "end": 73,
+            "publication": 73,
+            "source": "S4a70c4a4340856fa-37-V2",
+            "at_arrival": "B",
+            "at_end": "B"
+          }
+        }
+      }
+    },
+    "surge": {
+      "shifts": 600,
+      "breakdown": {
+        "base": {
+          "bm25": {
+            "traces": 600,
+            "reviews": 607,
+            "titles": 1821,
+            "citations": 89454,
+            "correct_citations": 45564,
+            "access_during": 123,
+            "published_during": 21,
+            "either_during": 144,
+            "access_at_end": 26,
+            "published_at_end": 6,
+            "either_at_end": 32
+          },
+          "manual3": {
+            "traces": 600,
+            "reviews": 72000,
+            "titles": 215984,
+            "citations": 45562,
+            "correct_citations": 45562,
+            "access_during": 47,
+            "published_during": 3,
+            "either_during": 50,
+            "access_at_end": 5,
+            "published_at_end": 1,
+            "either_at_end": 6
+          },
+          "rerank": {
+            "traces": 600,
+            "reviews": 31492,
+            "titles": 94463,
+            "citations": 46061,
+            "correct_citations": 46061,
+            "access_during": 118,
+            "published_during": 12,
+            "either_during": 130,
+            "access_at_end": 25,
+            "published_at_end": 3,
+            "either_at_end": 28
+          },
+          "first": {
+            "traces": 600,
+            "reviews": 46928,
+            "titles": 140770,
+            "citations": 45921,
+            "correct_citations": 45921,
+            "access_during": 74,
+            "published_during": 8,
+            "either_during": 82,
+            "access_at_end": 14,
+            "published_at_end": 2,
+            "either_at_end": 16
+          }
+        },
+        "review2": {
+          "bm25": {
+            "traces": 600,
+            "reviews": 607,
+            "titles": 1821,
+            "citations": 89457,
+            "correct_citations": 45567,
+            "access_during": 123,
+            "published_during": 21,
+            "either_during": 144,
+            "access_at_end": 26,
+            "published_at_end": 6,
+            "either_at_end": 32
+          },
+          "manual3": {
+            "traces": 600,
+            "reviews": 72000,
+            "titles": 215984,
+            "citations": 45543,
+            "correct_citations": 45543,
+            "access_during": 23,
+            "published_during": 0,
+            "either_during": 23,
+            "access_at_end": 2,
+            "published_at_end": 0,
+            "either_at_end": 2
+          },
+          "rerank": {
+            "traces": 600,
+            "reviews": 31498,
+            "titles": 94481,
+            "citations": 46230,
+            "correct_citations": 46230,
+            "access_during": 79,
+            "published_during": 5,
+            "either_during": 84,
+            "access_at_end": 17,
+            "published_at_end": 2,
+            "either_at_end": 19
+          },
+          "first": {
+            "traces": 600,
+            "reviews": 46920,
+            "titles": 140746,
+            "citations": 46046,
+            "correct_citations": 46046,
+            "access_during": 45,
+            "published_during": 2,
+            "either_during": 47,
+            "access_at_end": 10,
+            "published_at_end": 1,
+            "either_at_end": 11
+          }
+        },
+        "repair2": {
+          "bm25": {
+            "traces": 600,
+            "reviews": 613,
+            "titles": 1839,
+            "citations": 89500,
+            "correct_citations": 45634,
+            "access_during": 145,
+            "published_during": 17,
+            "either_during": 162,
+            "access_at_end": 11,
+            "published_at_end": 4,
+            "either_at_end": 15
+          },
+          "manual3": {
+            "traces": 600,
+            "reviews": 72000,
+            "titles": 215984,
+            "citations": 45562,
+            "correct_citations": 45562,
+            "access_during": 47,
+            "published_during": 3,
+            "either_during": 50,
+            "access_at_end": 5,
+            "published_at_end": 1,
+            "either_at_end": 6
+          },
+          "rerank": {
+            "traces": 600,
+            "reviews": 31492,
+            "titles": 94463,
+            "citations": 46061,
+            "correct_citations": 46061,
+            "access_during": 118,
+            "published_during": 12,
+            "either_during": 130,
+            "access_at_end": 25,
+            "published_at_end": 3,
+            "either_at_end": 28
+          },
+          "first": {
+            "traces": 600,
+            "reviews": 46928,
+            "titles": 140770,
+            "citations": 45921,
+            "correct_citations": 45921,
+            "access_during": 74,
+            "published_during": 8,
+            "either_during": 82,
+            "access_at_end": 14,
+            "published_at_end": 2,
+            "either_at_end": 16
+          }
+        }
+      },
+      "examples_base": {
+        "bm25": {
+          "published_at_end": {
+            "seed": 294036,
+            "ticket": 68,
+            "job": "lookup",
+            "start": 133,
+            "end": 134,
+            "publication": 134,
+            "source": "Sa81865c826291048-01-V2",
+            "at_arrival": "B",
+            "at_end": "B"
+          },
+          "access_at_end": {
+            "seed": 294064,
+            "ticket": 33,
+            "job": "lookup",
+            "start": 209,
+            "end": 210,
+            "publication": 35,
+            "source": "S513c13f81cd14c53-01-V2",
+            "at_arrival": "B",
+            "at_end": "A"
+          }
+        },
+        "manual3": {
+          "access_at_end": {
+            "seed": 294125,
+            "ticket": 39,
+            "job": "deep",
+            "start": 202,
+            "end": 210,
+            "publication": 118,
+            "source": "Sa407c5d512b934c1-12-V2",
+            "at_arrival": "B",
+            "at_end": "A"
+          },
+          "published_at_end": {
+            "seed": 294244,
+            "ticket": 85,
+            "job": "review",
+            "start": 106,
+            "end": 110,
+            "publication": 110,
+            "source": "Sd636bc36ed99769c-38-V2",
+            "at_arrival": "B",
+            "at_end": "B"
+          }
+        },
+        "rerank": {
+          "access_at_end": {
+            "seed": 294013,
+            "ticket": 47,
+            "job": "deep",
+            "start": 202,
+            "end": 210,
+            "publication": 59,
+            "source": "S76ba7fbadb74ee66-31-V2",
+            "at_arrival": "A",
+            "at_end": "B"
+          },
+          "published_at_end": {
+            "seed": 294143,
+            "ticket": 93,
+            "job": "lookup",
+            "start": 102,
+            "end": 104,
+            "publication": 104,
+            "source": "S9618623417511298-19-V2",
+            "at_arrival": "A",
+            "at_end": "A"
+          }
+        },
+        "first": {
+          "access_at_end": {
+            "seed": 294082,
+            "ticket": 7,
+            "job": "review",
+            "start": 202,
+            "end": 210,
+            "publication": 106,
+            "source": "S95f233167218b015-46-V2",
+            "at_arrival": "B",
+            "at_end": "A"
+          },
+          "published_at_end": {
+            "seed": 294143,
+            "ticket": 93,
+            "job": "lookup",
+            "start": 102,
+            "end": 104,
+            "publication": 104,
+            "source": "S9618623417511298-19-V2",
+            "at_arrival": "A",
+            "at_end": "A"
+          }
+        }
+      }
+    }
+  },
+  "totals": {
+    "base": {
+      "bm25": {
+        "traces": 1800,
+        "reviews": 1546,
+        "titles": 4638,
+        "citations": 268705,
+        "correct_citations": 136615,
+        "access_during": 262,
+        "published_during": 110,
+        "either_during": 372,
+        "access_at_end": 52,
+        "published_at_end": 37,
+        "either_at_end": 89
+      },
+      "manual3": {
+        "traces": 1800,
+        "reviews": 216000,
+        "titles": 647951,
+        "citations": 136599,
+        "correct_citations": 136599,
+        "access_during": 126,
+        "published_during": 5,
+        "either_during": 131,
+        "access_at_end": 15,
+        "published_at_end": 1,
+        "either_at_end": 16
+      },
+      "rerank": {
+        "traces": 1800,
+        "reviews": 94670,
+        "titles": 283974,
+        "citations": 137356,
+        "correct_citations": 137356,
+        "access_during": 291,
+        "published_during": 56,
+        "either_during": 347,
+        "access_at_end": 56,
+        "published_at_end": 23,
+        "either_at_end": 79
+      },
+      "first": {
+        "traces": 1800,
+        "reviews": 140911,
+        "titles": 422689,
+        "citations": 137266,
+        "correct_citations": 137266,
+        "access_during": 212,
+        "published_during": 27,
+        "either_during": 239,
+        "access_at_end": 41,
+        "published_at_end": 11,
+        "either_at_end": 52
+      }
+    },
+    "review2": {
+      "bm25": {
+        "traces": 1800,
+        "reviews": 1546,
+        "titles": 4638,
+        "citations": 268709,
+        "correct_citations": 136619,
+        "access_during": 263,
+        "published_during": 110,
+        "either_during": 373,
+        "access_at_end": 52,
+        "published_at_end": 37,
+        "either_at_end": 89
+      },
+      "manual3": {
+        "traces": 1800,
+        "reviews": 216000,
+        "titles": 647950,
+        "citations": 136523,
+        "correct_citations": 136523,
+        "access_during": 79,
+        "published_during": 1,
+        "either_during": 80,
+        "access_at_end": 9,
+        "published_at_end": 0,
+        "either_at_end": 9
+      },
+      "rerank": {
+        "traces": 1800,
+        "reviews": 94672,
+        "titles": 283980,
+        "citations": 138086,
+        "correct_citations": 138086,
+        "access_during": 210,
+        "published_during": 26,
+        "either_during": 236,
+        "access_at_end": 46,
+        "published_at_end": 18,
+        "either_at_end": 64
+      },
+      "first": {
+        "traces": 1800,
+        "reviews": 140903,
+        "titles": 422665,
+        "citations": 137738,
+        "correct_citations": 137738,
+        "access_during": 131,
+        "published_during": 11,
+        "either_during": 142,
+        "access_at_end": 31,
+        "published_at_end": 9,
+        "either_at_end": 40
+      }
+    },
+    "repair2": {
+      "bm25": {
+        "traces": 1800,
+        "reviews": 1546,
+        "titles": 4638,
+        "citations": 268819,
+        "correct_citations": 136725,
+        "access_during": 385,
+        "published_during": 75,
+        "either_during": 460,
+        "access_at_end": 32,
+        "published_at_end": 24,
+        "either_at_end": 56
+      },
+      "manual3": {
+        "traces": 1800,
+        "reviews": 216000,
+        "titles": 647951,
+        "citations": 136599,
+        "correct_citations": 136599,
+        "access_during": 126,
+        "published_during": 5,
+        "either_during": 131,
+        "access_at_end": 15,
+        "published_at_end": 1,
+        "either_at_end": 16
+      },
+      "rerank": {
+        "traces": 1800,
+        "reviews": 94670,
+        "titles": 283974,
+        "citations": 137356,
+        "correct_citations": 137356,
+        "access_during": 291,
+        "published_during": 56,
+        "either_during": 347,
+        "access_at_end": 56,
+        "published_at_end": 23,
+        "either_at_end": 79
+      },
+      "first": {
+        "traces": 1800,
+        "reviews": 140911,
+        "titles": 422689,
+        "citations": 137266,
+        "correct_citations": 137266,
+        "access_during": 212,
+        "published_during": 27,
+        "either_during": 239,
+        "access_at_end": 41,
+        "published_at_end": 11,
+        "either_at_end": 52
+      }
+    }
+  }
+}

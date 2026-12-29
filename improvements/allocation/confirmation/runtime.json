@@ -1,0 +1,19 @@
+{
+  "cpu_s": 79.75,
+  "logical_cpu": 12,
+  "notice": "Mô phỏng độc lập • dữ liệu giả lập • chưa được VietinBank xác nhận",
+  "numpy": "2.2.6",
+  "os": "Windows",
+  "paired_totals_s": {
+    "audit": 22.836808900050528,
+    "generate": 1.1114020000495657,
+    "plan": 41.76766959991801,
+    "score": 14.333994700013136
+  },
+  "process_peak_MiB": 171.54,
+  "python": "3.10.7",
+  "ram_MiB": 32600,
+  "scipy": "1.15.3",
+  "threads_requested": 1,
+  "wall_s": 81.72475699999995
+}

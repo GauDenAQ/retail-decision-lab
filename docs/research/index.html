@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Khi nào nên dừng thử nghiệm? · Retail Decision Lab</title>
+<meta name="description" content="Thử quyết định mở rộng sau một đợt nhỏ, đổi kịch bản lỗ và đọc kết quả kiểm phiên bản tài liệu.">
+<link rel="stylesheet" href="review.css">
+<script defer src="evidence.js"></script>
+<script defer src="review.js"></script>
+</head>
+<body>
+<header><div class="wrap top">
+<a class="brand" href="https://gaudenaq.github.io/retail-decision-lab/"><b>R</b> Retail Decision Lab</a>
+<nav><a href="#pilot">Hỗ trợ hộ</a><a href="#risk">Phân bổ vốn</a><a href="#look">Tra cứu</a></nav>
+<a class="file" href="https://github.com/GauDenAQ/retail-decision-lab/tree/main/improvements">Mở hồ sơ ↗</a>
+</div></header>
+<main>
+<section class="hero"><div class="wrap lead">
+<div><span class="badge">HỒ SƠ NGHIÊN CỨU &nbsp; / &nbsp; 02</span>
+<h1>Khi nào nên dừng<br>thử nghiệm?</h1>
+<p>Hai đợt thử cho kết quả giống nhau. Cùng quyết định mở rộng lại dẫn tới một lần được, một lần mất. Điều gì đã thay đổi?</p></div>
+<div class="story"><div class="eyebrow">THIẾT KẾ THỬ NGHIỆM &nbsp; B2</div>
+<div class="diagram" aria-label="Một thị trường chạy thử, tiếp đến bốn thị trường mới">
+<span>01</span><i>→</i><span>02</span><span>03</span><span>04</span><span>05</span></div>
+<p>Ghép cặp tương đồng rồi rút ngẫu nhiên một chủ mỗi cặp. Sau 90 ngày và 3 ngày chờ báo đủ, chọn mở rộng hoặc dừng cho cả bốn nơi còn lại.</p>
+<a href="#pilot">Đổi kịch bản ↓</a></div>
+</div></section>
+<div class="notice">Mô phỏng độc lập • dữ liệu giả lập • chưa được VietinBank xác nhận</div>
+<noscript>Hãy bật JavaScript để tính lại các so sánh từ kết quả lưu trong trang.</noscript>
+<div class="wrap">
+<section id="pilot">
+<div class="kicker">01 &nbsp; / &nbsp; HỖ TRỢ HỘ KINH DOANH</div>
+<h2>Đợt thử có bảo vệ được người tham gia?</h2>
+<p class="subtitle">Mỗi kịch bản dùng cùng 256 cụm. Mỗi cụm có 1.250 chủ hộ, tính cả người không nhận gói. Giá trị tăng thêm so với không hỗ trợ đã trừ chi phí, tính bằng đồng giả định mỗi chủ trong 90 ngày.</p>
+<div class="controls">
+<label for="path">Tác động trước và sau đợt thử
+<select id="path">
+<option value="loss">Ban đầu tốt, sau đó đảo dấu</option>
+<option value="stable">Kéo dài ở cả hai giai đoạn</option>
+<option value="short">Hết từ ngày 31 ở mỗi giai đoạn</option>
+<option value="adverse">Đảo dấu ở cả hai giai đoạn</option>
+<option value="rebound">Đảo dấu rồi phục hồi</option>
+</select></label>
+<label for="rule">Cách dùng kết quả thử
+<select id="rule">
+<option value="cautious">Thận trọng, trừ hai sai số chuẩn</option>
+<option value="adjusted">Hiệu chỉnh theo lịch sử</option>
+<option value="raw">Dùng chênh lệch quan sát</option>
+<option value="trial_only">Chỉ chạy đợt thử</option>
+</select></label></div>
+<div class="panel" aria-live="polite"><div>
+<div class="cap">GIÁ TRỊ TĂNG THÊM &nbsp; / &nbsp; ĐỒNG MỖI CHỦ</div>
+<div class="chart" id="chart"></div>
+<div class="scale">Vạch giữa là mức không hỗ trợ. Cùng thang đo ±45.000 đồng.</div>
+</div><div class="context">
+<div class="cap">SỐ CỤM MỞ RỘNG</div><strong id="count"></strong>
+<div id="harm"></div><div id="first"></div>
+</div></div>
+<p class="finding" id="reading"></p>
+<p><b>Quyết định chung &nbsp;·&nbsp; Dừng.</b> Cách thận trọng chỉ đạt 2 trong 5 kịch bản.</p>
+<details><summary>Đọc chỉ tiêu và kiểm lại quyết định</summary>
+<p>Tỷ lệ bất lợi là tỷ lệ chủ có tổng số dư bình quân ngày 31–90 thấp hơn khi không hỗ trợ. Để đi tiếp, cách thận trọng phải đạt giá trị không âm và tỷ lệ bất lợi tối đa 2% trong từng kịch bản. Dù chưa mở rộng, người tham gia đợt đầu vẫn có thể chịu bất lợi.</p>
+<p>Trong mỗi gói, xếp cặp theo số thu và số dư cũ. Rút ngẫu nhiên một người mỗi cặp. Mở rộng nếu tín hiệu dương. Cách thận trọng trừ hai sai số chuẩn khỏi chênh lệch trung bình đã hiệu chỉnh theo lịch sử. Đây là ngưỡng thử, không bảo đảm an toàn. Không quy đổi kết quả thành lợi nhuận kế toán.</p>
+<a href="https://github.com/GauDenAQ/retail-decision-lab/tree/main/improvements/uplift">Giao thức, 7.680 dòng đối chiếu và sổ mẫu ↗</a></details>
+</section>
+<section id="risk">
+<div class="kicker">02 &nbsp; / &nbsp; PHÂN BỔ VỐN &nbsp; · &nbsp; P08</div>
+<h2>Hơn bao nhiêu thì đáng đổi?</h2>
+<div class="split">
+<div><p>Chuyển tối đa 8% vốn từ nhóm kỳ ngắn sang kỳ dài. So quy tắc lấp đầy ô nhận đầu tiên với cách chia đều và cách chuyển hai khoản nguyên vẹn. Mỗi hướng dùng chung 512 lịch sử, mỗi lịch sử có 1.200 kịch bản chấm.</p>
+<label for="shock">Cường độ cú sốc chung
+<select id="shock"><option value="change">0,60 · tình huống chính</option><option value="stable">0,38 · như lúc lập kế hoạch</option><option value="high">0,90 · phụ thuộc mạnh</option><option value="long_shock">0,60 · lỗ kỳ dài tăng thêm 20%</option></select></label>
+<p id="riskText" aria-live="polite"></p></div>
+<div><table><caption>Điểm tính bằng triệu đồng quy đổi mỗi năm, cao hơn tốt hơn. Cột cuối đếm số kịch bản lỗ trên 11,5% trong 614.400 kịch bản chấm.</caption>
+<thead><tr><th>Cách chuyển</th><th>Điểm</th><th>Vượt trần</th></tr></thead>
+<tbody id="riskBody"></tbody></table>
+<p class="scale">Điểm đã trừ phí và phạt theo tổn thất bình quân trong 5% kịch bản xấu nhất. Trong tình huống chính 0,60, chưa tăng riêng lỗ kỳ dài, lấp đầy vượt trần 57 lần ở 55 trong 512 lịch sử.</p>
+<a href="https://github.com/GauDenAQ/retail-decision-lab/tree/main/improvements/allocation">Cận trên và 14 đối chứng ↗</a></div></div>
+</section>
+<section id="look">
+<div class="kicker">03 &nbsp; / &nbsp; TRA CỨU &nbsp; · &nbsp; HAI MỐC THỜI GIAN</div>
+<h2>Đoạn trích đã được phép dùng chưa?</h2>
+<div class="split"><div><p>Quy định hư cấu có hiệu lực từ phút 180, công bố ở phút 190, chỉ dành cho nhóm A. Sự kiện cuối tuần cần tra ở phút 185. Hãy thử đổi giờ trả lời hoặc nhóm xem.</p>
+<div class="controls tight"><label for="clock">Giờ trả lời · phút <output id="stamp" for="clock"></output>
+<input id="clock" type="range" min="185" max="200" value="186"></label>
+<label for="role">Quyền xem<select id="role"><option value="A">Nhóm A</option><option value="B">Nhóm B</option></select></label></div>
+<p class="finding" id="cite" aria-live="polite"></p></div>
+<div><table><caption>Vòng đầu so với chuyển người kiểm ba tiêu đề. Mỗi hàng dùng 600 ca, mỗi ca có 120 yêu cầu.</caption>
+<thead><tr><th>Ca</th><th>Giảm công</th><th>Cận dưới</th></tr></thead>
+<tbody id="retrieval"></tbody></table>
+<p class="scale">Cận một phía 99,5% lấy mẫu lại theo ca. Không thấy sai ở cặp chính vẫn cho cận trên khoảng 0,879% ca có sự cố trong từng hướng.</p>
+<a href="https://github.com/GauDenAQ/retail-decision-lab/tree/main/improvements/knowledge">So thêm với tra thẳng ↗</a></div></div>
+<p class="finding" id="challenge"></p>
+<p id="windowResult"></p>
+</section>
+</div>
+</main>
+<footer><div class="wrap"><div class="eyebrow">BỐN NGHIÊN CỨU VẬN HÀNH &nbsp; / &nbsp; 01</div>
+<h2>Xem lại quyết định ban đầu</h2><p>Đối soát khoản thu, giữ lịch hẹn, xếp ca và tiếp quỹ ATM. Báo cáo và bài trình bày tập trung vào bốn bài này.</p>
+<div class="links"><a href="../settlement/index.html">Thử ghép đơn →</a>
+<a href="https://github.com/GauDenAQ/retail-decision-lab/raw/main/improvements/brief/word/Decision_Review.docx">Báo cáo Word</a>
+<a href="https://github.com/GauDenAQ/retail-decision-lab/raw/main/improvements/brief/slides/Decision_Review.pptx">Bài trình bày</a></div>
+<small>Retail Decision Lab &nbsp; · &nbsp; Mô phỏng độc lập • dữ liệu giả lập • chưa được VietinBank xác nhận</small>
+</div></footer>
+</body></html>

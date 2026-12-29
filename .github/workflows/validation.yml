@@ -132,6 +132,13 @@ jobs:
       - run: python -m unittest improvements.service.causal_checks
       - run: python -m improvements.service.causal_grade verify
       - run: python -m improvements.arrival_check verify
+      - run: python -m pytest -q improvements/allocation/check.py improvements/uplift/check.py improvements/uplift/check_pilot.py improvements/knowledge/check.py improvements/knowledge/check_rank.py improvements/knowledge/check_dictionary.py improvements/knowledge/check_window.py
+      - run: python -m improvements.knowledge.read_window verify
+      - run: python -m improvements.knowledge verify
+      - run: python -m improvements.knowledge.challenge verify
+      - run: python -m improvements.uplift.audit --results improvements/uplift/evidence
+      - run: python -B -S -X utf8 -m improvements.package
+      - run: node --check docs/research/review.js
       - run: python -B -S -X utf8 improvements/brief/word/verify.py
       - run: python -B -S -X utf8 improvements/brief/slides/check_evidence.py
       - run: python -B -S -X utf8 improvements/brief/slides/verify.py

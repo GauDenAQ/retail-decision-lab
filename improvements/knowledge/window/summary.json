@@ -1,0 +1,469 @@
+{
+  "notice": "Mô phỏng độc lập • dữ liệu giả lập • chưa được VietinBank xác nhận",
+  "modes": {
+    "steady": {
+      "shifts": 240,
+      "first": 310000,
+      "last": 310239,
+      "rows_sha256": "19ac77f8dedc89c85fcdb82810370a1c958330460e135da32cef59dac9a298fc",
+      "methods": {
+        "manual3": {
+          "base": {
+            "labor": 318699,
+            "carry_min": 125850,
+            "late": 26395,
+            "carry": 13133,
+            "timely": 1778,
+            "cite": 18079,
+            "auto": 0,
+            "hold": 10721,
+            "new_during": 17,
+            "new_at_end": 2,
+            "p95": 296,
+            "longest": 388
+          },
+          "window": {
+            "labor": 319543,
+            "carry_min": 126209,
+            "late": 26400,
+            "carry": 13174,
+            "timely": 1774,
+            "cite": 18079,
+            "auto": 0,
+            "hold": 10721,
+            "new_during": 0,
+            "new_at_end": 0,
+            "retry": 88,
+            "retry_minutes": 852,
+            "new_target": 19,
+            "lost_target": 10,
+            "withdrawn": 77,
+            "grant": 19,
+            "published": 0,
+            "access_revoked": 9,
+            "p95": 297,
+            "longest": 388
+          },
+          "lost": 0,
+          "gained": 0,
+          "lost_timely": 4,
+          "gained_timely": 0,
+          "examples": {
+            "grant": [
+              310004,
+              91,
+              "deep",
+              194,
+              210,
+              210,
+              null,
+              "Sc99388246e2be30f-30-V1"
+            ],
+            "access_revoked": [
+              310040,
+              15,
+              "review",
+              207,
+              210,
+              215,
+              "Sc76c057f687d0653-45-V1",
+              null
+            ]
+          }
+        },
+        "rerank": {
+          "base": {
+            "labor": 217147,
+            "carry_min": 10735,
+            "late": 5796,
+            "carry": 1085,
+            "timely": 16912,
+            "cite": 18126,
+            "auto": 16061,
+            "hold": 10674,
+            "new_during": 42,
+            "new_at_end": 8,
+            "p95": 51,
+            "longest": 141
+          },
+          "window": {
+            "labor": 218175,
+            "carry_min": 10833,
+            "late": 5880,
+            "carry": 1097,
+            "timely": 16888,
+            "cite": 18126,
+            "auto": 16061,
+            "hold": 10674,
+            "new_during": 0,
+            "new_at_end": 0,
+            "retry": 129,
+            "retry_minutes": 1028,
+            "new_target": 41,
+            "lost_target": 6,
+            "withdrawn": 89,
+            "grant": 33,
+            "published": 8,
+            "access_revoked": 3,
+            "p95": 51,
+            "longest": 145
+          },
+          "lost": 0,
+          "gained": 0,
+          "lost_timely": 30,
+          "gained_timely": 6,
+          "examples": {
+            "grant": [
+              310002,
+              5,
+              "deep",
+              208,
+              210,
+              216,
+              null,
+              "S181840f13c878bb9-37-V2"
+            ],
+            "access_revoked": [
+              310007,
+              106,
+              "lookup",
+              209,
+              210,
+              211,
+              "S035cf6bd9e560808-14-V2",
+              null
+            ],
+            "published": [
+              310025,
+              112,
+              "review",
+              125,
+              129,
+              129,
+              null,
+              "Sae40b2bf4e390063-16-V2"
+            ]
+          }
+        }
+      },
+      "base_saving": 0.31864549308281487,
+      "window_saving": 0.3172280412964765
+    },
+    "updates": {
+      "shifts": 240,
+      "first": 310240,
+      "last": 310479,
+      "rows_sha256": "921bf389f6c5679f2d8816b3de0c2c9a3bb252e775fb6870d4b6515754d8c000",
+      "methods": {
+        "manual3": {
+          "base": {
+            "labor": 320595,
+            "carry_min": 126159,
+            "late": 26522,
+            "carry": 13180,
+            "timely": 1678,
+            "cite": 18116,
+            "auto": 0,
+            "hold": 10684,
+            "new_during": 26,
+            "new_at_end": 3,
+            "p95": 298,
+            "longest": 383
+          },
+          "window": {
+            "labor": 321315,
+            "carry_min": 126496,
+            "late": 26526,
+            "carry": 13205,
+            "timely": 1677,
+            "cite": 18116,
+            "auto": 0,
+            "hold": 10684,
+            "new_during": 0,
+            "new_at_end": 0,
+            "retry": 81,
+            "retry_minutes": 720,
+            "new_target": 29,
+            "lost_target": 7,
+            "withdrawn": 69,
+            "grant": 28,
+            "published": 1,
+            "access_revoked": 7,
+            "p95": 299,
+            "longest": 383
+          },
+          "lost": 0,
+          "gained": 0,
+          "lost_timely": 1,
+          "gained_timely": 0,
+          "examples": {
+            "grant": [
+              310243,
+              8,
+              "deep",
+              208,
+              210,
+              216,
+              null,
+              "S3380b36917682681-32-V1"
+            ],
+            "published": [
+              310294,
+              30,
+              "review",
+              79,
+              80,
+              83,
+              null,
+              "S33c783be97d4d367-12-V2"
+            ],
+            "access_revoked": [
+              310313,
+              7,
+              "review",
+              208,
+              210,
+              212,
+              "Se7cd5f32a3a86c77-18-V1",
+              null
+            ]
+          }
+        },
+        "rerank": {
+          "base": {
+            "labor": 218159,
+            "carry_min": 11347,
+            "late": 5753,
+            "carry": 1096,
+            "timely": 16926,
+            "cite": 18160,
+            "auto": 16069,
+            "hold": 10640,
+            "new_during": 51,
+            "new_at_end": 17,
+            "p95": 51,
+            "longest": 121
+          },
+          "window": {
+            "labor": 219490,
+            "carry_min": 11495,
+            "late": 5880,
+            "carry": 1110,
+            "timely": 16908,
+            "cite": 18161,
+            "auto": 16069,
+            "hold": 10639,
+            "new_during": 0,
+            "new_at_end": 0,
+            "retry": 158,
+            "retry_minutes": 1331,
+            "new_target": 53,
+            "lost_target": 4,
+            "withdrawn": 99,
+            "grant": 38,
+            "published": 15,
+            "access_revoked": 2,
+            "p95": 52,
+            "longest": 121
+          },
+          "lost": 0,
+          "gained": 1,
+          "lost_timely": 21,
+          "gained_timely": 3,
+          "examples": {
+            "grant": [
+              310240,
+              116,
+              "review",
+              207,
+              210,
+              211,
+              null,
+              "Se3c3166714419227-25-V2"
+            ],
+            "published": [
+              310273,
+              51,
+              "review",
+              70,
+              73,
+              74,
+              null,
+              "Sc505376f74a59c51-39-V2"
+            ],
+            "access_revoked": [
+              310354,
+              35,
+              "lookup",
+              209,
+              210,
+              211,
+              "S4335d35a0c303108-49-V2",
+              null
+            ]
+          }
+        }
+      },
+      "base_saving": 0.3195183954833981,
+      "window_saving": 0.31690086052627486
+    },
+    "surge": {
+      "shifts": 240,
+      "first": 310480,
+      "last": 310719,
+      "rows_sha256": "91e06078254f7fde1bae1ffd174cc010a1a2d4fc5e8f5c1a0a39172adbcb0985",
+      "methods": {
+        "manual3": {
+          "base": {
+            "labor": 328049,
+            "carry_min": 132572,
+            "late": 25277,
+            "carry": 13888,
+            "timely": 2513,
+            "cite": 18034,
+            "auto": 0,
+            "hold": 10766,
+            "new_during": 15,
+            "new_at_end": 3,
+            "p95": 330,
+            "longest": 413
+          },
+          "window": {
+            "labor": 328701,
+            "carry_min": 132886,
+            "late": 25285,
+            "carry": 13910,
+            "timely": 2508,
+            "cite": 18034,
+            "auto": 0,
+            "hold": 10766,
+            "new_during": 0,
+            "new_at_end": 0,
+            "retry": 77,
+            "retry_minutes": 660,
+            "new_target": 14,
+            "lost_target": 5,
+            "withdrawn": 61,
+            "grant": 12,
+            "published": 2,
+            "access_revoked": 5,
+            "p95": 331,
+            "longest": 413
+          },
+          "lost": 0,
+          "gained": 0,
+          "lost_timely": 5,
+          "gained_timely": 0,
+          "examples": {
+            "access_revoked": [
+              310482,
+              65,
+              "review",
+              208,
+              210,
+              212,
+              "S5ba3614d5c4635bb-24-V2",
+              null
+            ],
+            "grant": [
+              310514,
+              92,
+              "deep",
+              207,
+              210,
+              215,
+              null,
+              "S28e0b011593123bf-42-V2"
+            ],
+            "published": [
+              310518,
+              100,
+              "deep",
+              63,
+              68,
+              71,
+              null,
+              "S10e876817c0cbb1a-44-V2"
+            ]
+          }
+        },
+        "rerank": {
+          "base": {
+            "labor": 224373,
+            "carry_min": 17569,
+            "late": 12293,
+            "carry": 1636,
+            "timely": 14006,
+            "cite": 18224,
+            "auto": 16053,
+            "hold": 10576,
+            "new_during": 51,
+            "new_at_end": 13,
+            "p95": 115,
+            "longest": 203
+          },
+          "window": {
+            "labor": 225684,
+            "carry_min": 17936,
+            "late": 12326,
+            "carry": 1657,
+            "timely": 13993,
+            "cite": 18224,
+            "auto": 16053,
+            "hold": 10576,
+            "new_during": 0,
+            "new_at_end": 0,
+            "retry": 155,
+            "retry_minutes": 1311,
+            "new_target": 50,
+            "lost_target": 8,
+            "withdrawn": 120,
+            "grant": 46,
+            "published": 4,
+            "access_revoked": 7,
+            "p95": 116,
+            "longest": 203
+          },
+          "lost": 0,
+          "gained": 0,
+          "lost_timely": 18,
+          "gained_timely": 5,
+          "examples": {
+            "grant": [
+              310482,
+              0,
+              "review",
+              209,
+              210,
+              213,
+              null,
+              "S5ba3614d5c4635bb-04-V2"
+            ],
+            "published": [
+              310497,
+              70,
+              "lookup",
+              115,
+              117,
+              117,
+              null,
+              "S2127c767424f2543-20-V2"
+            ],
+            "access_revoked": [
+              310510,
+              36,
+              "lookup",
+              208,
+              210,
+              210,
+              "S530fa63f3217bb89-12-V2",
+              null
+            ]
+          }
+        }
+      },
+      "base_saving": 0.3160381528369237,
+      "window_saving": 0.31340640886398274
+    }
+  }
+}

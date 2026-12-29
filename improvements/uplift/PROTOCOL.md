@@ -1,0 +1,19 @@
+# B · Giao thức đo trước khi mở mẫu xác nhận
+
+Mô phỏng độc lập • dữ liệu giả lập • chưa được VietinBank xác nhận
+
+[Đề cương B](../../atlas/VIETINBANK.md) đặt câu hỏi về tác động tăng thêm. Một thị trường có 250 chủ, mỗi chủ hai tài khoản, gồm cả hộ không đủ điều kiện. Tính theo đồng giả định cho cả 90 ngày, chia đều trên toàn bộ 250 hộ. Chủ là đơn vị quyết định. Thị trường là đơn vị lấy mẫu lại. Không suy diễn ra hiệu quả ở ngân hàng.
+
+**Phân tách.** Dùng 120 thị trường đầu để học, 40 thị trường kế để chọn đối chứng. Trên 120 thị trường, rút thăm không hoàn lại 155/75/20 vị trí rồi trả các hộ không đủ điều kiện về nhánh 0. Giữ một nhãn được phân mỗi chủ. Hiệu chỉnh phần dư với xác suất 62%, 30% và 8% cho hộ đủ điều kiện. Hồi quy tuyến tính có phạt 3, không phạt hệ số tự do. Dự đoán ngoài nhóm bằng bốn phần theo chỉ số thị trường chia dư. Học tiếp hai hiệu so với nhánh 0. Mỗi đề xuất mới chỉ dùng các ngày −27 đến 0 đã sẵn sàng ở ngày 0, thông tin kênh và vùng đã biết. Không có biến chỉ kịch bản.
+
+**Ràng buộc.** Không làm gì, hướng dẫn số 10.000 đồng hoặc buổi có người 50.000 đồng, tổng tối đa 2 triệu và 20 buổi. Hộ không đủ điều kiện không được nhận. Với P11 và mô hình học, làm tròn dự báo tới đồng rồi tối đa hóa tổng bằng quy hoạch động. Mỗi hộ chỉ có thể được chọn từ trạng thái trước đó, hai chiều còn lại là ngân sách và số buổi. Ưu tiên giữ phương án trước khi bằng điểm, xét hướng dẫn trước buổi có người. Các luật xếp thứ tự cấp buổi cho 20 hộ đầu và hướng dẫn cho 100 hộ kế theo thứ tự giảm dần, hòa thì giữ thứ tự hồ sơ.
+
+- **sales** xếp theo trung bình thu ngoài sau hoàn. **retain** xếp theo xác suất dự báo còn giao dịch ít nhất 23 trong 30 ngày cuối, học ở nhánh 0. Số ngày hoạt động trong bộ sinh không đổi theo hành động, nên đây chỉ là cách xếp hạng.
+- **p11** dùng hai công thức 30 ngày ở cột 1 và 4 của P11. Đổi đơn vị từ nghìn sang đồng rồi trừ chi phí từng gói đúng một lần. Đây là phép chuyển mô hình sang chân trời khác.
+- **simple** bổ sung sau khi xem phần phát triển. Theo doanh số bên ngoài như sales nhưng bỏ các hộ có chỉ số sử dụng số từ 0,75. Điểm phát triển 23.411 đồng/hộ, cao hơn 6.029 của p11, tốt nhất trong ba mốc ban đầu. Chốt simple làm đối chứng chính, đồng thời yêu cầu qua cả p11.
+
+**Sổ.** Đầu ngày 1 trả phần chuyển nội bộ đang dư và rút phần vượt dự trữ ra ngoài. Định giá tổng hai tài khoản theo ngày ở mức 2%/năm, cộng 0,15% số thu ngoài sau hoàn và trừ chi phí. Báo thêm 1% và 0% giữ nguyên quyết định. Không dùng biến động tiền không kỳ hạn riêng để tính lợi ích. Bút toán khác có dấu, số âm là tiền ngoài chuyển vào. Trường hợp hết hiệu ứng có một bút toán bù đầu ngày 31, buộc số dư toàn chủ từ đó bằng nhánh 0. Mỗi dòng sổ là tổng hợp theo ngày. Khi gấp đôi số lần chuyển, hai khoản cùng số tiền được cộng lại và trường postings ghi 2.
+
+**Ba phép thử trên cùng 300 thị trường mới 2901000–2901299.** Dùng cùng cú sốc, lập lịch một lần trước khi chấm. Ở sustain, tác động sau ngày 30 còn 66% trước giới hạn tỷ lệ nhận. Ở expire, tác động hết từ ngày 31. Ở reverse, đảo dấu đối xứng và nhân đôi chuyển nội bộ. Giữ riêng nhóm dưới 20 đơn/ngày và nhóm dưới 10 triệu số dư bình quân trong lịch sử, hai nhóm có thể giao nhau. So giá trị và tỷ lệ giảm số dư bình quân ngày 31–90 của mọi chủ với nhánh không hỗ trợ. Ép tác động bằng không để kiểm sổ, lợi ích khi đó phải bằng âm chi phí.
+
+**Quy tắc dừng.** Ở sustain, cận dưới một phía lấy phân vị 0,5% của 20.000 trung bình hiệu theo cặp thị trường phải dương so với không hỗ trợ, simple và p11. Trong từng tình huống bất lợi, đòi giá trị trung bình không âm so với không hỗ trợ và tỷ lệ chủ mất số dư không quá 2%. Mọi điều kiện đều bắt buộc. Không chọn lại đối chứng sau khi chấm. Đảo dấu là phép kiểm giới hạn thông tin. Nếu tổng lợi ích mỗi hành động ở hai dấu đều âm, không thể dùng cùng quyết định mà thắng không hỗ trợ ở cả hai dấu. Sẽ tính ngưỡng hòa vốn khi pha trộn hai dấu, không gán xác suất thực tế cho bất kỳ hướng nào.

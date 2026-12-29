@@ -1,6 +1,26 @@
-# Kiểm tra lại bốn quyết định vận hành
+# Bảy nghiên cứu về quyết định trong ngân hàng
 
 Mô phỏng độc lập • dữ liệu giả lập • chưa được VietinBank xác nhận
+
+## Khi nào nên dừng thử nghiệm?
+
+**[Thử quyết định trên trình duyệt](https://gaudenaq.github.io/retail-decision-lab/research/) · [Mở bản phát hành ngoại tuyến](https://github.com/GauDenAQ/retail-decision-lab/releases/tag/research-v1.0.0)**
+
+Ba nghiên cứu bổ sung dùng các mẫu mới, được khóa trước khi chấm. Mỗi bài kiểm xem lợi thế còn lại có đáng thay đổi phương án không.
+
+| Câu hỏi | Kết quả chính | Lý do dừng hoặc kiểm thêm |
+|---|---|---|
+| [P08 · Có nên chuyển 8% vốn?](allocation/README.md) | Ở hệ số 0,60, cách lấp đầy ô nhận tăng 1,852 điểm so với chia đều nhưng chỉ hơn cách chuyển hai khoản 0,073 điểm. | Ngưỡng thực hành là 0,25. Khi lỗ kỳ dài tăng 20%, cách mới thua chia đều cả 512 lượt. Cận chỉ áp dụng cho họ danh mục và mô hình đã nêu. |
+| [B · Hỗ trợ hộ kinh doanh](uplift/README.md) | Ở hướng kéo dài, học tác động hơn luật doanh số đã lọc 2.408 đồng giả lập trên mỗi chủ. Khi đảo dấu, 32.678/75.000 chủ giảm số dư. | Trên 256 cụm mới ở hướng luôn bất lợi, riêng đợt thử đã gây 13.913 trường hợp giảm số dư, vượt giới hạn 6.400 cho cả 320.000 chủ. Thay ngưỡng mở rộng không cứu được đợt thử này. |
+| [C · Tra cứu theo quyền và phiên bản](knowledge/README.md) | 1.800 ca giảm 31,94–32,33% công so với chuyển tất cả cho người kiểm. Tại cùng thời điểm, tra thẳng bằng từ điển cho cùng lựa chọn tự động trên 1.800 ca khác. | Chưa có bằng chứng để quy mức giảm công cho xếp hạng BM25. Trả thiếu căn cứ sớm mất 953 trích dẫn cuối và chỉ thêm 121. |
+
+### Mở và kiểm bản ngoại tuyến
+
+Giải nén toàn bộ gói, mở `index.html`, đổi tình huống ban đầu tốt rồi đảo dấu sang kéo dài liên tục. Số cụm mở rộng giống nhau vì hai quyết định dựa trên cùng lịch sử. Giá trị sau phí và tỷ lệ giảm số dư cho thấy rủi ro khi hoàn cảnh thay đổi. Mở `Settlement.html` để thử đối soát. Hai trang chạy không cần mạng. Các liên kết đến GitHub dành cho người muốn đọc sổ và mã nguồn.
+
+Từ gốc dự án, `python -B -S -X utf8 -m improvements.package --out .cache/review` dựng gói từ danh sách tệp cố định, kiểm lại số liệu trên trang và so từng tệp sau giải nén. Dùng thư mục đích mới. [Mã đóng gói](package.py) tạo danh sách SHA-256, không thu thập bất kỳ tệp nào ngoài danh sách. Đọc từng README để phát lại trọn mẫu.
+
+## Bốn quyết định vận hành
 
 **[Bản Word](brief/word/Decision_Review.docx) · [Bài trình bày 7 phút](brief/slides/Decision_Review.pptx) · [Dựng và kiểm tra](brief/slides/README.md)**
 
@@ -13,7 +33,7 @@ Bắt đầu bằng [tình huống ba đơn cùng giá](https://gaudenaq.github.
 | [Xếp ca P09](roster/README.md) | 80 hạt, mỗi hạt ba tình huống. Tăng 2,66 điểm/ngày so với đối chứng mạnh nhất, vượt cả 11 đối chứng theo tiêu chí điểm. | Sửa còn tồn tăng 0,49 hồ sơ/ngày. Hai cách ưu tiên sửa trên 60 hạt khác đều làm ít hồ sơ đúng hạn hơn. |
 | [Tiếp quỹ P13](atm/README.md) | 32 kỳ ở vòng cuối. Cập nhật tồn đầu ngày 11, giữ trọng số dự phòng 10% cho ít nhất 31 kỳ đạt mục tiêu trong từng hướng đã xét. | Giảm trọng số xuống 7,5% tiết kiệm thêm nhưng mất hai kỳ đạt khi cầu tăng từ ngày 10. Tỷ lệ toàn mạng che khuất tình trạng từng máy. |
 
-Giữ nguyên kết quả 16 dự án và các bản phát hành trước. Mỗi hàng là một phép thử có đơn vị, đối chứng và mức chấp nhận riêng. Không cộng số lượt giữa các bài. Mọi mức tiền là quy ước tính điểm. Không có khách hàng thật hoặc xác nhận triển khai. Các hồ sơ gốc của [đề cương A, B, C](../atlas/VIETINBANK.md) mô tả trạng thái lúc công bố. Đợt này đã triển khai A. B và C chưa được xác nhận thực nghiệm.
+Giữ nguyên kết quả 16 dự án và các bản phát hành trước. Mỗi hàng là một phép thử có đơn vị, đối chứng và mức chấp nhận riêng. Không cộng số lượt giữa các bài. Mọi mức tiền là quy ước tính điểm. Không có khách hàng thật hoặc xác nhận triển khai. Các hồ sơ gốc của [đề cương A, B, C](../atlas/VIETINBANK.md) mô tả trạng thái lúc công bố. Đến đợt này, cả ba đã có thử nghiệm trên dữ liệu giả lập. Các bài B và C được trình bày ở phần đầu.
 
 ## Hai lượt kiểm tra bổ sung
 

@@ -1,0 +1,410 @@
+{
+  "notice": "Mô phỏng độc lập • dữ liệu giả lập • chưa được VietinBank xác nhận",
+  "primary": "manual3",
+  "threshold": 80,
+  "development_sha256": "e96d0c861192a232a83384c32166ba99a0fa65aa0628b283509a0fa238da4431",
+  "summary": {
+    "bm25": {
+      "shifts": 120,
+      "incident_shifts": 120,
+      "totals": {
+        "auto": 14301,
+        "auto_wrong": 8783,
+        "covered": 4427,
+        "incidents": 8783,
+        "fixed": 8783,
+        "shown": 17912,
+        "hold": 5271,
+        "repair_min": 90808,
+        "review_min": 512,
+        "deep": 52,
+        "deep_min": 544,
+        "asked": 2824,
+        "delegated": 99,
+        "avoidable": 24,
+        "lost": 20,
+        "newly_available": 40,
+        "n": 14400,
+        "answerable": 7302,
+        "labor": 113799,
+        "lookup_min": 21935,
+        "carry_min": 2967,
+        "first_right": 4448,
+        "carry": 439,
+        "late": 3566
+      },
+      "latest_finish": 405,
+      "labor_per_arrival": 7.902708333333333,
+      "coverage": 0.6062722541769379,
+      "auto_precision": 0.38584714355639466,
+      "first_including_human": 0.6091481785812106,
+      "groups": {
+        "short_first": {
+          "n": 3742,
+          "p95": 50,
+          "max": 115
+        },
+        "short_done": {
+          "n": 3742,
+          "p95": 64,
+          "max": 134
+        },
+        "missing_first": {
+          "n": 2824,
+          "p95": 57,
+          "max": 107
+        },
+        "missing_done": {
+          "n": 2824,
+          "p95": 89,
+          "max": 145
+        },
+        "complete_first": {
+          "n": 11576,
+          "p95": 46,
+          "max": 121
+        },
+        "complete_done": {
+          "n": 11576,
+          "p95": 46,
+          "max": 121
+        }
+      }
+    },
+    "manual3": {
+      "shifts": 120,
+      "incident_shifts": 0,
+      "totals": {
+        "auto": 0,
+        "auto_wrong": 0,
+        "covered": 0,
+        "incidents": 0,
+        "fixed": 0,
+        "shown": 9128,
+        "hold": 5272,
+        "repair_min": 0,
+        "review_min": 73472,
+        "deep": 6437,
+        "deep_min": 65696,
+        "asked": 2824,
+        "delegated": 14400,
+        "avoidable": 9110,
+        "lost": 104,
+        "newly_available": 126,
+        "n": 14400,
+        "answerable": 7302,
+        "labor": 161103,
+        "lookup_min": 21935,
+        "carry_min": 63854,
+        "first_right": 7198,
+        "carry": 6660,
+        "late": 13004
+      },
+      "latest_finish": 728,
+      "labor_per_arrival": 11.187708333333333,
+      "coverage": 0.0,
+      "auto_precision": null,
+      "first_including_human": 0.9857573267597919,
+      "groups": {
+        "short_first": {
+          "n": 3742,
+          "p95": 308,
+          "max": 377
+        },
+        "short_done": {
+          "n": 3742,
+          "p95": 315,
+          "max": 383
+        },
+        "missing_first": {
+          "n": 2824,
+          "p95": 16,
+          "max": 48
+        },
+        "missing_done": {
+          "n": 2824,
+          "p95": 328,
+          "max": 387
+        },
+        "complete_first": {
+          "n": 11576,
+          "p95": 311,
+          "max": 394
+        },
+        "complete_done": {
+          "n": 11576,
+          "p95": 311,
+          "max": 394
+        }
+      }
+    },
+    "rerank_40": {
+      "shifts": 120,
+      "incident_shifts": 120,
+      "totals": {
+        "auto": 14294,
+        "auto_wrong": 5697,
+        "covered": 6884,
+        "incidents": 5697,
+        "fixed": 5697,
+        "shown": 14834,
+        "hold": 5263,
+        "repair_min": 58224,
+        "review_min": 548,
+        "deep": 51,
+        "deep_min": 544,
+        "asked": 2824,
+        "delegated": 106,
+        "avoidable": 3,
+        "lost": 8,
+        "newly_available": 35,
+        "n": 14400,
+        "answerable": 7302,
+        "labor": 81251,
+        "lookup_min": 21935,
+        "carry_min": 1695,
+        "first_right": 6887,
+        "carry": 314,
+        "late": 2420
+      },
+      "latest_finish": 399,
+      "labor_per_arrival": 5.642430555555555,
+      "coverage": 0.9427554094768557,
+      "auto_precision": 0.6014411641248076,
+      "first_including_human": 0.9431662558203232,
+      "groups": {
+        "short_first": {
+          "n": 3742,
+          "p95": 31,
+          "max": 97
+        },
+        "short_done": {
+          "n": 3742,
+          "p95": 44,
+          "max": 105
+        },
+        "missing_first": {
+          "n": 2824,
+          "p95": 36,
+          "max": 89
+        },
+        "missing_done": {
+          "n": 2824,
+          "p95": 67,
+          "max": 127
+        },
+        "complete_first": {
+          "n": 11576,
+          "p95": 33,
+          "max": 106
+        },
+        "complete_done": {
+          "n": 11576,
+          "p95": 33,
+          "max": 106
+        }
+      }
+    },
+    "rerank_80": {
+      "shifts": 120,
+      "incident_shifts": 0,
+      "totals": {
+        "auto": 8146,
+        "auto_wrong": 0,
+        "covered": 6526,
+        "incidents": 0,
+        "fixed": 0,
+        "shown": 9184,
+        "hold": 5216,
+        "repair_min": 0,
+        "review_min": 32096,
+        "deep": 5381,
+        "deep_min": 54672,
+        "asked": 2824,
+        "delegated": 6254,
+        "avoidable": 963,
+        "lost": 5,
+        "newly_available": 68,
+        "n": 14400,
+        "answerable": 7302,
+        "labor": 108703,
+        "lookup_min": 21935,
+        "carry_min": 6134,
+        "first_right": 7297,
+        "carry": 620,
+        "late": 3841
+      },
+      "latest_finish": 425,
+      "labor_per_arrival": 7.548819444444445,
+      "coverage": 0.8937277458230621,
+      "auto_precision": 1.0,
+      "first_including_human": 0.9993152560942208,
+      "groups": {
+        "short_first": {
+          "n": 3742,
+          "p95": 54,
+          "max": 168
+        },
+        "short_done": {
+          "n": 3742,
+          "p95": 68,
+          "max": 168
+        },
+        "missing_first": {
+          "n": 2824,
+          "p95": 19,
+          "max": 72
+        },
+        "missing_done": {
+          "n": 2824,
+          "p95": 100,
+          "max": 167
+        },
+        "complete_first": {
+          "n": 11576,
+          "p95": 69,
+          "max": 168
+        },
+        "complete_done": {
+          "n": 11576,
+          "p95": 69,
+          "max": 168
+        }
+      }
+    },
+    "rerank_90": {
+      "shifts": 120,
+      "incident_shifts": 0,
+      "totals": {
+        "auto": 5677,
+        "auto_wrong": 0,
+        "covered": 4546,
+        "incidents": 0,
+        "fixed": 0,
+        "shown": 9182,
+        "hold": 5218,
+        "repair_min": 0,
+        "review_min": 46060,
+        "deep": 5840,
+        "deep_min": 59952,
+        "asked": 2824,
+        "delegated": 8723,
+        "avoidable": 3434,
+        "lost": 25,
+        "newly_available": 88,
+        "n": 14400,
+        "answerable": 7302,
+        "labor": 127947,
+        "lookup_min": 21935,
+        "carry_min": 21652,
+        "first_right": 7277,
+        "carry": 1907,
+        "late": 6928
+      },
+      "latest_finish": 548,
+      "labor_per_arrival": 8.885208333333333,
+      "coverage": 0.6225691591344837,
+      "auto_precision": 1.0,
+      "first_including_human": 0.9965762804711038,
+      "groups": {
+        "short_first": {
+          "n": 3742,
+          "p95": 147,
+          "max": 235
+        },
+        "short_done": {
+          "n": 3742,
+          "p95": 158,
+          "max": 235
+        },
+        "missing_first": {
+          "n": 2824,
+          "p95": 17,
+          "max": 61
+        },
+        "missing_done": {
+          "n": 2824,
+          "p95": 165,
+          "max": 229
+        },
+        "complete_first": {
+          "n": 11576,
+          "p95": 138,
+          "max": 239
+        },
+        "complete_done": {
+          "n": 11576,
+          "p95": 138,
+          "max": 239
+        }
+      }
+    },
+    "rerank_100": {
+      "shifts": 120,
+      "incident_shifts": 0,
+      "totals": {
+        "auto": 3686,
+        "auto_wrong": 0,
+        "covered": 2990,
+        "incidents": 0,
+        "fixed": 0,
+        "shown": 9174,
+        "hold": 5226,
+        "repair_min": 0,
+        "review_min": 55708,
+        "deep": 6400,
+        "deep_min": 65376,
+        "asked": 2824,
+        "delegated": 10714,
+        "avoidable": 5426,
+        "lost": 47,
+        "newly_available": 105,
+        "n": 14400,
+        "answerable": 7302,
+        "labor": 143019,
+        "lookup_min": 21935,
+        "carry_min": 37789,
+        "first_right": 7255,
+        "carry": 3453,
+        "late": 9292
+      },
+      "latest_finish": 615,
+      "labor_per_arrival": 9.931875,
+      "coverage": 0.4094768556559847,
+      "auto_precision": 1.0,
+      "first_including_human": 0.9935634072856752,
+      "groups": {
+        "short_first": {
+          "n": 3742,
+          "p95": 195,
+          "max": 274
+        },
+        "short_done": {
+          "n": 3742,
+          "p95": 205,
+          "max": 276
+        },
+        "missing_first": {
+          "n": 2824,
+          "p95": 17,
+          "max": 60
+        },
+        "missing_done": {
+          "n": 2824,
+          "p95": 218,
+          "max": 294
+        },
+        "complete_first": {
+          "n": 11576,
+          "p95": 190,
+          "max": 303
+        },
+        "complete_done": {
+          "n": 11576,
+          "p95": 190,
+          "max": 303
+        }
+      }
+    }
+  }
+}

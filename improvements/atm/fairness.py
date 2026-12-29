@@ -44,8 +44,16 @@ def period(seed, weights, *, expanded=False, threshold=.03):
     stock = np.array(data["initial"])
     opening, _ = planner.select(0, 604, [])
     streams = environments(paths(data, rng))
+    # Reusing one observation history is valid only for identical closed days.
+    check(set(streams) == set(NAMES) and all(d.shape == (len(stock), 14) for d in streams.values()),
+          "Invalid scenario panel")
+    check(all(np.array_equal(d[:, :10], streams["shift"][:, :10]) for d in streams.values()),
+          "Different demand before day 10")
+    check(np.array_equal(streams["unseen"][:, 10], streams["shift"][:, 10]),
+          "Different demand before day 11 in unseen and shift")
     for start, end in ((0,4), (4,7), (7,10)):
         orders = opening if start == 0 else planner.select(start, 604-len(first), windows)[0]
+        check(all(start <= v["day"] < end for v in orders), "Order outside its booking window")
         first.extend(orders)
         view = engine.observe(stock, study.targets(data, orders)[:, start:end], streams["shift"][:, start:end])
         stock = view.available[:, -1] - view.served[:, -1]
@@ -53,6 +61,7 @@ def period(seed, weights, *, expanded=False, threshold=.03):
     left = 604 - len(first)
     locked, _ = day_ten(planner, left, windows, strategy="bridge")
     prefix = study.targets(data, first + locked)[:, :11]
+    commitment = spec.digest(first + locked)
     ceilings = {}
     # All actions are committed before any ex-post bound is computed.
     for name, demand in streams.items():
@@ -62,7 +71,8 @@ def period(seed, weights, *, expanded=False, threshold=.03):
             memo[key] = proposals(planner, left, windows, locked, view, weights, expanded=expanded,
                                   threshold=threshold)
         for arm, plan in memo[key].items():
-            check(all(11 <= v["day"] < 14 for v in plan), "Changed prefix")
+            check(all(11 <= v["day"] < 14 for v in plan)
+                  and spec.digest(first + locked) == commitment, "Changed prefix")
             card = score(data, first + locked + plan, demand)
             cases.setdefault(arm, {})[name] = extract(card, 100)
     for arm in cases.values():
@@ -73,7 +83,7 @@ def period(seed, weights, *, expanded=False, threshold=.03):
         for arm in cases.values():
             check(arm[name]["trips"] <= allowed and arm[name]["worst_decile"] <= ceilings[name] + 1e-9,
                   "Invalid ceiling or budget")
-    return dict(seed=seed, panels=cases, ceiling=ceilings, prefix=spec.digest(first + locked),
+    return dict(seed=seed, panels=cases, ceiling=ceilings, prefix=commitment,
                 paths={s:spec.digest(v.tolist()) for s,v in streams.items()})
 
 
