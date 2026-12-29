@@ -1,0 +1,592 @@
+{
+  "notice": "Mô phỏng độc lập • dữ liệu giả lập • chưa được VietinBank xác nhận",
+  "status": "exploratory",
+  "unit": "đồng mô phỏng / ca",
+  "available_at_cut": {
+    "later": {
+      "aligned": {
+        "moved_later": 1132,
+        "still_early": 900,
+        "at_appointment": 88,
+        "now_late": 144,
+        "now_over_30": 0,
+        "added_late_minutes": 1295,
+        "added_minutes": 43725,
+        "worst_late": 25
+      },
+      "bounded": {
+        "moved_later": 805,
+        "still_early": 701,
+        "at_appointment": 48,
+        "now_late": 56,
+        "now_over_30": 0,
+        "added_late_minutes": 475,
+        "added_minutes": 26260,
+        "worst_late": 20
+      },
+      "punctual": {
+        "moved_later": 739,
+        "still_early": 737,
+        "at_appointment": 2,
+        "now_late": 0,
+        "now_over_30": 0,
+        "added_late_minutes": 0,
+        "added_minutes": 25615
+      }
+    },
+    "worst": {
+      "aligned": {
+        "seed": 71842413,
+        "job": 69,
+        "appointment": 190,
+        "before": 155,
+        "after": 215
+      },
+      "bounded": {
+        "seed": 71842470,
+        "job": 103,
+        "appointment": 165,
+        "before": 140,
+        "after": 185
+      },
+      "punctual": {}
+    },
+    "punctual": {
+      "score": {
+        "mean": 0,
+        "t95": [
+          0.0,
+          0.0
+        ],
+        "min": 0,
+        "max": 0,
+        "positive": 0,
+        "zero": 512,
+        "negative": 0
+      },
+      "net": {
+        "mean": 10910.15625,
+        "t95": [
+          9649.008992,
+          12171.303508
+        ],
+        "min": 0,
+        "max": 84000,
+        "positive": 247,
+        "zero": 265,
+        "negative": 0
+      },
+      "bad": {
+        "mean": -0.779297,
+        "t95": [
+          -0.869379,
+          -0.689215
+        ],
+        "min": -6,
+        "max": 0,
+        "positive": 0,
+        "zero": 265,
+        "negative": 247
+      },
+      "max_later": 120,
+      "max_earlier": 130,
+      "new_bad": 0,
+      "rescued": 399,
+      "new_early": 0,
+      "distance_up": 0,
+      "excess_up": 0,
+      "walkin_later": 0,
+      "wait_longer": 739,
+      "wait_shorter": 624,
+      "later_minutes": 25615,
+      "earlier_minutes": 22205,
+      "absolute_delta": -47020,
+      "changed_service": 0,
+      "raw_down": 0,
+      "cancel_delta": 0
+    }
+  },
+  "seal_sha256": "ef9d67d65e6f33fc851672e1c0e46073df26982e29718467719ba920c2b25404",
+  "relative_to": "R30_with_same_arrivals",
+  "count": 512,
+  "first_new_bad": {
+    "0": {
+      "seed": 71842103,
+      "lead": 0,
+      "job": 16,
+      "appointment": 275,
+      "before": 275,
+      "after": null,
+      "shift_net_delta": 11903
+    },
+    "15": {
+      "seed": 71842103,
+      "lead": 15,
+      "job": 16,
+      "appointment": 275,
+      "before": 260,
+      "after": 330,
+      "shift_net_delta": -14000
+    },
+    "30": {
+      "seed": 71842103,
+      "lead": 30,
+      "job": 16,
+      "appointment": 275,
+      "before": 245,
+      "after": 315,
+      "shift_net_delta": 0
+    },
+    "60": {
+      "seed": 71842150,
+      "lead": 60,
+      "job": 72,
+      "appointment": 285,
+      "before": 260,
+      "after": null,
+      "shift_net_delta": -4374
+    }
+  },
+  "groups": {
+    "0": {
+      "aligned": {
+        "score": {
+          "mean": 74547.253906,
+          "t95": [
+            66120.930021,
+            82973.577791
+          ],
+          "min": -39850,
+          "max": 596844,
+          "positive": 278,
+          "zero": 221,
+          "negative": 13
+        },
+        "net": {
+          "mean": 93496.472656,
+          "t95": [
+            83436.065948,
+            103556.879364
+          ],
+          "min": -67850,
+          "max": 722844,
+          "positive": 324,
+          "zero": 165,
+          "negative": 23
+        },
+        "bad": {
+          "mean": -1.353516,
+          "t95": [
+            -1.517239,
+            -1.189792
+          ],
+          "min": -10,
+          "max": 2,
+          "positive": 20,
+          "zero": 220,
+          "negative": 272
+        },
+        "max_later": 95,
+        "max_earlier": 190,
+        "new_bad": 162,
+        "rescued": 855,
+        "new_early": 0,
+        "distance_up": 439,
+        "excess_up": 120,
+        "walkin_later": 0,
+        "wait_longer": 439,
+        "wait_shorter": 1436,
+        "later_minutes": 9860,
+        "earlier_minutes": 75765,
+        "absolute_delta": -65905,
+        "changed_service": 584,
+        "raw_down": 110,
+        "cancel_delta": -436
+      },
+      "repair": {
+        "score": {
+          "mean": 0,
+          "t95": [
+            0.0,
+            0.0
+          ],
+          "min": 0,
+          "max": 0,
+          "positive": 0,
+          "zero": 512,
+          "negative": 0
+        },
+        "net": {
+          "mean": 0,
+          "t95": [
+            0.0,
+            0.0
+          ],
+          "min": 0,
+          "max": 0,
+          "positive": 0,
+          "zero": 512,
+          "negative": 0
+        },
+        "bad": {
+          "mean": 0,
+          "t95": [
+            0.0,
+            0.0
+          ],
+          "min": 0,
+          "max": 0,
+          "positive": 0,
+          "zero": 512,
+          "negative": 0
+        },
+        "max_later": 0,
+        "max_earlier": 0,
+        "new_bad": 0,
+        "rescued": 0,
+        "new_early": 0,
+        "distance_up": 0,
+        "excess_up": 0,
+        "walkin_later": 0,
+        "wait_longer": 0,
+        "wait_shorter": 0,
+        "later_minutes": 0,
+        "earlier_minutes": 0,
+        "absolute_delta": 0,
+        "changed_service": 0,
+        "raw_down": 0,
+        "cancel_delta": 0
+      }
+    },
+    "15": {
+      "aligned": {
+        "score": {
+          "mean": 63981.859375,
+          "t95": [
+            56064.464879,
+            71899.253871
+          ],
+          "min": -83867,
+          "max": 574771,
+          "positive": 258,
+          "zero": 245,
+          "negative": 9
+        },
+        "net": {
+          "mean": 88263.109375,
+          "t95": [
+            78433.002737,
+            98093.216013
+          ],
+          "min": -125867,
+          "max": 770771,
+          "positive": 344,
+          "zero": 158,
+          "negative": 10
+        },
+        "bad": {
+          "mean": -1.734375,
+          "t95": [
+            -1.921355,
+            -1.547395
+          ],
+          "min": -14,
+          "max": 3,
+          "positive": 12,
+          "zero": 183,
+          "negative": 317
+        },
+        "max_later": 135,
+        "max_earlier": 205,
+        "new_bad": 98,
+        "rescued": 986,
+        "new_early": 0,
+        "distance_up": 349,
+        "excess_up": 56,
+        "walkin_later": 0,
+        "wait_longer": 591,
+        "wait_shorter": 1645,
+        "later_minutes": 13685,
+        "earlier_minutes": 79215,
+        "absolute_delta": -72615,
+        "changed_service": 503,
+        "raw_down": 84,
+        "cancel_delta": -383
+      },
+      "repair": {
+        "score": {
+          "mean": 0,
+          "t95": [
+            0.0,
+            0.0
+          ],
+          "min": 0,
+          "max": 0,
+          "positive": 0,
+          "zero": 512,
+          "negative": 0
+        },
+        "net": {
+          "mean": 27.34375,
+          "t95": [
+            -26.376252,
+            81.063752
+          ],
+          "min": 0,
+          "max": 14000,
+          "positive": 1,
+          "zero": 511,
+          "negative": 0
+        },
+        "bad": {
+          "mean": -0.001953,
+          "t95": [
+            -0.00579,
+            0.001884
+          ],
+          "min": -1,
+          "max": 0,
+          "positive": 0,
+          "zero": 511,
+          "negative": 1
+        },
+        "max_later": 20,
+        "max_earlier": 35,
+        "new_bad": 0,
+        "rescued": 1,
+        "new_early": 0,
+        "distance_up": 0,
+        "excess_up": 0,
+        "walkin_later": 0,
+        "wait_longer": 3,
+        "wait_shorter": 3,
+        "later_minutes": 55,
+        "earlier_minutes": 85,
+        "absolute_delta": -110,
+        "changed_service": 0,
+        "raw_down": 0,
+        "cancel_delta": 0
+      }
+    },
+    "30": {
+      "aligned": {
+        "score": {
+          "mean": 49744.175781,
+          "t95": [
+            43166.37507,
+            56321.976492
+          ],
+          "min": -28349,
+          "max": 450729,
+          "positive": 220,
+          "zero": 288,
+          "negative": 4
+        },
+        "net": {
+          "mean": 74271.519531,
+          "t95": [
+            65742.53091,
+            82800.508153
+          ],
+          "min": -30473,
+          "max": 660729,
+          "positive": 350,
+          "zero": 158,
+          "negative": 4
+        },
+        "bad": {
+          "mean": -1.751953,
+          "t95": [
+            -1.930276,
+            -1.573631
+          ],
+          "min": -15,
+          "max": 2,
+          "positive": 7,
+          "zero": 170,
+          "negative": 335
+        },
+        "max_later": 135,
+        "max_earlier": 215,
+        "new_bad": 50,
+        "rescued": 947,
+        "new_early": 0,
+        "distance_up": 341,
+        "excess_up": 34,
+        "walkin_later": 0,
+        "wait_longer": 739,
+        "wait_shorter": 1732,
+        "later_minutes": 19955,
+        "earlier_minutes": 76505,
+        "absolute_delta": -77040,
+        "changed_service": 363,
+        "raw_down": 42,
+        "cancel_delta": -310
+      },
+      "repair": {
+        "score": {
+          "mean": 0,
+          "t95": [
+            0.0,
+            0.0
+          ],
+          "min": 0,
+          "max": 0,
+          "positive": 0,
+          "zero": 512,
+          "negative": 0
+        },
+        "net": {
+          "mean": 191.40625,
+          "t95": [
+            50.113369,
+            332.699131
+          ],
+          "min": 0,
+          "max": 14000,
+          "positive": 7,
+          "zero": 505,
+          "negative": 0
+        },
+        "bad": {
+          "mean": -0.013672,
+          "t95": [
+            -0.023764,
+            -0.00358
+          ],
+          "min": -1,
+          "max": 0,
+          "positive": 0,
+          "zero": 505,
+          "negative": 7
+        },
+        "max_later": 45,
+        "max_earlier": 80,
+        "new_bad": 0,
+        "rescued": 7,
+        "new_early": 0,
+        "distance_up": 0,
+        "excess_up": 0,
+        "walkin_later": 0,
+        "wait_longer": 22,
+        "wait_shorter": 21,
+        "later_minutes": 530,
+        "earlier_minutes": 685,
+        "absolute_delta": -895,
+        "changed_service": 0,
+        "raw_down": 0,
+        "cancel_delta": 0
+      }
+    },
+    "60": {
+      "aligned": {
+        "score": {
+          "mean": 22213.849609,
+          "t95": [
+            17756.073749,
+            26671.62547
+          ],
+          "min": -104564,
+          "max": 377356,
+          "positive": 112,
+          "zero": 396,
+          "negative": 4
+        },
+        "net": {
+          "mean": 43569.318359,
+          "t95": [
+            37674.63755,
+            49463.999169
+          ],
+          "min": -90564,
+          "max": 447356,
+          "positive": 341,
+          "zero": 167,
+          "negative": 4
+        },
+        "bad": {
+          "mean": -1.525391,
+          "t95": [
+            -1.672034,
+            -1.378747
+          ],
+          "min": -10,
+          "max": 1,
+          "positive": 1,
+          "zero": 172,
+          "negative": 339
+        },
+        "max_later": 125,
+        "max_earlier": 200,
+        "new_bad": 11,
+        "rescued": 792,
+        "new_early": 75,
+        "distance_up": 207,
+        "excess_up": 131,
+        "walkin_later": 0,
+        "wait_longer": 955,
+        "wait_shorter": 1371,
+        "later_minutes": 31750,
+        "earlier_minutes": 59235,
+        "absolute_delta": -77785,
+        "changed_service": 156,
+        "raw_down": 9,
+        "cancel_delta": -141
+      },
+      "repair": {
+        "score": {
+          "mean": 0,
+          "t95": [
+            0.0,
+            0.0
+          ],
+          "min": 0,
+          "max": 0,
+          "positive": 0,
+          "zero": 512,
+          "negative": 0
+        },
+        "net": {
+          "mean": 5304.6875,
+          "t95": [
+            4535.736064,
+            6073.638936
+          ],
+          "min": 0,
+          "max": 42000,
+          "positive": 157,
+          "zero": 355,
+          "negative": 0
+        },
+        "bad": {
+          "mean": -0.378906,
+          "t95": [
+            -0.433831,
+            -0.323981
+          ],
+          "min": -3,
+          "max": 0,
+          "positive": 0,
+          "zero": 355,
+          "negative": 157
+        },
+        "max_later": 70,
+        "max_earlier": 150,
+        "new_bad": 0,
+        "rescued": 194,
+        "new_early": 0,
+        "distance_up": 0,
+        "excess_up": 0,
+        "walkin_later": 0,
+        "wait_longer": 350,
+        "wait_shorter": 309,
+        "later_minutes": 11190,
+        "earlier_minutes": 10485,
+        "absolute_delta": -19645,
+        "changed_service": 0,
+        "raw_down": 0,
+        "cancel_delta": 0
+      }
+    }
+  }
+}

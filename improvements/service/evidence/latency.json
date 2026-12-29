@@ -1,0 +1,21 @@
+{
+  "notice": "Mô phỏng độc lập • dữ liệu giả lập • chưa được VietinBank xác nhận",
+  "count": 512,
+  "R30": {
+    "mean_ms": 17.71045,
+    "p50_ms": 16.7321,
+    "p95_ms": 28.1149,
+    "max_ms": 61.4929,
+    "cpu_mean_ms": 14.892578
+  },
+  "aligned": {
+    "mean_ms": 21.763598,
+    "p50_ms": 20.3145,
+    "p95_ms": 35.8368,
+    "max_ms": 63.5758,
+    "cpu_mean_ms": 18.615723
+  },
+  "extra_ms": 4.053149,
+  "break_even_per_second": 4223183,
+  "mean_gain": 17117.1875
+}
