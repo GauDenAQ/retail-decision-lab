@@ -6,17 +6,113 @@ from pathlib import Path
 
 import numpy as np
 import pytest
+from scipy.optimize import LinearConstraint, milp
+from scipy.sparse import eye, kron, vstack
 
 from pilots.refill import spec
 from research.contingent_refill import kernel
 
 from . import NOTICE, fairness
+from .ambiguity import environments
 from .dispatch import replay
 from .fair_policy import expected_loss
-from .reserve import CONTROL
+from .reserve import CONTROL, NAMES
+from .study import paths
 from .tail_bound import best_tail, profiles
 
 HERE = Path(__file__).resolve().parent
+
+
+@pytest.mark.parametrize("scene, day, cutoff", (("late", 0, 10), ("ramp", 9, 10), ("unseen", 10, 11)))
+def test_reject_divergent_history(monkeypatch, scene, day, cutoff):
+    def divergent(series):
+        streams = environments(series)
+        streams[scene] = streams[scene].copy()
+        streams[scene][0, day] += 1
+        return streams
+
+    monkeypatch.setattr(fairness, "environments", divergent)
+    with pytest.raises(ValueError, match=f"Different demand before day {cutoff}"):
+        fairness.period(fairness.selected("fair")[0], (500,), expanded=True, threshold=0.)
+
+
+def test_reject_retroactive_order(monkeypatch):
+    original = fairness.proposals
+
+    def changed(*args, **kwargs):
+        plans = original(*args, **kwargs)
+        locked = args[3]
+        locked[0]["target"] = 1 if locked[0]["target"] > 1 else 2
+        return plans
+
+    monkeypatch.setattr(fairness, "proposals", changed)
+    with pytest.raises(ValueError, match="Changed prefix"):
+        fairness.period(fairness.selected("fair")[0], (500,), expanded=True, threshold=0.)
+
+
+def _integer_ceiling(data, locked, demand, quota):
+    """Independent integer program over the eight full-refill calendars per machine."""
+    cap = np.asarray(data["capacities"])
+    bookings = np.zeros((len(cap), 11), dtype=int)
+    for visit in locked:
+        bookings[visit["id"], visit["day"]] = visit["target"]
+    current = np.asarray(data["initial"])
+    lost = np.zeros_like(current)
+    for day in range(11):
+        net = np.maximum(current, bookings[:, day]) - demand[:, day]
+        lost += np.maximum(-net, 0)
+        current = np.maximum(net, 0)
+
+    calendars = np.array(list(product((False, True), repeat=3)))
+    remaining, missed = current[:, None], lost[:, None]
+    for day, refill in enumerate(calendars.T, 11):
+        net = np.where(refill, cap[:, None], remaining) - demand[:, day, None]
+        missed = missed + np.maximum(-net, 0)
+        remaining = np.maximum(net, 0)
+    total = demand.sum(axis=1)
+    active = total > 0
+    rates = 1 - missed[active] / total[active, None]
+    n, options = rates.shape
+    count = (n + 9) // 10
+
+    # One binary per calendar and exactly one choice per machine. For each
+    # possible k-th rate z, minimize the sum of deficits to z under the quota.
+    trips = np.tile(calendars.sum(axis=1), n)
+    choose = kron(eye(n), np.ones((1, options)))
+    constraints = LinearConstraint(vstack([choose, trips[None, :]], format="csc"),
+                                   np.r_[np.ones(n), 0], np.r_[np.ones(n), quota])
+    upper = np.sort(rates.max(axis=1))[count-1]
+    optimum = np.sort(rates[:, 0])[:count].mean()
+    for level in np.unique(rates[rates <= upper])[::-1]:
+        if level <= optimum:
+            break
+        deficits = np.maximum(0, level-rates)
+        if level - deficits.min(axis=1).sum()/count <= optimum:
+            continue
+        result = milp(1e5 * deficits.ravel(), integrality=1, constraints=constraints,
+                      options={"mip_rel_gap": 0.})
+        assert result.success, result.message
+        chosen = np.rint(result.x).astype(int).reshape(rates.shape)
+        assert np.all(chosen.sum(axis=1) == 1) and trips @ chosen.ravel() <= quota
+        optimum = max(optimum, level - (chosen * deficits).sum()/count)
+    return optimum
+
+
+def test_all_held_out_ceilings_by_integer_programming():
+    evidence = json.loads((HERE / "fairness_fair.json").read_text(encoding="utf-8"))
+    assert tuple(r["seed"] for r in evidence["records"]) == fairness.selected("fair")
+    for record in evidence["records"]:
+        data, rng = spec.public(record["seed"])
+        streams = environments(paths(data, rng))
+        decisions = replay(record, "shift")["decisions"]
+        locked = [v for stage in decisions if stage["day"] < 11 for v in stage["orders"]]
+        assert spec.digest(locked) == record["prefix"]
+        for scene in NAMES:
+            demand = streams[scene]
+            assert spec.digest(demand.tolist()) == record["paths"][scene]
+            quota = record["panels"][CONTROL][scene]["trips"] - len(locked)
+            optimum = _integer_ceiling(data, locked, demand, quota)
+            assert abs(optimum - record["ceiling"][scene]) < 5.01e-11, (record["seed"], scene)
 
 
 def test_expected_shortage_by_forward_propagation():

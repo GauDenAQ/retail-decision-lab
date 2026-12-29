@@ -52,3 +52,7 @@ python -B -X utf8 -m pytest -q improvements/atm/check.py improvements/atm/check_
 ```
 
 Phép thử này chỉ xét bốn tình huống gắn với tuần đầu thấp và lịch có thêm một lần sửa. [Kết luận dừng của P13](README.md) vẫn giữ nguyên.
+
+## Đối chiếu độc lập
+
+Chạy `python -B -m improvements.atm.fairness fair` để tái tạo lịch và đối chiếu sổ. Chạy `python -B -m pytest -q improvements/atm/check_fairness.py` để thử các trường hợp lịch sử bị đổi, sửa ngược lịch đã chốt và kiểm tra lại 128 cận bằng quy hoạch nguyên. Phép kiểm cận dùng lịch tới hết ngày 10 đã tái tạo và hạn mức ba ngày cuối ghi trong sổ từng hướng. Mỗi máy chọn một trong tám tập ngày ghé. Không dùng kết quả này để chọn lịch.
