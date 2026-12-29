@@ -2,21 +2,23 @@
 
 Mô phỏng độc lập • dữ liệu giả lập • chưa được VietinBank xác nhận
 
-**Giờ khách có mặt làm thay đổi cách chọn lịch.** Với 256 ca mới khi khách tới đúng hẹn, phương án `idle` phục vụ thêm 364 việc, giảm 357 lượt hủy và giảm 524 hẹn bất lợi so với [R30](../../reports/appointment/README.md). Không ai được cả hai cách phục vụ phải đợi lâu hơn. Khi cho giờ đến sai lệch ngẫu nhiên trong ±15 phút, chính phương án này tạo 6 hẹn bất lợi mới. Bản `robust` giữ được điều kiện bảo vệ trong miền thử đó, đổi lại mức tăng điểm thấp hơn.
+**Quyết định phụ thuộc vào điều nhân viên biết khi tới lượt.** Khi biết chắc giờ đến, phương án `idle` phục vụ thêm 364 việc, giảm 357 lượt hủy và giảm 524 hẹn bất lợi so với [R30](../../reports/appointment/README.md) trên 256 ca. Khi chỉ biết khách có thể đến lệch ±15 phút, dùng [bản kiểm tra sự hiện diện](causal.py). Với giờ đến ngẫu nhiên trên bảy mốc, bản này giảm 91 lượt hủy và 127 hẹn bất lợi. Không ghi nhận ai mất lượt hoặc chờ lâu hơn trong mẫu đó.
+
+**Đính chính về giờ đến chưa biết.** Hai sổ gốc dùng cùng một giả định sai khi mô phỏng khách tới trễ. Chúng cho phép bỏ một lượt trước khi có bằng chứng khách đó không đến kịp. Quyết định chọn tuyến tại phút 125 không đọc giờ đến thực hiện. Sai lệch xảy ra ở bước chạy tuyến. [Phát lại sau kiểm tra](evidence/causal/summary.json) giữ toàn bộ 256 lịch, sửa đồng hồ ở cả R30 và các phương án so sánh, rồi đo riêng ảnh hưởng của việc sửa bộ lập lịch. Các số khi biết chắc giờ đến từ trước giữ nguyên.
 
 ## Nên chọn phiên bản nào trong mô phỏng?
 
 | Điều biết được ở phút 125 | Phương án | Điều kiện cần kiểm |
 |---|---|---|
-| Khách đến đúng giờ hẹn | [idle](idle.py) | Khoảng chờ đủ để làm một việc khác dù việc đó kéo dài nhất |
-| Giờ đến sai lệch tối đa 15 phút, theo bước 5 phút | [robust](idle.py) với `radius=15` | Mọi giờ đến trong tập bảy mốc phải cùng thỏa điều kiện |
+| Biết chắc khách đến đúng giờ hẹn | [idle](idle.py) | Khoảng chờ đủ để làm một việc khác dù việc đó kéo dài nhất |
+| Chỉ biết sai lệch tối đa 15 phút, theo bước 5 phút | [causal](causal.py) với `radius=15` | Chờ khách tới hoặc hết mốc còn kịp phục vụ, xét mọi mốc khả thi |
 | Tất cả đã sẵn sàng | [aligned](policy.py) | Giữ độ lệch tuyệt đối từng hẹn, vẫn có thể chuyển từ sớm sang trễ |
 | Tất cả đã sẵn sàng và không chấp nhận tăng phút trễ | [punctual](arrivals.py) | Gạt mọi cách đổi có thể làm tăng phần trễ dương |
-| Chưa biết giờ đến hoặc có thể vắng mặt | Giữ lịch đối chứng để rà soát | Chưa có bằng chứng cho miền này |
+| Chưa có giới hạn giờ đến hoặc có thể vắng mặt | Giữ lịch đối chứng để rà soát | Chưa có bằng chứng cho miền này |
 
 Đơn vị là **đồng mô phỏng trên ca**. Tính một hẹn bất lợi nếu tại phút 125 việc còn chờ và cuối cùng bị hủy hoặc bắt đầu trễ hơn 30 phút. Bắt đầu trễ đúng 30 phút vẫn trong ngưỡng. Điểm sau phí bằng điểm gốc trừ 14.000 cho mỗi hẹn bất lợi. Đây là trọng số giả định. Chênh lệch tính theo cặp trong cùng ca, cùng giờ đến và cùng thời lượng từng việc. Mỗi khoảng t hai phía 95% dưới đây chỉ mô tả bất định giữa các ca giả lập.
 
-## Kết quả kiểm tra mới với giờ đến
+## Khi biết chắc khách sẽ đến đúng hẹn
 
 [Đăng ký](ARRIVAL_PLAN.md) · [niêm phong 256 lịch](evidence/arrival/seal.json) · [từng ca](evidence/arrival/idle.csv) · [toàn bộ đối chứng](evidence/arrival/summary.json)
 
@@ -31,17 +33,26 @@ Trong 16.713 hẹn, R30 có 9.452 hẹn bất lợi, gồm 6.822 lượt hủy. 
 
 Xếp theo giờ đến đạt điểm bình quân cao nhất. Ở hạt 71844701, việc 63 hẹn phút 230 bị chuyển từ 230 sang 270 ngay cả khi cả ca tăng 421.288 điểm. Điều kiện không tạo hẹn xấu mới loại phương án này.
 
-### Khi thay đổi giờ đến
+## Khi chỉ biết khoảng giờ đến
 
-Các phép thử sau dùng lại cùng 256 ca, không tăng cỡ mẫu. `idle` vẫn dự kiến khách đến đúng giờ. `robust` cho phép từng người đến lệch riêng trong miền đã công bố.
+Ở hạt 71844726, nhân viên 9 rảnh lúc 305. Khách 64 hẹn 330, có thể tới từ 315 đến 345. Việc này cần dự phòng 35 phút nên phải bắt đầu muộn nhất lúc 325. Nếu khách tới lúc 330, sổ cũ đã cho việc 81 bắt đầu lúc 305. Chỉ đổi khách 64 tới lúc 315 thì sổ cũ lại hủy việc 81. Lúc 305 nhân viên chưa thể phân biệt hai diễn biến đó.
 
-| Giờ đến thực hiện | Tăng sau phí của idle | Hẹn xấu mới | Tăng sau phí của robust | Hẹn xấu mới |
-|---|---:|---:|---:|---:|
-| Sớm 15 phút | 129.776 | 8 | 31.986 | 0 |
-| Muộn 15 phút | 122.300 | 17 | 33.907 | 0 |
-| Độc lập trên bảy mốc | 130.267 | 6 | 33.480 | 0 |
+[Đồng hồ mới](causal.py) chờ tại đầu hàng. Khách tới lúc 315 thì bắt đầu lúc 315. Tới đúng 325 vẫn được nhận. Nếu đến 325 chưa thấy khách, lúc đó mới chuyển sang việc 81. Nhân viên không cần biết khách sẽ tới lúc 330 hay 345. Việc đã chắc chắn không còn khung giờ nào khả thi được bỏ ngay. Việc đang làm chỉ giải phóng nhân viên khi có tín hiệu hoàn tất. Điều kiện nhận việc dùng thời lượng dự kiến cộng 5 phút.
 
-Với giờ ngẫu nhiên, `robust` chuyển 126 hẹn xấu thành tốt và giảm 90 lượt hủy. Với 2 lượt, giờ phục vụ xa giờ hẹn hơn do được phục vụ sớm sau khi đã đến. Bảo vệ thời gian đợi kể từ lúc đến khác với bảo vệ độ lệch tuyệt đối. Chưa kiểm tra khách đến ngoài miền, hủy đột xuất, đổi quầy hoặc thay đổi thời lượng theo thứ tự phục vụ.
+Các phép đo dưới đây là **phân tích sau khi phát hiện lỗi**, dùng lại cùng 256 ca. Mỗi dòng đều cho người điều phối biết miền ±15 phút, kể cả khi mọi người thực tế tới đúng hẹn. `idle` và `robust` giữ nguyên tuyến đã niêm phong. `causal` tính lại tuyến với đồng hồ chờ đã sửa và cùng tham số của `robust`. Tất cả dùng một đồng hồ thực hiện và cùng giờ đến, thời lượng từng việc. Các mức tăng là điểm sau phí mỗi ca so với R30.
+
+| Giờ đến thực hiện | idle | Hẹn xấu mới của idle | robust | causal | Hẹn xấu mới của causal |
+|---|---:|---:|---:|---:|---:|
+| Đúng hẹn | 138.691 | 1 | 33.707 | 33.762 | 0 |
+| Sớm 15 phút | 129.776 | 8 | 31.986 | 32.040 | 0 |
+| Muộn 15 phút | 139.487 | 1 | 34.353 | 34.408 | 0 |
+| Độc lập trên bảy mốc | 133.401 | 5 | 33.717 | 33.771 | 0 |
+
+**Giờ đến ngẫu nhiên.** Đổi đồng hồ làm kết quả từng việc thay đổi ở 60/256 ca R30 và 59/256 ca `robust`. Khi giữ nguyên tuyến, `robust` tăng bình quân 33.716,59 điểm và chuyển 126 hẹn xấu thành tốt. Tính lại tuyến chỉ làm thay đổi hạt 71844951, nhân viên 9 đưa việc 37 từ phút 255 về 165 so với hẹn 155. Do đó `causal` tăng bình quân 33.771,28 điểm, khoảng t mô tả từ 26.201,50 đến 41.341,06, thắng 97 ca và hòa 159 ca. Bản này phục vụ thêm 94 việc. Chỉ một ca khác tuyến chưa đủ căn cứ kết luận bản mới luôn vượt `robust`.
+
+Trong mẫu này, `idle` có 7 lượt mất phục vụ và 61 lượt chờ lâu hơn. Hai phương án `robust` và `causal` cùng không có hẹn xấu mới, không mất lượt và không tăng chờ, nhưng có 2 lượt xa giờ hẹn hơn do phục vụ sớm sau khi khách đã đến. Chưa kiểm tra khách ngoài miền, hủy đột xuất, đổi quầy hay thời lượng phụ thuộc vào thứ tự.
+
+[Các dòng so sánh](evidence/causal/decisions.csv) · [Kết quả theo tình huống](evidence/causal/summary.json) · [Sổ kiểm độc lập](causal_grade.py) · [Phản ví dụ và kiểm thử](causal_checks.py)
 
 ## Vì sao cần thử lại
 
@@ -73,7 +84,7 @@ Khi đổi giả định để khách đến đúng hẹn ở 512 ca đầu, `al
 
 ## Chạy và xác minh
 
-Từ gốc kho với môi trường theo [requirements.lock](../../requirements.lock). Trên Windows thay `python` bằng `.venv\Scripts\python.exe`. Lệnh đầu kiểm nhanh, bốn lệnh tiếp phát lại kết quả đã lưu.
+Từ gốc kho với môi trường theo [requirements.lock](../../requirements.lock). Trên Windows thay `python` bằng `.venv\Scripts\python.exe`. Các lệnh đầu kiểm lại kết quả đã lưu ở từng vòng. Hai lệnh cuối kiểm phần đính chính.
 
 ```sh
 python -m improvements.service.checks -v
@@ -81,9 +92,11 @@ python -m improvements.service.grade verify
 python -m improvements.service.latency verify
 python -m improvements.service.arrivals verify
 python -m improvements.service.arrival_grade verify
+python -m unittest improvements.service.causal_checks
+python -m improvements.service.causal_grade verify
 ```
 
-Để tự lập lịch và đo lại, dùng hai thư mục đầu ra mới. Các bước ghi từ chối ghi đè.
+Để tự lập lịch và đo lại, dùng hai thư mục đầu ra mới cho hai lô gốc và một thư mục riêng cho bản phát lại. Các bước ghi từ chối ghi đè.
 
 ```sh
 python -m improvements.service.trial register .cache/service-new
@@ -94,8 +107,11 @@ python -m improvements.service.arrivals score .cache/service-new
 python -m improvements.service.arrival_trial register .cache/arrival-new
 python -m improvements.service.arrival_trial lock .cache/arrival-new
 python -m improvements.service.arrival_grade score .cache/arrival-new
+python -m improvements.service.causal_grade score .cache/causal-replay
 ```
 
 Hai lô lưu [đăng ký đầu](evidence/registration.json) và [đăng ký giờ đến](evidence/arrival/registration.json) cùng dấu SHA-256 nội dung lịch đã giải nén. Giai đoạn chấm dựng lại ca, xác nhận dấu đầu vào, đọc nguyên quyết định rồi đối chiếu hai sổ độc lập từng việc. Lệnh `verify` còn tính lại các lựa chọn từ bốn lịch gốc. Nó không giải lại các bài tối ưu gốc bị giới hạn thời gian. [Lô đầu](evidence/seal.json) có 6/704 ca chạm giới hạn giải nguyên theo vùng và 138 lịch P07 ghi FEASIBLE. Ở lô giờ đến có 16/256 lịch P07 ghi FEASIBLE. Chạy lại bộ giải trên máy khác có thể chọn lịch khác khi chạm giới hạn.
 
 Các tệp CSV giữ số nguyên và khóa hạt. Trong JSON, trường `new_bad` đếm hẹn tốt chuyển xấu, `rescued` đếm chiều ngược lại, `bad_delta` là hiệu của hai số. Khi đổi giờ đến, điểm gốc chỉ cộng phần chưa bắt đầu vì phần đã khóa giống nhau. Các kết quả chỉ có ý nghĩa theo cặp trên cùng giả định và cùng ca.
+
+Lệnh `causal_grade` luôn phát lại bộ lịch niêm phong trong kho. Kịch bản `known` có giờ đến chắc chắn, còn `exact` có cùng thời điểm thực tế nhưng nhân viên chỉ được biết miền ±15 phút. Các trường `changed` và `r30_changed` ghi nhận sổ kết quả từng việc khác với cách chạy cũ trên cùng tuyến. `revised` đánh dấu ca có tuyến mới khác với `robust`. Sổ kiểm theo khoảng tính cả thời điểm biết phải bỏ lượt, đối chiếu từng sự kiện với bộ điều phối theo phút.
