@@ -10,6 +10,7 @@ from pilots.shifts.events import simulate
 from studies.queueing.policy import Task
 
 from improvements.roster import policy
+from improvements.roster import repair
 from improvements.roster.__main__ import HERE, digest, lock
 from improvements.roster.audit import check, replay
 from improvements.roster.day import inspect
@@ -18,6 +19,7 @@ from improvements.roster.experiment import (
     CONTROLS, DEVELOP, HOLDOUT, SCENES, delayed, evaluate, stream,
 )
 from improvements.roster.summary import summarize
+from improvements.roster.sensitivity import analyze
 
 
 def case_rows(data, hidden):
@@ -146,6 +148,54 @@ class TestEvidence(unittest.TestCase):
                 self.assertEqual({r["method"] for r in rows}, {*CONTROLS, "proposed"})
             with self.assertRaises(ValueError):
                 summarize(rows[:-1], phase, seeds)
+
+    def test_followup_sources_and_recomputed_effects(self):
+        self.assertEqual(repair.manifest(), json.loads((HERE/"repair_lock.json").read_text(
+            encoding="utf8")))
+        self.assertTrue(set(repair.FRESH).isdisjoint(set(DEVELOP) | set(HOLDOUT)))
+        for phase, seeds in (("development", DEVELOP), ("confirmation", repair.FRESH)):
+            path = HERE / ("repair_" + phase + ".csv")
+            with path.open(encoding="utf8", newline="") as f:
+                rows = [{k: (v if k in ("method", "scenario", "input_hash", "log_hash", "notice")
+                             else json.loads(v)) for k, v in row.items()} for row in csv.DictReader(f)]
+            for r in rows:
+                self.assertEqual(r["unreleased"] + r["too_long"] + r["room"], r["repeat_pending"])
+            report = json.loads(path.with_suffix(".json").read_text(encoding="utf8"))
+            self.assertEqual(report.pop("csv_sha256_lf"), digest(path.read_bytes()))
+            self.assertEqual(report.pop("lock_sha256_lf"), digest((HERE/"repair_lock.json").read_bytes()))
+            self.assertEqual(report, repair.summarize(rows, seeds))
+            if phase == "development":
+                with (HERE/"development.csv").open(encoding="utf8", newline="") as f:
+                    logs = {(int(r["seed"]), r["scenario"], r["method"]): r["log_hash"]
+                            for r in csv.DictReader(f)}
+                for r in rows:
+                    if r["method"] not in repair.TRIAL:
+                        self.assertEqual(logs[r["seed"], r["scenario"], r["method"]], r["log_hash"])
+
+    def test_repair_must_be_real_and_expiring(self):
+        task = Task(12, 500, 1, 15, 522, 1, 1)
+        for t in (582, 583, 584, 585):
+            actual = repair.revised(task, t, 120)
+            score, tie = policy.proposed(task, t)
+            self.assertEqual(actual, (score - 480 * (t >= 583), tie))
+            new = task._replace(attempt=0)
+            self.assertEqual(repair.revised(new, t, 120), policy.proposed(new, t))
+        data, flags, _ = stream(4302, "reversal", False)
+        ref, _ = evaluate("proposed", data, flags)
+        bad = deepcopy(ref)
+        bad["actions"][0][2] += 1
+        with self.assertRaisesRegex(ValueError, "divergence"):
+            repair.inspect_change(data["jobs"], ref, bad)
+        self.assertEqual(len(list(repair.trial_day(4302, "reversal"))), 6)
+
+    def test_repeat_price_frontiers_are_separate(self):
+        result = analyze()
+        x, y = result["original"], result["follow_up"]
+        self.assertEqual([r["method"] for r in x], ["proposed", "guard110", "guard115", "reference"])
+        self.assertEqual([r["method"] for r in y], ["proposed", "repair120", "repair240"])
+        self.assertAlmostEqual(x[0]["end"], 5.95547008547)
+        self.assertAlmostEqual(y[0]["end"], .7040860215)
+        self.assertAlmostEqual(y[1]["end"], .7836)
 
 
 if __name__ == "__main__":

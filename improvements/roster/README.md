@@ -64,6 +64,22 @@ Trước delayed, đề xuất hơn 30,71 điểm với khoảng đồng thời 
 
 **Thử tải.** Trên 20 hạt đầu khi tăng xác suất sửa từ 16% lên 28%, điểm đề xuất là 541,80 so với 539,84 của guard110. Khoảng t mô tả 95% cho hiệu điểm từ −0,24 đến 4,16 còn chứa 0. Sửa còn tồn tăng từ 12,13 lên 13,27. Đây là phép thử bổ sung dùng lại hạt, cần thận trọng khi khái quát. Xem [từng ngày](stress.csv) và [tổng hợp](stress.json).
 
+## Có nên giành lượt cuối cho hồ sơ sửa?
+
+Trên [90 ngày phát triển](repair_development.csv), 611 hồ sơ cần sửa đã biết còn tồn. Trong đó, 287 lượt sẵn sàng sau giờ đóng cửa và 212 lượt không đủ thời gian hoàn tất dù được nhận ngay. Chỉ 112 lượt còn đủ phút theo đồng hồ, chưa xét kỹ năng và nhân viên trống. Do đó, chỉ đẩy ưu tiên khi hồ sơ sửa quay lại sẽ không cứu được cả 611 lượt nếu giữ nguyên lịch xử lý trước đó.
+
+Sau khi thử tăng ưu tiên ở các khoảng từ 5 đến 20 phút dự trữ và đổi thứ tự việc cùng hạn, nhóm khóa riêng [hai biến thể](REPAIR.md). Khi một lượt sửa có thể xong ở phút 598, 599 hoặc 600 nếu bắt đầu ngay, trừ 120 hoặc 240 phút quy đổi khỏi khóa xếp việc. Đây là điều chỉnh ưu tiên, không cấp thêm phút công. Giữ đề xuất ban đầu làm đối chứng. Dùng 60 hạt mới 287001001–287001060, tách khỏi vòng chính.
+
+| Chính sách | Điểm | Đúng hạn | Sửa còn tồn | Khoảng đồng thời 95% của hiệu điểm | Khoảng đồng thời 95% của hiệu tồn sửa |
+|---|---:|---:|---:|---:|---:|
+| Đề xuất ban đầu | 605,809 | 650,428 | 6,450 | Mốc so sánh | Mốc so sánh |
+| repair120 | 605,703 | 650,111 | 5,933 | −0,266 đến 0,055 | −0,703 đến −0,330 |
+| repair240 | 605,585 | 649,861 | 5,517 | −0,445 đến −0,002 | −1,184 đến −0,683 |
+
+Cả hai giảm tồn sửa nhưng mất trung bình 0,317 và 0,567 hồ sơ đúng hạn mỗi ngày. **Giữ phương án ban đầu** ở phí gốc 0,50. Chênh lệch điểm của repair120 chưa rõ chiều. repair240 có điểm thấp hơn. Đẩy ưu tiên mạnh hơn nữa chưa có cơ sở khi chỉ còn bình quân 0,328 lượt sửa tồn mỗi ngày có cửa sổ đủ dài theo đồng hồ ở repair240. Một hướng khác cần thay giả định nghiệp vụ là rút ngắn 12 phút chuẩn bị sửa, sau đó đo lại cả chi phí lẫn tỷ lệ sai. Xem [ngày thử bổ sung](repair_confirmation.csv), [kết quả](repair_confirmation.json) và [phân rã phát triển](repair_development.json).
+
+**Giá nào làm đổi lựa chọn?** Gọi p là phí mỗi hồ sơ sửa còn tồn. Từng phương án được định giá lại bằng điểm gốc cộng (0,50 − p) nhân số sửa còn tồn. Trong sáu phương án của vòng bổ sung, đề xuất ban đầu có điểm cao nhất đến khoảng p = 0,7041, sau đó repair120 dẫn đến p = 0,7836 và repair240 dẫn ở mức cao hơn. Ngay tại điểm giao, hai phương án hòa. Mức 0,7396 là giao điểm riêng của repair240 với đề xuất ban đầu, khi đó repair120 vẫn cao hơn cả hai. Trong 12 phương án của vòng chính, chưa có hai biến thể này, lựa chọn đầu tiên thay đổi ở p ≈ 5,9555, từ đề xuất sang guard110. Các mốc tính trực tiếp từ CSV của từng vòng, tránh trộn hai mẫu hoặc làm tròn trung gian. Chúng phụ thuộc vào giả định phí và lựa chọn đã cố định.
+
 ## Cách kiểm tra
 
 ```powershell
@@ -72,6 +88,8 @@ python -m improvements.roster
 python -m improvements.roster development --out .cache/rebuilt-roster
 python -m improvements.roster confirmation --out .cache/rebuilt-roster
 python -m improvements.roster stress --out .cache/rebuilt-roster
+python -m improvements.roster.repair development --out .cache/rebuilt-roster
+python -m improvements.roster.repair confirmation --out .cache/rebuilt-roster
 python -m improvements.roster.sensitivity
 ```
 

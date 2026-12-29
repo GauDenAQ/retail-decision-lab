@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Đối soát khoản thu · Retail Decision Lab</title>
+<meta name="description" content="Thử ghép đơn hàng cùng giá, kiểm tra khoản thu đến muộn và so năm cách xử lý trên 1.800 tuần giả lập.">
+<link rel="stylesheet" href="style.css">
+<script defer src="study.js"></script>
+<script defer src="lab.js"></script>
+</head>
+<body>
+<header><div class="wrap bar"><a href="https://gaudenaq.github.io/retail-decision-lab/" class="brand"><b aria-hidden="true">R</b>Retail Decision Lab</a>
+<nav><a href="#board">Ghép đơn</a><a href="#data">Kết quả</a><a href="#limits">Giới hạn</a></nav>
+<a href="https://github.com/GauDenAQ/retail-decision-lab/tree/main/improvements/receipts" class="source">Mã nguồn ↗</a></div></header>
+<main>
+<div class="intro wrap">
+<p class="eyebrow">NGHIÊN CỨU A &nbsp; / &nbsp; ĐỐI SOÁT KHOẢN THU</p>
+<h1>Khi nào nên để trống một cặp?</h1>
+<p>Mỗi đơn có giá 80.000 đồng. Khoản thu không có mã đơn và có thể xuất hiện trong vòng 15 phút sau khi đặt. Thử tìm cặp chắc chắn trước khi xem kết quả.</p>
+<p class="note">Mô phỏng độc lập • dữ liệu giả lập • chưa được VietinBank xác nhận</p>
+</div>
+<section id="board" class="wrap board">
+<div class="choice" role="group" aria-label="Chọn tình huống"><button data-case="0" aria-pressed="true">01 &nbsp; Trùng giá</button><button data-case="1" aria-pressed="false">02 &nbsp; Còn đơn nợ</button><button data-case="2" aria-pressed="false">03 &nbsp; Đến muộn</button></div>
+<div class="canvas">
+<div class="visual">
+<div class="legend"><span>Giờ đặt đơn</span><span>Giờ thu tiền</span></div>
+<div id="graph"></div>
+<div class="key"><span><i></i>Cặp bắt buộc</span><span><i class="dash"></i>Còn nhiều cách ghép</span></div>
+</div>
+<div class="verdict">
+<div class="small" id="state"></div><h2 id="decision" aria-live="polite"></h2>
+<p id="why"></p>
+<div id="actions"><button id="cycle">Xem cách ghép khác</button><button id="time" hidden>Chờ bản ghi muộn</button></div>
+<label><input type="checkbox" id="scope" checked> Đã xác minh mọi khoản thu đều thuộc nhóm đơn này</label>
+<p class="fine" id="meta"></p>
+</div>
+</div>
+</section>
+<section class="wrap roll" id="data">
+<p class="eyebrow">KIỂM TRA TRÊN DỮ LIỆU MỚI</p>
+<h2>Năm cách xử lý cùng một hàng chờ</h2>
+<p>Mỗi chế độ có 600 tuần, tổng cộng 840.000 đơn. Đổi mức phí sửa sai để thấy cái giá của một gợi ý nhầm. Mọi phương án đều có 180 phút công mỗi ngày và phải xử lý hết việc sau tuần cuối.</p>
+<div class="controls">
+<label>Chế độ<select id="mode"><option value="regular">Bình thường</option><option value="peak" selected>Đông khách</option><option value="lag">Kênh chậm</option></select></label>
+<label>Công sửa một cặp sai<select id="fee"><option value="5">5 phút</option><option value="20" selected>20 phút</option><option value="60">60 phút</option></select></label>
+<label>Mốc để so phút công<select id="base"><option value="ref">Chỉ dùng tham chiếu</option><option value="single">Duy nhất ở hai phía</option><option value="cost">Chi phí ước lượng</option></select></label>
+</div>
+<p class="insight" id="headline" aria-live="polite"></p>
+<div class="results">
+<table>
+<caption>Phút công trên 1.000 đơn, tính cả đơn cần người kiểm, hoàn tiền và sửa sai</caption>
+<thead><tr><th scope="col">Cách chọn</th><th scope="col">Phút công</th><th scope="col">Cặp sai</th><th scope="col">Tuần có sai</th></tr></thead>
+<tbody id="rows"></tbody>
+</table>
+<p id="evidence"></p>
+</div>
+<details><summary>Các phương án khác nhau ở đâu?</summary>
+<p>Luật tham chiếu chỉ gợi ý khi mã, số tiền, cửa hàng và đồng tiền khớp. Bốn cách còn lại dùng thêm các khoản thiếu mã. Cách gần nhất chọn hai bên gần nhau duy nhất theo thời gian. Cách chỉ có một lựa chọn yêu cầu cả hai bên đều không có lựa chọn thứ hai trong khoảng cho phép.</p>
+<p>Mô hình chi phí ước lượng học từ 60 tuần riêng rồi chọn biên từ 60 tuần hiệu chỉnh. Phép ghép bắt buộc chỉ giữ những cặp không thể thay đổi trong bất kỳ cách ghép đầy đủ nào. Phần đầu trang dùng bài nhỏ có thể liệt kê hết, kể cả khi còn đơn chưa thanh toán.</p>
+</details>
+</section>
+<section id="limits"><div class="wrap limits"><div><p class="eyebrow">ĐỌC ĐÚNG GIỚI HẠN</p><h2>Một khoản lạ có thể thay đổi kết luận.</h2></div>
+<div><p>Thử bỏ dấu xác minh ở bảng ghép. Dù một đơn và một khoản trùng tiền, trùng giờ, cả hai vẫn có thể không liên quan. Không thể phân biệt hai trường hợp bằng đồng hồ và số tiền.</p>
+<p>Trong 1.800 tuần chính, mọi đơn đều thanh toán đủ, độ trễ tối đa 45 phút, mã có sẵn luôn đúng và người kiểm phát hiện mọi sai sót. 0 tuần sai trong 600 tuần của một chế độ vẫn tương thích với rủi ro khoảng 0,879% theo cận trên một phía 99,5% trong mô hình.</p>
+<a href="https://github.com/GauDenAQ/retail-decision-lab/blob/main/improvements/receipts/PROTOCOL.md">Đọc giao thức ↗</a> &nbsp;&nbsp; <a href="https://github.com/GauDenAQ/retail-decision-lab/blob/main/improvements/receipts/evidence/weeks.csv">Xem từng tuần ↗</a></div></div></section>
+</main>
+<footer class="wrap">Mô phỏng độc lập • dữ liệu giả lập • chưa được VietinBank xác nhận</footer>
+</body></html>

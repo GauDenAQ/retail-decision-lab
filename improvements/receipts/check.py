@@ -118,3 +118,98 @@ def test_whole_weeks():
             assert not out[m]["errors"]
             assert out[m]["groups"]["all"][0] == 1400
         assert out["forced"]["groups"]["all"][1] >= out["single"]["groups"]["all"][1]
+
+
+def test_open_batch_oracle_and_counterexample():
+    from .unpaid import core, oracle, peel
+    r = Random(991)
+    for n in range(1, 7):
+        for _ in range(450):
+            a = sorted(r.randrange(50) for _ in range(n))
+            b = sorted(t+r.randrange(16) for t in a if r.random() < .77)
+            assert core(a, b, verified_scope=True) == oracle(a, b)
+    assert core([0], [8]) == {}
+    assert core([0], [16], verified_scope=True) == {}
+    assert core([9, 11, 14], [12, 12, 22], verified_scope=True) == {2: 2}
+    assert not peel([9, 11, 14], [12, 12, 22], True)
+    assert not core([1, 3], [5, 9], verified_scope=True)
+
+
+def test_replay_and_tamper():
+    from .replay import replay, verify
+    from .study import ROOT
+    import gzip
+    import json
+    base = ROOT / "evidence"
+    verify(base/"samples", base/"weeks.csv", full=False)
+    data = json.loads(gzip.decompress((base/"samples"/"peak-31000.json.gz").read_bytes()))
+    x = data["decisions"]["forced"][0]
+    x[4] = 0
+    with pytest.raises(ValueError, match="decision time"):
+        replay(data)
+
+
+def test_no_idle_even_with_legitimate_duration():
+    from .replay import timeline
+    with pytest.raises(ValueError, match="voluntary idle"):
+        timeline({1: event(1, 480)}, {1: (540, True, False)}, 20, [(1, 2161, 2162)])
+
+
+def test_reproducible_samples():
+    """Use decompressed JSON objects, independent of platform gzip headers."""
+    from .study import ROOT
+    from .replay import replay
+    import gzip
+    import json
+    from tempfile import TemporaryDirectory
+    from pathlib import Path
+    with TemporaryDirectory() as tmp:
+        for mode, seed in zip(MODES, (30000, 31000, 32000)):
+            run_week(mode, seed, *parameters(), save=tmp)
+            p = Path(tmp)/f"{mode}-{seed}.json.gz"
+            log = json.loads(gzip.decompress(p.read_bytes()))
+            assert replay(log) == 1400
+            original = ROOT/"evidence"/"samples"/p.name
+            assert log == json.loads(gzip.decompress(original.read_bytes()))
+
+
+def test_published_totals():
+    import csv
+    import json
+    import math
+    import numpy as np
+    from .study import ROOT
+    base = ROOT/"evidence"
+    with (base/"weeks.csv").open(encoding="utf8") as f:
+        rows = list(csv.DictReader(f))
+    published = json.loads((base/"summary.json").read_bytes())["results"]
+    for index, mode in enumerate(MODES):
+        weeks = [r for r in rows if r["mode"] == mode]
+        base_rows = [r for r in weeks if r["method"] == "ref"]
+        def arr(records, field):
+            return np.array([int(x[field]) for x in records], dtype=np.int64)
+        # Regenerate the preregistered index draws in bounded-memory chunks.
+        rng = np.random.default_rng(17170+index)
+        control = arr(base_rows, "ticks_20")
+        chosen = arr([r for r in weeks if r["method"] == "forced"], "ticks_20")
+        draws = []
+        for _ in range(100):
+            at = rng.integers(600, size=(200, 600), dtype=np.int32)
+            draws.extend(1-chosen[at].sum(axis=1)/control[at].sum(axis=1))
+        low = sorted(draws)[99]*.005+sorted(draws)[100]*.995
+        assert math.isclose(low, published[mode]["forced"]["rates"]["20"]["lower"])
+        for m in METHODS:
+            entries = [r for r in weeks if r["method"] == m]
+            stats = published[mode][m]
+            assert stats["orders"] == arr(entries, "orders").sum() == 840000
+            assert stats["wrong"] == arr(entries, "wrong").sum()
+            assert stats["unsafe"] == (arr(entries, "wrong") > 0).sum()
+            assert stats["suggested"] == arr(entries, "sent").sum()
+            for fee in ("5", "20", "60"):
+                ticks = arr(entries, "ticks_"+fee)
+                costs = stats["rates"][fee]
+                assert math.isclose(costs["minutes"], ticks.sum()/4/840)
+                assert not arr(entries, "late_"+fee).sum()
+                assert costs["late"] == 0
+                assert costs["worst"] == arr(entries, "max_wait_"+fee).max()/4
+                assert math.isclose(costs["backlog"], arr(entries, "backlog_"+fee).sum()/2400)
