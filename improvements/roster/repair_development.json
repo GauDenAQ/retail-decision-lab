@@ -1,0 +1,569 @@
+{
+  "audited": 540,
+  "csv_sha256_lf": "7802ebbecdd5055c6d108f9619d24e7f23aa27d2ec63a12708dc082491bcb5eb",
+  "groups": {
+    "base": {
+      "delayed": {
+        "changed": 0,
+        "means": {
+          "backlog": 73.233333,
+          "long_ok": 178.666667,
+          "long_wait_count": 5.7,
+          "on_time": 663.833333,
+          "p95_wait_min": 93.818333,
+          "repeat_pending": 10.733333,
+          "room": 0.433333,
+          "score": 621.586667,
+          "too_long": 4.1,
+          "unreleased": 6.2
+        }
+      },
+      "earlier": {
+        "changed": 0,
+        "means": {
+          "backlog": 71.466667,
+          "long_ok": 175.266667,
+          "long_wait_count": 2.033333,
+          "on_time": 667.333333,
+          "p95_wait_min": 98.338333,
+          "repeat_pending": 8.9,
+          "room": 1.2,
+          "score": 628.234333,
+          "too_long": 3.4,
+          "unreleased": 4.3
+        }
+      },
+      "guard110": {
+        "changed": 0,
+        "means": {
+          "backlog": 71.1,
+          "long_ok": 173.033333,
+          "long_wait_count": 4.4,
+          "on_time": 667.266667,
+          "p95_wait_min": 104.468333,
+          "repeat_pending": 8.433333,
+          "room": 0.833333,
+          "score": 627.274,
+          "too_long": 3.433333,
+          "unreleased": 4.166667
+        }
+      },
+      "proposed": {
+        "changed": 0,
+        "means": {
+          "backlog": 71.466667,
+          "long_ok": 175.266667,
+          "long_wait_count": 2.033333,
+          "on_time": 667.333333,
+          "p95_wait_min": 98.338333,
+          "repeat_pending": 8.9,
+          "room": 1.2,
+          "score": 628.234333,
+          "too_long": 3.4,
+          "unreleased": 4.3
+        }
+      },
+      "repair120": {
+        "changed": 16,
+        "means": {
+          "backlog": 71.4,
+          "long_ok": 175.266667,
+          "long_wait_count": 1.866667,
+          "on_time": 666.866667,
+          "p95_wait_min": 98.286667,
+          "repeat_pending": 8.366667,
+          "room": 0.666667,
+          "score": 628.010333,
+          "too_long": 3.4,
+          "unreleased": 4.3
+        },
+        "vs_proposed": {
+          "break_even": 0.92,
+          "on_time": {
+            "ci95": [
+              -0.75646,
+              -0.17687
+            ],
+            "delta": -0.466667
+          },
+          "repeat_pending": {
+            "ci95": [
+              -0.82313,
+              -0.24354
+            ],
+            "delta": -0.533333
+          },
+          "score": {
+            "ci95": [
+              -0.44457,
+              -0.00343
+            ],
+            "delta": -0.224
+          }
+        }
+      },
+      "repair240": {
+        "changed": 22,
+        "means": {
+          "backlog": 71.2,
+          "long_ok": 175.233333,
+          "long_wait_count": 1.866667,
+          "on_time": 666.533333,
+          "p95_wait_min": 98.286667,
+          "repeat_pending": 7.8,
+          "room": 0.166667,
+          "score": 627.892667,
+          "too_long": 3.333333,
+          "unreleased": 4.3
+        },
+        "vs_proposed": {
+          "break_even": 0.810606,
+          "on_time": {
+            "ci95": [
+              -1.18482,
+              -0.41518
+            ],
+            "delta": -0.8
+          },
+          "repeat_pending": {
+            "ci95": [
+              -1.54236,
+              -0.65764
+            ],
+            "delta": -1.1
+          },
+          "score": {
+            "ci95": [
+              -0.67405,
+              -0.00929
+            ],
+            "delta": -0.341667
+          }
+        }
+      }
+    },
+    "equal": {
+      "delayed": {
+        "changed": 0,
+        "means": {
+          "backlog": 74.877778,
+          "long_ok": 164.511111,
+          "long_wait_count": 38.588889,
+          "on_time": 630.177778,
+          "p95_wait_min": 115.323333,
+          "repeat_pending": 6.677778,
+          "room": 0.2,
+          "score": 568.740889,
+          "too_long": 2.677778,
+          "unreleased": 3.8
+        }
+      },
+      "earlier": {
+        "changed": 0,
+        "means": {
+          "backlog": 74.688889,
+          "long_ok": 171.566667,
+          "long_wait_count": 8.166667,
+          "on_time": 647.566667,
+          "p95_wait_min": 107.411111,
+          "repeat_pending": 6.855556,
+          "room": 1.3,
+          "score": 601.028444,
+          "too_long": 2.333333,
+          "unreleased": 3.222222
+        }
+      },
+      "guard110": {
+        "changed": 0,
+        "means": {
+          "backlog": 69.888889,
+          "long_ok": 167.155556,
+          "long_wait_count": 9.677778,
+          "on_time": 644.777778,
+          "p95_wait_min": 110.867778,
+          "repeat_pending": 6.477778,
+          "room": 1.022222,
+          "score": 599.475111,
+          "too_long": 2.366667,
+          "unreleased": 3.088889
+        }
+      },
+      "proposed": {
+        "changed": 0,
+        "means": {
+          "backlog": 69.455556,
+          "long_ok": 169.522222,
+          "long_wait_count": 8.666667,
+          "on_time": 646.988889,
+          "p95_wait_min": 107.765,
+          "repeat_pending": 6.788889,
+          "room": 1.244444,
+          "score": 602.165556,
+          "too_long": 2.355556,
+          "unreleased": 3.188889
+        }
+      },
+      "repair120": {
+        "changed": 39,
+        "means": {
+          "backlog": 69.422222,
+          "long_ok": 169.533333,
+          "long_wait_count": 8.5,
+          "on_time": 646.455556,
+          "p95_wait_min": 107.719444,
+          "repeat_pending": 6.122222,
+          "room": 0.644444,
+          "score": 601.934333,
+          "too_long": 2.355556,
+          "unreleased": 3.122222
+        },
+        "vs_proposed": {
+          "break_even": 0.846833,
+          "on_time": {
+            "ci95": [
+              -0.76585,
+              -0.30082
+            ],
+            "delta": -0.533333
+          },
+          "repeat_pending": {
+            "ci95": [
+              -0.90463,
+              -0.4287
+            ],
+            "delta": -0.666667
+          },
+          "score": {
+            "ci95": [
+              -0.41785,
+              -0.04459
+            ],
+            "delta": -0.231222
+          }
+        }
+      },
+      "repair240": {
+        "changed": 47,
+        "means": {
+          "backlog": 69.377778,
+          "long_ok": 169.522222,
+          "long_wait_count": 8.633333,
+          "on_time": 646.022222,
+          "p95_wait_min": 107.765,
+          "repeat_pending": 5.588889,
+          "room": 0.166667,
+          "score": 601.607222,
+          "too_long": 2.322222,
+          "unreleased": 3.1
+        },
+        "vs_proposed": {
+          "break_even": 0.965278,
+          "on_time": {
+            "ci95": [
+              -1.27564,
+              -0.65769
+            ],
+            "delta": -0.966667
+          },
+          "repeat_pending": {
+            "ci95": [
+              -1.53906,
+              -0.86094
+            ],
+            "delta": -1.2
+          },
+          "score": {
+            "ci95": [
+              -0.84579,
+              -0.27087
+            ],
+            "delta": -0.558333
+          }
+        }
+      }
+    },
+    "reversal": {
+      "delayed": {
+        "changed": 0,
+        "means": {
+          "backlog": 148.866667,
+          "long_ok": 150.5,
+          "long_wait_count": 38.066667,
+          "on_time": 569.333333,
+          "p95_wait_min": 118.315,
+          "repeat_pending": 7.533333,
+          "room": 0.166667,
+          "score": 490.602667,
+          "too_long": 2.733333,
+          "unreleased": 4.633333
+        }
+      },
+      "earlier": {
+        "changed": 0,
+        "means": {
+          "backlog": 150.4,
+          "long_ok": 154.3,
+          "long_wait_count": 20.6,
+          "on_time": 581.633333,
+          "p95_wait_min": 112.591667,
+          "repeat_pending": 10.3,
+          "room": 2.7,
+          "score": 509.923667,
+          "too_long": 2.833333,
+          "unreleased": 4.766667
+        }
+      },
+      "guard110": {
+        "changed": 0,
+        "means": {
+          "backlog": 136.166667,
+          "long_ok": 152.9,
+          "long_wait_count": 20.966667,
+          "on_time": 590.466667,
+          "p95_wait_min": 114.068333,
+          "repeat_pending": 9.633333,
+          "room": 2.233333,
+          "score": 523.511,
+          "too_long": 2.933333,
+          "unreleased": 4.466667
+        }
+      },
+      "proposed": {
+        "changed": 0,
+        "means": {
+          "backlog": 134.6,
+          "long_ok": 155.066667,
+          "long_wait_count": 21.166667,
+          "on_time": 593.366667,
+          "p95_wait_min": 112.453333,
+          "repeat_pending": 10.066667,
+          "room": 2.5,
+          "score": 526.507667,
+          "too_long": 2.766667,
+          "unreleased": 4.8
+        }
+      },
+      "repair120": {
+        "changed": 23,
+        "means": {
+          "backlog": 134.566667,
+          "long_ok": 155.1,
+          "long_wait_count": 20.833333,
+          "on_time": 592.233333,
+          "p95_wait_min": 112.368333,
+          "repeat_pending": 8.6,
+          "room": 1.233333,
+          "score": 526.038,
+          "too_long": 2.766667,
+          "unreleased": 4.6
+        },
+        "vs_proposed": {
+          "break_even": 0.820227,
+          "on_time": {
+            "ci95": [
+              -1.75919,
+              -0.50748
+            ],
+            "delta": -1.133333
+          },
+          "repeat_pending": {
+            "ci95": [
+              -2.061,
+              -0.87234
+            ],
+            "delta": -1.466667
+          },
+          "score": {
+            "ci95": [
+              -1.00693,
+              0.0676
+            ],
+            "delta": -0.469667
+          }
+        }
+      },
+      "repair240": {
+        "changed": 25,
+        "means": {
+          "backlog": 134.633333,
+          "long_ok": 155.1,
+          "long_wait_count": 21.233333,
+          "on_time": 591.266667,
+          "p95_wait_min": 112.505,
+          "repeat_pending": 7.566667,
+          "room": 0.3,
+          "score": 525.174333,
+          "too_long": 2.733333,
+          "unreleased": 4.533333
+        },
+        "vs_proposed": {
+          "break_even": 1.033333,
+          "on_time": {
+            "ci95": [
+              -2.92831,
+              -1.27169
+            ],
+            "delta": -2.1
+          },
+          "repeat_pending": {
+            "ci95": [
+              -3.28907,
+              -1.71093
+            ],
+            "delta": -2.5
+          },
+          "score": {
+            "ci95": [
+              -2.12425,
+              -0.54242
+            ],
+            "delta": -1.333333
+          }
+        }
+      }
+    },
+    "shift": {
+      "delayed": {
+        "changed": 0,
+        "means": {
+          "backlog": 2.533333,
+          "long_ok": 164.366667,
+          "long_wait_count": 72.0,
+          "on_time": 657.366667,
+          "p95_wait_min": 133.836667,
+          "repeat_pending": 1.766667,
+          "room": 0.0,
+          "score": 594.033333,
+          "too_long": 1.2,
+          "unreleased": 0.566667
+        }
+      },
+      "earlier": {
+        "changed": 0,
+        "means": {
+          "backlog": 2.2,
+          "long_ok": 185.133333,
+          "long_wait_count": 1.866667,
+          "on_time": 693.733333,
+          "p95_wait_min": 111.303333,
+          "repeat_pending": 1.366667,
+          "room": 0.0,
+          "score": 664.927333,
+          "too_long": 0.766667,
+          "unreleased": 0.6
+        }
+      },
+      "guard110": {
+        "changed": 0,
+        "means": {
+          "backlog": 2.4,
+          "long_ok": 175.533333,
+          "long_wait_count": 3.666667,
+          "on_time": 676.6,
+          "p95_wait_min": 114.066667,
+          "repeat_pending": 1.366667,
+          "room": 0.0,
+          "score": 647.640333,
+          "too_long": 0.733333,
+          "unreleased": 0.633333
+        }
+      },
+      "proposed": {
+        "changed": 0,
+        "means": {
+          "backlog": 2.3,
+          "long_ok": 178.233333,
+          "long_wait_count": 2.8,
+          "on_time": 680.266667,
+          "p95_wait_min": 112.503333,
+          "repeat_pending": 1.4,
+          "room": 0.033333,
+          "score": 651.754667,
+          "too_long": 0.9,
+          "unreleased": 0.466667
+        }
+      },
+      "repair120": {
+        "changed": 0,
+        "means": {
+          "backlog": 2.3,
+          "long_ok": 178.233333,
+          "long_wait_count": 2.8,
+          "on_time": 680.266667,
+          "p95_wait_min": 112.503333,
+          "repeat_pending": 1.4,
+          "room": 0.033333,
+          "score": 651.754667,
+          "too_long": 0.9,
+          "unreleased": 0.466667
+        },
+        "vs_proposed": {
+          "break_even": null,
+          "on_time": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "delta": 0.0
+          },
+          "repeat_pending": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "delta": 0.0
+          },
+          "score": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "delta": 0.0
+          }
+        }
+      },
+      "repair240": {
+        "changed": 0,
+        "means": {
+          "backlog": 2.3,
+          "long_ok": 178.233333,
+          "long_wait_count": 2.8,
+          "on_time": 680.266667,
+          "p95_wait_min": 112.503333,
+          "repeat_pending": 1.4,
+          "room": 0.033333,
+          "score": 651.754667,
+          "too_long": 0.9,
+          "unreleased": 0.466667
+        },
+        "vs_proposed": {
+          "break_even": null,
+          "on_time": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "delta": 0.0
+          },
+          "repeat_pending": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "delta": 0.0
+          },
+          "score": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "delta": 0.0
+          }
+        }
+      }
+    }
+  },
+  "lock_sha256_lf": "2f7438dd440991d95a7fe33d863481bcfa5abd2ed2ab55dc6116330f47c96872",
+  "notice": "Mô phỏng độc lập • dữ liệu giả lập • chưa được VietinBank xác nhận",
+  "paired_seeds": 30
+}

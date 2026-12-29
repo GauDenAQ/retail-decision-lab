@@ -1,0 +1,625 @@
+{
+  "disclaimer": "Mô phỏng độc lập • dữ liệu giả lập • chưa được VietinBank xác nhận",
+  "unit": "nghìn đồng / 14 ngày",
+  "split": "holdout_posthoc",
+  "penalties": [
+    0,
+    2,
+    4,
+    8,
+    16,
+    32,
+    64,
+    128
+  ],
+  "records": [
+    {
+      "seed": 321677423704201128,
+      "quiet_k": 53968,
+      "guarded_k": 62827,
+      "guarded_passed": true,
+      "prefix_k": 41654,
+      "allowance": 204,
+      "values": [
+        11971,
+        17512,
+        18716,
+        19249,
+        19743,
+        20426,
+        21546,
+        23786
+      ],
+      "floor_k": 59554
+    },
+    {
+      "seed": 1138352057255855192,
+      "quiet_k": 54903,
+      "guarded_k": 62350,
+      "guarded_passed": true,
+      "prefix_k": 41116,
+      "allowance": 115,
+      "values": [
+        13548,
+        15826,
+        16756,
+        17159,
+        17400,
+        17643,
+        17931,
+        18507
+      ],
+      "floor_k": 57412
+    },
+    {
+      "seed": 245311035858541093,
+      "quiet_k": 53136,
+      "guarded_k": 61415,
+      "guarded_passed": true,
+      "prefix_k": 40578,
+      "allowance": 154,
+      "values": [
+        12244,
+        15418,
+        16433,
+        16992,
+        17529,
+        18146,
+        19202,
+        21314
+      ],
+      "floor_k": 56395
+    },
+    {
+      "seed": 1048358282719511092,
+      "quiet_k": 54934,
+      "guarded_k": 62520,
+      "guarded_passed": true,
+      "prefix_k": 42055,
+      "allowance": 189,
+      "values": [
+        12640,
+        16941,
+        18218,
+        18852,
+        19415,
+        20194,
+        21506,
+        24130
+      ],
+      "floor_k": 59517
+    },
+    {
+      "seed": 1060044173339505943,
+      "quiet_k": 54795,
+      "guarded_k": 62905,
+      "guarded_passed": true,
+      "prefix_k": 41133,
+      "allowance": 156,
+      "values": [
+        13142,
+        16034,
+        17104,
+        17539,
+        17727,
+        17900,
+        18124,
+        18572
+      ],
+      "floor_k": 57613
+    },
+    {
+      "seed": 245289482428516407,
+      "quiet_k": 56811,
+      "guarded_k": 65210,
+      "guarded_passed": true,
+      "prefix_k": 43215,
+      "allowance": 165,
+      "values": [
+        13362,
+        16084,
+        16988,
+        17411,
+        17578,
+        17670,
+        17670,
+        17670
+      ],
+      "floor_k": 59543
+    },
+    {
+      "seed": 73202639221558987,
+      "quiet_k": 52055,
+      "guarded_k": 60872,
+      "guarded_passed": false,
+      "prefix_k": 40474,
+      "allowance": 172,
+      "values": [
+        11344,
+        15431,
+        16721,
+        17346,
+        17916,
+        18696,
+        19976,
+        22536
+      ],
+      "floor_k": 56507
+    },
+    {
+      "seed": 988737601748359130,
+      "quiet_k": 55087,
+      "guarded_k": 62924,
+      "guarded_passed": true,
+      "prefix_k": 41583,
+      "allowance": 154,
+      "values": [
+        13249,
+        15473,
+        16357,
+        16749,
+        16942,
+        17072,
+        17200,
+        17456
+      ],
+      "floor_k": 57324
+    },
+    {
+      "seed": 518537244291712806,
+      "quiet_k": 53711,
+      "guarded_k": 62823,
+      "guarded_passed": true,
+      "prefix_k": 41671,
+      "allowance": 167,
+      "values": [
+        11809,
+        15121,
+        16146,
+        16603,
+        16785,
+        16915,
+        17043,
+        17299
+      ],
+      "floor_k": 57149
+    },
+    {
+      "seed": 257546184283307826,
+      "quiet_k": 53172,
+      "guarded_k": 61803,
+      "guarded_passed": true,
+      "prefix_k": 40585,
+      "allowance": 191,
+      "values": [
+        12203,
+        16552,
+        17812,
+        18432,
+        18884,
+        19545,
+        20729,
+        23097
+      ],
+      "floor_k": 57633
+    },
+    {
+      "seed": 8465801603548678,
+      "quiet_k": 54478,
+      "guarded_k": 62814,
+      "guarded_passed": true,
+      "prefix_k": 41533,
+      "allowance": 190,
+      "values": [
+        12697,
+        16769,
+        17914,
+        18407,
+        18727,
+        19080,
+        19624,
+        20712
+      ],
+      "floor_k": 58687
+    },
+    {
+      "seed": 774835821614340866,
+      "quiet_k": 54268,
+      "guarded_k": 62433,
+      "guarded_passed": false,
+      "prefix_k": 42034,
+      "allowance": 184,
+      "values": [
+        11895,
+        16401,
+        17829,
+        18416,
+        18989,
+        19761,
+        20913,
+        23217
+      ],
+      "floor_k": 59127
+    },
+    {
+      "seed": 487572917761961840,
+      "quiet_k": 53680,
+      "guarded_k": 62331,
+      "guarded_passed": true,
+      "prefix_k": 41386,
+      "allowance": 187,
+      "values": [
+        12005,
+        16272,
+        17601,
+        18278,
+        18804,
+        19578,
+        21018,
+        23898
+      ],
+      "floor_k": 58239
+    },
+    {
+      "seed": 1087791182276606142,
+      "quiet_k": 55261,
+      "guarded_k": 63540,
+      "guarded_passed": false,
+      "prefix_k": 42198,
+      "allowance": 189,
+      "values": [
+        12609,
+        17463,
+        18771,
+        19644,
+        20472,
+        21640,
+        23752,
+        27976
+      ],
+      "floor_k": 60330
+    },
+    {
+      "seed": 885400227337091328,
+      "quiet_k": 54194,
+      "guarded_k": 62263,
+      "guarded_passed": true,
+      "prefix_k": 41281,
+      "allowance": 179,
+      "values": [
+        12681,
+        16463,
+        17397,
+        17929,
+        18244,
+        18514,
+        18898,
+        19666
+      ],
+      "floor_k": 57962
+    },
+    {
+      "seed": 849022762174650967,
+      "quiet_k": 55094,
+      "guarded_k": 63093,
+      "guarded_passed": true,
+      "prefix_k": 42196,
+      "allowance": 197,
+      "values": [
+        12749,
+        16728,
+        17827,
+        18422,
+        18954,
+        19614,
+        20766,
+        23070
+      ],
+      "floor_k": 59235
+    },
+    {
+      "seed": 579881420184820566,
+      "quiet_k": 56168,
+      "guarded_k": 63947,
+      "guarded_passed": true,
+      "prefix_k": 42703,
+      "allowance": 165,
+      "values": [
+        13273,
+        16153,
+        17002,
+        17413,
+        17550,
+        17610,
+        17674,
+        17802
+      ],
+      "floor_k": 59045
+    },
+    {
+      "seed": 1014247897288015366,
+      "quiet_k": 51576,
+      "guarded_k": 60182,
+      "guarded_passed": true,
+      "prefix_k": 39884,
+      "allowance": 170,
+      "values": [
+        11266,
+        15509,
+        16666,
+        17206,
+        17607,
+        18183,
+        19047,
+        20775
+      ],
+      "floor_k": 55870
+    },
+    {
+      "seed": 1081984059522622365,
+      "quiet_k": 53275,
+      "guarded_k": 61632,
+      "guarded_passed": true,
+      "prefix_k": 40711,
+      "allowance": 181,
+      "values": [
+        12450,
+        16813,
+        18139,
+        18906,
+        19553,
+        20556,
+        22380,
+        26028
+      ],
+      "floor_k": 58169
+    },
+    {
+      "seed": 509122264331541204,
+      "quiet_k": 56291,
+      "guarded_k": 64569,
+      "guarded_passed": true,
+      "prefix_k": 42996,
+      "allowance": 166,
+      "values": [
+        13016,
+        16098,
+        17073,
+        17496,
+        17802,
+        18101,
+        18485,
+        19253
+      ],
+      "floor_k": 59405
+    },
+    {
+      "seed": 294400576062461763,
+      "quiet_k": 53346,
+      "guarded_k": 61935,
+      "guarded_passed": true,
+      "prefix_k": 40954,
+      "allowance": 178,
+      "values": [
+        12021,
+        16022,
+        17129,
+        17564,
+        17791,
+        17876,
+        17940,
+        18068
+      ],
+      "floor_k": 57371
+    },
+    {
+      "seed": 839012676353417016,
+      "quiet_k": 55615,
+      "guarded_k": 63995,
+      "guarded_passed": true,
+      "prefix_k": 43031,
+      "allowance": 178,
+      "values": [
+        12505,
+        17557,
+        18681,
+        19218,
+        19581,
+        19997,
+        20637,
+        21917
+      ],
+      "floor_k": 61000
+    },
+    {
+      "seed": 38915254870391400,
+      "quiet_k": 55104,
+      "guarded_k": 63372,
+      "guarded_passed": true,
+      "prefix_k": 41930,
+      "allowance": 170,
+      "values": [
+        12908,
+        16185,
+        17168,
+        17739,
+        18045,
+        18385,
+        18865,
+        19825
+      ],
+      "floor_k": 58418
+    },
+    {
+      "seed": 804084702562068638,
+      "quiet_k": 56245,
+      "guarded_k": 64299,
+      "guarded_passed": true,
+      "prefix_k": 42978,
+      "allowance": 172,
+      "values": [
+        12945,
+        16359,
+        17374,
+        17920,
+        18303,
+        18776,
+        19576,
+        21176
+      ],
+      "floor_k": 59664
+    },
+    {
+      "seed": 1125055368989420121,
+      "quiet_k": 53895,
+      "guarded_k": 62029,
+      "guarded_passed": true,
+      "prefix_k": 41073,
+      "allowance": 154,
+      "values": [
+        12501,
+        15846,
+        16943,
+        17438,
+        17701,
+        17848,
+        17944,
+        18136
+      ],
+      "floor_k": 57400
+    },
+    {
+      "seed": 496453910960900087,
+      "quiet_k": 55015,
+      "guarded_k": 63153,
+      "guarded_passed": true,
+      "prefix_k": 41988,
+      "allowance": 160,
+      "values": [
+        12850,
+        15924,
+        17001,
+        17401,
+        17652,
+        17886,
+        18142,
+        18654
+      ],
+      "floor_k": 58349
+    },
+    {
+      "seed": 1051452302184755591,
+      "quiet_k": 53277,
+      "guarded_k": 61652,
+      "guarded_passed": true,
+      "prefix_k": 40578,
+      "allowance": 169,
+      "values": [
+        12432,
+        15330,
+        16236,
+        16688,
+        17050,
+        17405,
+        17789,
+        18557
+      ],
+      "floor_k": 56138
+    },
+    {
+      "seed": 620300294144339047,
+      "quiet_k": 55137,
+      "guarded_k": 63471,
+      "guarded_passed": true,
+      "prefix_k": 42199,
+      "allowance": 152,
+      "values": [
+        12408,
+        15469,
+        16593,
+        17144,
+        17452,
+        17743,
+        18159,
+        18991
+      ],
+      "floor_k": 58184
+    },
+    {
+      "seed": 235291977545825384,
+      "quiet_k": 54734,
+      "guarded_k": 63031,
+      "guarded_passed": true,
+      "prefix_k": 42077,
+      "allowance": 182,
+      "values": [
+        12472,
+        16476,
+        17512,
+        17993,
+        18334,
+        18731,
+        19339,
+        20555
+      ],
+      "floor_k": 58861
+    },
+    {
+      "seed": 401426665411197238,
+      "quiet_k": 52847,
+      "guarded_k": 61011,
+      "guarded_passed": true,
+      "prefix_k": 40405,
+      "allowance": 176,
+      "values": [
+        12005,
+        16265,
+        17515,
+        18152,
+        18713,
+        19461,
+        20773,
+        23397
+      ],
+      "floor_k": 57216
+    },
+    {
+      "seed": 1028241623208432851,
+      "quiet_k": 54346,
+      "guarded_k": 62186,
+      "guarded_passed": true,
+      "prefix_k": 41067,
+      "allowance": 151,
+      "values": [
+        12997,
+        15442,
+        16416,
+        16896,
+        17233,
+        17547,
+        17867,
+        18507
+      ],
+      "floor_k": 56879
+    },
+    {
+      "seed": 150449964770539490,
+      "quiet_k": 56384,
+      "guarded_k": 63544,
+      "guarded_passed": true,
+      "prefix_k": 42333,
+      "allowance": 162,
+      "values": [
+        13845,
+        16270,
+        17071,
+        17518,
+        17703,
+        17805,
+        17933,
+        18189
+      ],
+      "floor_k": 58756
+    }
+  ]
+}

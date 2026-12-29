@@ -321,7 +321,8 @@ const directory = (() => {
     ['shift/','10','Điều phối tại quầy','Đổi lịch giữa ca có đáng không?', 'Giữ các việc đã bắt đầu, thử hai kiểu chậm trên cùng lịch và đo chi phí hủy hoặc lùi hẹn.'],
     ['roster/','11','Xếp ca sớm','Nên bố trí bao nhiêu người khi hồ sơ dồn sớm?', 'Thử ba lịch cho 68 người. Thay trọng số rồi xem 750 hồ sơ mỗi ngày được xử lý ra sao.'],
     ['scale/','12','Liên hệ theo khối','Quỹ được cấp dần thì lịch thay đổi ra sao?', 'So lịch tại 100 nghìn, một triệu và 10 triệu hồ sơ. Đọc mức tăng giá trị riêng với mức thu hẹp khoảng cận.'],
-    ['replay/','13','Điểm hòa chi phí','Đổi phí đến đâu thì đổi kết luận?', 'Giữ nguyên 60 lịch và so từng hạt. Tách giá trị phục vụ khỏi phí đổi người, liên hệ hoặc thiếu tiền tại ATM.']
+    ['replay/','13','Điểm hòa chi phí','Đổi phí đến đâu thì đổi kết luận?', 'Giữ nguyên 60 lịch và so từng hạt. Tách giá trị phục vụ khỏi phí đổi người, liên hệ hoặc thiếu tiền tại ATM.'],
+    ['settlement/','14','Đối soát khoản thu','Đơn cùng giá thì ghép thế nào?', 'Đổi cách ghép, đợi bản ghi đến muộn và kiểm năm phương án trên 1.800 tuần giả lập.']
   )
   files.unshift(
     ['Tổng kết 16 bài','portfolio/word/Portfolio_Review','portfolio/slides/Portfolio_Brief','Ba quyết định nên diễn thử và các trường hợp cần dừng'],

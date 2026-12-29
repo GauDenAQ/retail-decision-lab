@@ -4,6 +4,8 @@
 
 **[Mở phòng thực hành](https://gaudenaq.github.io/retail-decision-lab/) · [Thử điểm hòa](https://gaudenaq.github.io/retail-decision-lab/replay/) · [Tập bảo vệ](https://gaudenaq.github.io/retail-decision-lab/practice/) · [Đổi giả định](https://gaudenaq.github.io/retail-decision-lab/stress/) · [Lập lại lịch P01](https://gaudenaq.github.io/retail-decision-lab/scheduling/) · [Tra cứu 16 dự án](https://gaudenaq.github.io/retail-decision-lab/#projects) · [Tải dữ liệu](https://github.com/GauDenAQ/retail-decision-lab/releases/download/v2.4.0/portfolio-100.zip) · [Đọc sổ tay](GUIDE.md) · [English](#english)**
 
+**[Bốn nghiên cứu vận hành](improvements/README.md)** · [Báo cáo Word](improvements/brief/word/Decision_Review.docx) · [9 slide](improvements/brief/slides/Decision_Review.pptx) · **[Thử ghép đơn và khoản thu](https://gaudenaq.github.io/retail-decision-lab/settlement/)** · [Đọc kết quả 1.800 tuần](improvements/receipts/README.md) · [Kiểm lại từng tuần](improvements/receipts/evidence/weeks.csv)
+
 **[94 câu hỏi nghiên cứu ngành ngân hàng](atlas/README.md)** · [Tra cứu ngoại tuyến](atlas-reader/README.md) · [Đối chiếu nguồn VietinBank](atlas/VIETINBANK.md) · [Ghép đơn với khoản thu](atlas/receipts/README.md) · [Tài trợ hóa đơn](atlas/invoices/README.md)
 
 Danh mục nghiên cứu tách khỏi 16 bài đã kiểm thử. Mô phỏng độc lập • dữ liệu giả lập • chưa được VietinBank xác nhận

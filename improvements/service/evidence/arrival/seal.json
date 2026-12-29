@@ -1,0 +1,13 @@
+{
+  "notice": "Mô phỏng độc lập • dữ liệu giả lập • chưa được VietinBank xác nhận",
+  "started_utc": "2026-12-29T07:24:10+00:00",
+  "sealed_utc": "2026-12-29T07:24:51+00:00",
+  "elapsed_seconds": 41.825,
+  "registration_sha256": "9a39ef805e5c56752ab018eac3c74edf289a84829aa79e6bada1af8dd46b11aa",
+  "plans_sha256": "553b482c2c34ac763595895433934d8027be7bfc1a15cbc54352a9cad7f6587a",
+  "count": 256,
+  "status": {
+    "OPTIMAL/finished/finished": 240,
+    "FEASIBLE/finished/finished": 16
+  }
+}

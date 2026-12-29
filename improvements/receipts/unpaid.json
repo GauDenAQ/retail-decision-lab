@@ -1,0 +1,146 @@
+{
+  "notice": "Mô phỏng độc lập • dữ liệu giả lập • chưa được VietinBank xác nhận",
+  "groups": {
+    "15": {
+      "batches": 10000,
+      "underpaid": 8172,
+      "orders": 99997,
+      "payments": 80004,
+      "closed_only": 974,
+      "direct": 1773,
+      "peeling": 2066,
+      "sorted_core": 2155,
+      "rank_only": 10305,
+      "rank_wrong": 7134,
+      "counterexample": [
+        [
+          9,
+          11,
+          14
+        ],
+        [
+          12,
+          12,
+          22
+        ],
+        [],
+        [
+          [
+            2,
+            2
+          ]
+        ]
+      ]
+    },
+    "45": {
+      "batches": 10000,
+      "underpaid": 8189,
+      "orders": 100471,
+      "payments": 80037,
+      "closed_only": 2906,
+      "direct": 5871,
+      "peeling": 7060,
+      "sorted_core": 7901,
+      "rank_only": 10119,
+      "rank_wrong": 4628,
+      "counterexample": [
+        [
+          9,
+          31,
+          32,
+          44
+        ],
+        [
+          24,
+          33,
+          38,
+          45
+        ],
+        [
+          [
+            0,
+            0
+          ]
+        ],
+        [
+          [
+            0,
+            0
+          ],
+          [
+            3,
+            3
+          ]
+        ]
+      ]
+    },
+    "180": {
+      "batches": 10000,
+      "underpaid": 8195,
+      "orders": 100698,
+      "payments": 80549,
+      "closed_only": 6795,
+      "direct": 31364,
+      "peeling": 36726,
+      "sorted_core": 38420,
+      "rank_only": 9892,
+      "rank_wrong": 1691,
+      "counterexample": [
+        [
+          16,
+          48,
+          57,
+          67,
+          77,
+          81,
+          83,
+          84,
+          92,
+          134,
+          150,
+          150,
+          160
+        ],
+        [
+          20,
+          68,
+          71,
+          79,
+          81,
+          86,
+          87,
+          145,
+          158
+        ],
+        [
+          [
+            0,
+            0
+          ],
+          [
+            7,
+            9
+          ]
+        ],
+        [
+          [
+            0,
+            0
+          ],
+          [
+            3,
+            4
+          ],
+          [
+            4,
+            5
+          ],
+          [
+            7,
+            9
+          ]
+        ]
+      ]
+    }
+  }
+}

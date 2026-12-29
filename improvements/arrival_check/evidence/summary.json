@@ -1,0 +1,102 @@
+{
+  "notice": "Mô phỏng độc lập • dữ liệu giả lập • chưa được VietinBank xác nhận",
+  "unit": "đồng mô phỏng / ca",
+  "count": 256,
+  "csv_sha256": "3abf29fd8c4483ac9f77b4531e008b67e4cf7ab668597e2a4bbd61f651a7376d",
+  "seal_sha256": "64fbc99d4daaef0faa639d6af89278aa3fcbe41381210f0b77a0ed426d264108",
+  "results": {
+    "mixed": {
+      "net": {
+        "mean": 41339.828125,
+        "t95": [
+          33424.143918,
+          49255.512332
+        ],
+        "min": 0,
+        "max": 309942,
+        "positive": 115,
+        "zero": 141,
+        "negative": 0
+      },
+      "score": {
+        "mean": 32917.953125,
+        "t95": [
+          26119.640116,
+          39716.266134
+        ],
+        "min": 0,
+        "max": 242157,
+        "positive": 88,
+        "zero": 168,
+        "negative": 0
+      },
+      "totals": {
+        "booked": 16576,
+        "score_R30": 486102274,
+        "net_R30": 351142274,
+        "bad_R30": 9640,
+        "cancel_R30": 7015,
+        "score_delta": 8426996,
+        "net_delta": 10582996,
+        "bad_delta": -154,
+        "rescued": 154,
+        "new_bad": 0,
+        "cancel_delta": -102,
+        "added": 111,
+        "lost": 0,
+        "wait_longer": 0,
+        "wait_shorter": 121,
+        "raw_down": 0,
+        "distance_up": 2
+      },
+      "accepted": true
+    },
+    "late15": {
+      "net": {
+        "mean": 42639.628906,
+        "t95": [
+          34830.736424,
+          50448.521388
+        ],
+        "min": 0,
+        "max": 283228,
+        "positive": 116,
+        "zero": 140,
+        "negative": 0
+      },
+      "score": {
+        "mean": 34764.628906,
+        "t95": [
+          28051.106874,
+          41478.150939
+        ],
+        "min": 0,
+        "max": 242157,
+        "positive": 95,
+        "zero": 161,
+        "negative": 0
+      },
+      "totals": {
+        "booked": 16576,
+        "score_R30": 428151410,
+        "net_R30": 280829410,
+        "bad_R30": 10523,
+        "cancel_R30": 7610,
+        "score_delta": 8899745,
+        "net_delta": 10915745,
+        "bad_delta": -144,
+        "rescued": 144,
+        "new_bad": 0,
+        "cancel_delta": -110,
+        "added": 119,
+        "lost": 0,
+        "wait_longer": 0,
+        "wait_shorter": 102,
+        "raw_down": 0,
+        "distance_up": 0
+      },
+      "accepted": true
+    }
+  },
+  "accepted": true
+}

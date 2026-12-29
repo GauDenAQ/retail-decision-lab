@@ -1,0 +1,2888 @@
+{
+  "audited": 1620,
+  "csv_sha256_lf": "327f9b66b2cd52954f6126a681edf55e5cc9a3742496cb2fae5174b9afeac4c0",
+  "first_seed": 4301,
+  "groups": {
+    "base": {
+      "baseline": {
+        "means": {
+          "backlog": 73.23333,
+          "gained": 14.26667,
+          "late": 12.93333,
+          "long_ok": 178.66667,
+          "long_rate_pct": 82.44885,
+          "lost": 10.76667,
+          "maximum": 131.36667,
+          "moved_120": 0.0,
+          "moved_60": 0.0,
+          "on_time": 663.83333,
+          "p95": 93.81833,
+          "repeat_min": 1332.16667,
+          "repeat_pending": 10.73333,
+          "score": 623.98667,
+          "sla_pct": 88.51111,
+          "tail": 5.7
+        },
+        "proposed_minus_method": {
+          "best": 21.12,
+          "ci95": [
+            2.01521,
+            6.48013
+          ],
+          "days_worse": {
+            "backlog": 6,
+            "long_ok": 25,
+            "on_time": 2,
+            "p95": 26,
+            "repeat_pending": 6,
+            "tail": 3
+          },
+          "losses": 10,
+          "mean": 4.24767,
+          "ties": 0,
+          "wins": 20,
+          "worst": -3.6,
+          "worst_seed": 4306
+        }
+      },
+      "blend": {
+        "means": {
+          "backlog": 72.36667,
+          "gained": 8.43333,
+          "late": 13.26667,
+          "long_ok": 173.23333,
+          "long_rate_pct": 79.94155,
+          "lost": 5.46667,
+          "maximum": 124.5,
+          "moved_120": 0.0,
+          "moved_60": 0.0,
+          "on_time": 664.36667,
+          "p95": 91.725,
+          "repeat_min": 1344.33333,
+          "repeat_pending": 8.5,
+          "score": 625.615,
+          "sla_pct": 88.58222,
+          "tail": 1.13333
+        },
+        "proposed_minus_method": {
+          "best": 13.65,
+          "ci95": [
+            1.23356,
+            4.00511
+          ],
+          "days_worse": {
+            "backlog": 11,
+            "long_ok": 5,
+            "on_time": 3,
+            "p95": 27,
+            "repeat_pending": 13,
+            "tail": 17
+          },
+          "losses": 8,
+          "mean": 2.61933,
+          "ties": 0,
+          "wins": 22,
+          "worst": -4.14,
+          "worst_seed": 4306
+        }
+      },
+      "candidate": {
+        "means": {
+          "backlog": 73.23333,
+          "gained": 14.26667,
+          "late": 12.93333,
+          "long_ok": 178.66667,
+          "long_rate_pct": 82.44885,
+          "lost": 10.76667,
+          "maximum": 131.36667,
+          "moved_120": 0.0,
+          "moved_60": 0.0,
+          "on_time": 663.83333,
+          "p95": 93.81833,
+          "repeat_min": 1332.16667,
+          "repeat_pending": 10.73333,
+          "score": 621.58667,
+          "sla_pct": 88.51111,
+          "tail": 5.7
+        },
+        "proposed_minus_method": {
+          "best": 23.52,
+          "ci95": [
+            4.41521,
+            8.88013
+          ],
+          "days_worse": {
+            "backlog": 6,
+            "long_ok": 25,
+            "on_time": 2,
+            "p95": 26,
+            "repeat_pending": 6,
+            "tail": 3
+          },
+          "losses": 3,
+          "mean": 6.64767,
+          "ties": 0,
+          "wins": 27,
+          "worst": -1.2,
+          "worst_seed": 4306
+        }
+      },
+      "delayed": {
+        "means": {
+          "backlog": 73.23333,
+          "gained": 14.26667,
+          "late": 12.93333,
+          "long_ok": 178.66667,
+          "long_rate_pct": 82.44885,
+          "lost": 10.76667,
+          "maximum": 131.36667,
+          "moved_120": 0.0,
+          "moved_60": 0.0,
+          "on_time": 663.83333,
+          "p95": 93.81833,
+          "repeat_min": 1332.16667,
+          "repeat_pending": 10.73333,
+          "score": 621.58667,
+          "sla_pct": 88.51111,
+          "tail": 5.7
+        },
+        "proposed_minus_method": {
+          "best": 23.52,
+          "ci95": [
+            4.41521,
+            8.88013
+          ],
+          "days_worse": {
+            "backlog": 6,
+            "long_ok": 25,
+            "on_time": 2,
+            "p95": 26,
+            "repeat_pending": 6,
+            "tail": 3
+          },
+          "losses": 3,
+          "mean": 6.64767,
+          "ties": 0,
+          "wins": 27,
+          "worst": -1.2,
+          "worst_seed": 4306
+        }
+      },
+      "earlier": {
+        "means": {
+          "backlog": 71.46667,
+          "gained": 0.0,
+          "late": 11.2,
+          "long_ok": 175.26667,
+          "long_rate_pct": 80.87986,
+          "lost": 0.0,
+          "maximum": 128.6,
+          "moved_120": 0.0,
+          "moved_60": 0.0,
+          "on_time": 667.33333,
+          "p95": 98.33833,
+          "repeat_min": 1336.56667,
+          "repeat_pending": 8.9,
+          "score": 628.23433,
+          "sla_pct": 88.97778,
+          "tail": 2.03333
+        },
+        "proposed_minus_method": {
+          "best": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "days_worse": {
+            "backlog": 0,
+            "long_ok": 0,
+            "on_time": 0,
+            "p95": 0,
+            "repeat_pending": 0,
+            "tail": 0
+          },
+          "losses": 0,
+          "mean": 0.0,
+          "ties": 30,
+          "wins": 0,
+          "worst": 0.0,
+          "worst_seed": 4301
+        }
+      },
+      "gate_only": {
+        "means": {
+          "backlog": 73.23333,
+          "gained": 14.26667,
+          "late": 12.93333,
+          "long_ok": 178.66667,
+          "long_rate_pct": 82.44885,
+          "lost": 10.76667,
+          "maximum": 131.36667,
+          "moved_120": 0.0,
+          "moved_60": 0.0,
+          "on_time": 663.83333,
+          "p95": 93.81833,
+          "repeat_min": 1332.16667,
+          "repeat_pending": 10.73333,
+          "score": 621.58667,
+          "sla_pct": 88.51111,
+          "tail": 5.7
+        },
+        "proposed_minus_method": {
+          "best": 23.52,
+          "ci95": [
+            4.41521,
+            8.88013
+          ],
+          "days_worse": {
+            "backlog": 6,
+            "long_ok": 25,
+            "on_time": 2,
+            "p95": 26,
+            "repeat_pending": 6,
+            "tail": 3
+          },
+          "losses": 3,
+          "mean": 6.64767,
+          "ties": 0,
+          "wins": 27,
+          "worst": -1.2,
+          "worst_seed": 4306
+        }
+      },
+      "guard110": {
+        "means": {
+          "backlog": 71.1,
+          "gained": 7.16667,
+          "late": 11.63333,
+          "long_ok": 173.03333,
+          "long_rate_pct": 79.84925,
+          "lost": 7.1,
+          "maximum": 140.33333,
+          "moved_120": 0.0,
+          "moved_60": 0.0,
+          "on_time": 667.26667,
+          "p95": 104.46833,
+          "repeat_min": 1340.1,
+          "repeat_pending": 8.43333,
+          "score": 627.274,
+          "sla_pct": 88.96889,
+          "tail": 4.4
+        },
+        "proposed_minus_method": {
+          "best": 9.86,
+          "ci95": [
+            -0.51108,
+            2.43175
+          ],
+          "days_worse": {
+            "backlog": 16,
+            "long_ok": 3,
+            "on_time": 14,
+            "p95": 0,
+            "repeat_pending": 17,
+            "tail": 0
+          },
+          "losses": 14,
+          "mean": 0.96033,
+          "ties": 0,
+          "wins": 16,
+          "worst": -6.52,
+          "worst_seed": 4306
+        }
+      },
+      "guard115": {
+        "means": {
+          "backlog": 71.66667,
+          "gained": 7.7,
+          "late": 11.53333,
+          "long_ok": 172.63333,
+          "long_rate_pct": 79.66467,
+          "lost": 7.16667,
+          "maximum": 147.23333,
+          "moved_120": 0.0,
+          "moved_60": 0.0,
+          "on_time": 666.8,
+          "p95": 105.33667,
+          "repeat_min": 1340.3,
+          "repeat_pending": 8.23333,
+          "score": 626.21367,
+          "sla_pct": 88.90667,
+          "tail": 5.5
+        },
+        "proposed_minus_method": {
+          "best": 11.86,
+          "ci95": [
+            0.34032,
+            3.70102
+          ],
+          "days_worse": {
+            "backlog": 13,
+            "long_ok": 3,
+            "on_time": 8,
+            "p95": 0,
+            "repeat_pending": 18,
+            "tail": 0
+          },
+          "losses": 7,
+          "mean": 2.02067,
+          "ties": 0,
+          "wins": 23,
+          "worst": -6.89,
+          "worst_seed": 4306
+        }
+      },
+      "guard120": {
+        "means": {
+          "backlog": 71.56667,
+          "gained": 8.23333,
+          "late": 11.4,
+          "long_ok": 172.36667,
+          "long_rate_pct": 79.54161,
+          "lost": 7.93333,
+          "maximum": 151.06667,
+          "moved_120": 0.0,
+          "moved_60": 0.0,
+          "on_time": 667.03333,
+          "p95": 105.615,
+          "repeat_min": 1332.2,
+          "repeat_pending": 8.6,
+          "score": 622.16967,
+          "sla_pct": 88.93778,
+          "tail": 13.9
+        },
+        "proposed_minus_method": {
+          "best": 15.23,
+          "ci95": [
+            4.10215,
+            8.02718
+          ],
+          "days_worse": {
+            "backlog": 10,
+            "long_ok": 3,
+            "on_time": 8,
+            "p95": 0,
+            "repeat_pending": 15,
+            "tail": 0
+          },
+          "losses": 3,
+          "mean": 6.06467,
+          "ties": 0,
+          "wins": 27,
+          "worst": -7.89,
+          "worst_seed": 4306
+        }
+      },
+      "guard90": {
+        "means": {
+          "backlog": 72.36667,
+          "gained": 8.43333,
+          "late": 13.26667,
+          "long_ok": 173.23333,
+          "long_rate_pct": 79.94155,
+          "lost": 5.46667,
+          "maximum": 124.5,
+          "moved_120": 0.0,
+          "moved_60": 0.0,
+          "on_time": 664.36667,
+          "p95": 91.725,
+          "repeat_min": 1344.33333,
+          "repeat_pending": 8.5,
+          "score": 625.615,
+          "sla_pct": 88.58222,
+          "tail": 1.13333
+        },
+        "proposed_minus_method": {
+          "best": 13.65,
+          "ci95": [
+            1.23356,
+            4.00511
+          ],
+          "days_worse": {
+            "backlog": 11,
+            "long_ok": 5,
+            "on_time": 3,
+            "p95": 27,
+            "repeat_pending": 13,
+            "tail": 17
+          },
+          "losses": 8,
+          "mean": 2.61933,
+          "ties": 0,
+          "wins": 22,
+          "worst": -4.14,
+          "worst_seed": 4306
+        }
+      },
+      "no_credit": {
+        "means": {
+          "backlog": 73.4,
+          "gained": 13.46667,
+          "late": 11.1,
+          "long_ok": 180.53333,
+          "long_rate_pct": 83.31026,
+          "lost": 11.63333,
+          "maximum": 113.5,
+          "moved_120": 0.0,
+          "moved_60": 0.0,
+          "on_time": 665.5,
+          "p95": 90.575,
+          "repeat_min": 1317.23333,
+          "repeat_pending": 11.73333,
+          "score": 625.59433,
+          "sla_pct": 88.73333,
+          "tail": 0.23333
+        },
+        "proposed_minus_method": {
+          "best": 15.08,
+          "ci95": [
+            0.56597,
+            4.71403
+          ],
+          "days_worse": {
+            "backlog": 8,
+            "long_ok": 29,
+            "on_time": 10,
+            "p95": 30,
+            "repeat_pending": 3,
+            "tail": 23
+          },
+          "losses": 10,
+          "mean": 2.64,
+          "ties": 0,
+          "wins": 20,
+          "worst": -6.93,
+          "worst_seed": 4317
+        }
+      },
+      "old_candidate": {
+        "means": {
+          "backlog": 72.36667,
+          "gained": 8.43333,
+          "late": 13.26667,
+          "long_ok": 173.23333,
+          "long_rate_pct": 79.94155,
+          "lost": 5.46667,
+          "maximum": 124.5,
+          "moved_120": 0.0,
+          "moved_60": 0.0,
+          "on_time": 664.36667,
+          "p95": 91.725,
+          "repeat_min": 1344.33333,
+          "repeat_pending": 8.5,
+          "score": 625.615,
+          "sla_pct": 88.58222,
+          "tail": 1.13333
+        },
+        "proposed_minus_method": {
+          "best": 13.65,
+          "ci95": [
+            1.23356,
+            4.00511
+          ],
+          "days_worse": {
+            "backlog": 11,
+            "long_ok": 5,
+            "on_time": 3,
+            "p95": 27,
+            "repeat_pending": 13,
+            "tail": 17
+          },
+          "losses": 8,
+          "mean": 2.61933,
+          "ties": 0,
+          "wins": 22,
+          "worst": -4.14,
+          "worst_seed": 4306
+        }
+      },
+      "old_rank": {
+        "means": {
+          "backlog": 73.8,
+          "gained": 14.03333,
+          "late": 12.16667,
+          "long_ok": 180.46667,
+          "long_rate_pct": 83.2795,
+          "lost": 10.73333,
+          "maximum": 112.83333,
+          "moved_120": 0.0,
+          "moved_60": 0.0,
+          "on_time": 664.03333,
+          "p95": 90.36833,
+          "repeat_min": 1343.1,
+          "repeat_pending": 10.3,
+          "score": 624.469,
+          "sla_pct": 88.53778,
+          "tail": 0.26667
+        },
+        "proposed_minus_method": {
+          "best": 19.26,
+          "ci95": [
+            1.69281,
+            5.83785
+          ],
+          "days_worse": {
+            "backlog": 7,
+            "long_ok": 27,
+            "on_time": 6,
+            "p95": 30,
+            "repeat_pending": 8,
+            "tail": 23
+          },
+          "losses": 8,
+          "mean": 3.76533,
+          "ties": 0,
+          "wins": 22,
+          "worst": -5.92,
+          "worst_seed": 4316
+        }
+      },
+      "proposed": {
+        "means": {
+          "backlog": 71.46667,
+          "gained": 0.0,
+          "late": 11.2,
+          "long_ok": 175.26667,
+          "long_rate_pct": 80.87986,
+          "lost": 0.0,
+          "maximum": 128.6,
+          "moved_120": 0.0,
+          "moved_60": 0.0,
+          "on_time": 667.33333,
+          "p95": 98.33833,
+          "repeat_min": 1336.56667,
+          "repeat_pending": 8.9,
+          "score": 628.23433,
+          "sla_pct": 88.97778,
+          "tail": 2.03333
+        }
+      },
+      "rank_only": {
+        "means": {
+          "backlog": 71.46667,
+          "gained": 0.0,
+          "late": 11.2,
+          "long_ok": 175.26667,
+          "long_rate_pct": 80.87986,
+          "lost": 0.0,
+          "maximum": 128.6,
+          "moved_120": 0.0,
+          "moved_60": 0.0,
+          "on_time": 667.33333,
+          "p95": 98.33833,
+          "repeat_min": 1336.56667,
+          "repeat_pending": 8.9,
+          "score": 628.23433,
+          "sla_pct": 88.97778,
+          "tail": 2.03333
+        },
+        "proposed_minus_method": {
+          "best": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "days_worse": {
+            "backlog": 0,
+            "long_ok": 0,
+            "on_time": 0,
+            "p95": 0,
+            "repeat_pending": 0,
+            "tail": 0
+          },
+          "losses": 0,
+          "mean": 0.0,
+          "ties": 30,
+          "wins": 0,
+          "worst": 0.0,
+          "worst_seed": 4301
+        }
+      },
+      "reference": {
+        "means": {
+          "backlog": 73.23333,
+          "gained": 14.26667,
+          "late": 12.93333,
+          "long_ok": 178.66667,
+          "long_rate_pct": 82.44885,
+          "lost": 10.76667,
+          "maximum": 131.36667,
+          "moved_120": 0.0,
+          "moved_60": 0.0,
+          "on_time": 663.83333,
+          "p95": 93.81833,
+          "repeat_min": 1332.16667,
+          "repeat_pending": 10.73333,
+          "score": 621.58667,
+          "sla_pct": 88.51111,
+          "tail": 5.7
+        },
+        "proposed_minus_method": {
+          "best": 23.52,
+          "ci95": [
+            4.41521,
+            8.88013
+          ],
+          "days_worse": {
+            "backlog": 6,
+            "long_ok": 25,
+            "on_time": 2,
+            "p95": 26,
+            "repeat_pending": 6,
+            "tail": 3
+          },
+          "losses": 3,
+          "mean": 6.64767,
+          "ties": 0,
+          "wins": 27,
+          "worst": -1.2,
+          "worst_seed": 4306
+        }
+      },
+      "staged": {
+        "means": {
+          "backlog": 73.23333,
+          "gained": 14.26667,
+          "late": 12.93333,
+          "long_ok": 178.66667,
+          "long_rate_pct": 82.44885,
+          "lost": 10.76667,
+          "maximum": 131.36667,
+          "moved_120": 0.0,
+          "moved_60": 0.0,
+          "on_time": 663.83333,
+          "p95": 93.81833,
+          "repeat_min": 1332.16667,
+          "repeat_pending": 10.73333,
+          "score": 621.58667,
+          "sla_pct": 88.51111,
+          "tail": 5.7
+        },
+        "proposed_minus_method": {
+          "best": 23.52,
+          "ci95": [
+            4.41521,
+            8.88013
+          ],
+          "days_worse": {
+            "backlog": 6,
+            "long_ok": 25,
+            "on_time": 2,
+            "p95": 26,
+            "repeat_pending": 6,
+            "tail": 3
+          },
+          "losses": 3,
+          "mean": 6.64767,
+          "ties": 0,
+          "wins": 27,
+          "worst": -1.2,
+          "worst_seed": 4306
+        }
+      },
+      "threshold": {
+        "means": {
+          "backlog": 73.23333,
+          "gained": 14.26667,
+          "late": 12.93333,
+          "long_ok": 178.66667,
+          "long_rate_pct": 82.44885,
+          "lost": 10.76667,
+          "maximum": 131.36667,
+          "moved_120": 0.0,
+          "moved_60": 0.0,
+          "on_time": 663.83333,
+          "p95": 93.81833,
+          "repeat_min": 1332.16667,
+          "repeat_pending": 10.73333,
+          "score": 621.58667,
+          "sla_pct": 88.51111,
+          "tail": 5.7
+        },
+        "proposed_minus_method": {
+          "best": 23.52,
+          "ci95": [
+            4.41521,
+            8.88013
+          ],
+          "days_worse": {
+            "backlog": 6,
+            "long_ok": 25,
+            "on_time": 2,
+            "p95": 26,
+            "repeat_pending": 6,
+            "tail": 3
+          },
+          "losses": 3,
+          "mean": 6.64767,
+          "ties": 0,
+          "wins": 27,
+          "worst": -1.2,
+          "worst_seed": 4306
+        }
+      }
+    },
+    "equal": {
+      "baseline": {
+        "means": {
+          "backlog": 59.64444,
+          "gained": 163.0,
+          "late": 187.11111,
+          "long_ok": 126.23333,
+          "long_rate_pct": 58.25258,
+          "lost": 19.25556,
+          "maximum": 178.7,
+          "moved_120": 0.0,
+          "moved_60": 0.0,
+          "on_time": 503.24444,
+          "p95": 133.65333,
+          "repeat_min": 1387.12222,
+          "repeat_pending": 9.03333,
+          "score": 419.25656,
+          "sla_pct": 67.09926,
+          "tail": 101.37778
+        },
+        "proposed_minus_method": {
+          "best": 221.80667,
+          "ci95": [
+            175.95407,
+            189.86393
+          ],
+          "days_worse": {
+            "backlog": 26,
+            "long_ok": 41,
+            "on_time": 13,
+            "p95": 39,
+            "repeat_pending": 15,
+            "tail": 14
+          },
+          "losses": 0,
+          "mean": 182.909,
+          "ties": 0,
+          "wins": 30,
+          "worst": 127.99,
+          "worst_seed": 4306
+        }
+      },
+      "blend": {
+        "means": {
+          "backlog": 75.01111,
+          "gained": 30.1,
+          "late": 50.67778,
+          "long_ok": 163.5,
+          "long_rate_pct": 75.44993,
+          "lost": 7.42222,
+          "maximum": 124.56667,
+          "moved_120": 12.8,
+          "moved_60": 0.0,
+          "on_time": 624.31111,
+          "p95": 97.70611,
+          "repeat_min": 1374.16667,
+          "repeat_pending": 7.04444,
+          "score": 579.79333,
+          "sla_pct": 83.24148,
+          "tail": 4.52222
+        },
+        "proposed_minus_method": {
+          "best": 56.05667,
+          "ci95": [
+            17.6198,
+            27.12464
+          ],
+          "days_worse": {
+            "backlog": 17,
+            "long_ok": 10,
+            "on_time": 4,
+            "p95": 87,
+            "repeat_pending": 26,
+            "tail": 62
+          },
+          "losses": 0,
+          "mean": 22.37222,
+          "ties": 0,
+          "wins": 30,
+          "worst": 4.53667,
+          "worst_seed": 4301
+        }
+      },
+      "candidate": {
+        "means": {
+          "backlog": 85.3,
+          "gained": 33.4,
+          "late": 34.17778,
+          "long_ok": 167.42222,
+          "long_rate_pct": 77.25991,
+          "lost": 16.93333,
+          "maximum": 156.62222,
+          "moved_120": 8.84444,
+          "moved_60": 5.33333,
+          "on_time": 630.52222,
+          "p95": 116.91889,
+          "repeat_min": 1367.13333,
+          "repeat_pending": 6.52222,
+          "score": 565.37256,
+          "sla_pct": 84.06963,
+          "tail": 38.34444
+        },
+        "proposed_minus_method": {
+          "best": 69.59333,
+          "ci95": [
+            32.01831,
+            41.56769
+          ],
+          "days_worse": {
+            "backlog": 14,
+            "long_ok": 46,
+            "on_time": 28,
+            "p95": 29,
+            "repeat_pending": 35,
+            "tail": 4
+          },
+          "losses": 0,
+          "mean": 36.793,
+          "ties": 0,
+          "wins": 30,
+          "worst": 14.10667,
+          "worst_seed": 4316
+        }
+      },
+      "delayed": {
+        "means": {
+          "backlog": 74.87778,
+          "gained": 29.24444,
+          "late": 44.94444,
+          "long_ok": 164.51111,
+          "long_rate_pct": 75.91653,
+          "lost": 12.43333,
+          "maximum": 152.2,
+          "moved_120": 12.8,
+          "moved_60": 0.0,
+          "on_time": 630.17778,
+          "p95": 115.32333,
+          "repeat_min": 1384.41111,
+          "repeat_pending": 6.67778,
+          "score": 568.74089,
+          "sla_pct": 84.0237,
+          "tail": 38.58889
+        },
+        "proposed_minus_method": {
+          "best": 66.57333,
+          "ci95": [
+            27.65813,
+            39.1912
+          ],
+          "days_worse": {
+            "backlog": 20,
+            "long_ok": 34,
+            "on_time": 4,
+            "p95": 37,
+            "repeat_pending": 30,
+            "tail": 11
+          },
+          "losses": 0,
+          "mean": 33.42467,
+          "ties": 0,
+          "wins": 30,
+          "worst": 5.16667,
+          "worst_seed": 4306
+        }
+      },
+      "earlier": {
+        "means": {
+          "backlog": 74.68889,
+          "gained": 8.17778,
+          "late": 27.74444,
+          "long_ok": 171.56667,
+          "long_rate_pct": 79.17244,
+          "lost": 8.75556,
+          "maximum": 134.32222,
+          "moved_120": 9.77778,
+          "moved_60": 2.66667,
+          "on_time": 647.56667,
+          "p95": 107.41111,
+          "repeat_min": 1368.82222,
+          "repeat_pending": 6.85556,
+          "score": 601.02844,
+          "sla_pct": 86.34222,
+          "tail": 8.16667
+        },
+        "proposed_minus_method": {
+          "best": 10.68667,
+          "ci95": [
+            -0.75723,
+            3.03145
+          ],
+          "days_worse": {
+            "backlog": 6,
+            "long_ok": 39,
+            "on_time": 31,
+            "p95": 32,
+            "repeat_pending": 17,
+            "tail": 19
+          },
+          "losses": 12,
+          "mean": 1.13711,
+          "ties": 0,
+          "wins": 18,
+          "worst": -10.26,
+          "worst_seed": 4316
+        }
+      },
+      "gate_only": {
+        "means": {
+          "backlog": 71.04444,
+          "gained": 25.96667,
+          "late": 45.88889,
+          "long_ok": 164.87778,
+          "long_rate_pct": 76.08573,
+          "lost": 12.04444,
+          "maximum": 152.61111,
+          "moved_120": 11.73333,
+          "moved_60": 0.0,
+          "on_time": 633.06667,
+          "p95": 114.97389,
+          "repeat_min": 1389.77778,
+          "repeat_pending": 6.91111,
+          "score": 572.98778,
+          "sla_pct": 84.40889,
+          "tail": 38.08889
+        },
+        "proposed_minus_method": {
+          "best": 56.48,
+          "ci95": [
+            24.49286,
+            33.86269
+          ],
+          "days_worse": {
+            "backlog": 23,
+            "long_ok": 35,
+            "on_time": 4,
+            "p95": 39,
+            "repeat_pending": 28,
+            "tail": 14
+          },
+          "losses": 0,
+          "mean": 29.17778,
+          "ties": 0,
+          "wins": 30,
+          "worst": 5.16667,
+          "worst_seed": 4306
+        }
+      },
+      "guard110": {
+        "means": {
+          "backlog": 69.88889,
+          "gained": 11.25556,
+          "late": 35.33333,
+          "long_ok": 167.15556,
+          "long_rate_pct": 77.13685,
+          "lost": 9.04444,
+          "maximum": 139.53333,
+          "moved_120": 11.73333,
+          "moved_60": 0.0,
+          "on_time": 644.77778,
+          "p95": 110.86778,
+          "repeat_min": 1383.26667,
+          "repeat_pending": 6.47778,
+          "score": 599.47511,
+          "sla_pct": 85.97037,
+          "tail": 9.67778
+        },
+        "proposed_minus_method": {
+          "best": 12.38333,
+          "ci95": [
+            1.25313,
+            4.12776
+          ],
+          "days_worse": {
+            "backlog": 31,
+            "long_ok": 14,
+            "on_time": 31,
+            "p95": 13,
+            "repeat_pending": 39,
+            "tail": 17
+          },
+          "losses": 8,
+          "mean": 2.69044,
+          "ties": 0,
+          "wins": 22,
+          "worst": -4.86667,
+          "worst_seed": 4314
+        }
+      },
+      "guard115": {
+        "means": {
+          "backlog": 69.76667,
+          "gained": 10.05556,
+          "late": 32.46667,
+          "long_ok": 167.2,
+          "long_rate_pct": 77.15736,
+          "lost": 10.83333,
+          "maximum": 144.46667,
+          "moved_120": 11.73333,
+          "moved_60": 0.0,
+          "on_time": 647.76667,
+          "p95": 113.515,
+          "repeat_min": 1384.17778,
+          "repeat_pending": 6.33333,
+          "score": 599.27433,
+          "sla_pct": 86.36889,
+          "tail": 16.24444
+        },
+        "proposed_minus_method": {
+          "best": 11.53333,
+          "ci95": [
+            1.5993,
+            4.18314
+          ],
+          "days_worse": {
+            "backlog": 31,
+            "long_ok": 17,
+            "on_time": 39,
+            "p95": 1,
+            "repeat_pending": 44,
+            "tail": 1
+          },
+          "losses": 5,
+          "mean": 2.89122,
+          "ties": 0,
+          "wins": 25,
+          "worst": -3.86,
+          "worst_seed": 4314
+        }
+      },
+      "guard120": {
+        "means": {
+          "backlog": 69.42222,
+          "gained": 9.82222,
+          "late": 30.68889,
+          "long_ok": 167.65556,
+          "long_rate_pct": 77.36758,
+          "lost": 12.72222,
+          "maximum": 148.07778,
+          "moved_120": 11.73333,
+          "moved_60": 0.0,
+          "on_time": 649.88889,
+          "p95": 115.68111,
+          "repeat_min": 1381.37778,
+          "repeat_pending": 6.54444,
+          "score": 585.06622,
+          "sla_pct": 86.65185,
+          "tail": 48.92222
+        },
+        "proposed_minus_method": {
+          "best": 28.21667,
+          "ci95": [
+            14.95054,
+            19.24812
+          ],
+          "days_worse": {
+            "backlog": 33,
+            "long_ok": 21,
+            "on_time": 56,
+            "p95": 0,
+            "repeat_pending": 40,
+            "tail": 0
+          },
+          "losses": 0,
+          "mean": 17.09933,
+          "ties": 0,
+          "wins": 30,
+          "worst": 7.05667,
+          "worst_seed": 4306
+        }
+      },
+      "guard90": {
+        "means": {
+          "backlog": 71.22222,
+          "gained": 26.32222,
+          "late": 51.27778,
+          "long_ok": 163.88889,
+          "long_rate_pct": 75.62939,
+          "lost": 6.83333,
+          "maximum": 125.97778,
+          "moved_120": 11.73333,
+          "moved_60": 0.0,
+          "on_time": 627.5,
+          "p95": 98.30333,
+          "repeat_min": 1381.33333,
+          "repeat_pending": 6.96667,
+          "score": 583.71667,
+          "sla_pct": 83.66667,
+          "tail": 5.52222
+        },
+        "proposed_minus_method": {
+          "best": 32.26667,
+          "ci95": [
+            15.81498,
+            21.0828
+          ],
+          "days_worse": {
+            "backlog": 20,
+            "long_ok": 11,
+            "on_time": 4,
+            "p95": 86,
+            "repeat_pending": 26,
+            "tail": 61
+          },
+          "losses": 0,
+          "mean": 18.44889,
+          "ties": 0,
+          "wins": 30,
+          "worst": 4.53667,
+          "worst_seed": 4301
+        }
+      },
+      "no_credit": {
+        "means": {
+          "backlog": 71.03333,
+          "gained": 13.9,
+          "late": 34.3,
+          "long_ok": 173.91111,
+          "long_rate_pct": 80.25432,
+          "lost": 11.57778,
+          "maximum": 125.6,
+          "moved_120": 11.73333,
+          "moved_60": 0.0,
+          "on_time": 644.66667,
+          "p95": 103.47333,
+          "repeat_min": 1372.57778,
+          "repeat_pending": 7.94444,
+          "score": 599.93478,
+          "sla_pct": 85.95556,
+          "tail": 6.71111
+        },
+        "proposed_minus_method": {
+          "best": 9.92667,
+          "ci95": [
+            0.79575,
+            3.66581
+          ],
+          "days_worse": {
+            "backlog": 21,
+            "long_ok": 81,
+            "on_time": 27,
+            "p95": 80,
+            "repeat_pending": 23,
+            "tail": 59
+          },
+          "losses": 8,
+          "mean": 2.23078,
+          "ties": 1,
+          "wins": 21,
+          "worst": -4.88,
+          "worst_seed": 4330
+        }
+      },
+      "old_candidate": {
+        "means": {
+          "backlog": 103.15556,
+          "gained": 54.66667,
+          "late": 33.3,
+          "long_ok": 164.62222,
+          "long_rate_pct": 75.9678,
+          "lost": 21.22222,
+          "maximum": 132.46667,
+          "moved_120": 0.0,
+          "moved_60": 16.0,
+          "on_time": 613.54444,
+          "p95": 105.44944,
+          "repeat_min": 1314.46667,
+          "repeat_pending": 6.73333,
+          "score": 548.572,
+          "sla_pct": 81.80593,
+          "tail": 24.54444
+        },
+        "proposed_minus_method": {
+          "best": 96.92,
+          "ci95": [
+            44.42876,
+            62.75836
+          ],
+          "days_worse": {
+            "backlog": 14,
+            "long_ok": 35,
+            "on_time": 32,
+            "p95": 59,
+            "repeat_pending": 29,
+            "tail": 31
+          },
+          "losses": 0,
+          "mean": 53.59356,
+          "ties": 0,
+          "wins": 30,
+          "worst": 11.69,
+          "worst_seed": 4327
+        }
+      },
+      "old_rank": {
+        "means": {
+          "backlog": 71.42222,
+          "gained": 14.88889,
+          "late": 35.37778,
+          "long_ok": 173.76667,
+          "long_rate_pct": 80.18766,
+          "lost": 11.1,
+          "maximum": 125.82222,
+          "moved_120": 11.73333,
+          "moved_60": 0.0,
+          "on_time": 643.2,
+          "p95": 103.565,
+          "repeat_min": 1394.65556,
+          "repeat_pending": 6.68889,
+          "score": 598.37789,
+          "sla_pct": 85.76,
+          "tail": 7.51111
+        },
+        "proposed_minus_method": {
+          "best": 10.21333,
+          "ci95": [
+            2.33304,
+            5.24229
+          ],
+          "days_worse": {
+            "backlog": 19,
+            "long_ok": 80,
+            "on_time": 21,
+            "p95": 77,
+            "repeat_pending": 32,
+            "tail": 52
+          },
+          "losses": 7,
+          "mean": 3.78767,
+          "ties": 0,
+          "wins": 23,
+          "worst": -3.43667,
+          "worst_seed": 4330
+        }
+      },
+      "proposed": {
+        "means": {
+          "backlog": 69.45556,
+          "gained": 0.0,
+          "late": 33.55556,
+          "long_ok": 169.52222,
+          "long_rate_pct": 78.22899,
+          "lost": 0.0,
+          "maximum": 134.81111,
+          "moved_120": 11.73333,
+          "moved_60": 0.0,
+          "on_time": 646.98889,
+          "p95": 107.765,
+          "repeat_min": 1381.16667,
+          "repeat_pending": 6.78889,
+          "score": 602.16556,
+          "sla_pct": 86.26519,
+          "tail": 8.66667
+        }
+      },
+      "rank_only": {
+        "means": {
+          "backlog": 73.12222,
+          "gained": 3.84444,
+          "late": 32.74444,
+          "long_ok": 169.26667,
+          "long_rate_pct": 78.11106,
+          "lost": 0.98889,
+          "maximum": 134.18889,
+          "moved_120": 12.8,
+          "moved_60": 0.0,
+          "on_time": 644.13333,
+          "p95": 107.38,
+          "repeat_min": 1375.13333,
+          "repeat_pending": 6.72222,
+          "score": 598.56144,
+          "sla_pct": 85.88444,
+          "tail": 7.87778
+        },
+        "proposed_minus_method": {
+          "best": 33.74667,
+          "ci95": [
+            0.07184,
+            7.13638
+          ],
+          "days_worse": {
+            "backlog": 0,
+            "long_ok": 0,
+            "on_time": 0,
+            "p95": 2,
+            "repeat_pending": 3,
+            "tail": 3
+          },
+          "losses": 0,
+          "mean": 3.60411,
+          "ties": 26,
+          "wins": 4,
+          "worst": 0.0,
+          "worst_seed": 4301
+        }
+      },
+      "reference": {
+        "means": {
+          "backlog": 103.35556,
+          "gained": 62.13333,
+          "late": 37.73333,
+          "long_ok": 164.33333,
+          "long_rate_pct": 75.83449,
+          "lost": 24.05556,
+          "maximum": 163.07778,
+          "moved_120": 0.0,
+          "moved_60": 16.0,
+          "on_time": 608.91111,
+          "p95": 118.11389,
+          "repeat_min": 1331.97778,
+          "repeat_pending": 6.24444,
+          "score": 536.24133,
+          "sla_pct": 81.18815,
+          "tail": 39.97778
+        },
+        "proposed_minus_method": {
+          "best": 108.49333,
+          "ci95": [
+            56.75742,
+            75.09102
+          ],
+          "days_worse": {
+            "backlog": 9,
+            "long_ok": 54,
+            "on_time": 30,
+            "p95": 36,
+            "repeat_pending": 35,
+            "tail": 3
+          },
+          "losses": 0,
+          "mean": 65.92422,
+          "ties": 0,
+          "wins": 30,
+          "worst": 29.44333,
+          "worst_seed": 4316
+        }
+      },
+      "staged": {
+        "means": {
+          "backlog": 88.53333,
+          "gained": 37.14444,
+          "late": 31.62222,
+          "long_ok": 168.54444,
+          "long_rate_pct": 77.77778,
+          "lost": 20.0,
+          "maximum": 158.12222,
+          "moved_120": 6.4,
+          "moved_60": 8.0,
+          "on_time": 629.84444,
+          "p95": 117.45444,
+          "repeat_min": 1361.66667,
+          "repeat_pending": 6.41111,
+          "score": 563.49667,
+          "sla_pct": 83.97926,
+          "tail": 38.14444
+        },
+        "proposed_minus_method": {
+          "best": 64.01333,
+          "ci95": [
+            34.24658,
+            43.0912
+          ],
+          "days_worse": {
+            "backlog": 14,
+            "long_ok": 52,
+            "on_time": 32,
+            "p95": 28,
+            "repeat_pending": 37,
+            "tail": 4
+          },
+          "losses": 0,
+          "mean": 38.66889,
+          "ties": 0,
+          "wins": 30,
+          "worst": 9.12333,
+          "worst_seed": 4316
+        }
+      },
+      "threshold": {
+        "means": {
+          "backlog": 103.35556,
+          "gained": 62.13333,
+          "late": 37.73333,
+          "long_ok": 164.33333,
+          "long_rate_pct": 75.83449,
+          "lost": 24.05556,
+          "maximum": 163.07778,
+          "moved_120": 0.0,
+          "moved_60": 16.0,
+          "on_time": 608.91111,
+          "p95": 118.11389,
+          "repeat_min": 1331.97778,
+          "repeat_pending": 6.24444,
+          "score": 536.24133,
+          "sla_pct": 81.18815,
+          "tail": 39.97778
+        },
+        "proposed_minus_method": {
+          "best": 108.49333,
+          "ci95": [
+            56.75742,
+            75.09102
+          ],
+          "days_worse": {
+            "backlog": 9,
+            "long_ok": 54,
+            "on_time": 30,
+            "p95": 36,
+            "repeat_pending": 35,
+            "tail": 3
+          },
+          "losses": 0,
+          "mean": 65.92422,
+          "ties": 0,
+          "wins": 30,
+          "worst": 29.44333,
+          "worst_seed": 4316
+        }
+      }
+    },
+    "reversal": {
+      "baseline": {
+        "means": {
+          "backlog": 98.53333,
+          "gained": 46.4,
+          "late": 58.46667,
+          "long_ok": 156.83333,
+          "long_rate_pct": 72.37348,
+          "lost": 46.03333,
+          "maximum": 180.8,
+          "moved_120": 0.0,
+          "moved_60": 0.0,
+          "on_time": 593.0,
+          "p95": 126.34333,
+          "repeat_min": 1266.23333,
+          "repeat_pending": 11.66667,
+          "score": 526.821,
+          "sla_pct": 79.06667,
+          "tail": 46.1
+        },
+        "proposed_minus_method": {
+          "best": 31.43,
+          "ci95": [
+            -5.99737,
+            5.3707
+          ],
+          "days_worse": {
+            "backlog": 20,
+            "long_ok": 16,
+            "on_time": 11,
+            "p95": 13,
+            "repeat_pending": 8,
+            "tail": 11
+          },
+          "losses": 14,
+          "mean": -0.31333,
+          "ties": 0,
+          "wins": 16,
+          "worst": -40.12,
+          "worst_seed": 4303
+        }
+      },
+      "blend": {
+        "means": {
+          "backlog": 149.93333,
+          "gained": 36.93333,
+          "late": 33.3,
+          "long_ok": 150.26667,
+          "long_rate_pct": 69.34318,
+          "lost": 10.33333,
+          "maximum": 135.03333,
+          "moved_120": 14.4,
+          "moved_60": 0.0,
+          "on_time": 566.76667,
+          "p95": 102.91667,
+          "repeat_min": 1162.2,
+          "repeat_pending": 10.63333,
+          "score": 499.87467,
+          "sla_pct": 75.56889,
+          "tail": 11.5
+        },
+        "proposed_minus_method": {
+          "best": 111.89,
+          "ci95": [
+            15.4236,
+            37.8424
+          ],
+          "days_worse": {
+            "backlog": 1,
+            "long_ok": 5,
+            "on_time": 1,
+            "p95": 30,
+            "repeat_pending": 11,
+            "tail": 28
+          },
+          "losses": 2,
+          "mean": 26.633,
+          "ties": 0,
+          "wins": 28,
+          "worst": -1.35,
+          "worst_seed": 4312
+        }
+      },
+      "candidate": {
+        "means": {
+          "backlog": 179.96667,
+          "gained": 69.16667,
+          "late": 34.8,
+          "long_ok": 141.86667,
+          "long_rate_pct": 65.46685,
+          "lost": 11.03333,
+          "maximum": 185.23333,
+          "moved_120": 10.53333,
+          "moved_60": 8.0,
+          "on_time": 535.23333,
+          "p95": 128.04,
+          "repeat_min": 1147.76667,
+          "repeat_pending": 7.1,
+          "score": 440.704,
+          "sla_pct": 71.36444,
+          "tail": 49.9
+        },
+        "proposed_minus_method": {
+          "best": 170.12,
+          "ci95": [
+            74.30649,
+            97.30085
+          ],
+          "days_worse": {
+            "backlog": 0,
+            "long_ok": 0,
+            "on_time": 0,
+            "p95": 2,
+            "repeat_pending": 23,
+            "tail": 1
+          },
+          "losses": 0,
+          "mean": 85.80367,
+          "ties": 0,
+          "wins": 30,
+          "worst": 38.87,
+          "worst_seed": 4316
+        }
+      },
+      "delayed": {
+        "means": {
+          "backlog": 148.86667,
+          "gained": 39.0,
+          "late": 31.8,
+          "long_ok": 150.5,
+          "long_rate_pct": 69.45085,
+          "lost": 14.96667,
+          "maximum": 165.5,
+          "moved_120": 14.4,
+          "moved_60": 0.0,
+          "on_time": 569.33333,
+          "p95": 118.315,
+          "repeat_min": 1199.4,
+          "repeat_pending": 7.53333,
+          "score": 490.60267,
+          "sla_pct": 75.91111,
+          "tail": 38.06667
+        },
+        "proposed_minus_method": {
+          "best": 129.2,
+          "ci95": [
+            22.8362,
+            48.9738
+          ],
+          "days_worse": {
+            "backlog": 6,
+            "long_ok": 9,
+            "on_time": 2,
+            "p95": 11,
+            "repeat_pending": 19,
+            "tail": 8
+          },
+          "losses": 4,
+          "mean": 35.905,
+          "ties": 0,
+          "wins": 26,
+          "worst": -11.0,
+          "worst_seed": 4321
+        }
+      },
+      "earlier": {
+        "means": {
+          "backlog": 150.4,
+          "gained": 19.73333,
+          "late": 17.96667,
+          "long_ok": 154.3,
+          "long_rate_pct": 71.20443,
+          "lost": 8.0,
+          "maximum": 148.0,
+          "moved_120": 9.33333,
+          "moved_60": 4.0,
+          "on_time": 581.63333,
+          "p95": 112.59167,
+          "repeat_min": 1145.96667,
+          "repeat_pending": 10.3,
+          "score": 509.92367,
+          "sla_pct": 77.55111,
+          "tail": 20.6
+        },
+        "proposed_minus_method": {
+          "best": 36.72,
+          "ci95": [
+            12.1384,
+            21.0296
+          ],
+          "days_worse": {
+            "backlog": 0,
+            "long_ok": 11,
+            "on_time": 1,
+            "p95": 7,
+            "repeat_pending": 11,
+            "tail": 6
+          },
+          "losses": 3,
+          "mean": 16.584,
+          "ties": 0,
+          "wins": 27,
+          "worst": -5.58,
+          "worst_seed": 4316
+        }
+      },
+      "gate_only": {
+        "means": {
+          "backlog": 137.36667,
+          "gained": 29.16667,
+          "late": 34.63333,
+          "long_ok": 151.6,
+          "long_rate_pct": 69.95847,
+          "lost": 13.8,
+          "maximum": 166.73333,
+          "moved_120": 11.2,
+          "moved_60": 0.0,
+          "on_time": 578.0,
+          "p95": 117.26667,
+          "repeat_min": 1215.5,
+          "repeat_pending": 8.23333,
+          "score": 503.34333,
+          "sla_pct": 77.06667,
+          "tail": 36.56667
+        },
+        "proposed_minus_method": {
+          "best": 69.74,
+          "ci95": [
+            15.2796,
+            31.04907
+          ],
+          "days_worse": {
+            "backlog": 9,
+            "long_ok": 10,
+            "on_time": 2,
+            "p95": 13,
+            "repeat_pending": 17,
+            "tail": 11
+          },
+          "losses": 4,
+          "mean": 23.16433,
+          "ties": 0,
+          "wins": 26,
+          "worst": -11.0,
+          "worst_seed": 4321
+        }
+      },
+      "guard110": {
+        "means": {
+          "backlog": 136.16667,
+          "gained": 12.06667,
+          "late": 23.36667,
+          "long_ok": 152.9,
+          "long_rate_pct": 70.55838,
+          "lost": 9.16667,
+          "maximum": 150.03333,
+          "moved_120": 11.2,
+          "moved_60": 0.0,
+          "on_time": 590.46667,
+          "p95": 114.06833,
+          "repeat_min": 1185.4,
+          "repeat_pending": 9.63333,
+          "score": 523.511,
+          "sla_pct": 78.72889,
+          "tail": 20.96667
+        },
+        "proposed_minus_method": {
+          "best": 16.04,
+          "ci95": [
+            0.81355,
+            5.17979
+          ],
+          "days_worse": {
+            "backlog": 7,
+            "long_ok": 5,
+            "on_time": 10,
+            "p95": 12,
+            "repeat_pending": 15,
+            "tail": 11
+          },
+          "losses": 10,
+          "mean": 2.99667,
+          "ties": 1,
+          "wins": 19,
+          "worst": -9.0,
+          "worst_seed": 4316
+        }
+      },
+      "guard115": {
+        "means": {
+          "backlog": 135.33333,
+          "gained": 10.13333,
+          "late": 20.66667,
+          "long_ok": 152.6,
+          "long_rate_pct": 70.41994,
+          "lost": 10.76667,
+          "maximum": 152.46667,
+          "moved_120": 11.2,
+          "moved_60": 0.0,
+          "on_time": 594.0,
+          "p95": 116.78333,
+          "repeat_min": 1186.33333,
+          "repeat_pending": 9.56667,
+          "score": 524.56,
+          "sla_pct": 79.2,
+          "tail": 26.4
+        },
+        "proposed_minus_method": {
+          "best": 14.64,
+          "ci95": [
+            -0.22469,
+            4.12002
+          ],
+          "days_worse": {
+            "backlog": 12,
+            "long_ok": 3,
+            "on_time": 14,
+            "p95": 1,
+            "repeat_pending": 15,
+            "tail": 1
+          },
+          "losses": 12,
+          "mean": 1.94767,
+          "ties": 0,
+          "wins": 18,
+          "worst": -8.05,
+          "worst_seed": 4314
+        }
+      },
+      "guard120": {
+        "means": {
+          "backlog": 134.63333,
+          "gained": 10.4,
+          "late": 19.5,
+          "long_ok": 152.43333,
+          "long_rate_pct": 70.34302,
+          "lost": 12.9,
+          "maximum": 158.03333,
+          "moved_120": 11.2,
+          "moved_60": 0.0,
+          "on_time": 595.86667,
+          "p95": 118.64333,
+          "repeat_min": 1184.23333,
+          "repeat_pending": 9.9,
+          "score": 516.906,
+          "sla_pct": 79.44889,
+          "tail": 45.5
+        },
+        "proposed_minus_method": {
+          "best": 39.4,
+          "ci95": [
+            6.39033,
+            12.813
+          ],
+          "days_worse": {
+            "backlog": 12,
+            "long_ok": 5,
+            "on_time": 21,
+            "p95": 0,
+            "repeat_pending": 13,
+            "tail": 0
+          },
+          "losses": 3,
+          "mean": 9.60167,
+          "ties": 0,
+          "wins": 27,
+          "worst": -2.91,
+          "worst_seed": 4321
+        }
+      },
+      "guard90": {
+        "means": {
+          "backlog": 138.56667,
+          "gained": 25.6,
+          "late": 35.1,
+          "long_ok": 151.43333,
+          "long_rate_pct": 69.88156,
+          "lost": 8.56667,
+          "maximum": 139.26667,
+          "moved_120": 11.2,
+          "moved_60": 0.0,
+          "on_time": 576.33333,
+          "p95": 104.70833,
+          "repeat_min": 1183.7,
+          "repeat_pending": 10.4,
+          "score": 511.64467,
+          "sla_pct": 76.84444,
+          "tail": 14.5
+        },
+        "proposed_minus_method": {
+          "best": 45.9,
+          "ci95": [
+            9.94661,
+            19.77939
+          ],
+          "days_worse": {
+            "backlog": 4,
+            "long_ok": 6,
+            "on_time": 1,
+            "p95": 29,
+            "repeat_pending": 11,
+            "tail": 27
+          },
+          "losses": 3,
+          "mean": 14.863,
+          "ties": 0,
+          "wins": 27,
+          "worst": -2.8,
+          "worst_seed": 4310
+        }
+      },
+      "no_credit": {
+        "means": {
+          "backlog": 137.6,
+          "gained": 16.8,
+          "late": 24.06667,
+          "long_ok": 159.03333,
+          "long_rate_pct": 73.38871,
+          "lost": 11.76667,
+          "maximum": 139.63333,
+          "moved_120": 11.2,
+          "moved_60": 0.0,
+          "on_time": 588.33333,
+          "p95": 108.77167,
+          "repeat_min": 1177.06667,
+          "repeat_pending": 10.66667,
+          "score": 521.95267,
+          "sla_pct": 78.44444,
+          "tail": 18.23333
+        },
+        "proposed_minus_method": {
+          "best": 17.0,
+          "ci95": [
+            1.94605,
+            7.16395
+          ],
+          "days_worse": {
+            "backlog": 4,
+            "long_ok": 27,
+            "on_time": 5,
+            "p95": 25,
+            "repeat_pending": 13,
+            "tail": 24
+          },
+          "losses": 8,
+          "mean": 4.555,
+          "ties": 0,
+          "wins": 22,
+          "worst": -11.75,
+          "worst_seed": 4321
+        }
+      },
+      "old_candidate": {
+        "means": {
+          "backlog": 233.7,
+          "gained": 139.16667,
+          "late": 48.26667,
+          "long_ok": 125.7,
+          "long_rate_pct": 58.00646,
+          "lost": 13.83333,
+          "maximum": 154.66667,
+          "moved_120": 0.0,
+          "moved_60": 24.0,
+          "on_time": 468.03333,
+          "p95": 128.405,
+          "repeat_min": 987.76667,
+          "repeat_pending": 9.56667,
+          "score": 345.164,
+          "sla_pct": 62.40444,
+          "tail": 70.76667
+        },
+        "proposed_minus_method": {
+          "best": 283.95,
+          "ci95": [
+            156.41218,
+            206.27516
+          ],
+          "days_worse": {
+            "backlog": 0,
+            "long_ok": 0,
+            "on_time": 0,
+            "p95": 2,
+            "repeat_pending": 15,
+            "tail": 1
+          },
+          "losses": 0,
+          "mean": 181.34367,
+          "ties": 0,
+          "wins": 30,
+          "worst": 81.25,
+          "worst_seed": 4327
+        }
+      },
+      "old_rank": {
+        "means": {
+          "backlog": 138.16667,
+          "gained": 18.93333,
+          "late": 26.16667,
+          "long_ok": 158.76667,
+          "long_rate_pct": 73.26565,
+          "lost": 11.23333,
+          "maximum": 139.36667,
+          "moved_120": 11.2,
+          "moved_60": 0.0,
+          "on_time": 585.66667,
+          "p95": 109.25667,
+          "repeat_min": 1220.16667,
+          "repeat_pending": 8.13333,
+          "score": 518.91333,
+          "sla_pct": 78.08889,
+          "tail": 20.36667
+        },
+        "proposed_minus_method": {
+          "best": 19.43,
+          "ci95": [
+            4.68328,
+            10.50538
+          ],
+          "days_worse": {
+            "backlog": 4,
+            "long_ok": 28,
+            "on_time": 3,
+            "p95": 22,
+            "repeat_pending": 20,
+            "tail": 19
+          },
+          "losses": 3,
+          "mean": 7.59433,
+          "ties": 0,
+          "wins": 27,
+          "worst": -10.25,
+          "worst_seed": 4321
+        }
+      },
+      "proposed": {
+        "means": {
+          "backlog": 134.6,
+          "gained": 0.0,
+          "late": 22.03333,
+          "long_ok": 155.06667,
+          "long_rate_pct": 71.55822,
+          "lost": 0.0,
+          "maximum": 149.0,
+          "moved_120": 11.2,
+          "moved_60": 0.0,
+          "on_time": 593.36667,
+          "p95": 112.45333,
+          "repeat_min": 1183.23333,
+          "repeat_pending": 10.06667,
+          "score": 526.50767,
+          "sla_pct": 79.11556,
+          "tail": 21.16667
+        }
+      },
+      "rank_only": {
+        "means": {
+          "backlog": 145.6,
+          "gained": 11.53333,
+          "late": 19.6,
+          "long_ok": 154.3,
+          "long_rate_pct": 71.20443,
+          "lost": 2.96667,
+          "maximum": 147.13333,
+          "moved_120": 14.4,
+          "moved_60": 0.0,
+          "on_time": 584.8,
+          "p95": 111.29833,
+          "repeat_min": 1165.13333,
+          "repeat_pending": 9.86667,
+          "score": 515.69533,
+          "sla_pct": 77.97333,
+          "tail": 18.8
+        },
+        "proposed_minus_method": {
+          "best": 101.24,
+          "ci95": [
+            0.21552,
+            21.40915
+          ],
+          "days_worse": {
+            "backlog": 0,
+            "long_ok": 0,
+            "on_time": 0,
+            "p95": 2,
+            "repeat_pending": 3,
+            "tail": 3
+          },
+          "losses": 0,
+          "mean": 10.81233,
+          "ties": 26,
+          "wins": 4,
+          "worst": 0.0,
+          "worst_seed": 4301
+        }
+      },
+      "reference": {
+        "means": {
+          "backlog": 233.23333,
+          "gained": 157.7,
+          "late": 67.33333,
+          "long_ok": 119.2,
+          "long_rate_pct": 55.00692,
+          "lost": 13.76667,
+          "maximum": 205.63333,
+          "moved_120": 0.0,
+          "moved_60": 24.0,
+          "on_time": 449.43333,
+          "p95": 142.81833,
+          "repeat_min": 1051.23333,
+          "repeat_pending": 5.93333,
+          "score": 323.42933,
+          "sla_pct": 59.92444,
+          "tail": 79.63333
+        },
+        "proposed_minus_method": {
+          "best": 302.95,
+          "ci95": [
+            178.27549,
+            227.88117
+          ],
+          "days_worse": {
+            "backlog": 0,
+            "long_ok": 0,
+            "on_time": 0,
+            "p95": 1,
+            "repeat_pending": 24,
+            "tail": 0
+          },
+          "losses": 0,
+          "mean": 203.07833,
+          "ties": 0,
+          "wins": 30,
+          "worst": 120.55,
+          "worst_seed": 4327
+        }
+      },
+      "staged": {
+        "means": {
+          "backlog": 189.8,
+          "gained": 83.53333,
+          "late": 38.16667,
+          "long_ok": 138.33333,
+          "long_rate_pct": 63.83633,
+          "lost": 12.2,
+          "maximum": 191.8,
+          "moved_120": 7.2,
+          "moved_60": 12.0,
+          "on_time": 522.03333,
+          "p95": 132.13333,
+          "repeat_min": 1130.16667,
+          "repeat_pending": 6.86667,
+          "score": 421.83833,
+          "sla_pct": 69.60444,
+          "tail": 54.9
+        },
+        "proposed_minus_method": {
+          "best": 175.62,
+          "ci95": [
+            92.65556,
+            116.6831
+          ],
+          "days_worse": {
+            "backlog": 0,
+            "long_ok": 0,
+            "on_time": 0,
+            "p95": 2,
+            "repeat_pending": 24,
+            "tail": 1
+          },
+          "losses": 0,
+          "mean": 104.66933,
+          "ties": 0,
+          "wins": 30,
+          "worst": 47.12,
+          "worst_seed": 4316
+        }
+      },
+      "threshold": {
+        "means": {
+          "backlog": 233.23333,
+          "gained": 157.7,
+          "late": 67.33333,
+          "long_ok": 119.2,
+          "long_rate_pct": 55.00692,
+          "lost": 13.76667,
+          "maximum": 205.63333,
+          "moved_120": 0.0,
+          "moved_60": 24.0,
+          "on_time": 449.43333,
+          "p95": 142.81833,
+          "repeat_min": 1051.23333,
+          "repeat_pending": 5.93333,
+          "score": 323.42933,
+          "sla_pct": 59.92444,
+          "tail": 79.63333
+        },
+        "proposed_minus_method": {
+          "best": 302.95,
+          "ci95": [
+            178.27549,
+            227.88117
+          ],
+          "days_worse": {
+            "backlog": 0,
+            "long_ok": 0,
+            "on_time": 0,
+            "p95": 1,
+            "repeat_pending": 24,
+            "tail": 0
+          },
+          "losses": 0,
+          "mean": 203.07833,
+          "ties": 0,
+          "wins": 30,
+          "worst": 120.55,
+          "worst_seed": 4327
+        }
+      }
+    },
+    "shift": {
+      "baseline": {
+        "means": {
+          "backlog": 7.16667,
+          "gained": 428.33333,
+          "late": 489.93333,
+          "long_ok": 43.2,
+          "long_rate_pct": 19.93539,
+          "lost": 0.96667,
+          "maximum": 223.93333,
+          "moved_120": 0.0,
+          "moved_60": 0.0,
+          "on_time": 252.9,
+          "p95": 180.79833,
+          "repeat_min": 1562.96667,
+          "repeat_pending": 4.7,
+          "score": 106.962,
+          "sla_pct": 33.72,
+          "tail": 252.33333
+        },
+        "proposed_minus_method": {
+          "best": 650.91,
+          "ci95": [
+            524.40039,
+            565.18494
+          ],
+          "days_worse": {
+            "backlog": 0,
+            "long_ok": 0,
+            "on_time": 0,
+            "p95": 0,
+            "repeat_pending": 1,
+            "tail": 0
+          },
+          "losses": 0,
+          "mean": 544.79267,
+          "ties": 0,
+          "wins": 30,
+          "worst": 390.27,
+          "worst_seed": 4306
+        }
+      },
+      "blend": {
+        "means": {
+          "backlog": 2.73333,
+          "gained": 44.93333,
+          "late": 105.46667,
+          "long_ok": 167.0,
+          "long_rate_pct": 77.06507,
+          "lost": 6.46667,
+          "maximum": 114.16667,
+          "moved_120": 24.0,
+          "moved_60": 0.0,
+          "on_time": 641.8,
+          "p95": 98.47667,
+          "repeat_min": 1615.96667,
+          "repeat_pending": 2.0,
+          "score": 613.89033,
+          "sla_pct": 85.57333,
+          "tail": 0.93333
+        },
+        "proposed_minus_method": {
+          "best": 64.49,
+          "ci95": [
+            32.32313,
+            43.40554
+          ],
+          "days_worse": {
+            "backlog": 5,
+            "long_ok": 0,
+            "on_time": 0,
+            "p95": 30,
+            "repeat_pending": 2,
+            "tail": 17
+          },
+          "losses": 0,
+          "mean": 37.86433,
+          "ties": 0,
+          "wins": 30,
+          "worst": 6.0,
+          "worst_seed": 4301
+        }
+      },
+      "candidate": {
+        "means": {
+          "backlog": 2.7,
+          "gained": 16.76667,
+          "late": 54.8,
+          "long_ok": 181.73333,
+          "long_rate_pct": 83.86402,
+          "lost": 29.0,
+          "maximum": 153.26667,
+          "moved_120": 16.0,
+          "moved_60": 8.0,
+          "on_time": 692.5,
+          "p95": 128.89833,
+          "repeat_min": 1621.46667,
+          "repeat_pending": 1.73333,
+          "score": 633.827,
+          "sla_pct": 92.33333,
+          "tail": 59.43333
+        },
+        "proposed_minus_method": {
+          "best": 68.94,
+          "ci95": [
+            11.31543,
+            24.5399
+          ],
+          "days_worse": {
+            "backlog": 8,
+            "long_ok": 21,
+            "on_time": 26,
+            "p95": 1,
+            "repeat_pending": 6,
+            "tail": 0
+          },
+          "losses": 1,
+          "mean": 17.92767,
+          "ties": 0,
+          "wins": 29,
+          "worst": -1.9,
+          "worst_seed": 4306
+        }
+      },
+      "delayed": {
+        "means": {
+          "backlog": 2.53333,
+          "gained": 34.46667,
+          "late": 90.1,
+          "long_ok": 164.36667,
+          "long_rate_pct": 75.84987,
+          "lost": 11.56667,
+          "maximum": 159.73333,
+          "moved_120": 24.0,
+          "moved_60": 0.0,
+          "on_time": 657.36667,
+          "p95": 133.83667,
+          "repeat_min": 1621.66667,
+          "repeat_pending": 1.76667,
+          "score": 594.03333,
+          "sla_pct": 87.64889,
+          "tail": 72.0
+        },
+        "proposed_minus_method": {
+          "best": 106.82,
+          "ci95": [
+            48.63994,
+            66.80273
+          ],
+          "days_worse": {
+            "backlog": 8,
+            "long_ok": 0,
+            "on_time": 0,
+            "p95": 0,
+            "repeat_pending": 5,
+            "tail": 0
+          },
+          "losses": 0,
+          "mean": 57.72133,
+          "ties": 0,
+          "wins": 30,
+          "worst": 17.0,
+          "worst_seed": 4306
+        }
+      },
+      "earlier": {
+        "means": {
+          "backlog": 2.2,
+          "gained": 4.8,
+          "late": 54.06667,
+          "long_ok": 185.13333,
+          "long_rate_pct": 85.43301,
+          "lost": 18.26667,
+          "maximum": 126.36667,
+          "moved_120": 20.0,
+          "moved_60": 4.0,
+          "on_time": 693.73333,
+          "p95": 111.30333,
+          "repeat_min": 1623.93333,
+          "repeat_pending": 1.36667,
+          "score": 664.92733,
+          "sla_pct": 92.49778,
+          "tail": 1.86667
+        },
+        "proposed_minus_method": {
+          "best": 0.65,
+          "ci95": [
+            -15.54512,
+            -10.80021
+          ],
+          "days_worse": {
+            "backlog": 6,
+            "long_ok": 28,
+            "on_time": 30,
+            "p95": 25,
+            "repeat_pending": 6,
+            "tail": 13
+          },
+          "losses": 29,
+          "mean": -13.17267,
+          "ties": 0,
+          "wins": 1,
+          "worst": -25.2,
+          "worst_seed": 4316
+        }
+      },
+      "gate_only": {
+        "means": {
+          "backlog": 2.53333,
+          "gained": 34.46667,
+          "late": 90.1,
+          "long_ok": 164.36667,
+          "long_rate_pct": 75.84987,
+          "lost": 11.56667,
+          "maximum": 159.73333,
+          "moved_120": 24.0,
+          "moved_60": 0.0,
+          "on_time": 657.36667,
+          "p95": 133.83667,
+          "repeat_min": 1621.66667,
+          "repeat_pending": 1.76667,
+          "score": 594.03333,
+          "sla_pct": 87.64889,
+          "tail": 72.0
+        },
+        "proposed_minus_method": {
+          "best": 106.82,
+          "ci95": [
+            48.63994,
+            66.80273
+          ],
+          "days_worse": {
+            "backlog": 8,
+            "long_ok": 0,
+            "on_time": 0,
+            "p95": 0,
+            "repeat_pending": 5,
+            "tail": 0
+          },
+          "losses": 0,
+          "mean": 57.72133,
+          "ties": 0,
+          "wins": 30,
+          "worst": 17.0,
+          "worst_seed": 4306
+        }
+      },
+      "guard110": {
+        "means": {
+          "backlog": 2.4,
+          "gained": 14.53333,
+          "late": 71.0,
+          "long_ok": 175.53333,
+          "long_rate_pct": 81.00292,
+          "lost": 10.86667,
+          "maximum": 128.23333,
+          "moved_120": 24.0,
+          "moved_60": 0.0,
+          "on_time": 676.6,
+          "p95": 114.06667,
+          "repeat_min": 1624.3,
+          "repeat_pending": 1.36667,
+          "score": 647.64033,
+          "sla_pct": 90.21333,
+          "tail": 3.66667
+        },
+        "proposed_minus_method": {
+          "best": 24.29,
+          "ci95": [
+            1.51268,
+            6.71598
+          ],
+          "days_worse": {
+            "backlog": 8,
+            "long_ok": 6,
+            "on_time": 7,
+            "p95": 1,
+            "repeat_pending": 7,
+            "tail": 6
+          },
+          "losses": 10,
+          "mean": 4.11433,
+          "ties": 0,
+          "wins": 20,
+          "worst": -5.5,
+          "worst_seed": 4314
+        }
+      },
+      "guard115": {
+        "means": {
+          "backlog": 2.3,
+          "gained": 12.33333,
+          "late": 65.2,
+          "long_ok": 176.36667,
+          "long_rate_pct": 81.38748,
+          "lost": 14.56667,
+          "maximum": 133.7,
+          "moved_120": 24.0,
+          "moved_60": 0.0,
+          "on_time": 682.5,
+          "p95": 118.425,
+          "repeat_min": 1625.9,
+          "repeat_pending": 1.2,
+          "score": 647.04933,
+          "sla_pct": 91.0,
+          "tail": 16.83333
+        },
+        "proposed_minus_method": {
+          "best": 17.43,
+          "ci95": [
+            2.24426,
+            7.16641
+          ],
+          "days_worse": {
+            "backlog": 6,
+            "long_ok": 11,
+            "on_time": 17,
+            "p95": 0,
+            "repeat_pending": 11,
+            "tail": 0
+          },
+          "losses": 7,
+          "mean": 4.70533,
+          "ties": 0,
+          "wins": 23,
+          "worst": -7.47,
+          "worst_seed": 4330
+        }
+      },
+      "guard120": {
+        "means": {
+          "backlog": 2.06667,
+          "gained": 10.83333,
+          "late": 61.16667,
+          "long_ok": 178.16667,
+          "long_rate_pct": 82.21812,
+          "lost": 17.33333,
+          "maximum": 135.13333,
+          "moved_120": 24.0,
+          "moved_60": 0.0,
+          "on_time": 686.76667,
+          "p95": 122.785,
+          "repeat_min": 1627.7,
+          "repeat_pending": 1.13333,
+          "score": 616.123,
+          "sla_pct": 91.56889,
+          "tail": 87.36667
+        },
+        "proposed_minus_method": {
+          "best": 68.68,
+          "ci95": [
+            31.22221,
+            40.04112
+          ],
+          "days_worse": {
+            "backlog": 11,
+            "long_ok": 13,
+            "on_time": 27,
+            "p95": 0,
+            "repeat_pending": 12,
+            "tail": 0
+          },
+          "losses": 0,
+          "mean": 35.63167,
+          "ties": 0,
+          "wins": 30,
+          "worst": 17.93,
+          "worst_seed": 4314
+        }
+      },
+      "guard90": {
+        "means": {
+          "backlog": 2.73333,
+          "gained": 44.93333,
+          "late": 105.46667,
+          "long_ok": 167.0,
+          "long_rate_pct": 77.06507,
+          "lost": 6.46667,
+          "maximum": 114.16667,
+          "moved_120": 24.0,
+          "moved_60": 0.0,
+          "on_time": 641.8,
+          "p95": 98.47667,
+          "repeat_min": 1615.96667,
+          "repeat_pending": 2.0,
+          "score": 613.89033,
+          "sla_pct": 85.57333,
+          "tail": 0.93333
+        },
+        "proposed_minus_method": {
+          "best": 64.49,
+          "ci95": [
+            32.32313,
+            43.40554
+          ],
+          "days_worse": {
+            "backlog": 5,
+            "long_ok": 0,
+            "on_time": 0,
+            "p95": 30,
+            "repeat_pending": 2,
+            "tail": 17
+          },
+          "losses": 0,
+          "mean": 37.86433,
+          "ties": 0,
+          "wins": 30,
+          "worst": 6.0,
+          "worst_seed": 4301
+        }
+      },
+      "no_credit": {
+        "means": {
+          "backlog": 2.1,
+          "gained": 11.43333,
+          "late": 67.73333,
+          "long_ok": 182.16667,
+          "long_rate_pct": 84.06399,
+          "lost": 11.33333,
+          "maximum": 123.66667,
+          "moved_120": 24.0,
+          "moved_60": 0.0,
+          "on_time": 680.16667,
+          "p95": 111.07333,
+          "repeat_min": 1623.43333,
+          "repeat_pending": 1.43333,
+          "score": 652.25733,
+          "sla_pct": 90.68889,
+          "tail": 1.66667
+        },
+        "proposed_minus_method": {
+          "best": 6.5,
+          "ci95": [
+            -2.4887,
+            1.48337
+          ],
+          "days_worse": {
+            "backlog": 9,
+            "long_ok": 25,
+            "on_time": 12,
+            "p95": 25,
+            "repeat_pending": 7,
+            "tail": 12
+          },
+          "losses": 17,
+          "mean": -0.50267,
+          "ties": 0,
+          "wins": 13,
+          "worst": -16.0,
+          "worst_seed": 4317
+        }
+      },
+      "old_candidate": {
+        "means": {
+          "backlog": 3.4,
+          "gained": 16.4,
+          "late": 38.36667,
+          "long_ok": 194.93333,
+          "long_rate_pct": 89.95539,
+          "lost": 44.36667,
+          "maximum": 118.23333,
+          "moved_120": 0.0,
+          "moved_60": 24.0,
+          "on_time": 708.23333,
+          "p95": 96.21833,
+          "repeat_min": 1611.3,
+          "repeat_pending": 2.13333,
+          "score": 674.937,
+          "sla_pct": 94.43111,
+          "tail": 1.73333
+        },
+        "proposed_minus_method": {
+          "best": 18.17,
+          "ci95": [
+            -29.27438,
+            -17.09029
+          ],
+          "days_worse": {
+            "backlog": 3,
+            "long_ok": 30,
+            "on_time": 29,
+            "p95": 30,
+            "repeat_pending": 1,
+            "tail": 13
+          },
+          "losses": 28,
+          "mean": -23.18233,
+          "ties": 0,
+          "wins": 2,
+          "worst": -53.2,
+          "worst_seed": 4316
+        }
+      },
+      "old_rank": {
+        "means": {
+          "backlog": 2.3,
+          "gained": 11.7,
+          "late": 67.8,
+          "long_ok": 182.06667,
+          "long_rate_pct": 84.01784,
+          "lost": 11.33333,
+          "maximum": 125.26667,
+          "moved_120": 24.0,
+          "moved_60": 0.0,
+          "on_time": 679.9,
+          "p95": 111.07,
+          "repeat_min": 1620.7,
+          "repeat_pending": 1.63333,
+          "score": 651.75133,
+          "sla_pct": 90.65333,
+          "tail": 1.9
+        },
+        "proposed_minus_method": {
+          "best": 6.5,
+          "ci95": [
+            -1.98428,
+            1.99095
+          ],
+          "days_worse": {
+            "backlog": 8,
+            "long_ok": 25,
+            "on_time": 12,
+            "p95": 25,
+            "repeat_pending": 4,
+            "tail": 10
+          },
+          "losses": 15,
+          "mean": 0.00333,
+          "ties": 0,
+          "wins": 15,
+          "worst": -14.38,
+          "worst_seed": 4317
+        }
+      },
+      "proposed": {
+        "means": {
+          "backlog": 2.3,
+          "gained": 0.0,
+          "late": 67.43333,
+          "long_ok": 178.23333,
+          "long_rate_pct": 82.24888,
+          "lost": 0.0,
+          "maximum": 126.83333,
+          "moved_120": 24.0,
+          "moved_60": 0.0,
+          "on_time": 680.26667,
+          "p95": 112.50333,
+          "repeat_min": 1623.7,
+          "repeat_pending": 1.4,
+          "score": 651.75467,
+          "sla_pct": 90.70222,
+          "tail": 2.8
+        }
+      },
+      "rank_only": {
+        "means": {
+          "backlog": 2.3,
+          "gained": 0.0,
+          "late": 67.43333,
+          "long_ok": 178.23333,
+          "long_rate_pct": 82.24888,
+          "lost": 0.0,
+          "maximum": 126.83333,
+          "moved_120": 24.0,
+          "moved_60": 0.0,
+          "on_time": 680.26667,
+          "p95": 112.50333,
+          "repeat_min": 1623.7,
+          "repeat_pending": 1.4,
+          "score": 651.75467,
+          "sla_pct": 90.70222,
+          "tail": 2.8
+        },
+        "proposed_minus_method": {
+          "best": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "days_worse": {
+            "backlog": 0,
+            "long_ok": 0,
+            "on_time": 0,
+            "p95": 0,
+            "repeat_pending": 0,
+            "tail": 0
+          },
+          "losses": 0,
+          "mean": 0.0,
+          "ties": 30,
+          "wins": 0,
+          "worst": 0.0,
+          "worst_seed": 4301
+        }
+      },
+      "reference": {
+        "means": {
+          "backlog": 3.6,
+          "gained": 14.43333,
+          "late": 32.93333,
+          "long_ok": 195.13333,
+          "long_rate_pct": 90.04768,
+          "lost": 47.63333,
+          "maximum": 152.23333,
+          "moved_120": 0.0,
+          "moved_60": 24.0,
+          "on_time": 713.46667,
+          "p95": 117.705,
+          "repeat_min": 1612.53333,
+          "repeat_pending": 2.06667,
+          "score": 663.708,
+          "sla_pct": 95.12889,
+          "tail": 34.6
+        },
+        "proposed_minus_method": {
+          "best": 26.54,
+          "ci95": [
+            -19.26807,
+            -4.6386
+          ],
+          "days_worse": {
+            "backlog": 3,
+            "long_ok": 29,
+            "on_time": 28,
+            "p95": 9,
+            "repeat_pending": 5,
+            "tail": 0
+          },
+          "losses": 22,
+          "mean": -11.95333,
+          "ties": 0,
+          "wins": 8,
+          "worst": -42.2,
+          "worst_seed": 4315
+        }
+      },
+      "staged": {
+        "means": {
+          "backlog": 2.56667,
+          "gained": 13.63333,
+          "late": 43.76667,
+          "long_ok": 188.63333,
+          "long_rate_pct": 87.04815,
+          "lost": 37.03333,
+          "maximum": 151.2,
+          "moved_120": 12.0,
+          "moved_60": 12.0,
+          "on_time": 703.66667,
+          "p95": 126.41167,
+          "repeat_min": 1622.66667,
+          "repeat_pending": 1.63333,
+          "score": 647.065,
+          "sla_pct": 93.82222,
+          "tail": 53.83333
+        },
+        "proposed_minus_method": {
+          "best": 32.12,
+          "ci95": [
+            -0.20934,
+            9.58867
+          ],
+          "days_worse": {
+            "backlog": 8,
+            "long_ok": 27,
+            "on_time": 30,
+            "p95": 0,
+            "repeat_pending": 7,
+            "tail": 0
+          },
+          "losses": 11,
+          "mean": 4.68967,
+          "ties": 0,
+          "wins": 19,
+          "worst": -19.6,
+          "worst_seed": 4316
+        }
+      },
+      "threshold": {
+        "means": {
+          "backlog": 3.6,
+          "gained": 14.43333,
+          "late": 32.93333,
+          "long_ok": 195.13333,
+          "long_rate_pct": 90.04768,
+          "lost": 47.63333,
+          "maximum": 152.23333,
+          "moved_120": 0.0,
+          "moved_60": 24.0,
+          "on_time": 713.46667,
+          "p95": 117.705,
+          "repeat_min": 1612.53333,
+          "repeat_pending": 2.06667,
+          "score": 663.708,
+          "sla_pct": 95.12889,
+          "tail": 34.6
+        },
+        "proposed_minus_method": {
+          "best": 26.54,
+          "ci95": [
+            -19.26807,
+            -4.6386
+          ],
+          "days_worse": {
+            "backlog": 3,
+            "long_ok": 29,
+            "on_time": 28,
+            "p95": 9,
+            "repeat_pending": 5,
+            "tail": 0
+          },
+          "losses": 22,
+          "mean": -11.95333,
+          "ties": 0,
+          "wins": 8,
+          "worst": -42.2,
+          "worst_seed": 4315
+        }
+      }
+    }
+  },
+  "last_seed": 4330,
+  "lock_sha256_lf": "c2271eeaa65abf904c88c5823de2a8cd9a01b2482c894d25933c007e4f7fc377",
+  "notice": "Mô phỏng độc lập • dữ liệu giả lập • chưa được VietinBank xác nhận",
+  "paired_seeds": 30,
+  "phase": "development"
+}
