@@ -1,0 +1,22 @@
+{
+  "notice": "Mô phỏng độc lập • dữ liệu giả lập • chưa được VietinBank xác nhận",
+  "sha256_lf": {
+    "configs/evaluation.json": "d3f131ced8763690873c54e5a22c2c83113bb57c630077a0201ed643653eb2ae",
+    "configs/profiles.json": "606307858ae2345578257b2b779f841ea220dee2333fdf4cb29f315f1e0ecb55",
+    "improvements/allocation/PROTOCOL.md": "6a1de9ae858e46503752cce416128bfac75ae18e8338a934edfd57b287e4ad98",
+    "improvements/allocation/__init__.py": "536496c9eb87792da3461ce2a3806c09dee03ec53a01de0dba39c9d2f3b27b42",
+    "improvements/allocation/__main__.py": "3947dbf0d7b34977a5fcb378e0ecb9dc28fd8bcb3f24c89702b975f2c7188d6c",
+    "improvements/allocation/bound.py": "e1ca660ed2b4015d8c8a12d1be3b9f2c09c60e0b7f7ccd49115ea182b2b0ab3e",
+    "improvements/allocation/design.json": "1423a6bf874f463cd664af5ac4c67dba0f5711cdeefdb8fb6f7d992405c01862",
+    "improvements/allocation/experiment.py": "5e939ddccb461077c72a95d77d9c6cf40b32b845c01c65d97ba7057676b5a8d8",
+    "improvements/allocation/policy.py": "76a87bd8295812c530d834f02ab7988bd9387c41fb6ff286dd8bb4e829a0367c",
+    "improvements/allocation/summary.py": "d6fe9d09c6379c977242929d9ba76534b641cfe8e003432fb792a791afec174d",
+    "projects/P08/audit.py": "7ffaf5ee433a58afcceac8249d5c00fbab7487919091a7e30324e9540c8292dc",
+    "projects/P08/model.py": "68eb04780398d76f986264615fed44baf242f8e2feffc953791835468ffbc2d2",
+    "requirements.lock": "2cc03d4e9469f6ba6d4554a32ff9de267b95e981582ed383f6e8ea88aa1cc277",
+    "research/p08_followup/run.py": "98ca867949c3c34dca4470b7a1e66947c4d4ae57d2074cf9992b3f100644ac46",
+    "src/retail_lab/__init__.py": "f60712e8518818559778818ccb89eee40521564ed88b661a7544281e32249c72",
+    "src/retail_lab/engine.py": "b2db9f9d4f88092d885472bb3655c886018013cfc3fffa9a7d364c3ba7227519",
+    "src/retail_lab/world.py": "0a0edb12fb67788eeabc11394a95f2939a239c1fe9623cdaf662732b1679ff4e"
+  }
+}
