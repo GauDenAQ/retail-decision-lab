@@ -2,7 +2,7 @@
 
 Mô phỏng độc lập • dữ liệu giả lập • chưa được VietinBank xác nhận
 
-**Giữ hai lựa chọn phục vụ mục tiêu khác nhau.** Lịch chỉ cập nhật tồn với trọng số 10% vẫn là mốc về chi phí. Nếu chấp nhận tăng chi phí khoảng 0,26–0,31%, phương án `fair_500` giúp nhóm 10% máy yếu nhận thêm trung bình 0,21–0,31 điểm phần trăm trong ba hướng cầu tăng. Cả hai lịch dùng đúng số lượt như nhau trong từng kỳ. Số kỳ đạt ngưỡng 98% không đổi. Khi nhu cầu tiếp tục thấp, thêm tiền không cải thiện mức phục vụ nhóm yếu.
+**Giữ hai lựa chọn phục vụ mục tiêu khác nhau.** Lịch chỉ cập nhật tồn với trọng số 10% vẫn là mốc về chi phí. Với chi phí tăng 0,29–0,31% ở ba hướng cầu tăng, phương án `fair_500` giúp nhóm 10% máy yếu nhận thêm trung bình 0,21–0,31 điểm phần trăm trong ba hướng cầu tăng. Cả hai lịch dùng đúng số lượt như nhau trong từng kỳ. Số kỳ đạt ngưỡng 98% không đổi. Khi nhu cầu tiếp tục thấp, thêm tiền không cải thiện mức phục vụ nhóm yếu.
 
 [Quy tắc trước kiểm tra](FAIRNESS_PROTOCOL.md) · [Sổ 32 kỳ mới](fairness_fair.json) · [Mã lập lịch](fair_policy.py) · [Cận trên](tail_bound.py) · [Kết quả quy trình ngày 11](OBSERVATION.md)
 

@@ -8,7 +8,7 @@ Mô phỏng độc lập • dữ liệu giả lập • chưa được VietinBa
 
 **Kết quả bổ sung khi đổi quy trình.** Nếu cho phép sửa thêm đầu ngày 11, phương án chỉ cập nhật tồn và giữ dự phòng 10% đạt 31–32/32 kỳ trên bốn đường cầu thấp hoặc tăng muộn trong [mẫu kiểm tra riêng](reserve_stock.json). Cần tách kết quả này khỏi phép so lịch bốn mốc dưới đây. Tình huống thường và bật tăng từ ngày 7 vẫn chưa có phương án vượt cổng.
 
-**Theo dõi 10% máy yếu nhất.** [Một thử nghiệm riêng](FAIRNESS.md) giữ nguyên số chuyến của lịch sửa ngày 11. Nhóm máy yếu nhận thêm 0,21–0,31 điểm phần trăm ở ba hướng tăng với chi phí tăng khoảng 0,26–0,31%. Số kỳ đạt không đổi.
+**Theo dõi 10% máy yếu nhất.** [Một thử nghiệm riêng](FAIRNESS.md) giữ nguyên số chuyến của lịch sửa ngày 11. Nhóm máy yếu nhận thêm 0,21–0,31 điểm phần trăm ở ba hướng tăng, với chi phí tăng 0,29–0,31% tại ba hướng đó. Khi nhu cầu vẫn thấp, chi phí tăng 0,26% mà tỷ lệ phục vụ không đổi. Số kỳ đạt không đổi.
 
 ## Quyết định dùng dữ liệu nào?
 
