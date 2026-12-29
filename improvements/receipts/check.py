@@ -4,7 +4,7 @@ import pytest
 from .stream import Event, Batch, generate, batches, MODES
 from .decision import forced, economical, objective, propose, METHODS
 from .audit import ledger, schedule, audit_clock, evaluate
-from .__main__ import parameters, run_week, keys
+from .study import parameters, run_week, keys
 
 
 def event(i, t, kind="order", ref=0):
