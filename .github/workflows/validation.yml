@@ -119,6 +119,8 @@ jobs:
       - name: Match every tracked pytest file to a single test suite
         run: python -B -X utf8 -c "from quality.scale_portability.batches import check_checkout; check_checkout()"
       - run: python -B -I -S -X utf8 atlas/team.py --check
+      - run: python -B -I -S -X utf8 atlas/check_team.py
+      - run: python -B -I -S -X utf8 atlas-reader/build.py --check
       - run: python -B -I -S -X utf8 atlas/ratios.py --check
       - run: python -B -I -S -X utf8 atlas/receipts/check.py
       - run: python -B -I -S -X utf8 atlas/invoices/study.py --check
