@@ -1,0 +1,8 @@
+{
+  "notice": "Mô phỏng độc lập • dữ liệu giả lập • chưa được VietinBank xác nhận",
+  "sha256_lf": {
+    "REPAIR.md": "8599d5a0f904bc1897676eedb2db5821d6c486cfb155ad4be976306ca418207f",
+    "lock.json": "c2271eeaa65abf904c88c5823de2a8cd9a01b2482c894d25933c007e4f7fc377",
+    "repair.py": "9b41c61552e6c43da4b64eadb19f21f8cb5923c151bf824a9e2dd32941f45427"
+  }
+}

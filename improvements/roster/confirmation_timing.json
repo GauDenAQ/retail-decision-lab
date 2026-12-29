@@ -1,0 +1,77 @@
+{
+  "methods": {
+    "baseline": {
+      "cpu_mean_ms": 28.32,
+      "n": 240,
+      "wall_median_ms": 34.173,
+      "wall_p95_ms": 95.468
+    },
+    "blend": {
+      "cpu_mean_ms": 22.135,
+      "n": 240,
+      "wall_median_ms": 26.456,
+      "wall_p95_ms": 68.293
+    },
+    "candidate": {
+      "cpu_mean_ms": 24.805,
+      "n": 240,
+      "wall_median_ms": 30.848,
+      "wall_p95_ms": 68.791
+    },
+    "delayed": {
+      "cpu_mean_ms": 24.74,
+      "n": 240,
+      "wall_median_ms": 30.258,
+      "wall_p95_ms": 71.931
+    },
+    "guard110": {
+      "cpu_mean_ms": 22.07,
+      "n": 240,
+      "wall_median_ms": 28.116,
+      "wall_p95_ms": 66.615
+    },
+    "guard115": {
+      "cpu_mean_ms": 23.047,
+      "n": 240,
+      "wall_median_ms": 28.7,
+      "wall_p95_ms": 66.469
+    },
+    "guard90": {
+      "cpu_mean_ms": 21.484,
+      "n": 240,
+      "wall_median_ms": 27.496,
+      "wall_p95_ms": 71.205
+    },
+    "old_candidate": {
+      "cpu_mean_ms": 31.901,
+      "n": 240,
+      "wall_median_ms": 40.218,
+      "wall_p95_ms": 85.814
+    },
+    "proposed": {
+      "cpu_mean_ms": 20.898,
+      "n": 240,
+      "wall_median_ms": 26.089,
+      "wall_p95_ms": 66.754
+    },
+    "reference": {
+      "cpu_mean_ms": 22.786,
+      "n": 240,
+      "wall_median_ms": 29.065,
+      "wall_p95_ms": 62.345
+    },
+    "staged": {
+      "cpu_mean_ms": 24.87,
+      "n": 240,
+      "wall_median_ms": 30.264,
+      "wall_p95_ms": 73.796
+    },
+    "threshold": {
+      "cpu_mean_ms": 22.917,
+      "n": 240,
+      "wall_median_ms": 28.802,
+      "wall_p95_ms": 64.958
+    }
+  },
+  "notice": "Mô phỏng độc lập • dữ liệu giả lập • chưa được VietinBank xác nhận"
+}
